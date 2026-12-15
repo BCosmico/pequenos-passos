@@ -1,0 +1,27 @@
+# Architecture
+
+```
+dados.gov.pt (CKAN) ─┐
+Agenda LX (WP REST) ─┼─> scripts/import.mjs ─> public/data/{places,events,coverage}.json
+                     │                                   │
+IPMA forecast ───────┼── (browser, at runtime)           ▼
+                     └────────────────────────> Astro static build ─> dist/ ─> GitHub Pages
+```
+
+## Data pipeline (`scripts/import.mjs`)
+- **Places** (4 sources, resolved per dataset slug through CKAN because file names change): Lisbon playgrounds `parques-infantis`, Cascais playgrounds `parques-infantis-3`, Lisbon parks `jardins-parques-urbanos`, Lisbon libraries/archives `bibliotecas-arquivos-e-centros-de-documentacao`.
+- **Events**: Agenda LX WordPress REST API, pages 1–12, keeping only audiences `criancas`, `familias`, `bebes`.
+- **Age tags**: Cascais `toddler` only if `faixas_etarias_ate_tres_anos` = "Sim"; `school` only if `faixas_etarias_ate_doze_anos` = "Sim". Lisbon sources carry no age data.
+- **Setting**: libraries are `indoor`; parks and playgrounds are outdoor; events are unknown.
+- **Safety**: 3 retries with backoff and 20 s timeouts. If a source fails or returns under 50% of its previous record count, the previous data is kept. `coverage.json` records per-source status, counts and the run time, and is linked from the footer.
+- Last verified run: 699 places, 8 family events, all sources ok.
+
+## Front end (`src/pages/index.astro`)
+- Single page, static output, client-side script. State: tab (places/events), indoor toggle, age chips, category/municipality/date selects, search, near-me sort (geolocation, optional), map toggle, favourites filter, pagination of 40.
+- Map: Leaflet, circle markers (teal outdoor, orange indoor). Directions open Google Maps URL links.
+- Weather: IPMA daily forecast for Lisbon; when `precipitaProb >= 50` a banner offers the indoor filter. Fails silently.
+- Theme: follows the system, with a manual ◐ override stored in `localStorage` (`pp:theme`) and applied by an inline head script to avoid a flash. CSS uses variables and `:root[data-theme]`.
+- i18n: PT/EN dictionaries inline; default from `navigator.language`.
+
+## Deployment
+`refresh.yml`: job `refresh` (checkout, `npm ci`, import, build, upload Pages artifact), then job `deploy` (`actions/deploy-pages`). Pages is configured with `build_type: workflow`. Astro config sets `site` and `base: /pequenos-passos/`. If a custom domain is added, change `base` to `/` and update the test URLs.

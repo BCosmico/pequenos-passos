@@ -1,0 +1,52 @@
+# AGENTS.md — Pequenos Passos
+
+Guide for AI agents (and humans) working on this repo. Read this first, then `README.md` (product plan and status) and `docs/`.
+
+## What this is
+A free, installable mobile website helping parents in Portugal (launch area: Lisbon + Cascais) find places and events for babies, toddlers and kids up to 12, with an indoor filter, map and weather-aware suggestions. Built and operated by AI agents with **zero spend**.
+
+- Live: https://bcosmico.github.io/pequenos-passos/
+- Repo: https://github.com/BCosmico/pequenos-passos (public; owner GitHub login `BCosmico`)
+- Hosting: GitHub Pages, deployed by `.github/workflows/refresh.yml` (on push to `main`, twice daily at 05:17/17:17 UTC, and manual dispatch).
+
+## Commands
+| Task | Command |
+|---|---|
+| Install | `npm ci` |
+| Refresh data | `npm run import` (writes `public/data/*.json`) |
+| Dev server | `npm run dev` |
+| Build / preview | `npm run build` / `npm run preview -- --port 4321` |
+| Tests | `npx playwright test` (builds and serves itself; first run needs `npx playwright install chromium`) |
+
+Run the tests before every push. The site is served under `/pequenos-passos/`, so test URLs use `http://localhost:4321/pequenos-passos/`.
+
+## Layout
+- `src/pages/index.astro` — the whole app: markup, CSS, and one client-side TypeScript script (i18n PT/EN, filters, map, weather, favourites, theme).
+- `scripts/import.mjs` — data importer (see `docs/architecture.md`).
+- `public/data/` — generated `places.json`, `events.json`, `coverage.json`. Committed, so a failed refresh keeps previous data.
+- `tests/app.spec.mjs` — Playwright tests (Pixel 7, `pt-PT`, `Europe/Lisbon`).
+- `docs/` — `architecture.md`, `sources.md`, `listings.md`, `budget.md`, `runbook.md`.
+
+## Non-negotiable rules
+1. **Never guess data.** Missing facts show as "unknown". A selected age needs positive evidence, so unknown ages are hidden and counted. Events never inherit an indoor tag. Libraries are labelled "children's activities not confirmed".
+2. **A failed or shrunken source keeps its previous data** (record count under 50% of the last run). Never let an import wipe the dataset.
+3. **Zero spend.** No paid APIs, accounts or services. Don't copy Google Places or other restricted data. Weather is IPMA (Open-Meteo's free tier is non-commercial, so it is rejected).
+4. **Privacy.** No registration, no tracking, no ads yet. Ages, favourites, language and theme live only in `localStorage` (keys prefixed or wrapped in try/catch). Don't add analytics or third-party scripts without a consent plan (AdSense in Portugal needs a certified consent platform).
+5. **Paths must be relative** (`data/places.json`, `icon.svg`), because the site lives under a sub-path. Never use leading-slash URLs.
+6. **Dates use Europe/Lisbon time.**
+7. **Both languages.** Every user-visible string goes in both PT and EN dictionaries in `index.astro`. Keep dropdown labels short (they truncate on phones).
+8. **Outward-facing or irreversible actions need user confirmation** (new repos, domains, ads, paid anything). Never ask the user to paste tokens in chat; `gh` is already authenticated.
+
+## Conventions
+- Commit messages end with the `Co-Authored-By` line given by your harness.
+- Keep the app dependency-light: Astro, Leaflet, Fontsource fonts only. Map tiles use the public OSM server, which is fine for a pilot but must be replaced before real traffic (see `docs/runbook.md`).
+- Add a Playwright test for any new filter or data rule.
+- Update `README.md` status and `docs/` when behaviour or decisions change.
+
+## Known gaps (highest value first)
+1. No open feed of **indoor play venues / classes** (soft play, museums with family programmes). Biggest data gap.
+2. Only Cascais has age data; Lisbon sources have none.
+3. Events cover Lisbon only (Agenda LX); weather is Lisbon only (IPMA id 1110600).
+4. Lists are alphabetical and archives/libraries appear first; consider ranking playgrounds first or filtering archives.
+5. Brand name and domain are unchecked (trademark and availability).
+6. No custom domain, no monetisation, no consent banner yet.
