@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-12T17:31:34.448Z",
+  "sources": {
+    "lisbonPlay": {
+      "ok": true,
+      "records": 220,
+      "kept": 220,
+      "license": "cc-zero"
+    },
+    "cascaisPlay": {
+      "ok": true,
+      "records": 147,
+      "kept": 147,
+      "license": "cc-by"
+    },
+    "lisbonParks": {
+      "ok": true,
+      "records": 146,
+      "kept": 146,
+      "license": "cc-zero"
+    },
+    "lisbonLibs": {
+      "ok": true,
+      "records": 186,
+      "kept": 186,
+      "license": "cc-zero"
+    },
+    "events": {
+      "ok": true,
+      "pagesOk": 12,
+      "pagesFailed": 0,
+      "familyEvents": 8
+    }
+  }
+}

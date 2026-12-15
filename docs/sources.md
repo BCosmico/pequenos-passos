@@ -1,0 +1,31 @@
+# Lisbon area data and unattended updates
+
+## Live source audit · 12 December 2026
+
+Read the Portuguese national catalogue metadata through [dados.gov.pt](https://dados.gov.pt/api/1/datasets/) and sampled the linked municipal resources. Counts are returned records before validation, deduplication or family suitability checks. Licences below reflect catalogue metadata. Confirm exact terms, attribution and third-party exclusions before publication.
+
+| Source | Response observed | Use and limits |
+| --- | --- | --- |
+| [Lisbon playgrounds](https://dados.gov.pt/pt/datasets/parques-infantis/) · CC0 | 220 GeoJSON points | Names, addresses and IDs. A point may be approximate. No basis in the sampled fields for promising shade or age suitability. |
+| [Cascais playgrounds](https://dados.gov.pt/pt/datasets/parques-infantis-3/) · CC BY | 147 GeoJSON features | Equipment and age fields, polygon geometry. Sample included an old inspection date. Attribute Cascais and keep the original dates. A polygon centre is not an entrance. |
+| [Lisbon gardens and urban parks](https://dados.gov.pt/pt/datasets/jardins-parques-urbanos/) · CC0 | 146 points | Walking destinations. Do not count as measured routes. Link co-located playgrounds to the park. |
+| [Lisbon Climate Walks](https://dados.gov.pt/pt/datasets/percursos-climate-walks/) · CC BY | 2 route features | Query the listed ArcGIS layer via /query with where=1=1, outFields=* and f=geojson. Use published kilometres. Pushchair access needs separate evidence. |
+| [Lisbon libraries, archives and documentation centres](https://dados.gov.pt/pt/datasets/bibliotecas-arquivos-e-centros-de-documentacao/) · CC0 | 186 points | Candidate venues only. Require public family access and an indoor activity before including in rainy-day results. |
+| [Agenda Cultural de Lisboa](https://dados.gov.pt/pt/datasets/agenda-cultural-de-lisboa/) · CC BY | [Default JSON](https://www.agendalx.pt/wp-json/agendalx/v1/events) returned 10 items. Page 2 included a children/family event. | General culture feed. Fields include target_audience, venue, occurences, StartDate, LastDate, price and accessibility. Some venues were absent. Pages 3–5 returned HTTP 520 during testing. Coverage is incomplete. |
+
+For repeat checks, resolve each dataset slug at https://dados.gov.pt/api/1/datasets/{slug}/ and follow the selected resource URL. The direct Lisbon catalogue presented a browser challenge, while the national catalogue linked to working ArcGIS resources. Do not depend on scraping the portal.
+
+**Indoor and class coverage is the first research priority.** Cross-check [Lisbon library programmes](https://blx.cm-lisboa.pt/agenda/) and [Pavilhão do Conhecimento family activities](https://www.pavconhecimento.pt/educativo/familias/atividadesfimdesemana) for relevant offerings. Treat these as leads only. No reusable automated feed confirmed for either. Prefer authorised calendars and operator feeds. Link out where reuse is uncertain. Check separately for Cascais events and indoor facilities.
+
+## Automation design
+
+1. Keep a source register with publisher, URL, licence/version, permitted fields, required credit, expected schema, cadence and last success. Quarantine new sources or changed terms. Include publisher, source, licence link and changes with attributed records. Exclude photos and third-party text by default.
+2. Fetch events twice daily and places weekly. Use bounded retries, timeouts and conditional requests. Check pagination, repeated IDs, missing pages, schema changes, coordinate bounds and sudden record loss. A failed page must never imply mass cancellation.
+3. Match exact source IDs first. Use nearby coordinates plus similar names to flag possible duplicates. Keep places, activities and individual sessions separate. Preserve evidence per claim and never turn missing data into a positive match.
+4. Use Europe/Lisbon dates and actual occurrences. Start and end dates alone do not prove a session happens every day. Honour explicit cancellations immediately. Hide elapsed sessions even if a deployment fails. If the event feed is incomplete, label gaps and suppress unrefreshed sessions after 24 hours. Never present unverified availability as confirmed.
+5. Publish valid changes independently by source. Keep good place data during outages, flag missed refreshes and suppress volatile claims. After 30 days without a successful place import, remove affected recommendations pending recovery. Generate a report of coverage by area, type, age, indoor evidence and unresolved issues.
+6. Retry transient errors automatically. Assign source repair, matching and regression testing to agents when available. Run deterministic jobs without a paid AI API. Urgent correction reports need a monitored channel. Until available, direct users to the publisher for corrections and avoid promising response times.
+
+## Acceptance checks
+
+A removed page preserves unaffected records. An expired workshop disappears from date search and saved links show its status. A library with no family programme cannot satisfy an indoor baby search. An outdoor event hosted by a museum cannot inherit an indoor tag. A park pin cannot qualify as a verified step-free walk. No search finding zero records may imply that no local activities exist.

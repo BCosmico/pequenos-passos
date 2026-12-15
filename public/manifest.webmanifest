@@ -1,0 +1,10 @@
+{
+  "name": "Pequenos Passos",
+  "short_name": "Pequenos Passos",
+  "lang": "pt-PT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8ef",
+  "theme_color": "#2f8f83",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
