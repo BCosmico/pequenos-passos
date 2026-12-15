@@ -65,3 +65,16 @@ test('map opens', async ({ page }) => {
   await page.click('#toggle-map');
   await expect(page.locator('#map .leaflet-container, #map.leaflet-container')).toBeVisible();
 });
+
+test('theme toggle overrides system dark mode and persists', async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: 'dark', locale: 'pt-PT', baseURL: 'http://localhost:4321/pequenos-passos/' });
+  const page = await ctx.newPage();
+  await page.goto('./');
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(await bg()).toBe('rgb(29, 31, 36)');
+  await page.click('#theme');
+  expect(await bg()).toBe('rgb(255, 248, 239)');
+  await page.reload();
+  expect(await bg()).toBe('rgb(255, 248, 239)');
+  await ctx.close();
+});

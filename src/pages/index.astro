@@ -13,11 +13,12 @@ import 'leaflet/dist/leaflet.css';
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <title>Pequenos Passos</title>
+    <script is:inline>try{var th=JSON.parse(localStorage.getItem("pp:theme")||"null");if(th)document.documentElement.dataset.theme=th;}catch(e){}</script>
   </head>
   <body>
     <header class="top">
       <div class="brand"><img src="icon.svg" alt="" width="32" height="32" /><h1>Pequenos Passos</h1></div>
-      <button id="lang" class="ghost" aria-label="Language">EN</button>
+      <div class="tools"><button id="theme" class="ghost" aria-label="Tema / Theme">◐</button><button id="lang" class="ghost" aria-label="Language">EN</button></div>
     </header>
 
     <main>
@@ -239,6 +240,7 @@ import 'leaflet/dist/leaflet.css';
         if (el.dataset.tab) { state.tab = el.dataset.tab; document.querySelectorAll('[data-tab]').forEach((b) => pressed(b, b === el)); state.shown = 40; fillSelects(); render(); }
         else if (el.dataset.age) { const a = el.dataset.age; state.ages.has(a) ? state.ages.delete(a) : state.ages.add(a); pressed(el, state.ages.has(a)); store.set('ages', [...state.ages]); state.shown = 40; render(); }
         else if (el.id === 'indoor' || el.id === 'rain-btn') { state.indoor = el.id === 'rain-btn' ? true : !state.indoor; pressed($('#indoor'), state.indoor); state.shown = 40; render(); }
+        else if (el.id === 'theme') { const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; const n = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('pp:theme', JSON.stringify(n)); } catch {} }
         else if (el.id === 'lang') { state.lang = state.lang === 'pt' ? 'en' : 'pt'; store.set('lang', state.lang); applyLang(); showRain(); }
         else if (el.id === 'more') { state.shown += 40; render(); }
         else if (el.id === 'toggle-map') { state.mapOn = !state.mapOn; $('#map').hidden = !state.mapOn; $('#toggle-map').textContent = state.mapOn ? t('hideMap') : t('showMap'); render(); }
@@ -276,7 +278,9 @@ import 'leaflet/dist/leaflet.css';
 
     <style is:global>
       :root { --bg: #fff8ef; --ink: #2b2a33; --muted: #6b6a75; --brand: #2f8f83; --brand-ink: #fff; --card: #fff; --line: #eadfce; --accent: #e07a3f; --warn: #fdebd0; }
-      @media (prefers-color-scheme: dark) { :root { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --warn: #4a3a22; } }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --warn: #4a3a22; } }
+      :root[data-theme="dark"] { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --warn: #4a3a22; }
+      .tools { display: flex; gap: 8px; }
       * { box-sizing: border-box; }
       body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 'Nunito Sans Variable', system-ui, sans-serif; }
       h1, h2, h3 { font-family: 'Fredoka Variable', system-ui, sans-serif; margin: 0; }
@@ -298,7 +302,7 @@ import 'leaflet/dist/leaflet.css';
       .cards { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 10px; }
       .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 52px 12px 14px; }
       .card h3 { font-size: 1.1rem; } .card p { margin: 4px 0; } .meta { color: var(--muted); font-size: .92rem; } .src { color: var(--muted); font-size: .78rem; }
-      .card a { color: var(--brand); font-weight: 700; } @media (prefers-color-scheme: dark) { .card a { color: #6fd0c3; } }
+      .card a { color: var(--brand); font-weight: 700; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card a { color: #6fd0c3; } } :root[data-theme="dark"] .card a { color: #6fd0c3; }
       .heart { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; font-size: 1.5rem; color: var(--accent); }
       .badge { display: inline-block; font-size: .8rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); margin: 2px 4px 2px 0; }
       .badge.ok { border-color: var(--brand); } .badge.indoor { border-color: var(--accent); } .badge.warn { background: var(--warn); }
