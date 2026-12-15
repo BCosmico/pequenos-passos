@@ -1,0 +1,528 @@
+{
+  "cs-pi-29": {
+    "parking": {
+      "value": "available",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-quinta-da-alagoa",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente indica estacionamento para o parque, sem informar o preço."
+    },
+    "cafe": {
+      "value": "onsite",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-quinta-da-alagoa",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente identifica uma cafetaria no parque."
+    }
+  },
+  "cs-pi-30": {
+    "parking": {
+      "value": "available",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-quinta-da-alagoa",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente indica estacionamento para o parque, sem informar o preço."
+    },
+    "cafe": {
+      "value": "onsite",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-quinta-da-alagoa",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente identifica uma cafetaria no parque."
+    }
+  },
+  "cs-pi-31": {
+    "parking": {
+      "value": "available",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-morais",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente indica estacionamento para o parque, sem informar o preço."
+    }
+  },
+  "cs-pi-33": {
+    "parking": {
+      "value": "available",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-marechal-carmona-0",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente indica estacionamento para o parque, sem informar o preço."
+    },
+    "cafe": {
+      "value": "onsite",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-marechal-carmona-0",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente identifica uma cafetaria no parque."
+    }
+  },
+  "cs-pi-34": {
+    "parking": {
+      "value": "available",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-marechal-carmona-0",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente indica estacionamento para o parque, sem informar o preço."
+    },
+    "cafe": {
+      "value": "onsite",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-marechal-carmona-0",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente identifica uma cafetaria no parque."
+    }
+  },
+  "cs-pi-66": {
+    "parking": {
+      "value": "available",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-urbano-da-ribeira-dos-mochos",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente indica estacionamento para o parque, sem informar o preço."
+    },
+    "cafe": {
+      "value": "onsite",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-urbano-da-ribeira-dos-mochos",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente identifica uma cafetaria no parque."
+    },
+    "stroller": {
+      "value": "accessible",
+      "url": "https://www.cascais.pt/node/7941",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara confirma uma entrada por rampa para carrinhos na Avenida Infante D. Henrique. O piso da zona infantil é de areia."
+    },
+    "shade": {
+      "value": "available",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-urbano-da-ribeira-dos-mochos",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente indica zonas de sombra para passear no parque."
+    }
+  },
+  "cs-pi-84": {
+    "parking": {
+      "value": "available",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-urbano-outeiro-polima",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente indica estacionamento para o parque, sem informar o preço."
+    },
+    "cafe": {
+      "value": "onsite",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-urbano-outeiro-polima",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente identifica uma cafetaria no parque."
+    }
+  },
+  "cs-pi-85": {
+    "parking": {
+      "value": "available",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-urbano-quinta-rana",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente indica estacionamento para o parque, sem informar o preço."
+    },
+    "cafe": {
+      "value": "onsite",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-urbano-quinta-rana",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente identifica uma cafetaria no parque."
+    }
+  },
+  "cs-pi-211": {
+    "parking": {
+      "value": "available",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/bataria-parede",
+      "checked": "2026-12-15",
+      "evidence": "A Cascais Ambiente indica estacionamento para o parque, sem informar o preço."
+    }
+  },
+  "lx-bib-170": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://blx.cm-lisboa.pt/servicos/comunidade/cafetaria/",
+      "checked": "2026-12-15",
+      "evidence": "A rede municipal indica uma cafetaria com esplanada nesta biblioteca."
+    }
+  },
+  "lx-bib-297": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://blx.cm-lisboa.pt/servicos/comunidade/cafetaria/",
+      "checked": "2026-12-15",
+      "evidence": "A rede municipal indica uma cafetaria com esplanada nesta biblioteca."
+    }
+  },
+  "lx-bib-343": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://blx.cm-lisboa.pt/servicos/comunidade/cafetaria/",
+      "checked": "2026-12-15",
+      "evidence": "A rede municipal indica uma cafetaria com esplanada nesta biblioteca."
+    }
+  },
+  "lx-jd-4124": {
+    "shade": {
+      "value": "available",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/ambiente/arvoredo_jardins_parques_publicos_lisboa.pdf#page=129",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa descreve sombra de verão no Jardim de Santos."
+    }
+  },
+  "lx-jd-4128": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4128&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4131": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4131&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4137": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4137&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    },
+    "shade": {
+      "value": "available",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/ambiente/arvoredo_jardins_parques_publicos_lisboa.pdf#page=109",
+      "checked": "2026-12-15",
+      "evidence": "O inventário municipal refere a sombra das árvores do Jardim da Estrela."
+    }
+  },
+  "lx-jd-4139": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4139&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    },
+    "shade": {
+      "value": "abundant",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/ambiente/arvoredo_jardins_parques_publicos_lisboa.pdf#page=185",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa descreve sombra em quase todo o jardim da Praça das Flores."
+    }
+  },
+  "lx-jd-4140": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4140&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    },
+    "shade": {
+      "value": "available",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/ambiente/arvoredo_jardins_parques_publicos_lisboa.pdf",
+      "checked": "2026-12-15",
+      "evidence": "O inventário municipal descreve a sombra de lodãos e jacarandás em São Pedro de Alcântara."
+    }
+  },
+  "lx-jd-4142": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4142&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4143": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4143&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4145": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4145&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4146": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4146&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4148": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4148&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4150": {
+    "shade": {
+      "value": "available",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/ambiente/arvoredo_jardins_parques_publicos_lisboa.pdf",
+      "checked": "2026-12-15",
+      "evidence": "O inventário municipal identifica zonas de sombra sob o arvoredo do Parque Florestal de Monsanto."
+    }
+  },
+  "lx-jd-4156": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4156&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4162": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4162&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    },
+    "shade": {
+      "value": "available",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/ambiente/arvoredo_jardins_parques_publicos_lisboa.pdf",
+      "checked": "2026-12-15",
+      "evidence": "A publicação municipal refere sombra de várias árvores nas Amoreiras."
+    }
+  },
+  "lx-jd-4169": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4169&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4171": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4171&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4172": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4172&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4174": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4174&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    },
+    "shade": {
+      "value": "abundant",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4174&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa descreve amplas zonas de sombra na mata."
+    }
+  },
+  "lx-jd-4177": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4177&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4180": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4180&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4182": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4182&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    },
+    "shade": {
+      "value": "available",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4182&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa refere sombra proporcionada pelo arvoredo."
+    }
+  },
+  "lx-jd-4183": {
+    "parking": {
+      "value": "paid",
+      "url": "https://gulbenkian.pt/informacoes-uteis/como-chegar/",
+      "checked": "2026-12-15",
+      "evidence": "A Fundação indica estacionamento pago com entrada pela Avenida de Berna."
+    },
+    "cafe": {
+      "value": "onsite",
+      "url": "https://gulbenkian.pt/informacoes-uteis/horarios/",
+      "checked": "2026-12-15",
+      "evidence": "A Fundação indica a cafetaria do museu e o quiosque do CAM no recinto."
+    },
+    "shade": {
+      "value": "available",
+      "url": "https://gulbenkian.pt/jardim/percursos-no-jardim/percurso-luz-e-sombra/",
+      "checked": "2026-12-15",
+      "evidence": "O percurso da Fundação passa por zonas com sombra no jardim."
+    }
+  },
+  "lx-jd-4196": {
+    "shade": {
+      "value": "available",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4196&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica árvores que dão sombra no verão."
+    }
+  },
+  "lx-jd-4202": {
+    "parking": {
+      "value": "paid",
+      "url": "https://www.zoo.pt/pt/visitar/como-chegar/",
+      "checked": "2026-12-15",
+      "evidence": "O Jardim Zoológico indica dois estacionamentos pagos junto à entrada principal."
+    }
+  },
+  "lx-jd-4204": {
+    "shade": {
+      "value": "available",
+      "url": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/ambiente/arvoredo_jardins_parques_publicos_lisboa.pdf",
+      "checked": "2026-12-15",
+      "evidence": "O inventário municipal descreve sombra nas zonas de vegetação densa do Beau-Séjour."
+    }
+  },
+  "lx-jd-4208": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4208&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4211": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4211&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4212": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4212&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa inclui café ou cafetaria nos equipamentos do parque."
+    }
+  },
+  "lx-jd-4215": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4215&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4222": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4222&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4229": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4229&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4234": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4234&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4235": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4235&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4241": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4241&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-4242": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4242&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa inclui café ou cafetaria nos equipamentos do parque."
+    }
+  },
+  "lx-jd-4248": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4248&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa inclui café ou cafetaria nos equipamentos do parque."
+    }
+  },
+  "lx-jd-4251": {
+    "cafe": {
+      "value": "onsite",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D4251&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa indica a existência de quiosque com esplanada."
+    }
+  },
+  "lx-jd-5104": {
+    "shade": {
+      "value": "available",
+      "url": "https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POIArLivre/FeatureServer/0/query?where=COD_SIG%3D5104&outFields=INF_NOME,INF_DESCRICAO&returnGeometry=false&f=html",
+      "checked": "2026-12-15",
+      "evidence": "A Câmara de Lisboa assinala sombra na zona de descanso."
+    }
+  },
+  "lx-pi-216": {
+    "parking": {
+      "value": "available",
+      "url": "https://www.emel.pt/pt/parques/index.php",
+      "checked": "2026-12-15",
+      "evidence": "A EMEL lista o parque de estacionamento do Campo das Cebolas."
+    }
+  },
+  "lx-pi-235": {
+    "parking": {
+      "value": "available",
+      "url": "https://www.emel.pt/pt/parques/index.php",
+      "checked": "2026-12-15",
+      "evidence": "A EMEL lista o parque de estacionamento do Campo das Cebolas."
+    }
+  },
+  "lx-pi-236": {
+    "parking": {
+      "value": "available",
+      "url": "https://www.emel.pt/pt/parques/index.php",
+      "checked": "2026-12-15",
+      "evidence": "A EMEL lista o parque de estacionamento do Campo das Cebolas."
+    }
+  }
+}

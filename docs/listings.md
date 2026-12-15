@@ -26,7 +26,9 @@ A search for a step-free loop must exclude it. A separately checked 800 m out-an
 2. Check the entrance pin, opening conditions and the details that determine suitability. Identify whether evidence comes from a visit, the operator or another source. Leave unsupported fields unknown.
 3. Publish only after automated validation against the [source rules](sources.md). Hold ambiguous records for review. Show the checked date and provide a correction link carrying the listing ID. Keep reporter details private.
 4. Triage closure or access reports first. Hide disputed claims pending review, or withdraw the listing if its core recommendation is in doubt. Record the correction and retest affected searches.
-5. Refresh events twice daily and places weekly. Expire dated sessions automatically. Keep import timestamps distinct from publisher updates and field inspections. Suppress stale hours and prices until reconfirmed.
+5. Refresh events and places twice daily. Expire dated sessions automatically. Keep import timestamps distinct from publisher updates and field inspections. Suppress stale hours and prices until reconfirmed.
+
+See [publication rules in use](audit.md), [facility evidence](amenities.md) and the [comment review procedure](moderation.md).
 
 ## Test with parents
 

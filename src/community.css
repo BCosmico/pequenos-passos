@@ -1,0 +1,14 @@
+[data-community] { margin-top: 8px; border-top: 1px solid var(--line); }
+[data-community] summary { font-size: .94rem; padding-bottom: 6px; }
+[data-community] form { display: grid; gap: 8px; margin-block: 8px; }
+[data-community] textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 10px; font: inherit;
+  color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+}
+[data-community] fieldset { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 12px; }
+[data-community] fieldset label { display: flex; align-items: center; gap: 4px; margin-block: 4px; }
+[data-community] fieldset select { margin-left: auto; flex: 0 0 44%; padding-inline: 5px; }
+[data-community] article { overflow-wrap: anywhere; padding-block: 10px; border-bottom: 1px solid var(--line); }
+[data-community] article p { white-space: pre-wrap; }
+[data-community] time, [data-community] article a { font-size: .85rem; }
+[data-community] .meta { overflow-wrap: anywhere; }

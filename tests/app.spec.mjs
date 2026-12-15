@@ -1,17 +1,72 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+const today = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Lisbon'}).format(new Date());
 
 const count = async (page) => Number((await page.locator('#status').innerText()).match(/^(\d+)/)[1]);
 
 test.beforeEach(async ({ page }) => {
-  await page.route('**/api.ipma.pt/**', (r) => r.fulfill({ json: { data: [{ precipitaProb: '80' }] } }));
+  await page.route('**/api.ipma.pt/**', (r) => r.fulfill({ json: { data: [{ forecastDate: today(), precipitaProb: '80' }] } }));
   await page.goto('./');
   await expect(page.locator('.card').first()).toBeVisible();
 });
 
 test('shows real municipal places in both municipalities', async ({ page }) => {
+  const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  await expect(page.locator('.brand small')).toHaveText('v' + version);
+  await expect(page.locator('.card').first()).toContainText('Parque infantil');
   expect(await count(page)).toBeGreaterThan(300);
   await page.selectOption('#muni', 'Cascais');
   await expect(page.locator('.card').first()).toContainText('Cascais');
+});
+
+test('school age alone never qualifies for preschool', async ({page}) => {
+  const p = {id: 'school', name: 'Example', municipality: 'Lisboa', ages: ['school'], kind: 'playground', setting: 'outdoor', credit: 'Test'};
+  await page.route('**/data/places.json', (r) => r.fulfill({json: [p, {...p, id: 'preschool', name: 'Preschool', ages: ['preschool']}]}));
+  await page.reload();
+  await expect(page.locator('.card')).toHaveCount(2);
+  await page.click('[data-age=preschool]');
+  await expect(page.locator('.card')).toHaveCount(1);
+  await expect(page.locator('.card h3')).toHaveText('Preschool');
+});
+
+test('amenity filters require evidence, combine and work in English on a hot day', async ({page}) => {
+  const fact = (value) => ({value, checked: '2026-12-15', url: 'https://example.org/data'});
+  const all = {parking: fact('free'), shade: fact('partial'), stroller: fact('accessible'), cafe: fact('onsite')};
+  const amenities = {all, absent: {parking: fact('none')}, unknown: {}};
+  for (const key of Object.keys(all)) amenities[key] = {...all, [key]: fact(key === 'stroller' ? 'difficult' : 'none')};
+  const places = Object.keys(amenities).map(id => ({
+    id, name: id, municipality: 'Lisboa', ages: [], kind: 'park', setting: 'outdoor', credit: 'Test',
+  }));
+  await page.route('**/data/places.json', r => r.fulfill({json: places}));
+  await page.route('**/pequenos-passos/', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/(<script[^>]+id="community"[^>]*>).*?<\/script>/s,
+      '$1' + JSON.stringify({amenities, comments:{}}) + '</script>');
+    await route.fulfill({response, body});
+  });
+  await page.route('**/api.ipma.pt/**', r => r.fulfill({json: {data: [
+    {forecastDate: '2000-01-01', precipitaProb: '99'}, {forecastDate: today(), tMax: '30'}
+  ]}}));
+  await page.reload();
+  await expect(page.locator('#rain')).toContainText('30 °C');
+  await page.click('#heat-btn');
+  expect(await count(page)).toBe(4);
+  for (const [key, expected] of [['parking', 3], ['stroller', 2], ['cafe', 1]]) {
+    await page.click('[data-amenity=' + key + ']');
+    expect(await count(page)).toBe(expected);
+  }
+  await expect(page.locator('.card h3')).toHaveText('all');
+  await expect(page.locator('.visit a')).toHaveCount(4);
+  await expect(page.locator('.visit a').first()).toHaveAttribute('href', 'https://example.org/data');
+  await page.click('#lang');
+  await expect(page.locator('.visit')).toContainText('Pushchair entrance');
+  await expect(page.locator('#active-count')).toHaveText('(4)');
+  await expect(page.locator('.visit')).toContainText('Partial');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  await page.click('[data-tab=events]');
+  await expect(page.locator('#amenities')).toBeHidden();
+  await expect(page.locator('#rain')).toBeHidden();
 });
 
 test('strict age filter hides unknown ages and says so', async ({ page }) => {

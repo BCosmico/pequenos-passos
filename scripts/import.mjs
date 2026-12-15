@@ -1,6 +1,7 @@
 // Imports open municipal data into static JSON. Run: node scripts/import.mjs
 // Missing evidence stays "unknown"; a failed source never wipes previous data.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { auditPlaces, checkVolume, selectEvents } from './audit.mjs';
 
 const OUT = new URL('../public/data/', import.meta.url);
 const CKAN = 'https://dados.gov.pt/api/1/datasets/';
@@ -100,28 +101,40 @@ async function loadPrevious(name) {
 const report = { generatedAt: new Date().toISOString(), sources: {} };
 const places = [];
 const previous = await loadPrevious('places.json');
+const previousReport = await loadPrevious('coverage.json');
 
 for (const [key, s] of Object.entries(SOURCES)) {
+  const prior = previousReport?.sources?.[key];
+  // Apply current publication rules even to a fallback from an older release.
+  const prev = previous?.filter((p) => p.source === key) ?? [];
+  const fallback = auditPlaces(prev);
   try {
     const { url, license, page } = await resourceUrl(s.slug, s.format);
     const data = await getJson(url);
     const rows = [];
     for (const f of data.features) {
-      if (!f.geometry) continue;
+      if (!f.geometry || f.properties.INF_ACTIVO === 0) continue;
       const [lon, lat] = centroid(f.geometry);
       const rec = adapters[key](f);
       if (!rec.name || !inLisbonArea([lon, lat])) continue;
       rows.push({ ...rec, lat: round(lat), lon: round(lon), source: key, credit: s.credit, sourcePage: page });
     }
-    // sudden record loss => keep previous data for this source
-    const prev = previous?.filter((p) => p.source === key) ?? [];
-    if (prev.length && rows.length < prev.length * 0.5) throw new Error(`record count fell ${prev.length} -> ${rows.length}`);
-    places.push(...rows);
-    report.sources[key] = { ok: true, records: data.features.length, kept: rows.length, license };
+    // Measure both candidate and eligible volumes, independently per source.
+    checkVolume(rows.length, prior?.candidates ?? prev.length);
+    const result = auditPlaces(rows);
+    checkVolume(result.places.length, fallback.places.length);
+    places.push(...result.places);
+    report.sources[key] = {
+      ok: true, records: data.features.length, candidates: rows.length,
+      kept: result.places.length, license, withheld: result.withheld,
+    };
   } catch (e) {
-    const prev = previous?.filter((p) => p.source === key) ?? [];
-    places.push(...prev);
-    report.sources[key] = { ok: false, error: e.message, keptPrevious: prev.length };
+    places.push(...fallback.places);
+    report.sources[key] = {
+      ok: false, error: e.message, keptPrevious: fallback.places.length,
+      candidates: prior?.candidates ?? prev.length,
+      withheld: { ...prior?.withheld, ...fallback.withheld },
+    };
   }
 }
 
@@ -156,13 +169,16 @@ for (let page = 1; page <= 12; page++) {
   } catch { pagesFailed++; }
   await sleep(400);
 }
-report.sources.events = { ok: pagesOk > 0, pagesOk, pagesFailed, familyEvents: events.length, note: pagesFailed ? 'Some pages failed; coverage incomplete' : undefined };
-
-const prevEvents = await loadPrevious('events.json');
-const finalEvents = events.length || !prevEvents ? events : prevEvents;
+const prevEvents = await loadPrevious('events.json') ?? [];
+const { ok, events: finalEvents } = selectEvents(events, prevEvents, pagesOk, pagesFailed);
+report.sources.events = {
+  ok, pagesOk, pagesFailed, familyEvents: finalEvents.length,
+  keptPrevious: ok ? undefined : prevEvents.length,
+};
 
 await mkdir(OUT, { recursive: true });
 await writeFile(new URL('places.json', OUT), JSON.stringify(places));
 await writeFile(new URL('events.json', OUT), JSON.stringify(finalEvents));
 await writeFile(new URL('coverage.json', OUT), JSON.stringify(report, null, 2));
-console.log(JSON.stringify(report, null, 2), `\nplaces: ${places.length}, events: ${finalEvents.length}`);
+console.log(JSON.stringify(report, (key, value) => key === 'withheld' ? Object.keys(value).length : value, 2),
+  `\nplaces: ${places.length}, events: ${finalEvents.length}`);

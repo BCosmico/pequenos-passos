@@ -9,7 +9,7 @@
 | Item | Pilot approach | Cost control |
 | --- | --- | --- |
 | Development and repairs | Existing coding agents | Pause nonessential work if quotas run out. No automatic top-ups. |
-| Hosting and address | Cloudflare Pages free subdomain | [Free plan limits](https://developers.cloudflare.com/pages/platform/limits/) include 500 builds per month and 20,000 files per site. Monitor output before expanding. |
+| Hosting and address | GitHub Pages on the public repository | Keep the default subpath. No domain purchase. |
 | Scheduled imports | GitHub Actions on standard Linux | Two runs per day at five minutes plus five weekly jobs at ten minutes each in a 31-day month gives 360 runner minutes before tests and retries. Verify remaining [included usage](https://docs.github.com/en/billing/reference/product-usage-included) and [billing settings](https://docs.github.com/en/billing/concepts/product-billing/github-actions). Disable paid overages and limit retries. |
 | Listings and search | Licensed feeds, static files, local proximity search, directions links | No database, paid geocoding or embedded maps. Do not copy [Google Places](https://developers.google.com/maps/documentation/places/web-service/policies) into the directory. |
 | Content checks | Automated validation and publisher evidence | No funded visits. Clearly distinguish source checks from physical inspection. Withhold uncertain details. |

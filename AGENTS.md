@@ -43,10 +43,14 @@ Run the tests before every push. The site is served under `/pequenos-passos/`, s
 - Add a Playwright test for any new filter or data rule.
 - Update `README.md` status and `docs/` when behaviour or decisions change.
 
+## Parallel work
+
+Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming work. See the [audit](docs/audit.md) and [moderation rules](docs/moderation.md).
+
 ## Known gaps (highest value first)
 1. No open feed of **indoor play venues / classes** (soft play, museums with family programmes). Biggest data gap.
 2. Only Cascais has age data; Lisbon sources have none.
 3. Events cover Lisbon only (Agenda LX); weather is Lisbon only (IPMA id 1110600).
-4. Lists are alphabetical and archives/libraries appear first; consider ranking playgrounds first or filtering archives.
+4. Only one pushchair entrance has documented evidence. Increase coverage without assuming routes are accessible.
 5. Brand name and domain are unchecked (trademark and availability).
 6. No custom domain, no monetisation, no consent banner yet.

@@ -2,6 +2,8 @@
 import '@fontsource-variable/fredoka';
 import '@fontsource-variable/nunito-sans';
 import 'leaflet/dist/leaflet.css';
+import { version } from '../../package.json';
+import community from '../../scripts/community.mjs';
 ---
 <!doctype html>
 <html lang="pt-PT">
@@ -17,8 +19,8 @@ import 'leaflet/dist/leaflet.css';
   </head>
   <body>
     <header class="top">
-      <div class="brand"><img src="icon.svg" alt="" width="32" height="32" /><h1>Pequenos Passos</h1></div>
-      <div class="tools"><button id="theme" class="ghost" aria-label="Tema / Theme">◐</button><button id="lang" class="ghost" aria-label="Language">EN</button></div>
+      <div class="brand"><img src="icon.svg" alt="" width="36" height="36" /><div><h1>Pequenos Passos</h1><small>v{version}</small></div></div>
+      <div class="tools"><button id="theme" class="ghost" data-label="theme">◐</button><button id="lang" class="ghost" data-label="language">EN</button></div>
     </header>
 
     <main>
@@ -26,26 +28,36 @@ import 'leaflet/dist/leaflet.css';
 
       <section class="panel" aria-labelledby="f-title">
         <h2 id="f-title" class="sr" data-i18n="filters">Filtros</h2>
-        <div class="row" role="group" aria-label="Tipo">
+        <div class="row tabs" role="group" data-label="type">
           <button class="chip" data-tab="places" aria-pressed="true" data-i18n="places">Locais</button>
           <button class="chip" data-tab="events" aria-pressed="false" data-i18n="events">Eventos</button>
+          <button id="indoor" class="chip" aria-pressed="false">🏠 <span data-i18n="indoor">Interior</span></button>
         </div>
-        <button id="indoor" class="chip big" aria-pressed="false">🏠 <span data-i18n="indoor">Interior</span></button>
-        <div class="row" role="group" aria-label="Idades" id="ages">
+        <div class="row" role="group" data-label="ages" id="ages">
           <button class="chip" data-age="baby" aria-pressed="false" data-i18n="baby">Bebé (0–1)</button>
           <button class="chip" data-age="toddler" aria-pressed="false" data-i18n="toddler">1–3 anos</button>
           <button class="chip" data-age="preschool" aria-pressed="false" data-i18n="preschool">3–6 anos</button>
           <button class="chip" data-age="school" aria-pressed="false" data-i18n="school">6–12 anos</button>
         </div>
         <div class="row">
-          <select id="kind" aria-label="Categoria"></select>
-          <select id="muni" aria-label="Município"></select>
-          <select id="when" aria-label="Data" hidden></select>
+          <select id="kind" data-label="all"></select>
+          <select id="muni" data-label="allMuni"></select>
+          <select id="when" data-label="anyDate" hidden></select>
         </div>
         <div class="row">
-          <input id="q" type="search" placeholder="Pesquisar…" aria-label="Pesquisar" />
+          <input id="q" type="search" placeholder="Pesquisar…" data-label="search" />
           <button id="near" class="chip" data-i18n="near">📍 Perto de mim</button>
         </div>
+        <details id="amenities">
+          <summary><span data-i18n="amenities"></span> <strong id="active-count"></strong></summary>
+          <div class="options">
+            <button class="chip" data-amenity="parking" aria-pressed="false">🅿️ <span data-i18n="parking"></span></button>
+            <button class="chip" data-amenity="shade" aria-pressed="false">🌳 <span data-i18n="shade"></span></button>
+            <button class="chip" data-amenity="stroller" aria-pressed="false">👶 <span data-i18n="stroller"></span></button>
+            <button class="chip" data-amenity="cafe" aria-pressed="false">☕ <span data-i18n="cafe"></span></button>
+          </div>
+          <p class="meta" data-i18n="confirmedOnly"></p>
+        </details>
       </section>
 
       <p id="status" role="status" aria-live="polite"></p>
@@ -61,8 +73,23 @@ import 'leaflet/dist/leaflet.css';
       <p><a id="cov" href="data/coverage.json" data-i18n="coverage">Estado dos dados</a></p>
     </footer>
 
+    <script type="application/json" id="community" set:html={JSON.stringify(community).replace(/</g,'\\u003c')} />
     <script>
       import L from 'leaflet';
+      import { mountCommunity, communityStrings } from '../community';
+
+      const positive = {
+        parking: ['free', 'paid', 'available'],
+        shade: ['abundant', 'partial', 'available'],
+        stroller: ['easy', 'accessible'],
+        cafe: ['onsite', 'nearby', 'view'],
+      };
+      type Amenity = keyof typeof positive;
+      type Fact = { value: string; url: string; checked: string };
+      const keys = Object.keys(positive) as Amenity[];
+      const community = JSON.parse(document.getElementById('community')!.textContent!);
+      const amenities: Record<string, Partial<Record<Amenity, Fact>>> = community.amenities;
+      const matches = (id: string, key: Amenity) => positive[key].includes(amenities[id]?.[key]?.value ?? '');
 
       type Place = { id: string; name: string; address: string | null; municipality: string; kind: string; setting: string; ages: string[]; lat: number; lon: number; equipment?: string[]; website?: string | null; note?: string | null; credit: string };
       type Ev = { id: string; title: string; url: string; venue: string | null; dates: string[]; start: string; end: string; price: string | null; ages: string[]; setting: string; municipality: string; credit: string };
@@ -72,7 +99,14 @@ import 'leaflet/dist/leaflet.css';
           foot1: 'Dados abertos: Câmara Municipal de Lisboa (CC0), Câmara Municipal de Cascais (CC BY), Agenda Cultural de Lisboa (CC BY). Mapa © OpenStreetMap. Meteorologia: IPMA.',
           foot2: 'Informação não confirmada aparece como “desconhecido”. Confirme sempre junto do local antes de sair.',
           all: 'Categorias', allMuni: 'Municípios', anyDate: 'Qualquer data', today: 'Hoje', tomorrow: 'Amanhã', weekend: 'Fim de semana',
-          playground: 'Parque infantil', park: 'Jardim / parque', library: 'Biblioteca / arquivo', indoorT: 'Interior', outdoorT: 'Exterior', unknown: 'desconhecido',
+          ...communityStrings.pt,
+          theme: 'Tema', language: 'Idioma',
+          type: 'Tipo', ages: 'Idades', amenities: 'Estacionamento, sombra e mais', confirmedOnly: 'Só aparecem locais com confirmação de todas as opções escolhidas. A cobertura ainda é limitada.',
+          parking: 'Estacionamento', shade: 'Sombra no recinto', stroller: 'Entrada com carrinho', cafe: 'Café ou quiosque',
+          familyArea: 'Espaço Família', limits: 'A entrada com carrinho ou a sombra no recinto não garantem essas condições na zona de brincar.',
+          paid: 'Pago', available: 'Disponível', noneAvailable: 'Não há', abundant: 'Abundante', partial: 'Parcial', easy: 'Fácil', difficult: 'Difícil', accessible: 'Acessível', no: 'Não', onsite: 'No local', nearby: 'Perto', view: 'Com vista para a zona de brincar',
+          visit: 'Planear a visita', evidence: 'Fonte consultada em', heat: 'Hoje em Lisboa, máxima de {t} °C.', heatBtn: 'Ver locais com sombra', loadError: 'Erro ao carregar dados.',
+          playground: 'Parque infantil', park: 'Jardim / parque', library: 'Biblioteca', indoorT: 'Interior', outdoorT: 'Exterior', unknown: 'desconhecido',
           agesConfirmed: 'Idades confirmadas', agesUnknown: 'Idades: desconhecido', famUnknown: 'Atividades para crianças: não confirmado', directions: 'Direções', site: 'Site', details: 'Mais informação', report: 'Reportar erro',
           results: 'resultados', hiddenAges: 'ocultos por falta de idade confirmada', hiddenIndoor: 'eventos sem local interior confirmado ocultos', none: 'Nenhum resultado com estes filtros. Isto não significa que não existam atividades; a nossa cobertura é parcial.',
           rain: 'Prevê-se chuva em Lisboa hoje ({p}%). Ver só atividades de interior?', rainBtn: 'Mostrar interior', locDenied: 'Sem localização. Pode escolher o município.', km: 'km', free: 'Grátis', search: 'Pesquisar…', eqp: 'Equipamento' },
@@ -80,12 +114,18 @@ import 'leaflet/dist/leaflet.css';
           foot1: 'Open data: Lisbon City Council (CC0), Cascais Municipality (CC BY), Agenda Cultural de Lisboa (CC BY). Map © OpenStreetMap. Weather: IPMA.',
           foot2: 'Unconfirmed information is shown as “unknown”. Always check with the venue before you go.',
           all: 'Categories', allMuni: 'Municipalities', anyDate: 'Any date', today: 'Today', tomorrow: 'Tomorrow', weekend: 'Weekend',
-          playground: 'Playground', park: 'Garden / park', library: 'Library / archive', indoorT: 'Indoor', outdoorT: 'Outdoor', unknown: 'unknown',
+          ...communityStrings.en,
+          theme: 'Theme', language: 'Language',
+          type: 'Type', ages: 'Ages', amenities: 'Parking, shade and more', confirmedOnly: 'Only places with all selected features confirmed are shown. Coverage is still limited.',
+          parking: 'Parking', shade: 'Shade on site', stroller: 'Pushchair entrance', cafe: 'Café or kiosk',
+          familyArea: 'Family area', limits: 'Pushchair access at the entrance or shade on site may not extend to the play area.',
+          paid: 'Paid', available: 'Available', noneAvailable: 'None', abundant: 'Plenty', partial: 'Partial', easy: 'Easy', difficult: 'Difficult', accessible: 'Accessible', no: 'No', onsite: 'On site', nearby: 'Nearby', view: 'Overlooks play area',
+          visit: 'Plan your visit', evidence: 'Source checked on', heat: 'High of {t} °C in Lisbon today.', heatBtn: 'Show places with shade', loadError: 'Failed to load data.',
+          playground: 'Playground', park: 'Garden / park', library: 'Library', indoorT: 'Indoor', outdoorT: 'Outdoor', unknown: 'unknown',
           agesConfirmed: 'Confirmed ages', agesUnknown: 'Ages: unknown', famUnknown: 'Children’s activities: not confirmed', directions: 'Directions', site: 'Website', details: 'More info', report: 'Report a problem',
           results: 'results', hiddenAges: 'hidden: age not confirmed', hiddenIndoor: 'events without confirmed indoor venue hidden', none: 'No results with these filters. That does not mean nothing exists; our coverage is partial.',
           rain: 'Rain is forecast in Lisbon today ({p}%). Show indoor only?', rainBtn: 'Show indoor', locDenied: 'Location unavailable. You can pick a municipality.', km: 'km', free: 'Free', search: 'Search…', eqp: 'Equipment' },
       };
-      const AGE_LABEL: Record<string, string> = { baby: 'baby', toddler: 'toddler', preschool: 'preschool', school: 'school' };
 
       const $ = <E extends HTMLElement>(s: string) => document.querySelector(s) as E;
       const store = {
@@ -94,6 +134,7 @@ import 'leaflet/dist/leaflet.css';
       };
 
       const state = {
+        amenities: new Set<Amenity>(),
         lang: store.get('lang', navigator.language.startsWith('pt') ? 'pt' : 'en'),
         tab: 'places', indoor: false, ages: new Set<string>(store.get<string[]>('ages', [])),
         kind: '', muni: '', when: '', q: '', favsOnly: false, favs: new Set<string>(store.get<string[]>('favs', [])),
@@ -116,7 +157,7 @@ import 'leaflet/dist/leaflet.css';
       const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
       // Strict age rule: a selected age needs positive evidence. Unknown never matches.
-      const ageOk = (ages: string[]) => [...state.ages].every((a) => ages.includes(a) || (a === 'preschool' && ages.includes('school')));
+      const ageOk = (ages: string[]) => [...state.ages].every((a) => ages.includes(a));
 
       function filtered() {
         let hiddenAges = 0, hiddenIndoor = 0;
@@ -128,6 +169,7 @@ import 'leaflet/dist/leaflet.css';
             if (state.kind && p.kind !== state.kind) continue;
             if (state.muni && p.municipality !== state.muni) continue;
             if (state.indoor && p.setting !== 'indoor') continue;
+            if ([...state.amenities].some((key) => !matches(p.id, key))) continue;
             if (state.favsOnly && !state.favs.has(p.id)) continue;
             if (q && !norm(`${p.name} ${p.address ?? ''}`).includes(q)) continue;
             if (state.ages.size && !ageOk(p.ages)) { hiddenAges++; continue; }
@@ -149,13 +191,31 @@ import 'leaflet/dist/leaflet.css';
           }
         }
         if (state.tab === 'places') {
-          rows.sort((a, b) => state.pos ? (a.d ?? 0) - (b.d ?? 0) : (a as Place).name.localeCompare((b as Place).name, 'pt'));
+          // Prefer the most complete places within each category.
+          const rank = (p: Place) => (p.kind === 'playground' ? 0 : p.kind === 'park' ? 5 : 10)
+            - Object.keys(amenities[p.id] ?? {}).length;
+          rows.sort((a, b) => state.pos ? (a.d ?? 0) - (b.d ?? 0)
+            : rank(a as Place) - rank(b as Place) || (a as Place).name.localeCompare((b as Place).name, 'pt'));
         }
         return { rows, hiddenAges, hiddenIndoor };
       }
 
       const kindName = (k: string) => t(k);
       const settingBadge = (s: string) => `<span class="badge ${s}">${s === 'indoor' ? '🏠 ' + t('indoorT') : s === 'outdoor' ? '🌳 ' + t('outdoorT') : t('unknown')}</span>`;
+
+      function visitInfo(id: string) {
+        const facts = amenities[id];
+        const items = keys.map((key) => {
+          const fact = facts?.[key];
+          const value = fact && /^https?:\/\//i.test(fact.url)
+            ? `<a href="${esc(fact.url)}" target="_blank" rel="noopener">${esc(t(fact.value === 'none' ? 'noneAvailable' : fact.value))}</a>
+               <small><span class="sr">${t('evidence')} </span>${esc(fact.checked)}</small>`
+            : t('unknown');
+          return `<div><dt>${t(key)}</dt><dd>${value}</dd></div>`;
+        });
+        const limits = matches(id, 'shade') || matches(id, 'stroller') ? `<p class="meta">${t('limits')}</p>` : '';
+        return `<details class="visit" ${facts && Object.keys(facts).length ? 'open' : ''}><summary>${t('visit')}</summary><dl>${items.join('')}</dl>${limits}</details>`;
+      }
 
       function card(r: any) {
         const fav = state.favs.has(r.id);
@@ -174,8 +234,10 @@ import 'leaflet/dist/leaflet.css';
           <p class="meta">${kindName(r.kind)} · ${esc(r.municipality)}${d}</p>${r.address ? `<p class="meta">${esc(r.address)}</p>` : ''}
           <p>${settingBadge(r.setting)} ${ages} ${fam}</p>
           ${r.equipment?.length ? `<p class="meta">${t('eqp')}: ${esc(r.equipment.join(', '))}</p>` : ''}
-          <p class="links"><a href="${dir}" target="_blank" rel="noopener">${t('directions')}</a>${r.website ? ` · <a href="${esc(r.website)}" target="_blank" rel="noopener">${t('site')}</a>` : ''}</p>
-          <p class="src">${esc(r.credit)}</p></li>`;
+          ${visitInfo(r.id)}
+          <p class="links"><a href="${dir}" target="_blank" rel="noopener">${t('directions')}</a>${r.website ? ` · <a href="${esc(r.website)}" target="_blank" rel="noopener">${t(r.kind === 'library' ? 'familyArea' : 'site')}</a>` : ''}</p>
+          <p class="src">${esc(r.credit)}</p>
+          <div data-community="${esc(r.id)}"></div></li>`;
       }
 
       let map: L.Map | undefined, layer: L.LayerGroup | undefined;
@@ -203,6 +265,10 @@ import 'leaflet/dist/leaflet.css';
         const { rows, hiddenAges, hiddenIndoor } = filtered();
         const list = $('#list');
         list.innerHTML = rows.slice(0, state.shown).map(card).join('') || `<li class="empty">${t('none')}</li>`;
+        mountCommunity(document, community.comments, state.lang);
+        $('#amenities').hidden = state.tab !== 'places';
+        $('#active-count').textContent = state.amenities.size ? `(${state.amenities.size})` : '';
+        showWeather();
         $('#more').hidden = rows.length <= state.shown;
         const extra = [hiddenAges && `${hiddenAges} ${t('hiddenAges')}`, hiddenIndoor && `${hiddenIndoor} ${t('hiddenIndoor')}`].filter(Boolean).join(' · ');
         $('#status').textContent = `${rows.length} ${t('results')}${extra ? ' · ' + extra : ''}`;
@@ -225,6 +291,7 @@ import 'leaflet/dist/leaflet.css';
       function applyLang() {
         document.documentElement.lang = state.lang === 'pt' ? 'pt-PT' : 'en';
         document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n!); });
+        document.querySelectorAll<HTMLElement>('[data-label]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.label!)));
         $('#lang').textContent = state.lang === 'pt' ? 'EN' : 'PT';
         $<HTMLInputElement>('#q').placeholder = t('search');
         $('#toggle-map').textContent = state.mapOn ? t('hideMap') : t('showMap');
@@ -240,12 +307,31 @@ import 'leaflet/dist/leaflet.css';
         if (el.dataset.tab) { state.tab = el.dataset.tab; document.querySelectorAll('[data-tab]').forEach((b) => pressed(b, b === el)); state.shown = 40; fillSelects(); render(); }
         else if (el.dataset.age) { const a = el.dataset.age; state.ages.has(a) ? state.ages.delete(a) : state.ages.add(a); pressed(el, state.ages.has(a)); store.set('ages', [...state.ages]); state.shown = 40; render(); }
         else if (el.id === 'indoor' || el.id === 'rain-btn') { state.indoor = el.id === 'rain-btn' ? true : !state.indoor; pressed($('#indoor'), state.indoor); state.shown = 40; render(); }
+        else if (el.dataset.amenity || el.id === 'heat-btn') {
+          const key = (el.dataset.amenity ?? 'shade') as Amenity;
+          if (el.id === 'heat-btn') $<HTMLDetailsElement>('#amenities').open = true;
+          if (el.id !== 'heat-btn' && state.amenities.has(key)) state.amenities.delete(key);
+          else state.amenities.add(key);
+          pressed($(`[data-amenity="${key}"]`), state.amenities.has(key));
+          state.shown = 40;
+          render();
+        }
         else if (el.id === 'theme') { const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; const n = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('pp:theme', JSON.stringify(n)); } catch {} }
-        else if (el.id === 'lang') { state.lang = state.lang === 'pt' ? 'en' : 'pt'; store.set('lang', state.lang); applyLang(); showRain(); }
+        else if (el.id === 'lang') { state.lang = state.lang === 'pt' ? 'en' : 'pt'; store.set('lang', state.lang); applyLang(); }
         else if (el.id === 'more') { state.shown += 40; render(); }
         else if (el.id === 'toggle-map') { state.mapOn = !state.mapOn; $('#map').hidden = !state.mapOn; $('#toggle-map').textContent = state.mapOn ? t('hideMap') : t('showMap'); render(); }
         else if (el.id === 'favs') { state.favsOnly = !state.favsOnly; pressed(el, state.favsOnly); render(); }
-        else if (el.dataset.fav) { const id = el.dataset.fav; state.favs.has(id) ? state.favs.delete(id) : state.favs.add(id); store.set('favs', [...state.favs]); render(); }
+        else if (el.dataset.fav) {
+          const id = el.dataset.fav;
+          state.favs.has(id) ? state.favs.delete(id) : state.favs.add(id);
+          store.set('favs', [...state.favs]);
+          // Leave open notes and the keyboard intact when saving a place.
+          if (state.favsOnly) render();
+          else {
+            pressed(el, state.favs.has(id));
+            el.textContent = state.favs.has(id) ? '♥' : '♡';
+          }
+        }
         else if (el.id === 'near') {
           navigator.geolocation?.getCurrentPosition(
             (p) => { state.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; render(); },
@@ -260,20 +346,29 @@ import 'leaflet/dist/leaflet.css';
       $<HTMLInputElement>('#q').addEventListener('input', (e) => { state.q = (e.target as HTMLInputElement).value; state.shown = 40; render(); });
 
       // weather (IPMA open data, Lisbon). Fails silently.
-      let rainP = 0;
-      function showRain() {
+      let rainP = 0, high = 0;
+      function showWeather() {
         const b = $('#rain');
-        if (rainP >= 50) { b.hidden = false; b.innerHTML = `${esc(t('rain').replace('{p}', String(rainP)))} <button id="rain-btn" class="chip">${t('rainBtn')}</button>`; }
+        b.hidden = state.tab !== 'places';
+        if (rainP >= 50) b.innerHTML = `${esc(t('rain').replace('{p}', String(rainP)))} <button id="rain-btn" class="chip">${t('rainBtn')}</button>`;
+        else if (high >= 28 && places.some((p) => matches(p.id, 'shade'))) {
+          b.innerHTML = `${esc(t('heat').replace('{t}', String(high)))} <button id="heat-btn" class="chip">${t('heatBtn')}</button>`;
+        } else b.hidden = true;
       }
       fetch('https://api.ipma.pt/open-data/forecast/meteorology/cities/daily/1110600.json')
         .then((r) => r.json())
-        .then((j) => { rainP = Number(j.data?.[0]?.precipitaProb ?? 0); showRain(); })
+        .then((j) => {
+          const today = j.data?.find((day: {forecastDate: string}) => day.forecastDate === dayOffset(0));
+          rainP = Number(today?.precipitaProb ?? 0);
+          high = Number(today?.tMax ?? 0);
+          showWeather();
+        })
         .catch(() => {});
 
       document.querySelectorAll('[data-age]').forEach((b) => pressed(b, state.ages.has((b as HTMLElement).dataset.age!)));
       Promise.all([fetch("data/places.json").then((r) => r.json()), fetch("data/events.json").then((r) => r.json())])
         .then(([p, e]) => { places = p; events = e; applyLang(); })
-        .catch(() => { $('#status').textContent = 'Erro ao carregar dados / Failed to load data.'; });
+        .catch(() => { $('#status').textContent = t('loadError'); });
     </script>
 
     <style is:global>
@@ -286,21 +381,36 @@ import 'leaflet/dist/leaflet.css';
       h1, h2, h3 { font-family: 'Fredoka Variable', system-ui, sans-serif; margin: 0; }
       .sr { position: absolute; left: -9999px; }
       .top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--brand); color: #fff; position: sticky; top: 0; z-index: 1000; }
-      .brand { display: flex; align-items: center; gap: 10px; } .brand h1 { font-size: 1.35rem; }
+      .brand { display: flex; align-items: center; gap: 10px; line-height: 1.1; } .brand h1 { font-size: clamp(1rem, 5vw, 1.35rem); }
+      .brand small { font-size: .73rem; font-weight: 700; letter-spacing: .06em; }
       main, footer { max-width: 720px; margin: 0 auto; padding: 12px 16px; }
       .panel { display: grid; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
       .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       .chip, .ghost, select, input { font: inherit; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 0 14px; }
       input, select { border-radius: 12px; flex: 1 1 42%; min-width: 0; }
       .chip[aria-pressed='true'], .ghost[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
-      .chip.big { min-height: 52px; font-weight: 700; font-size: 1.05rem; }
+      .tabs .chip { flex: 1; padding-inline: 5px; font-weight: 700; }
+      #ages .chip { padding-inline: 7px; font-size: .88rem; flex: 1 1 auto; }
+      #amenities { border-top: 1px solid var(--line); }
+      summary { cursor: pointer; line-height: 1.3; font-weight: 700; padding-block: 12px; }
+      #amenities summary { margin-bottom: -6px; }
+      .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+      .options .chip { font-size: .92rem; padding-inline: 4px; }
+      #amenities p { margin: 8px 0 0; }
+      @media (max-width: 415px) { #ages .chip { flex-basis: 42%; } }
       .top .ghost { background: transparent; color: #fff; border-color: #ffffff88; }
       button { cursor: pointer; } button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
       .banner { background: var(--warn); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; }
       #status { color: var(--muted); margin: 10px 2px; }
       #map { position: relative; z-index: 0; isolation: isolate; height: 320px; border-radius: 16px; margin: 10px 0; border: 1px solid var(--line); }
       .cards { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 10px; }
-      .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 52px 12px 14px; }
+      .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; overflow-wrap: anywhere; min-width: 0; }
+      .card h3 { padding-right: 36px; }
+      .visit { margin: 8px 0; border-block: 1px solid var(--line); font-size: .92rem; }
+      .visit dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+      .visit dl div { background: var(--bg); padding: 8px; border-radius: 10px; }
+      .visit dt, .visit small { color: var(--muted); font-size: .82rem; display: block; }
+      .visit dd { margin: 0; }
       .card h3 { font-size: 1.1rem; } .card p { margin: 4px 0; } .meta { color: var(--muted); font-size: .92rem; } .src { color: var(--muted); font-size: .78rem; }
       .card a { color: var(--brand); font-weight: 700; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card a { color: #6fd0c3; } } :root[data-theme="dark"] .card a { color: #6fd0c3; }
       .heart { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; font-size: 1.5rem; color: var(--accent); }
