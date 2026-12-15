@@ -31,7 +31,7 @@ Run the tests before every push. The site is served under `/pequenos-passos/`, s
 1. **Never guess data.** Missing facts show as "unknown". A selected age needs positive evidence, so unknown ages are hidden and counted. Events never inherit an indoor tag. Libraries are labelled "children's activities not confirmed".
 2. **A failed or shrunken source keeps its previous data** (record count under 50% of the last run). Never let an import wipe the dataset.
 3. **Zero spend.** No paid APIs, accounts or services. Don't copy Google Places or other restricted data. Weather is IPMA (Open-Meteo's free tier is non-commercial, so it is rejected).
-4. **Privacy.** No registration, no tracking, no ads yet. Ages, favourites, language and theme live only in `localStorage` (keys prefixed or wrapped in try/catch). Don't add analytics or third-party scripts without a consent plan (AdSense in Portugal needs a certified consent platform).
+4. **Privacy.** No registration, no tracking, no ads yet. Ages, favourites, language and theme live only in `localStorage` (always wrapped in try/catch; private mode must not break the app). Don't add analytics or third-party scripts without a consent plan (AdSense in Portugal needs a certified consent platform).
 5. **Paths must be relative** (`data/places.json`, `icon.svg`), because the site lives under a sub-path. Never use leading-slash URLs.
 6. **Dates use Europe/Lisbon time.**
 7. **Both languages.** Every user-visible string goes in both PT and EN dictionaries in `index.astro`. Keep dropdown labels short (they truncate on phones).

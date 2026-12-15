@@ -24,6 +24,8 @@ Help parents and carers find places to play, easy walks, activities, events and 
 
 No public reviews, child profiles, payments, generated routes, live occupancy or native app releases in this phase.
 
+> Agents: start with `AGENTS.md`; architecture in `docs/architecture.md`, operations in `docs/runbook.md`.
+
 ## Technical plan
 
 | Component | Proposed choice |

@@ -20,7 +20,7 @@ IPMA forecast ───────┼── (browser, at runtime)           ▼
 - Single page, static output, client-side script. State: tab (places/events), indoor toggle, age chips, category/municipality/date selects, search, near-me sort (geolocation, optional), map toggle, favourites filter, pagination of 40.
 - Map: Leaflet, circle markers (teal outdoor, orange indoor). Directions open Google Maps URL links.
 - Weather: IPMA daily forecast for Lisbon; when `precipitaProb >= 50` a banner offers the indoor filter. Fails silently.
-- Theme: follows the system, with a manual ◐ override stored in `localStorage` (`pp:theme`) and applied by an inline head script to avoid a flash. CSS uses variables and `:root[data-theme]`.
+- Theme: follows the system, with a manual ◐ override stored in `localStorage` (`pp:theme`; ages, favourites and language use the `store` helper) and applied by an inline head script to avoid a flash. CSS uses variables and `:root[data-theme]`.
 - i18n: PT/EN dictionaries inline; default from `navigator.language`.
 
 ## Deployment
