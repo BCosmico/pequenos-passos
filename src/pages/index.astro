@@ -10,7 +10,7 @@ import community from '../../scripts/community.mjs';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2f8f83" />
+    <meta name="theme-color" content="#23786d" />
     <meta name="description" content="Parques infantis, passeios e atividades para bebés e crianças em Lisboa e Cascais." />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -20,11 +20,11 @@ import community from '../../scripts/community.mjs';
   <body>
     <header class="top">
       <div class="brand"><img src="icon.svg" alt="" width="36" height="36" /><div><h1>Pequenos Passos</h1><small>v{version}</small></div></div>
-      <div class="tools"><button id="theme" class="ghost" data-label="theme">◐</button><button id="lang" class="ghost" data-label="language">EN</button></div>
+      <div class="tools"><button id="theme" class="ghost" data-label="theme">◐</button><button id="lang" class="ghost" data-label="langName">EN</button></div>
     </header>
 
     <main>
-      <p id="rain" class="banner" hidden></p>
+      <p id="rain" class="banner" role="status" hidden></p>
 
       <section class="panel" aria-labelledby="f-title">
         <h2 id="f-title" class="sr" data-i18n="filters">Filtros</h2>
@@ -46,7 +46,7 @@ import community from '../../scripts/community.mjs';
         </div>
         <div class="row">
           <input id="q" type="search" placeholder="Pesquisar…" data-label="search" />
-          <button id="near" class="chip" data-i18n="near">📍 Perto de mim</button>
+          <button id="near" class="chip" aria-pressed="false" data-i18n="near">📍 Perto de mim</button>
         </div>
         <details id="amenities">
           <summary><span data-i18n="amenities"></span> <strong id="active-count"></strong></summary>
@@ -60,7 +60,7 @@ import community from '../../scripts/community.mjs';
         </details>
       </section>
 
-      <p id="status" role="status" aria-live="polite"></p>
+      <p id="status" role="status" aria-live="polite" tabindex="-1"></p>
       <div class="row"><button id="toggle-map" class="ghost" data-i18n="showMap">Mostrar mapa</button><button id="favs" class="ghost" aria-pressed="false">♥ <span data-i18n="saved">Guardados</span></button></div>
       <div id="map" hidden></div>
       <ul id="list" class="cards"></ul>
@@ -101,7 +101,7 @@ import community from '../../scripts/community.mjs';
           foot2: 'Informação não confirmada aparece como “desconhecido”. Confirme sempre junto do local antes de sair.',
           all: 'Categorias', allMuni: 'Municípios', anyDate: 'Qualquer data', today: 'Hoje', tomorrow: 'Amanhã', weekend: 'Fim de semana',
           ...communityStrings.pt,
-          theme: 'Tema', language: 'Idioma',
+          theme: 'Tema', langName: 'English (EN)', save: 'Guardar', result: 'resultado', clear: 'Limpar filtros', retry: 'Tentar novamente', noSaved: 'Ainda não guardou nenhum local. Toque no ♡ de um cartão para guardar.', noEventsMuni: 'Ainda não temos eventos para {m}.', tilesFail: 'Mapa indisponível; a lista continua a funcionar.',
           type: 'Tipo', ages: 'Idades', amenities: 'Estacionamento, sombra e mais', confirmedOnly: 'Só aparecem locais com confirmação de todas as opções escolhidas. A cobertura ainda é limitada.',
           parking: 'Estacionamento', shade: 'Sombra no recinto', stroller: 'Entrada com carrinho', cafe: 'Café ou quiosque',
           routeEntrance_only: 'Entrada com carrinho confirmada; percurso até ao parque infantil por confirmar', routeEntrance_only_sand: 'Entrada com carrinho confirmada, depois areia; percurso por confirmar',
@@ -117,7 +117,7 @@ import community from '../../scripts/community.mjs';
           foot2: 'Unconfirmed information is shown as “unknown”. Always check with the venue before you go.',
           all: 'Categories', allMuni: 'Municipalities', anyDate: 'Any date', today: 'Today', tomorrow: 'Tomorrow', weekend: 'Weekend',
           ...communityStrings.en,
-          theme: 'Theme', language: 'Language',
+          theme: 'Theme', langName: 'Português (PT)', save: 'Save', result: 'result', clear: 'Clear filters', retry: 'Retry', noSaved: 'Nothing saved yet. Tap the ♡ on a card to save it.', noEventsMuni: 'We don’t have events for {m} yet.', tilesFail: 'Map unavailable; the list still works.',
           type: 'Type', ages: 'Ages', amenities: 'Parking, shade and more', confirmedOnly: 'Only places with all selected features confirmed are shown. Coverage is still limited.',
           parking: 'Parking', shade: 'Shade on site', stroller: 'Pushchair entrance', cafe: 'Café or kiosk',
           routeEntrance_only: 'Pushchair entrance confirmed; route to the playground not confirmed', routeEntrance_only_sand: 'Pushchair entrance confirmed, then sand; route not confirmed',
@@ -131,6 +131,7 @@ import community from '../../scripts/community.mjs';
       };
 
       const $ = <E extends HTMLElement>(s: string) => document.querySelector(s) as E;
+      const pressed = (el: Element, v: boolean) => el.setAttribute('aria-pressed', String(v));
       const store = {
         get<T>(k: string, d: T): T { try { return JSON.parse(localStorage.getItem(k) ?? '') as T; } catch { return d; } },
         set(k: string, v: unknown) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
@@ -141,8 +142,9 @@ import community from '../../scripts/community.mjs';
         lang: store.get('lang', navigator.language.startsWith('pt') ? 'pt' : 'en'),
         tab: 'places', indoor: false, ages: new Set<string>(store.get<string[]>('ages', [])),
         kind: '', muni: '', when: '', q: '', favsOnly: false, favs: new Set<string>(),
-        pos: null as null | { lat: number; lon: number }, shown: 40, mapOn: false,
+        pos: null as null | { lat: number; lon: number }, shown: 40, mapOn: false, locMsg: false,
       };
+      const failed = { places: false, events: false };
       // Favourites saved under a merged place's old ID resolve to the canonical ID (plan 002).
       {
         const saved = store.get<unknown>('favs', []);
@@ -228,9 +230,16 @@ import community from '../../scripts/community.mjs';
         return `<details class="visit" ${facts && Object.keys(facts).length ? 'open' : ''}><summary>${t('visit')}</summary><dl>${items.join('')}</dl>${route}${limits}</details>`;
       }
 
+      function emptyHtml() {
+        if (failed[state.tab === 'places' ? 'places' : 'events']) return `<li class="empty">${t('loadError')} <button id="retry" class="chip">${t('retry')}</button></li>`;
+        if (state.favsOnly && !state.favs.size) return `<li class="empty">${t('noSaved')}</li>`;
+        const noMuni = state.tab === 'events' && state.muni && !events.some((e) => e.municipality === state.muni);
+        return `<li class="empty">${noMuni ? esc(t('noEventsMuni').replace('{m}', state.muni)) : t('none')}<br><button id="clear" class="chip">${t('clear')}</button></li>`;
+      }
+
       function card(r: any) {
         const fav = state.favs.has(r.id);
-        const heart = `<button class="heart" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="${t('saved')}">${fav ? '♥' : '♡'}</button>`;
+        const heart = `<button class="heart" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="${esc(t('save') + ' ' + (r.name ?? r.title))}">${fav ? '♥' : '♡'}</button>`;
         if (r._kind === 'e') {
           const next = (r.dates.length ? r.dates : [r.start]).filter((d: string) => d >= dayOffset(0))[0];
           return `<li class="card">${heart}<h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
@@ -251,19 +260,27 @@ import community from '../../scripts/community.mjs';
           <div data-community="${esc(r.id)}"></div></li>`;
       }
 
-      let map: L.Map | undefined, layer: L.LayerGroup | undefined;
+      let map: L.Map | undefined, layer: L.LayerGroup | undefined, mapNote: HTMLDivElement | undefined;
       function drawMap(rows: any[]) {
         if (!state.mapOn) return;
         if (!map) {
           map = L.map('map', { zoomControl: true }).setView([38.74, -9.2], 11);
-          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(map);
+          const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(map);
+          mapNote = document.createElement('div');
+          mapNote.className = 'map-note';
+          mapNote.setAttribute('role', 'status');
+          mapNote.hidden = true;
+          mapNote.textContent = t('tilesFail');
+          map.getContainer().append(mapNote);
+          tiles.on('loading', () => { mapNote!.hidden = true; });
+          tiles.on('tileerror', () => { mapNote!.hidden = false; });
           layer = L.layerGroup().addTo(map);
         }
         layer!.clearLayers();
         const pts: L.LatLngTuple[] = [];
         for (const r of rows) {
           if (r._kind !== 'p') continue;
-          const m = L.circleMarker([r.lat, r.lon], { radius: 7, color: '#fff', weight: 2, fillColor: r.setting === 'indoor' ? '#e07a3f' : '#2f8f83', fillOpacity: 0.95 });
+          const m = L.circleMarker([r.lat, r.lon], { radius: 7, color: '#fff', weight: 2, fillColor: r.setting === 'indoor' ? '#e07a3f' : '#23786d', fillOpacity: 0.95 });
           m.bindPopup(`<strong>${esc(r.name)}</strong><br>${kindName(r.kind)}`);
           m.addTo(layer!);
           pts.push([r.lat, r.lon]);
@@ -275,14 +292,16 @@ import community from '../../scripts/community.mjs';
       function render() {
         const { rows, hiddenAges, hiddenIndoor } = filtered();
         const list = $('#list');
-        list.innerHTML = rows.slice(0, state.shown).map(card).join('') || `<li class="empty">${t('none')}</li>`;
+        list.innerHTML = rows.slice(0, state.shown).map(card).join('') || emptyHtml();
         mountCommunity(document, community.comments, state.lang);
         $('#amenities').hidden = state.tab !== 'places';
         $('#active-count').textContent = state.amenities.size ? `(${state.amenities.size})` : '';
         showWeather();
         $('#more').hidden = rows.length <= state.shown;
         const extra = [hiddenAges && `${hiddenAges} ${t('hiddenAges')}`, hiddenIndoor && `${hiddenIndoor} ${t('hiddenIndoor')}`].filter(Boolean).join(' · ');
-        $('#status').textContent = `${rows.length} ${t('results')}${extra ? ' · ' + extra : ''}`;
+        const loadFailed = failed[state.tab === 'places' ? 'places' : 'events'];
+        $('#status').textContent = loadFailed ? t('loadError')
+          : `${rows.length} ${rows.length === 1 ? t('result') : t('results')}${extra ? ' · ' + extra : ''}${state.locMsg ? ' · ' + t('locDenied') : ''}`;
         $('#when').hidden = state.tab !== 'events';
         drawMap(rows);
       }
@@ -299,6 +318,15 @@ import community from '../../scripts/community.mjs';
         $<HTMLSelectElement>('#when').value = state.when;
       }
 
+      function clearFilters() {
+        Object.assign(state, { indoor: false, kind: '', muni: '', when: '', q: '', shown: 40 });
+        state.ages.clear(); state.amenities.clear(); store.set('ages', []);
+        document.querySelectorAll('#indoor, [data-age], [data-amenity]').forEach((b) => pressed(b, false));
+        $<HTMLInputElement>('#q').value = '';
+        fillSelects(); render();
+        $('#status').focus();
+      }
+
       function applyLang() {
         document.documentElement.lang = state.lang === 'pt' ? 'pt-PT' : 'en';
         document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n!); });
@@ -306,10 +334,10 @@ import community from '../../scripts/community.mjs';
         $('#lang').textContent = state.lang === 'pt' ? 'EN' : 'PT';
         $<HTMLInputElement>('#q').placeholder = t('search');
         $('#toggle-map').textContent = state.mapOn ? t('hideMap') : t('showMap');
+        if (mapNote) mapNote.textContent = t('tilesFail');
         fillSelects();
         render();
       }
-      const pressed = (el: Element, v: boolean) => el.setAttribute('aria-pressed', String(v));
 
       // events
       document.addEventListener('click', (e) => {
@@ -337,18 +365,25 @@ import community from '../../scripts/community.mjs';
           state.favs.has(id) ? state.favs.delete(id) : state.favs.add(id);
           store.set('favs', [...state.favs]);
           // Leave open notes and the keyboard intact when saving a place.
-          if (state.favsOnly) render();
-          else {
+          if (state.favsOnly) {
+            const i = [...document.querySelectorAll('#list .heart')].indexOf(el);
+            render();
+            const hs = document.querySelectorAll<HTMLElement>('#list .heart');
+            (hs[Math.min(i, hs.length - 1)] ?? $('#favs')).focus();
+          } else {
             pressed(el, state.favs.has(id));
             el.textContent = state.favs.has(id) ? '♥' : '♡';
           }
         }
+        else if (el.id === 'clear') clearFilters();
+        else if (el.id === 'retry') load();
         else if (el.id === 'near') {
-          navigator.geolocation?.getCurrentPosition(
-            (p) => { state.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; render(); },
-            () => { $('#status').textContent = t('locDenied'); },
-            { timeout: 8000 });
-          if (!navigator.geolocation) $('#status').textContent = t('locDenied');
+          if (state.pos) { state.pos = null; pressed(el, false); render(); return; }
+          const fail = () => { state.locMsg = true; render(); };
+          if (!navigator.geolocation) return fail();
+          navigator.geolocation.getCurrentPosition(
+            (p) => { state.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; state.locMsg = false; pressed(el, true); render(); },
+            fail, { timeout: 8000 });
         }
       });
       $<HTMLSelectElement>('#kind').addEventListener('change', (e) => { state.kind = (e.target as HTMLSelectElement).value; state.shown = 40; render(); });
@@ -377,16 +412,25 @@ import community from '../../scripts/community.mjs';
         .catch(() => {});
 
       document.querySelectorAll('[data-age]').forEach((b) => pressed(b, state.ages.has((b as HTMLElement).dataset.age!)));
-      Promise.all([fetch("data/places.json").then((r) => r.json()), fetch("data/events.json").then((r) => r.json())])
-        .then(([p, e]) => { places = p; events = e; applyLang(); })
-        .catch(() => { $('#status').textContent = t('loadError'); });
+      // Each dataset loads on its own: one failing file must not take the other offline.
+      async function load() {
+        const get = (u: string) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
+        const [p, e] = await Promise.allSettled([get('data/places.json'), get('data/events.json')]);
+        failed.places = p.status !== 'fulfilled' || !Array.isArray(p.value);
+        failed.events = e.status !== 'fulfilled' || !Array.isArray(e.value);
+        if (!failed.places) places = (p as PromiseFulfilledResult<Place[]>).value;
+        if (!failed.events) events = (e as PromiseFulfilledResult<Ev[]>).value;
+        applyLang();
+      }
+      load();
     </script>
 
     <style is:global>
-      :root { --bg: #fff8ef; --ink: #2b2a33; --muted: #6b6a75; --brand: #2f8f83; --brand-ink: #fff; --card: #fff; --line: #eadfce; --accent: #e07a3f; --warn: #fdebd0; }
-      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --warn: #4a3a22; } }
-      :root[data-theme="dark"] { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --warn: #4a3a22; }
-      .tools { display: flex; gap: 8px; }
+      :root { --bg: #fff8ef; --ink: #2b2a33; --muted: #6b6a75; --brand: #23786d; --brand-edge: #23786d; --brand-ink: #fff; --card: #fff; --line: #eadfce; --accent: #e07a3f; --warn: #fdebd0; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --warn: #4a3a22; --brand-edge: #6fd0c3; } }
+      :root[data-theme="dark"] { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --warn: #4a3a22; --brand-edge: #6fd0c3; }
+      html { scroll-padding-top: 88px; }
+      .tools { display: flex; gap: 8px; } .tools .ghost { min-width: 44px; }
       * { box-sizing: border-box; }
       body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 'Nunito Sans Variable', system-ui, sans-serif; }
       h1, h2, h3 { font-family: 'Fredoka Variable', system-ui, sans-serif; margin: 0; }
@@ -399,7 +443,7 @@ import community from '../../scripts/community.mjs';
       .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       .chip, .ghost, select, input { font: inherit; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 0 14px; }
       input, select { border-radius: 12px; flex: 1 1 42%; min-width: 0; }
-      .chip[aria-pressed='true'], .ghost[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+      .chip[aria-pressed='true'], .ghost[aria-pressed='true'] { background: var(--brand); border-color: var(--brand-edge); color: var(--brand-ink); }
       .tabs .chip { flex: 1; padding-inline: 5px; font-weight: 700; }
       #ages .chip { padding-inline: 7px; font-size: .88rem; flex: 1 1 auto; }
       #amenities { border-top: 1px solid var(--line); }
@@ -430,6 +474,10 @@ import community from '../../scripts/community.mjs';
       .empty { padding: 18px; text-align: center; color: var(--muted); }
       footer { color: var(--muted); font-size: .82rem; } footer a { color: inherit; }
       #more { width: 100%; }
+      .card .links a, footer a { display: inline-block; padding-block: 6px; }
+      .map-note { position: absolute; left: 8px; right: 8px; bottom: 28px; z-index: 1000; background: var(--warn); color: var(--ink); border-radius: 10px; padding: 6px 10px; font-size: .88rem; pointer-events: none; }
+      .map-note[hidden] { display: none; }
+      .empty .chip { margin-top: 10px; }
     </style>
   </body>
 </html>

@@ -30,6 +30,11 @@ function emailLink(title: string, body: string) {
   return `mailto:${contact}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 
+// Drafts live in memory only (never localStorage), so a list re-render keeps them but a reload clears them.
+type Draft = { open: boolean; text: string; fields: Record<string, string> };
+const drafts = new Map<string, Draft>();
+const draftOf = (id: string) => { let d = drafts.get(id); if (!d) drafts.set(id, d = { open: false, text: '', fields: {} }); return d; };
+
 export function mountCommunity(root: ParentNode, comments: Comments, lang: string) {
   const t = lang === 'en' ? communityStrings.en : communityStrings.pt;
   root.querySelectorAll<HTMLElement>('[data-community]').forEach(host => {
@@ -43,6 +48,7 @@ export function mountCommunity(root: ParentNode, comments: Comments, lang: strin
 
     // Build the editor only when requested. User text never enters HTML.
     panel.addEventListener('toggle', () => {
+      draftOf(id).open = panel.open;
       if (!panel.open || panel.querySelector('form')) return;
       for (const {date, text} of entries) {
         const article = document.createElement('article');
@@ -69,6 +75,11 @@ export function mountCommunity(root: ParentNode, comments: Comments, lang: strin
         <button class="ghost" type="submit" value="copy">${t.copy}</button></div>
         <output></output>`;
       form.querySelector('strong')!.textContent = contact;
+      const saved = draftOf(id);
+      form.querySelector('textarea')!.value = saved.text;
+      for (const key of fields) (form.elements.namedItem(key) as HTMLSelectElement).selectedIndex = Number(saved.fields[key] ?? 0);
+      form.addEventListener('input', () => { saved.text = form.querySelector('textarea')!.value; });
+      form.addEventListener('change', () => { for (const key of fields) saved.fields[key] = String((form.elements.namedItem(key) as HTMLSelectElement).selectedIndex); });
       form.querySelector<HTMLButtonElement>('.chip')!.hidden = !contact && !navigator.share;
       form.addEventListener('submit', async event => {
         event.preventDefault();
@@ -110,5 +121,7 @@ export function mountCommunity(root: ParentNode, comments: Comments, lang: strin
       });
       panel.append(form);
     });
+    // Re-opens a panel that was open before the list was rebuilt.
+    if (drafts.get(id)?.open) panel.open = true;
   });
 }
