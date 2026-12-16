@@ -24,7 +24,14 @@ No Lisbon playground gets an age tag from this sample. The finding is a gap, not
 - Secondary excerpts, not opened in full: Time Out best-playgrounds list and a Michelin listing for Alvito.
 - **Unsuccessful searches:** Lisbon municipal regulation setting a maximum age (none found; DL 379/97 is about safety, not an age limit; a 2009 law requiring entrance signs with age limits was mentioned in a press item but I did not read it); Espaço Lúdico Campo das Cebolas ages; Praça António Sardinha inclusive playground ages; Parque Gonçalo Ribeiro Telles age zones; Parque Infantil da Memória (Ajuda); Rua de Manhiça (Olivais); Jardim Constantino ages; JF Estrela Praça São João Bosco (swings/slides, no ages). Not searched individually: Campo Grande, Quinta das Conchas, Bela Vista, Parque Tejo, Quinta da Granja, Eduardo VII, Neptuno, Estrela, Praça João do Rio, Jardim Fernando Peça, Praça Rainha Santa, Parque Verde de Carnide beyond the generic searches above.
 
-## Proposed age-band semantics (`bands.mjs`) — needs owner agreement
+## Owner decision (2026-12-16): lenient overlap replaces the whole-band rule
+The owner chose **lenient** age bands, one rule for every source including Cascais: a place or event appears under a chip if its documented range overlaps that chip at all. The shipped rule is `src/ages.mjs` (`bandsFor`), unit-tested in `tests/ages.spec.mjs`; the importer stores `ages` plus a language-neutral `ageNote` so the card shows the provider's wording. Consequences for this workstream:
+- The whole-band rules 1 and 2 below are **superseded** for publication. `bands.mjs` (`bandsCovered`) is kept unchanged as a stricter diagnostic and its 13 tests still pass; it is not used by the importer.
+- Rules 3–8 still govern what counts as evidence: only primary, verified ranges are applied, a family label is not a range, secondary or blocked-source leads (lx-pi-13, lx-pi-140, Alto do Duque) are **not applied**, and evidence applies to the named scope only.
+- Result for Lisbon is unchanged: 0 usable ranges, so no Lisbon place gets an age. Under the lenient rule a future lower bound only (e.g. `lx-pi-13` "mais de 2 anos") would match toddler, preschool and school once verified from a primary page.
+- The Cascais mapping is no longer grandfathered: 0–3 zone → baby, toddler; 3–12 zone → preschool, school.
+
+## Superseded proposal: age-band semantics (`bands.mjs`)
 Months are the internal unit; bands are half-open: baby [0,12), toddler [12,36), preschool [36,72), school [72,144).
 1. A band qualifies only if a **primary, verified** range covers the **whole** band. Partial overlap = unknown for that band (kept as a diagnostic `bandsPartial`).
 2. A missing bound = unknown: a maximum with no lower bound and a minimum with no maximum qualify nothing.

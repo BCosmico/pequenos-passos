@@ -92,7 +92,7 @@ import community from '../../scripts/community.mjs';
       const amenities: Record<string, Partial<Record<Amenity, Fact>>> = community.amenities;
       const matches = (id: string, key: Amenity) => positive[key].includes(amenities[id]?.[key]?.value ?? '');
 
-      type Place = { id: string; name: string; address: string | null; municipality: string; kind: string; setting: string; ages: string[]; lat: number; lon: number; equipment?: string[]; website?: string | null; note?: string | null; credit: string };
+      type Place = { id: string; name: string; address: string | null; municipality: string; kind: string; setting: string; ages: string[]; ageNote?: { source: string; zones: string[] }; lat: number; lon: number; equipment?: string[]; website?: string | null; note?: string | null; credit: string };
       type Ev = { id: string; title: string; url: string; venue: string | null; dates: string[]; start: string; end: string; price: string | null; ages: string[]; setting: string; municipality: string; credit: string };
 
       const T: Record<string, Record<string, string>> = {
@@ -109,7 +109,7 @@ import community from '../../scripts/community.mjs';
           paid: 'Pago', available: 'Disponível', noneAvailable: 'Não há', abundant: 'Abundante', partial: 'Parcial', easy: 'Fácil', difficult: 'Difícil', accessible: 'Acessível', no: 'Não', onsite: 'No local', nearby: 'Perto', view: 'Com vista para a zona de brincar',
           visit: 'Planear a visita', evidence: 'Fonte consultada em', heat: 'Hoje em Lisboa, máxima de {t} °C.', heatBtn: 'Ver locais com sombra', loadError: 'Erro ao carregar dados.',
           playground: 'Parque infantil', park: 'Jardim / parque', library: 'Biblioteca', indoorT: 'Interior', outdoorT: 'Exterior', unknown: 'desconhecido',
-          agesConfirmed: 'Idades confirmadas', agesUnknown: 'Idades: desconhecido', famUnknown: 'Atividades para crianças: não confirmado', directions: 'Direções', site: 'Site', details: 'Mais informação', report: 'Reportar erro',
+          agesConfirmed: 'Indicado para', agesPerCascais: 'Idades (segundo a Câmara de Cascais)', zoneUpto3: 'zona até 3 anos', zoneUpto12: 'zona até 12 anos', agesUnknown: 'Idades: desconhecido', famUnknown: 'Atividades para crianças: não confirmado', directions: 'Direções', site: 'Site', details: 'Mais informação', report: 'Reportar erro',
           results: 'resultados', hiddenAges: 'ocultos por falta de idade confirmada', hiddenIndoor: 'eventos sem local interior confirmado ocultos', none: 'Nenhum resultado com estes filtros. Isto não significa que não existam atividades; a nossa cobertura é parcial.',
           rain: 'Prevê-se chuva em Lisboa hoje ({p}%). Ver só atividades de interior?', rainBtn: 'Mostrar interior', locDenied: 'Sem localização. Pode escolher o município.', km: 'km', free: 'Grátis', search: 'Pesquisar…', eqp: 'Equipamento' },
         en: { filters: 'Filters', places: 'Places', events: 'Events', indoor: 'Indoor', baby: 'Baby (0–1)', toddler: '1–3 yrs', preschool: '3–6 yrs', school: '6–12 yrs', near: '📍 Near me', showMap: 'Show map', hideMap: 'Hide map', saved: 'Saved', more: 'Show more', coverage: 'Data status',
@@ -125,7 +125,7 @@ import community from '../../scripts/community.mjs';
           paid: 'Paid', available: 'Available', noneAvailable: 'None', abundant: 'Plenty', partial: 'Partial', easy: 'Easy', difficult: 'Difficult', accessible: 'Accessible', no: 'No', onsite: 'On site', nearby: 'Nearby', view: 'Overlooks play area',
           visit: 'Plan your visit', evidence: 'Source checked on', heat: 'High of {t} °C in Lisbon today.', heatBtn: 'Show places with shade', loadError: 'Failed to load data.',
           playground: 'Playground', park: 'Garden / park', library: 'Library', indoorT: 'Indoor', outdoorT: 'Outdoor', unknown: 'unknown',
-          agesConfirmed: 'Confirmed ages', agesUnknown: 'Ages: unknown', famUnknown: 'Children’s activities: not confirmed', directions: 'Directions', site: 'Website', details: 'More info', report: 'Report a problem',
+          agesConfirmed: 'Suitable for', agesPerCascais: 'Ages (per Cascais Municipality)', zoneUpto3: 'area up to 3', zoneUpto12: 'area up to 12', agesUnknown: 'Ages: unknown', famUnknown: 'Children’s activities: not confirmed', directions: 'Directions', site: 'Website', details: 'More info', report: 'Report a problem',
           results: 'results', hiddenAges: 'hidden: age not confirmed', hiddenIndoor: 'events without confirmed indoor venue hidden', none: 'No results with these filters. That does not mean nothing exists; our coverage is partial.',
           rain: 'Rain is forecast in Lisbon today ({p}%). Show indoor only?', rainBtn: 'Show indoor', locDenied: 'Location unavailable. You can pick a municipality.', km: 'km', free: 'Free', search: 'Search…', eqp: 'Equipment' },
       };
@@ -238,12 +238,14 @@ import community from '../../scripts/community.mjs';
             <p>${settingBadge(r.setting)} <span class="badge">${t('agesUnknown')}</span></p></li>`;
         }
         const ages = r.ages.length ? `<span class="badge ok">${t('agesConfirmed')}: ${r.ages.map((a: string) => t(a)).join(', ')}</span>` : `<span class="badge">${t('agesUnknown')}</span>`;
+        const ageWords = r.ageNote?.source === 'cascais' ? `<p class="meta" data-age-note>${t('agesPerCascais')}: ${r.ageNote.zones.map((z: string) => t('zone' + z.replace(/^./, (c) => c.toUpperCase()))).join(' · ')}</p>` : '';
         const fam = r.kind === 'library' ? `<span class="badge warn">${t('famUnknown')}</span>` : '';
         const d = r.d !== undefined ? ` · ${r.d.toFixed(1)} ${t('km')}` : '';
         const dir = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
         return `<li class="card">${heart}<h3>${esc(r.name)}</h3>
           <p class="meta">${kindName(r.kind)} · ${esc(r.municipality)}${d}</p>${r.address ? `<p class="meta">${esc(r.address)}</p>` : ''}
           <p>${settingBadge(r.setting)} ${ages} ${fam}</p>
+          ${ageWords}
           ${r.equipment?.length ? `<p class="meta">${t('eqp')}: ${esc(r.equipment.join(', '))}</p>` : ''}
           ${visitInfo(r.id)}
           <p class="links"><a href="${dir}" target="_blank" rel="noopener">${t('directions')}</a>${r.website ? ` · <a href="${esc(r.website)}" target="_blank" rel="noopener">${t(r.kind === 'library' ? 'familyArea' : 'site')}</a>` : ''}</p>
