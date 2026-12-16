@@ -27,3 +27,6 @@
 
 ## Unresolved / not done
 Real assistive technology, 400 % browser zoom, the `PUBLIC_CONTACT_EMAIL` mailto path (no contact configured), and the real events feed were not tested. See findings.md.
+
+## Update · fixes landed
+See the status table in findings.md. Fixed tests live in `tests/mobile.spec.mjs`; this suite keeps Z-01 and F-04 as `known` failures (80 passed).

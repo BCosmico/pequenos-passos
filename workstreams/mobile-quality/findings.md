@@ -6,6 +6,33 @@ Every finding below has an isolated test marked as a known failure (`known(ID, �
 
 Viewport/locale applies to all unless stated. Matrix tested: 320, 360, 412 px × pt-PT, en-GB × light, dark.
 
+## Fix status (Dev 3, branch `integration/mobile-007`)
+
+| ID | Status | Note |
+| --- | --- | --- |
+| D-01 | fixed | `Promise.allSettled`; error and retry only on the failed dataset's tab. |
+| D-02 | fixed | "Tentar novamente" / "Retry" button next to the load error. |
+| R-01, R-02 | fixed | Drafts (text, selects, open state) kept in an in-memory map in `src/community.ts`; never in storage. Lost on reload by design. |
+| C-01 | fixed | `--brand` `#2f8f83` → `#23786d`: white 5.28:1; text on it ≥ 5.05:1 light, 5.28–7.86:1 dark. Dark pressed chips get a `#6fd0c3` border. `theme-color`, manifest and map marker follow. |
+| H-01 | fixed | `html { scroll-padding-top: 88px }`. |
+| A-01 | fixed | `aria-label` "Guardar {name}" / "Save {name}" plus `aria-pressed` (places and events). |
+| A-02 | fixed | Language button name "English (EN)" / "Português (PT)". |
+| A-03 | fixed | `#rain` has `role=status`. |
+| F-01 | fixed | Zero results show "Limpar filtros" / "Clear filters": resets indoor, ages (also stored), amenities, category, municipality, date, search. Saved view and favourites are untouched. |
+| F-02, F-03 | fixed | Singular "1 resultado" / "1 result". |
+| F-05 | fixed | Zero events for a municipality without events: "Ainda não temos eventos para {m}." |
+| M-01 | fixed | Leaflet `tileerror` shows a notice inside the map; list and directions unchanged. |
+| L-01 | fixed | Location message is appended to the count. |
+| L-02 | fixed | "Perto de mim" has `aria-pressed` and a second tap switches distance sorting off. The up-to-8 s wait still has no feedback (deferred). |
+| R-03 | fixed | Empty Saved view: "Ainda não guardou nenhum local…". |
+| K-01 | fixed | Unsaving in the Saved view moves focus to the neighbouring heart (or the Saved button). |
+| T-01 | fixed | Card and footer links `inline-block` with 6 px block padding; theme button min-width 44 px. |
+| Z-01 | deferred | `font: 100%` makes the header, tab and age chips overflow at 320 px with 150 % / 200 % text. Needs wrapping layouts first. |
+| F-04 | deferred | Hidden category filter is ignored on Events, so low risk. Needs a product decision (reset or label). |
+| Info: theme state | deferred | Theme button has no pressed state or announcement. |
+
+Fixed tests moved to `tests/mobile.spec.mjs` (PT and EN where text is involved). This suite keeps only Z-01 and F-04 as tracked failures.
+
 ## Passed (regression coverage, no action)
 - No horizontal overflow in the 12 matrix combinations with amenities, map, a contribution form, events tab and weekend filter open; long unbreakable names and addresses wrap. Same at 320 px with root text enlarged to 150 % and 200 %.
 - Viewport meta does not block pinch zoom.
