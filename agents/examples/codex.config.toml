@@ -1,0 +1,10 @@
+# Codex CLI: add to ~/.codex/config.toml (or a project-level .codex/config.toml).
+# 1. Start the gateway (agents/gateway/main.mjs) in another terminal.
+# 2. Create a token with agents/permissions/mint.mjs and save it to a file OUTSIDE the repository.
+# Replace the placeholders; never paste a token into this file.
+[mcp_servers.pequenos_moderation]
+command = "node"
+args = ["/ABSOLUTE/PATH/TO/pequenos-passos/agents/mcp/server.mjs"]
+env = { PP_GATEWAY_URL = "http://127.0.0.1:4777", PP_AGENT_TOKEN_FILE = "/ABSOLUTE/PATH/OUTSIDE/REPO/codex-agent.token" }
+startup_timeout_sec = 15
+tool_timeout_sec = 60

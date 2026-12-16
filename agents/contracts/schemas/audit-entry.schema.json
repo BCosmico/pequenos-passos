@@ -1,0 +1,47 @@
+{
+  "$id": "pequenos-passos/audit-entry/v1",
+  "schemaVersion": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ts",
+    "actor",
+    "taskId",
+    "operation",
+    "outcome",
+    "version"
+  ],
+  "properties": {
+    "ts": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string",
+      "maxLength": 32
+    },
+    "taskId": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "operation": {
+      "type": "string",
+      "maxLength": 32
+    },
+    "outcome": {
+      "type": "string",
+      "maxLength": 48
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "opId": {
+      "type": "string",
+      "maxLength": 24
+    },
+    "seqInOp": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

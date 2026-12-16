@@ -1,0 +1,116 @@
+{
+  "$id": "pequenos-passos/task-view/v1",
+  "schemaVersion": 1,
+  "description": "What an agent may see of a task. No sender, headers, body or message IDs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "taskId",
+    "placeId",
+    "type",
+    "priority",
+    "observations",
+    "text",
+    "status",
+    "version"
+  ],
+  "properties": {
+    "taskId": {
+      "type": "string",
+      "pattern": "^tsk_[a-z0-9]{12}$"
+    },
+    "placeId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,64}$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "contribution",
+        "removal"
+      ]
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parking",
+        "shade",
+        "stroller",
+        "cafe"
+      ],
+      "properties": {
+        "parking": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "shade": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "stroller": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "cafe": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "text": {
+      "description": "Null until the owner approves an anonymised version.",
+      "nullableString": true,
+      "maxLength": 500
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "claimed",
+        "proposed"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agentId",
+        "expiresAt"
+      ],
+      "properties": {
+        "agentId": {
+          "type": "string"
+        },
+        "expiresAt": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

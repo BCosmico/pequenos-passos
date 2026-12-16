@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "_comment": "Placeholder only. Real files live outside the repository; create entries with agents/permissions/mint.mjs.",
+  "identities": [
+    { "agentId": "example-agent", "role": "moderator", "tokenSha256": "0000000000000000000000000000000000000000000000000000000000000000", "revoked": false, "expiresAt": null }
+  ]
+}

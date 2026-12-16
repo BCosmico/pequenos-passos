@@ -1,0 +1,6 @@
+# Local queue state, identities and exports never go to Git.
+.data/
+out/
+*.identities.json
+!identities.example.json
+.env

@@ -1,0 +1,11 @@
+{
+  "$id": "pequenos-passos/claim/v1", "schemaVersion": 1, "type": "object", "additionalProperties": false,
+  "required": ["claimId", "taskId", "agentId", "expiresAt", "version"],
+  "properties": {
+    "claimId": {"type": "string", "pattern": "^clm_[a-z0-9]{12}$"},
+    "taskId": {"type": "string", "pattern": "^tsk_[a-z0-9]{12}$"},
+    "agentId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,31}$"},
+    "expiresAt": {"type": "string", "description": "UTC ISO-8601"},
+    "version": {"type": "integer", "minimum": 1}
+  }
+}

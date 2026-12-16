@@ -1,0 +1,13 @@
+{
+  "_comment": "Claude Code / Claude Desktop style config. Save as .mcp.json (project) or merge into claude_desktop_config.json. Replace placeholders. The token lives in a file outside Git.",
+  "mcpServers": {
+    "pequenos-moderation": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/pequenos-passos/agents/mcp/server.mjs"],
+      "env": {
+        "PP_GATEWAY_URL": "http://127.0.0.1:4777",
+        "PP_AGENT_TOKEN_FILE": "/ABSOLUTE/PATH/OUTSIDE/REPO/claude-agent.token"
+      }
+    }
+  }
+}

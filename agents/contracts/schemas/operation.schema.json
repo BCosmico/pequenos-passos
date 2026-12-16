@@ -1,0 +1,16 @@
+{
+  "$id": "pequenos-passos/operation/v1", "schemaVersion": 1, "type": "object", "additionalProperties": false,
+  "required": ["operationId", "actor", "type", "taskId", "idempotencyKey", "payload", "submittedAtUtc", "seq", "status"],
+  "properties": {
+    "operationId": {"type": "string", "pattern": "^op_[a-z0-9]{16}$"},
+    "actor": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,31}$"},
+    "type": {"type": "string", "enum": ["claim", "proposal", "flag", "review", "draft"]},
+    "taskId": {"type": "string", "pattern": "^tsk_[a-z0-9]{12}$"},
+    "idempotencyKey": {"type": "string", "pattern": "^[A-Za-z0-9_-]{8,64}$"},
+    "payload": {"type": "object"},
+    "submittedAtUtc": {"type": "string"},
+    "seq": {"type": "integer", "minimum": 1},
+    "status": {"type": "string", "enum": ["pending", "done"]},
+    "result": {"type": "object"}
+  }
+}
