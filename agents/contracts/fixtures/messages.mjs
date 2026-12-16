@@ -61,7 +61,7 @@ export const messages = [
     expect: { type: 'contribution', status: 'new', placeId: PLACES.b, flags: ['child_info'] } },
   { id: 'a1f0000000000014', threadId: 'th00000000000014', internalDate: T('2026-05-06T08:50:00Z'), from: FROM,
     subject: `Contribution · ${PLACES.c}`, body: 'See attached photo.', attachments: [{ filename: 'photo.jpg', mimeType: 'image/jpeg', size: 1024 }],
-    expect: { type: 'contribution', status: 'new', placeId: PLACES.c, hasAttachment: true } },
+    expect: { type: 'contribution', status: 'new', placeId: PLACES.c, flags: ['attachment'] } },
   { id: 'a1f0000000000015', threadId: 'th00000000000015', internalDate: T('2026-05-06T09:00:00Z'), from: FROM,
     subject: `Contribuição · ${PLACES.a}`, body: 'x'.repeat(30000),
     expect: { type: 'contribution', status: 'new', placeId: PLACES.a, flags: ['long_text'] } },
