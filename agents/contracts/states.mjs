@@ -4,11 +4,11 @@ export const STATES = ['new', 'private_review', 'available', 'claimed', 'propose
   'human_review', 'approved', 'rejected', 'closed'];
 
 export const TRANSITIONS = Object.freeze({
-  new:            { available: 'system', private_review: 'system' },
+  new:            { available: 'system', private_review: 'system', human_review: 'system' /* removal requests */ },
   private_review: { available: 'owner', rejected: 'owner', human_review: 'owner' },
   available:      { claimed: 'agent', human_review: 'agent' /* flag */ },
   claimed:        { proposed: 'agent', available: 'system' /* claim expiry */, human_review: 'agent' /* flag */ },
-  proposed:       { human_review: 'owner', available: 'owner' },
+  proposed:       { human_review: ['owner', 'agent' /* flag */], available: 'owner' },
   human_review:   { approved: 'owner', rejected: 'owner', available: 'owner' },
   approved:       { closed: 'owner' },
   rejected:       { closed: 'owner' },
@@ -19,5 +19,5 @@ export const AGENT_VISIBLE = ['available', 'claimed', 'proposed'];
 
 export function canTransition(from, to, actorClass) {
   const rule = TRANSITIONS[from]?.[to];
-  return rule === actorClass;
+  return rule === actorClass || (Array.isArray(rule) && rule.includes(actorClass));
 }
