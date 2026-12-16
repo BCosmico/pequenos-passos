@@ -1,6 +1,6 @@
 # Owner activation checklist (plan 001, section 5)
 
-**Plan 001 · Partial.** On 16 December 2026 the owner confirmed both spreadsheet connections, 491 IDs and synthetic classification in Apps Script. Real intake and trigger state remain unconfirmed. See [plan 008](../plans/008-cloud-moderation.md) before resuming. The remaining instructions describe the original local gateway option.
+**001 closed · Superseded by [008](../plans/008-cloud-moderation.md#resume-here).** Historical reference only. Skip local gateway activation.
 
 Live steps require the owner. Both `setup()` and `setupOperations()` enable scheduling. Check existing state first. No agent may perform them, and none may ask for secrets in chat.
 

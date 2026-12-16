@@ -6,7 +6,9 @@
 
 ## Status
 
-Deployed 16 December 2026 at `21c501c`. Plans 002–007 delivered their original assignments. For 001 the owner verified spreadsheet access, 491 place IDs and synthetic classification. Scheduled intake is unconfirmed. [Plan 008](plans/008-cloud-moderation.md) describes the proposed cloud reviewer and owner-controlled publication. Neither is active through this release. The [indoor evidence review](workstreams/indoor/recheck.md) distinguishes individual activities from mixed venues. Cascais event searches link to the municipal children’s agenda while [reuse requests](workstreams/cascais-events/permission-request.md) remain unsent.
+**[008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here)** is the only open plan. It supersedes 001. Plans 002–007 are complete. Live intake remains unconfirmed.
+
+Deployed 16 December 2026 at [21c501c](https://github.com/BCosmico/pequenos-passos/actions/runs/49801535351). The [indoor evidence review](workstreams/indoor/recheck.md) distinguishes individual activities from mixed venues. Cascais event searches link to the municipal children’s agenda while [reuse requests](workstreams/cascais-events/permission-request.md) remain unsent.
 
 The mobile site runs on GitHub Pages in Portuguese and English. The release snapshot contains 491 of 699 municipal records and nine family events before date filtering. The audit withheld 208 candidates including the APEDV entry. On 16 December 2026 two Lisbon parks were restored through an explicit ID allow-list, four duplicate IDs were merged with a favourites alias map, and Ribeira dos Mochos now shows an "entrance confirmed, route not confirmed" label (plans 002 and 003; see `docs/audit.md` and `docs/amenities.md`). The 15 published BLX venues have evidence of a family space. Specific sessions and ages need separate confirmation. Plan 007 mobile findings are fixed in the app (independent data loading, drafts kept across list updates, AA brand contrast, named favourite buttons, a clear-filters action, a map-tile notice); remaining items are listed in `workstreams/mobile-quality/findings.md`.
 

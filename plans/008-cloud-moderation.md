@@ -1,6 +1,6 @@
 # 008 · Cloud moderation without a local machine
 
-**P0 · Planned, unassigned · 16 December 2026** · [Index](README.md) · [Prior plan](001-multi-agent-community-moderation.md)
+**P0 · Planned, unassigned · 16 December 2026** · [Index](README.md) · Supersedes 001 · [Resume here](#resume-here)
 
 The owner asked to save this proposal for future implementation. No activation, third-party processing, payment, account creation, email, push or publication is authorised by this document. Start offline with synthetic data. Keep this checklist current as each stage is verified.
 
@@ -39,7 +39,7 @@ Baseline [21c501c](https://github.com/BCosmico/pequenos-passos/commit/21c501c) w
 
 ## Code map and ownership
 
-Read [repo instructions](../AGENTS.md), [agent restrictions](../agents/AGENTS.md), [handoff](../agents/HANDOFF.md), [old activation guide](../agents/ACTIVATION.md), [moderation rules](../docs/moderation.md) and [runbook](../docs/runbook.md). The older setup guide describes the local gateway path. Its local token and service identity steps are unnecessary for this proposal. Use the owner checks above as the starting point.
+Read [repo instructions](../AGENTS.md), [agent restrictions](../agents/AGENTS.md), [moderation rules](../docs/moderation.md) and [runbook](../docs/runbook.md). Consult the [old handoff](../agents/HANDOFF.md) only for implementation history. Skip the local gateway setup.
 
 | Area | Reuse or extend |
 | --- | --- |

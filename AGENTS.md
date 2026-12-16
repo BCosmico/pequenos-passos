@@ -1,6 +1,8 @@
 # AGENTS.md — Pequenos Passos
 
-Guide for AI agents (and humans) working on this repo. Read this first, then `README.md` (product plan and status) and `docs/`.
+**Only open plan · [008 · Cloud moderation](plans/008-cloud-moderation.md)** (P0, planned). 001 closed as superseded by 008. 002–007 completed. See the [plan index](plans/README.md) for status. Skip closed plans unless you need historical context.
+
+Read this guide, the status in [README.md](README.md) and the relevant docs for your task.
 
 ## What this is
 A free, installable mobile website helping parents in Portugal (launch area: Lisbon + Cascais) find places and events for babies, toddlers and kids up to 12, with an indoor filter, map and weather-aware suggestions. Built and operated by AI agents with **zero spend**.

@@ -1,8 +1,8 @@
 # 001 · Community submissions and multi-agent moderation
 
-**P0 · Partial · 16 December 2026** · [Plan index](README.md) · [Handoff](../agents/HANDOFF.md)
+**Closed · Superseded by [008](008-cloud-moderation.md) · 16 December 2026** · [Plan index](README.md) · [Handoff](../agents/HANDOFF.md)
 
-Offline implementation complete. Owner verified sheet access, 491 IDs and synthetic classification. Live operation unconfirmed. Continue in [008](008-cloud-moderation.md).
+Historical reference only. Reuse the tested foundation. Skip local deployment and follow [008 · Resume here](008-cloud-moderation.md#resume-here) for all remaining work.
 
 **Goal** — Collect submissions sent to `ola.pequenospassos@gmail.com` even when the operator’s computer is off. Let Codex, Claude, DeepSeek and local models work from the same queue without sharing the Google account. The project owner retains final publication authority.
 

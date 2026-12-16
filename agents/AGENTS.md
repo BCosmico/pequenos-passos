@@ -1,6 +1,6 @@
 # agents/ — community moderation tooling (plan 001)
 
-Local, synthetic-data tooling for plan [001](../plans/001-multi-agent-community-moderation.md). Nothing here is connected to any real account, and nothing here is part of the Astro build. Read the root [AGENTS.md](../AGENTS.md) first; its non-negotiable rules apply.
+**001 closed · Continue in [008](../plans/008-cloud-moderation.md#resume-here).** Keep development offline with synthetic data. This tooling stays outside the Astro build. Read the root [AGENTS.md](../AGENTS.md) first.
 
 ## Ground rules for anyone (human or model) editing or running this folder
 1. **Never connect to a real service.** No Gmail, Apps Script deployment, clasp, Google Cloud, Sheets API, or sending mail. Activation is the owner's job: see [ACTIVATION.md](ACTIVATION.md).
