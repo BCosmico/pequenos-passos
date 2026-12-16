@@ -1,0 +1,26 @@
+{
+  "$id": "pequenos-passos/task-draft/v1", "schemaVersion": 1,
+  "description": "Row produced by intake (Apps Script) and ingested by the processor. Contains no message body.",
+  "type": "object", "additionalProperties": false,
+  "required": ["messageId", "taskId", "threadId", "receivedAtUtc", "placeId", "type", "priority", "status", "reason", "observations", "flags", "lang"],
+  "properties": {
+    "messageId": {"type": "string", "pattern": "^[A-Za-z0-9_-]{4,64}$"},
+    "taskId": {"type": "string", "pattern": "^tsk_[a-z0-9]{12}$"},
+    "threadId": {"type": "string", "pattern": "^[A-Za-z0-9_-]{4,64}$"},
+    "receivedAtUtc": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$"},
+    "placeId": {"type": "string", "maxLength": 64},
+    "type": {"type": "string", "enum": ["contribution", "removal"]},
+    "priority": {"type": "integer", "minimum": 0, "maximum": 3},
+    "status": {"type": "string", "enum": ["new", "private_review"]},
+    "reason": {"type": "string", "maxLength": 64},
+    "observations": {"type": "object", "additionalProperties": false,
+      "required": ["parking", "shade", "stroller", "cafe"],
+      "properties": {
+        "parking": {"type": "string", "enum": ["yes", "no", "unknown"]},
+        "shade": {"type": "string", "enum": ["yes", "no", "unknown"]},
+        "stroller": {"type": "string", "enum": ["yes", "no", "unknown"]},
+        "cafe": {"type": "string", "enum": ["yes", "no", "unknown"]}}},
+    "flags": {"type": "array", "maxItems": 12, "items": {"type": "string", "maxLength": 32}},
+    "lang": {"type": "string", "enum": ["pt", "en"]}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "pequenos-passos-agents",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local, synthetic-data community moderation tooling. Isolated from the Astro site; no runtime dependencies.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"./**/*.test.mjs\"",
+    "build:gmail": "node gmail/build.mjs",
+    "rehearsal": "node tests/rehearsal.mjs"
+  }
+}
