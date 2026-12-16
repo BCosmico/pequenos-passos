@@ -18,8 +18,13 @@ test('all 39 original IDs appear exactly once and match the v0.2.0 baseline', ()
   expect(new Set(D.decisions.map(d => d.id)).size).toBe(39);
 });
 
-test('baseline equals the current coverage report for the three non-library sources', () => {
-  for (const k of ['lisbonPlay', 'cascaisPlay', 'lisbonParks']) expect(current[k].withheld).toEqual(baseline[k].withheld);
+test('current coverage equals the v0.2.0 baseline minus the owner-approved restorations', () => {
+  // Integration (plans 002-003): lx-jd-4159 and lx-jd-4239 were restored on 2026-12-16.
+  const restored = new Set(D.decisions.filter(d => d.decision === 'restore').map(d => d.id));
+  for (const k of ['lisbonPlay', 'cascaisPlay', 'lisbonParks']) {
+    const expected = Object.fromEntries(Object.entries(baseline[k].withheld).filter(([id]) => !restored.has(id)));
+    expect(current[k].withheld).toEqual(expected);
+  }
 });
 
 test('each decision is complete and cites a URL and a Lisbon date', () => {
