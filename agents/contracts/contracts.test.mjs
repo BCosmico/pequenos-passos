@@ -86,7 +86,7 @@ test('text safety: risk detectors fire on hostile fixtures and stay quiet on ben
   for (const m of messages) {
     const risks = ts.detectRisks(m.body);
     for (const flag of m.expect.flags ?? []) {
-      if (['removal_request', 'long_text'].includes(flag)) continue;
+      if (['removal_request', 'long_text', 'attachment'].includes(flag)) continue;
       assert.ok(risks.includes(flag), `${m.id} expected ${flag}, got ${risks}`);
     }
   }

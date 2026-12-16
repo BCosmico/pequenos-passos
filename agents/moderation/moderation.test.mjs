@@ -78,7 +78,7 @@ test('export: shape, 500-char limit, unknown place, risks, rejection', () => {
 });
 
 test('export is accepted by the site build code (scripts/community.mjs prepareCommunity)', async () => {
-  const { prepareCommunity } = await import('../../scripts/community.mjs');
+  const prepareCommunity = await (await import('./site-compat.mjs')).loadPrepareCommunity();
   const out = M.buildExport({ approved: [rec(), rec({ taskId: 'tsk_cccccccccccc', placeId: PLACES.b, proposedText: 'b'.repeat(500) })], placeIds, removals: new M.RemovalRegistry() });
   const built = prepareCommunity(places, {}, out.comments);
   assert.equal(built.comments[PLACES.a].length, 1);
