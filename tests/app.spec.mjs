@@ -121,8 +121,8 @@ test('map opens', async ({ page }) => {
   await expect(page.locator('#map .leaflet-container, #map.leaflet-container')).toBeVisible();
 });
 
-test('theme toggle overrides system dark mode and persists', async ({ browser }) => {
-  const ctx = await browser.newContext({ colorScheme: 'dark', locale: 'pt-PT', baseURL: 'http://localhost:4321/pequenos-passos/' });
+test('theme toggle overrides system dark mode and persists', async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ colorScheme: 'dark', locale: 'pt-PT', baseURL });
   const page = await ctx.newPage();
   await page.goto('./');
   const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
