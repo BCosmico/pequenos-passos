@@ -1,0 +1,873 @@
+{
+ "checked": "2026-12-16",
+ "sampling": {
+  "method": "Not random. Cascais: published playgrounds that belong to the park complexes listed on Cascais Ambiente \"Parques e jardins\" (the operator pages with a structured accessibility/surface field), ten complexes, first published playground ID per complex; siblings noted. Lisbon: ten published play destinations in large or well-known park complexes spread over the city (centre, north, east, west), plus one inclusive-playground case reported in the press and one park record. Sample size measures research effort only: no minimum number of positive results was required.",
+  "limits": "The sample is biased toward big parks with operator pages; results do not estimate coverage across all 359 playgrounds."
+ },
+ "statuses": {
+  "confirmed": "a source explicitly states it for pushchairs (or pushchairs+wheelchairs)",
+  "obstructed": "a source states steps/blockage",
+  "unknown": "no source, or generic ramp/icon, or wheelchair-only"
+ },
+ "summary": {
+  "checked": 20,
+  "entrance_confirmed_for_pushchair": 1,
+  "route_confirmed": 0,
+  "filter_qualifies": 0,
+  "generic_ramp_or_icon_only": 4
+ },
+ "places": [
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "Regression case from docs/amenities.md. Under the proposed rule the place shows an entrance-only label and does NOT pass the filter. The owner may accept the 2013 route sentence as route evidence; that is a policy choice, not a data fact."
+   ],
+   "surface": {
+    "status": "confirmed",
+    "kind": "sand",
+    "claims": [
+     {
+      "field": "surface",
+      "status": "confirmed",
+      "claim": "Piso: areia.",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-infantis/ribeira-dos-mochos",
+      "source_type": "primary (municipal operator)",
+      "source_date": null,
+      "checked": "2026-12-16",
+      "scope": "play area surface",
+      "uncertainty": "Page undated."
+     }
+    ]
+   },
+   "place_id": "cs-pi-66",
+   "parent": "Parque Urbano da Ribeira dos Mochos",
+   "entrance": {
+    "name": "Avenida Infante D. Henrique (ramp)",
+    "status": "confirmed",
+    "scope": "pushchair+wheelchair",
+    "claims": [
+     {
+      "field": "entrance",
+      "status": "confirmed",
+      "claim": "Novo acesso em rampa pela Av. Infante D. Henrique para cadeiras de rodas, pais com carrinhos de bebé e pessoas com limitações.",
+      "url": "https://www.cascais.pt/node/7941",
+      "source_type": "primary (municipal news)",
+      "source_date": "2013-10-17",
+      "checked": "2026-12-16",
+      "scope": "park entrance on Av. Infante D. Henrique",
+      "uncertainty": "Published 2013; not re-confirmed since. Entrance only."
+     }
+    ]
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": [
+     {
+      "field": "route",
+      "status": "unknown",
+      "claim": "O texto liga a Av. Infante D. Henrique à Rua Franquelim [sic] Lamas e à Av. 25 de Abril e fala em circulação segura para mobilidade reduzida. Não nomeia o parque infantil, declives nem o piso do percurso interior.",
+      "url": "https://www.cascais.pt/node/7941",
+      "source_type": "primary (municipal news)",
+      "source_date": "2013-10-17",
+      "checked": "2026-12-16",
+      "scope": "pedestrian link between three streets",
+      "uncertainty": "Playground address is Rua Franklin Lamas (spelled differently). Statement does not reach the play area explicitly."
+     }
+    ]
+   },
+   "name": "PI Ribeira dos Mochos",
+   "municipality": "Cascais",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "entrance_only_sand",
+   "label": {
+    "pt": "Entrada com rampa, depois areia; percurso por confirmar",
+    "en": "Ramp at the entrance, then sand; route not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [],
+   "surface": {
+    "status": "confirmed",
+    "kind": "synthetic",
+    "claims": [
+     {
+      "field": "surface",
+      "status": "confirmed",
+      "claim": "Piso sintético.",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-infantis/quinta-da-alagoa",
+      "source_type": "primary (municipal operator)",
+      "source_date": null,
+      "checked": "2026-12-16",
+      "scope": "play area surface",
+      "uncertainty": "Page undated."
+     }
+    ]
+   },
+   "place_id": "cs-pi-29",
+   "parent": "Parque Quinta da Alagoa (sibling playground cs-pi-30, up to 3 years)",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": [
+     {
+      "field": "entrance",
+      "status": "unknown",
+      "claim": "A página do parque diz \"Acessibilidade: Por rampa\" sem indicar qual entrada nem se serve carrinhos.",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-quinta-da-alagoa",
+      "source_type": "primary (municipal operator)",
+      "source_date": null,
+      "checked": "2026-12-16",
+      "scope": "park, generic",
+      "uncertainty": "Generic ramp: never qualifies."
+     }
+    ]
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "PI da Quinta da Alagoa - até aos 12 anos",
+   "municipality": "Cascais",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "Park page says \"Acesso por rampa\"; playground page says \"Por rampa e escadas\". Not a contradiction, but it is mixed evidence and nothing is pushchair-specific."
+   ],
+   "surface": {
+    "status": "confirmed",
+    "kind": "sand",
+    "claims": [
+     {
+      "field": "surface",
+      "status": "confirmed",
+      "claim": "Piso: areia.",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-infantis/marechal-carmona",
+      "source_type": "primary (municipal operator)",
+      "source_date": null,
+      "checked": "2026-12-16",
+      "scope": "play area surface",
+      "uncertainty": "Page undated."
+     }
+    ]
+   },
+   "place_id": "cs-pi-33",
+   "parent": "Parque Marechal Carmona (sibling playground cs-pi-34, up to 12 years)",
+   "entrance": {
+    "name": "unspecified (ramp and stairs)",
+    "status": "unknown",
+    "scope": null,
+    "claims": [
+     {
+      "field": "entrance",
+      "status": "unknown",
+      "claim": "O parque diz \"Acesso por rampa\"; a ficha do parque infantil diz \"Por rampa e escadas\". Não indica onde, nem se a rampa serve carrinhos.",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-infantis/marechal-carmona",
+      "source_type": "primary (municipal operator)",
+      "source_date": null,
+      "checked": "2026-12-16",
+      "scope": "play area page and park page",
+      "uncertainty": "Generic ramp: never qualifies. Both a ramp and stairs are listed, so stairs exist on at least one way in. Park page carries a notice to check constraints before visiting."
+     }
+    ]
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "PI do Parque Marechal Carmona - até 3 anos",
+   "municipality": "Cascais",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "Neither the park page nor the playground page mentions access."
+   ],
+   "surface": {
+    "status": "confirmed",
+    "kind": "synthetic+bark",
+    "claims": [
+     {
+      "field": "surface",
+      "status": "confirmed",
+      "claim": "Piso sintético e casca de pinheiro.",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-infantis/parque-morais",
+      "source_type": "primary (municipal operator)",
+      "source_date": null,
+      "checked": "2026-12-16",
+      "scope": "play area surface",
+      "uncertainty": "Page undated."
+     }
+    ]
+   },
+   "place_id": "cs-pi-31",
+   "parent": "Parque Morais",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "PI do Parque Morais",
+   "municipality": "Cascais",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [],
+   "surface": {
+    "status": "confirmed",
+    "kind": "gravel+bark+grass",
+    "claims": [
+     {
+      "field": "surface",
+      "status": "confirmed",
+      "claim": "Piso: areão, casca de pinho e relva.",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-infantis/outeiro-polima",
+      "source_type": "primary (municipal operator)",
+      "source_date": null,
+      "checked": "2026-12-16",
+      "scope": "play area surface",
+      "uncertainty": "Page undated."
+     }
+    ]
+   },
+   "place_id": "cs-pi-84",
+   "parent": "Parque Urbano Outeiro de Polima (sibling record cs-pi-41, not resolved)",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": [
+     {
+      "field": "entrance",
+      "status": "unknown",
+      "claim": "O parque diz \"Acessibilidades: Acesso por rampa\" sem detalhe.",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/parque-urbano-outeiro-polima",
+      "source_type": "primary (municipal operator)",
+      "source_date": null,
+      "checked": "2026-12-16",
+      "scope": "park, generic",
+      "uncertainty": "Generic ramp: never qualifies."
+     }
+    ]
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "PI do Outeiro de Polima",
+   "municipality": "Cascais",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [],
+   "surface": {
+    "status": "confirmed",
+    "kind": "sand",
+    "claims": [
+     {
+      "field": "surface",
+      "status": "confirmed",
+      "claim": "Piso: areia, areão e casca de pinho.",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-infantis/quinta-rana",
+      "source_type": "primary (municipal operator)",
+      "source_date": null,
+      "checked": "2026-12-16",
+      "scope": "play area surface",
+      "uncertainty": "Page undated."
+     }
+    ]
+   },
+   "place_id": "cs-pi-85",
+   "parent": "Parque Urbano Quinta de Rana",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "PI da Quinta de Rana",
+   "municipality": "Cascais",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [],
+   "surface": {
+    "status": "confirmed",
+    "kind": "gravel",
+    "claims": [
+     {
+      "field": "surface",
+      "status": "confirmed",
+      "claim": "Piso: seixo rolado e relva.",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-infantis/penhas-do-marmeleiro",
+      "source_type": "primary (municipal operator)",
+      "source_date": null,
+      "checked": "2026-12-16",
+      "scope": "play area surface",
+      "uncertainty": "Page undated."
+     }
+    ]
+   },
+   "place_id": "cs-pi-69",
+   "parent": "Parque Urbano das Penhas do Marmeleiro",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "PI Penhas do Marmeleiro",
+   "municipality": "Cascais",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "The park page lists a playground, a viewpoint and fitness equipment; no access or surface information."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "cs-pi-127",
+   "parent": "Parque do Penedo",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "Parque Infantil do Parque Urbano do Penedo",
+   "municipality": "Cascais",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "Match by name and locality (São Miguel das Encostas); the playground record itself has no access field."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "cs-pi-120",
+   "parent": "Jardim das Oliveiras",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": [
+     {
+      "field": "entrance",
+      "status": "unknown",
+      "claim": "A página indica apenas \"Acessibilidades: Sim\".",
+      "url": "https://ambiente.cascais.pt/pt/espacos/parques-jardins/jardim-das-oliveiras",
+      "source_type": "primary (municipal operator)",
+      "source_date": null,
+      "checked": "2026-12-16",
+      "scope": "park, generic icon",
+      "uncertainty": "Generic accessibility flag: never qualifies."
+     }
+    ]
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "Parque Infantil das Oliveiras",
+   "municipality": "Cascais",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "Matching is uncertain: the dataset gives \"Pai do Vento, Alcabideche\", the operator page gives \"Praceta da Castelhana, Alcabideche\". No claim is attributed to this ID."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "cs-pi-137",
+   "parent": "Outeiro dos Cucos (match uncertain)",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "Parque Infantil Outeiro dos Cucos",
+   "municipality": "Cascais",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "Entrance evidence is wheelchair-specific and secondary. The entrance status for pushchairs stays unknown; the derived filter result is false."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "lx-pi-107",
+   "parent": "Jardim Sá da Bandeira (lx-jd-4123)",
+   "entrance": {
+    "name": "Car-park lift to the garden (ramp at lift entrance)",
+    "status": "unknown",
+    "scope": "wheelchair",
+    "claims": [
+     {
+      "field": "entrance",
+      "status": "confirmed",
+      "claim": "A obra incluiu uma rampa na entrada do elevador de acesso ao jardim desde o parque de estacionamento (consultoria da Associação Salvador, para cadeiras de rodas).",
+      "url": "https://www.timeout.pt/lisboa/pt/noticias/o-cais-do-sodre-ganhou-um-parque-adaptado-para-todas-as-criancas-070324",
+      "source_type": "secondary (press report citing the parish council)",
+      "source_date": "2024-07-03",
+      "checked": "2026-12-16",
+      "scope": "lift entrance from the car park, wheelchair users",
+      "uncertainty": "Not stated for pushchairs; the only other entrances are not described."
+     }
+    ]
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": [
+     {
+      "field": "route",
+      "status": "unknown",
+      "claim": "Há equipamentos adaptados (autocarro-escorrega com rampa de equipamento, cama elástica). Nada descreve o percurso do elevador ao parque infantil.",
+      "url": "https://www.timeout.pt/lisboa/pt/noticias/o-cais-do-sodre-ganhou-um-parque-adaptado-para-todas-as-criancas-070324",
+      "source_type": "secondary (press report)",
+      "source_date": "2024-07-03",
+      "checked": "2026-12-16",
+      "scope": "play equipment, not the route",
+      "uncertainty": "A ramp on a piece of equipment is not an access route."
+     }
+    ]
+   },
+   "name": "Parque Infantil do Jardim Sá da Bandeira",
+   "municipality": "Lisboa",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "No municipal or operator statement about pushchair entrances or routes was found. The municipal datasets carry no accessibility field."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "lx-pi-108",
+   "parent": "Parque Eduardo VII (lx-jd-4169)",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "Parque Infantil do Parque Eduardo VII de Inglaterra",
+   "municipality": "Lisboa",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "No municipal or operator statement about pushchair entrances or routes was found. The municipal datasets carry no accessibility field."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "lx-pi-139",
+   "parent": "Jardim do Campo Grande",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "Parque Infantil do Campo Grande",
+   "municipality": "Lisboa",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "No municipal or operator statement about pushchair entrances or routes was found. The municipal datasets carry no accessibility field."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "lx-pi-64",
+   "parent": "Parque da Quinta das Conchas (lx-jd-4242)",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "Parque Infantil do Parque de Quinta das Conchas",
+   "municipality": "Lisboa",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "No municipal or operator statement about pushchair entrances or routes was found. The municipal datasets carry no accessibility field."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "lx-pi-185",
+   "parent": "Parque Tejo (lx-jd-4252); sibling lx-pi-180",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "Parque Infantil  do Parque Tejo",
+   "municipality": "Lisboa",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "No municipal or operator statement about pushchair entrances or routes was found. The municipal datasets carry no accessibility field."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "lx-pi-140",
+   "parent": "Parque Recreativo do Alvito (lx-jd-4157)",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "Parque Aventura do Parque Recreativo do Alvito",
+   "municipality": "Lisboa",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "No municipal or operator statement about pushchair entrances or routes was found. The municipal datasets carry no accessibility field."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "lx-pi-155",
+   "parent": "Parque Urbano da Quinta da Granja (lx-jd-4208); same-name sibling lx-pi-165 is a separate play area",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "Parque Infantil da Quinta da Granja",
+   "municipality": "Lisboa",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "No municipal or operator statement about pushchair entrances or routes was found. The municipal datasets carry no accessibility field."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "lx-pi-203",
+   "parent": "Parque da Bela Vista (lx-jd-4199)",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "Parque Infantil da Bela Vista Zona Centro",
+   "municipality": "Lisboa",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "No municipal or operator statement about pushchair entrances or routes was found. The municipal datasets carry no accessibility field."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "lx-pi-186",
+   "parent": "Passeio de Neptuno (Parque das Nações)",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "Parque Infantil do Passeio de Neptuno",
+   "municipality": "Lisboa",
+   "kind": "playground",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  },
+  {
+   "barriers": [],
+   "conflict": false,
+   "notes": [
+    "The municipal park record lists a \"parque infantil\" and a fence; it says nothing about entrances or paths. Third-party accessibility report (TUR4all) could not be opened in this review."
+   ],
+   "surface": {
+    "status": "unknown",
+    "kind": null,
+    "claims": []
+   },
+   "place_id": "lx-jd-4137",
+   "parent": "Jardim da Estrela (park record; no separate playground record in the sample)",
+   "entrance": {
+    "name": "unspecified",
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "route_to_play_area": {
+    "status": "unknown",
+    "scope": null,
+    "claims": []
+   },
+   "name": "Jardim da Estrela (Jardim Guerra Junqueiro)",
+   "municipality": "Lisboa",
+   "kind": "park",
+   "filter_qualifies": false,
+   "label_code": "unknown",
+   "label": {
+    "pt": "Acesso com carrinho por confirmar",
+    "en": "Pushchair access not confirmed"
+   }
+  }
+ ]
+}

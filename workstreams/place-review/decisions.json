@@ -1,0 +1,426 @@
+{
+ "checked": "2026-12-16",
+ "baseline": {
+  "commit": "6bc20bb",
+  "file": "public/data/coverage.json",
+  "identical_to_working_tree_content": true,
+  "withheld_total": 39,
+  "note": "v0.2.0 coverage.json and the 2026-12-15 coverage.json have the same JSON for all four sources. Live datasets re-downloaded on 2026-12-16 still contain all 39 IDs under the same names and pins. No missing or changed IDs."
+ },
+ "summary": {
+  "keep_withheld": 33,
+  "merge": 4,
+  "restore": 2
+ },
+ "protected_distinct_play_areas": [
+  {
+   "ids": [
+    "lx-pi-155",
+    "lx-pi-165"
+   ],
+   "name": "Parque Infantil da Quinta da Granja",
+   "distance_m": 98,
+   "decision": "stay_separate"
+  }
+ ],
+ "excluded_confirmed": [
+  {
+   "id": "lx-bib-310",
+   "name": "APEDV",
+   "decision": "stays_excluded",
+   "note": "Not in the BLX family-area branch list; scripts/audit.mjs excludes it."
+  }
+ ],
+ "decisions": [
+  {
+   "id": "lx-pi-240",
+   "name": "Parque Infantil da Escola EB Vasco da Gama",
+   "source_reason": "school-access-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/parques-infantis",
+   "checked": "2026-12-16",
+   "rationale": "No public statement found that families may use this school playground outside school hours. Pupil-only use cannot be ruled out. Municipal record lists the site as a school playground. Searches for the school name + public access found only news about the school building (no playground access rule)."
+  },
+  {
+   "id": "lx-pi-242",
+   "name": "Parque Infantil da Escola Básica 2+3 Pintor Almeida Negreiros",
+   "source_reason": "school-access-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/parques-infantis",
+   "checked": "2026-12-16",
+   "rationale": "No public statement found that families may use this school playground outside school hours. Pupil-only use cannot be ruled out. Municipal record lists the site as a school playground."
+  },
+  {
+   "id": "lx-pi-243",
+   "name": "Parque Infantil da Escola Básica 2+3 São Vicente",
+   "source_reason": "school-access-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/parques-infantis",
+   "checked": "2026-12-16",
+   "rationale": "No public statement found that families may use this school playground outside school hours. Pupil-only use cannot be ruled out. Municipal record lists the site as a school playground."
+  },
+  {
+   "id": "cs-pi-48",
+   "name": "PI da EB1 nº 2 Alcabideche",
+   "source_reason": "school-access-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/parques-infantis-3",
+   "checked": "2026-12-16",
+   "rationale": "No public statement found that families may use this school playground outside school hours. Pupil-only use cannot be ruled out. Municipal record lists the site as a school playground. The municipal record also lists no equipment and no age flags."
+  },
+  {
+   "id": "cs-pi-58",
+   "name": "Paque Infantil da Escola EB1 nº 1 do Murtal",
+   "source_reason": "school-access-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/parques-infantis-3",
+   "checked": "2026-12-16",
+   "rationale": "No public statement found that families may use this school playground outside school hours. Pupil-only use cannot be ruled out. Municipal record lists the site as a school playground. Record has equipment and age flags but the last inspection date is 2003-07-01."
+  },
+  {
+   "id": "cs-pi-76",
+   "name": "CM, Baden Powell",
+   "source_reason": "play-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/parques-infantis-3",
+   "checked": "2026-12-16",
+   "rationale": "Record has only an \"outros\" equipment flag and no age flags; last inspection 2010-06-01. Name \"CM, Baden Powell\" does not say what the facility is. No second source found."
+  },
+  {
+   "id": "cs-pi-99",
+   "name": "Parque Infantil da Escola Antonio Torrado",
+   "source_reason": "school-access-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/parques-infantis-3",
+   "checked": "2026-12-16",
+   "rationale": "No public statement found that families may use this school playground outside school hours. Pupil-only use cannot be ruled out. Municipal record lists the site as a school playground. Managed by EMAC; record has no inspection date."
+  },
+  {
+   "id": "cs-pi-100",
+   "name": "Circuito de Manutenção do Outeiro dos Cucos",
+   "source_reason": "play-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/parques-infantis-3",
+   "checked": "2026-12-16",
+   "rationale": "Name says maintenance circuit (adult fitness); no play equipment or ages in the record. Not a children's play area on the evidence available."
+  },
+  {
+   "id": "lx-jd-4112",
+   "name": "Jardins do Palácio Nacional de Belém",
+   "source_reason": "access-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://www.dn.pt/portugal/o-palacio-de-belem-esta-de-portas-abertas-e-o-presidente-marcelo-esta-la-5073407.html",
+   "checked": "2026-12-16",
+   "rationale": "Presidential palace gardens. Only an undated press item (open days, fee) found; no current standing public access evidence. Not a walk-in park."
+  },
+  {
+   "id": "lx-jd-4115",
+   "name": "Jardim do Palácio Valle Flor",
+   "source_reason": "access-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://www.playocean.net/amp/en/portugal/lisbon/gardens/valle-flor-palace-garden",
+   "checked": "2026-12-16",
+   "rationale": "Garden of a hotel (municipal text says the palace is now a hotel). Only a generic directory (hotel guests only) and a dated press tip (summer Saturday brunch events) found. Conflicting, low quality: access unresolved."
+  },
+  {
+   "id": "lx-jd-4127",
+   "name": "Jardim das Damas",
+   "source_reason": "access-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://europeangardens.eu/inventories/pt/PTIEJP_Lisboa.xml/ead/PTIEJP_Lisboa_J24.pdf",
+   "checked": "2026-12-16",
+   "rationale": "Walled garden belonging to the Ajuda palace. Inventory describes the garden but gives no opening or access terms. No source found for public access."
+  },
+  {
+   "id": "lx-jd-4135",
+   "name": "Praça de São Bento",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Small square with a statue (municipal record: equipment \"estatuária\"). Not a destination for children."
+  },
+  {
+   "id": "lx-jd-4141",
+   "name": "Largo da Igreja de Santo Condestável",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Landscaped area in front of a church; equipment \"mesas\" only. No evidence of play or a walk-worthy garden."
+  },
+  {
+   "id": "lx-jd-4144",
+   "name": "Miradouro Sophia de Mello Breyner Andresen (Miradouro da Graça)",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Paved viewpoint with benches (municipal text). Viewpoint, not a park."
+  },
+  {
+   "id": "lx-jd-4151",
+   "name": "Miradouro Montes Claros",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Viewpoint/garden tied to a restaurant building with a large pond; equipment \"restaurante\". Park-like use not documented; keep out until reviewed on site."
+  },
+  {
+   "id": "lx-jd-4153",
+   "name": "Miradouro da Senhora do Monte",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Viewpoint by a chapel. Viewpoint, not a park."
+  },
+  {
+   "id": "lx-jd-4155",
+   "name": "Centro Equestre - Centro Hípico de Montes Claros (Encosta do Penedo)",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Municipal police riding centre. Public visits only \"according to published programming\" (record text). Programmed access, not open access."
+  },
+  {
+   "id": "lx-jd-4158",
+   "name": "Parque Recreativo do Alvito",
+   "source_reason": "duplicate",
+   "decision": "merge",
+   "canonical_id": "lx-jd-4157",
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Same name, same address (Estrada do Alvito), identical coordinates, identical description (differs only in line breaks). Canonical lx-jd-4157 is published. The separate play area lx-pi-140 stays its own record."
+  },
+  {
+   "id": "lx-jd-4159",
+   "name": "Alameda Keil do Amaral",
+   "source_reason": "park-unverified",
+   "decision": "restore",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Municipal record: area 10 ha, equipment \"Parque infantil; Circuito de manutenção; Parque de Skate\", hours \"24 horas\" (open public space). Positive municipal evidence of an open public outdoor space with a playground. Needs an explicit allow-list entry because the name does not match the audit regex. Distinct from published playground lx-pi-159 (about 190 m away, a playground record) — keep both as the audit already does for park vs playground. Shares an identical pin with withheld lx-jd-4160: do not restore that one."
+  },
+  {
+   "id": "lx-jd-4160",
+   "name": "Miradouro do Moinho do Penedo",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Viewpoint with sports court and tables. Identical coordinates to lx-jd-4159 (same pin, different feature). No play evidence."
+  },
+  {
+   "id": "lx-jd-4167",
+   "name": "Miradouro do Monte Agudo",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Viewpoint with pergola and kiosk. Open hours in the record, but no family or play evidence. Could be reconsidered as a viewpoint category."
+  },
+  {
+   "id": "lx-jd-4170",
+   "name": "Estufa Fria",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Estufa Fria is a greenhouse garden attraction. Entry terms and price are not in the municipal record. Referred to the indoor/venue plan (004) rather than restored as a park."
+  },
+  {
+   "id": "lx-jd-4191",
+   "name": "Espaço Biodiversidade do PFMonsanto - Fito-ETAR e Cras",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Fenced protected forest area visited only by signing up for guided visits (record text). Not open access."
+  },
+  {
+   "id": "lx-jd-4193",
+   "name": "Centro de Interpretação de Monsanto",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Interpretation centre with a 144-seat auditorium offering children's theatre on Saturdays (record text, truncated in this review). Lead for indoor plan 004 (needs programme and source), not a park."
+  },
+  {
+   "id": "lx-jd-4198",
+   "name": "Largo Conde de Ottolini",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Small commemorative square. No evidence of play or a garden walk."
+  },
+  {
+   "id": "lx-jd-4200",
+   "name": "Praça Afrânio Peixoto",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Small garden with a statue (0.27 ha). Not a destination for children."
+  },
+  {
+   "id": "lx-jd-4206",
+   "name": "Miradouro Eduardo Noronha",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Small viewpoint (0.1 ha). Not a park."
+  },
+  {
+   "id": "lx-jd-4209",
+   "name": "Quinta da Granja - 1ª fase",
+   "source_reason": "duplicate",
+   "decision": "merge",
+   "canonical_id": "lx-jd-4208",
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Same pin as the published lx-jd-4208 (Parque Urbano da Quinta da Granja), same address. Names differ (\"1ª fase\") but the description is the farm/quinta history of the same site. Canonical lx-jd-4208 is published and carries amenity facts. The two playgrounds lx-pi-155 and lx-pi-165 (same name, 98 m apart) stay separate."
+  },
+  {
+   "id": "lx-jd-4214",
+   "name": "Rua Eugénio de Castro",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Neighbourhood street garden with fitness equipment, next to a school. Name is a street. No play evidence."
+  },
+  {
+   "id": "lx-jd-4217",
+   "name": "Parque da Bela Vista",
+   "source_reason": "duplicate",
+   "decision": "merge",
+   "canonical_id": "lx-jd-4199",
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Same name, same address, same description and equipment list as lx-jd-4199 (85 ha park). The pins are about 1.2 km apart inside a large park, so this looks like a second entry for one park rather than another park. Canonical lx-jd-4199 is published. Play areas inside the park (lx-pi-132, 203, 164) stay separate."
+  },
+  {
+   "id": "lx-jd-4219",
+   "name": "Parque da Bela Vista-Golfe",
+   "source_reason": "access-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Municipal golf course (record: golf practice area open until 23:00). Not a family park."
+  },
+  {
+   "id": "lx-jd-4223",
+   "name": "Palácio Pimenta - Jardins",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://museudelisboa.pt/en/sites/pimenta-palace",
+   "checked": "2026-12-16",
+   "rationale": "Garden of the Museu de Lisboa – Palácio Pimenta. Search results conflict on whether the garden is accessible separately from the paid museum entrance and hours differ between sources. Access unresolved."
+  },
+  {
+   "id": "lx-jd-4228",
+   "name": "Jardim da Quinta dos Azulejos",
+   "source_reason": "access-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://europeangardens.eu/inventories/pt/PTIEJP_Lisboa.xml/ead/PTIEJP_Lisboa_J43.pdf",
+   "checked": "2026-12-16",
+   "rationale": "Walled historic garden reached through a school courtyard (Colégio Manuel Bernardes). Only guided visits and events found; no standing public access evidence."
+  },
+  {
+   "id": "lx-jd-4236",
+   "name": "Praça Dona Filipa",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Small neighbourhood square with tables. No play evidence."
+  },
+  {
+   "id": "lx-jd-4237",
+   "name": "Jardim Maria de Lourdes Sá Teixeira",
+   "source_reason": "duplicate",
+   "decision": "merge",
+   "canonical_id": "lx-jd-4238",
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Same name, identical coordinates; this row has no address or description, canonical lx-jd-4238 has both. lx-jd-4238 is published."
+  },
+  {
+   "id": "lx-jd-4239",
+   "name": "Praça Rainha Santa",
+   "source_reason": "park-unverified",
+   "decision": "restore",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Municipal record: neighbourhood garden \"muito frequentado\", equipment \"Parque Infantil; Mesas\", hours \"24 horas\". Positive municipal evidence of an open public garden with a playground. Needs an explicit allow-list entry because the name \"Praça\" does not match the audit regex."
+  },
+  {
+   "id": "lx-jd-4240",
+   "name": "Alameda dos Oceanos",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Avenue with water-jet fountains and public art (municipal text). Walkway, no play area stated. Could be reconsidered for the \"walks\" category."
+  },
+  {
+   "id": "lx-jd-4244",
+   "name": "Alameda da Encarnação",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Avenue garden with fitness equipment. No play evidence."
+  },
+  {
+   "id": "lx-jd-4245",
+   "name": "Praça de Santo Eugénio",
+   "source_reason": "park-unverified",
+   "decision": "keep_withheld",
+   "canonical_id": null,
+   "evidence_url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+   "checked": "2026-12-16",
+   "rationale": "Landscaped square with tables. No play evidence."
+  }
+ ]
+}

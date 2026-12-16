@@ -1,0 +1,461 @@
+{
+ "checked": "2026-12-16",
+ "sampling": {
+  "method": "Purposive, one playground per neighbourhood or large park across Lisbon (centre, north, east, west, riverside), favouring places where a municipal, parish or press page could carry ages. Not random. Sample size measures research effort only; no minimum of usable ranges was required. Cascais is not included.",
+  "limits": "Biased toward well-known parks; says nothing about coverage of the other 197 Lisbon playgrounds."
+ },
+ "band_semantics": "See bands.mjs: half-open month intervals baby [0,12) toddler [12,36) preschool [36,72) school [72,144). A band qualifies only if a primary, verified range covers the whole band.",
+ "summary": {
+  "checked": 20,
+  "with_any_evidence": 4,
+  "usable_complete_primary_ranges": 0,
+  "lower_bound_only_unverified": 1,
+  "not_eligible_secondary_or_unverified": 2,
+  "family_label_without_ages": 3,
+  "none": 16
+ },
+ "places": [
+  {
+   "place_id": "lx-pi-13",
+   "name": "Parque Infantil da Mata de São Domingos de Benfica",
+   "address": "Travessa de São Domingos de Benfica",
+   "area": "Benfica (Mata de São Domingos de Benfica)",
+   "evidence": [
+    {
+     "scope": "whole playground after the requalification (basket swing, multi-function structure with slide, springs)",
+     "kind": "range",
+     "min": {
+      "value": 2,
+      "unit": "years"
+     },
+     "max": null,
+     "inclusive": {
+      "min": false,
+      "max": null
+     },
+     "restrictions": [],
+     "source": {
+      "url": "https://informacao.lisboa.pt/noticias/detalhe/reaberto-parque-infantil-da-mata-de-s-domingos-de-benfica",
+      "type": "primary",
+      "date": null,
+      "checked": "2026-12-16",
+      "verified": false,
+      "how": "Search-result excerpt only (\"crianças com mais de dois anos\"). The page returned HTTP 403 to curl and to WebFetch on 2026-12-16, so its wording, date and scope were not read in full."
+     },
+     "note": "Lower bound only. Unverified: needs a manual read before use.",
+     "bands_covered": [],
+     "bands_partial": [
+      "toddler",
+      "preschool",
+      "school"
+     ]
+    }
+   ],
+   "has_label_only": false,
+   "resolution": {
+    "status": "not_eligible",
+    "bands": []
+   },
+   "note": null
+  },
+  {
+   "place_id": "lx-pi-93",
+   "name": "Parque Infantil França Borges / Praça do Príncipe Real",
+   "address": "Praça do Príncipe Real",
+   "area": "Príncipe Real (Misericórdia)",
+   "evidence": [
+    {
+     "scope": "whole new play space, 2025 works",
+     "kind": "label",
+     "label": "adaptados a todas as idades",
+     "min": null,
+     "max": null,
+     "inclusive": null,
+     "restrictions": [],
+     "source": {
+      "url": "https://www.jf-misericordia.pt/viver/cultura/noticias/noticia/novo-espaco-de-brincar-no-jardim-do-principe-real",
+      "type": "primary",
+      "date": "2025-04-16",
+      "checked": "2026-12-16",
+      "verified": true,
+      "how": "Page fetched and read. Parish notice: toys \"adaptados a todas as idades\"; a 2 m slide \"para os mais novos\"."
+     },
+     "note": "Family label with no ages.",
+     "bands_covered": [],
+     "bands_partial": []
+    }
+   ],
+   "has_label_only": true,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": null
+  },
+  {
+   "place_id": "lx-pi-140",
+   "name": "Parque Aventura do Parque Recreativo do Alvito",
+   "address": "Estrada do Alvito, Parque Infantil do Alvito",
+   "area": "Alvito (Monsanto)",
+   "evidence": [
+    {
+     "scope": "Parque Recreativo do Alvito, whole park",
+     "kind": "label",
+     "label": "várias faixas etárias",
+     "min": null,
+     "max": null,
+     "inclusive": null,
+     "restrictions": [],
+     "source": {
+      "url": "https://dados.gov.pt/datasets/jardins-parques-urbanos",
+      "type": "primary",
+      "date": null,
+      "checked": "2026-12-16",
+      "verified": true,
+      "how": "Municipal record lx-jd-4157 text read in the dataset: \"destinada a várias faixas etárias\"."
+     },
+     "note": "Family label with no ages; the park record also mentions parques infantis, picnic and sport areas.",
+     "bands_covered": [],
+     "bands_partial": []
+    },
+    {
+     "scope": "play zone for small children",
+     "kind": "range",
+     "min": null,
+     "max": {
+      "value": 5,
+      "unit": "years"
+     },
+     "inclusive": {
+      "min": null,
+      "max": null
+     },
+     "restrictions": [],
+     "source": {
+      "url": "https://www.timeout.pt/lisboa/pt/miudos/melhores-parques-infantis-lisboa",
+      "type": "secondary",
+      "date": null,
+      "checked": "2026-12-16",
+      "verified": false,
+      "how": "Search-result excerpt of a Time Out list (\"até cinco anos\"); not read in full."
+     },
+     "note": "Maximum only.",
+     "bands_covered": [],
+     "bands_partial": [
+      "baby",
+      "toddler",
+      "preschool"
+     ]
+    },
+    {
+     "scope": "play zone for older children",
+     "kind": "range",
+     "min": {
+      "value": 6,
+      "unit": "years"
+     },
+     "max": {
+      "value": 12,
+      "unit": "years"
+     },
+     "inclusive": {
+      "min": null,
+      "max": null
+     },
+     "restrictions": [],
+     "source": {
+      "url": "https://www.timeout.pt/lisboa/pt/miudos/melhores-parques-infantis-lisboa",
+      "type": "secondary",
+      "date": null,
+      "checked": "2026-12-16",
+      "verified": false,
+      "how": "Same excerpt (\"6-12\")."
+     },
+     "bands_covered": [
+      "school"
+     ],
+     "bands_partial": []
+    },
+    {
+     "scope": "\"children's play areas\" (whole venue)",
+     "kind": "range",
+     "min": {
+      "value": 3,
+      "unit": "years"
+     },
+     "max": {
+      "value": 14,
+      "unit": "years"
+     },
+     "inclusive": {
+      "min": null,
+      "max": null
+     },
+     "restrictions": [],
+     "source": {
+      "url": "https://www.viamichelin.com/maps/tourist-attractions/poi/lisboa-1300-61e55cd4ec22",
+      "type": "secondary",
+      "date": null,
+      "checked": "2026-12-16",
+      "verified": false,
+      "how": "Search-result excerpt of a Michelin listing (\"for ages 3 to 14\"); not read in full."
+     },
+     "note": "Conflicts with the Time Out zones (upper limit 12 vs 14). Both secondary, so neither qualifies.",
+     "bands_covered": [
+      "preschool",
+      "school"
+     ],
+     "bands_partial": []
+    }
+   ],
+   "has_label_only": true,
+   "resolution": {
+    "status": "not_eligible",
+    "bands": []
+   },
+   "note": null
+  },
+  {
+   "place_id": "lx-pi-107",
+   "name": "Parque Infantil do Jardim Sá da Bandeira",
+   "address": "Praça de Dom Luís I",
+   "area": "Cais do Sodré (Misericórdia)",
+   "evidence": [
+    {
+     "scope": "inclusive play space, 2024",
+     "kind": "label",
+     "label": "para todas as crianças, independentemente da condição física ou cognitiva",
+     "min": null,
+     "max": null,
+     "inclusive": null,
+     "restrictions": [],
+     "source": {
+      "url": "https://www.timeout.pt/lisboa/pt/noticias/o-cais-do-sodre-ganhou-um-parque-adaptado-para-todas-as-criancas-070324",
+      "type": "secondary",
+      "date": "2024-07-03",
+      "checked": "2026-12-16",
+      "verified": true,
+      "how": "Page read. Press report quoting the parish council. \"dois baloiços com protecção (para os mais pequenos)\" is qualitative, not an age."
+     },
+     "note": "No ages.",
+     "bands_covered": [],
+     "bands_partial": []
+    }
+   ],
+   "has_label_only": true,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": null
+  },
+  {
+   "place_id": "lx-pi-89",
+   "name": "Parque Infantil do Jardim Guerra Junqueiro",
+   "address": "Jardim Guerra Junqueiro(Jardim da Estrela)",
+   "area": "Estrela",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": "Municipal record lists \"parque infantil, parque juvenil\" without ages. Names only."
+  },
+  {
+   "place_id": "lx-pi-186",
+   "name": "Parque Infantil do Passeio de Neptuno",
+   "address": "Passeio de Neptuno",
+   "area": "Parque das Nações",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": null
+  },
+  {
+   "place_id": "lx-pi-108",
+   "name": "Parque Infantil do Parque Eduardo VII de Inglaterra",
+   "address": "Alameda Cardeal Cerejeira",
+   "area": "Avenidas Novas (Parque Eduardo VII)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": null
+  },
+  {
+   "place_id": "lx-pi-139",
+   "name": "Parque Infantil do Campo Grande",
+   "address": "Campo Grande",
+   "area": "Alvalade (Campo Grande)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": "Sibling \"Parque Juvenil do Campo Grande\" (lx-pi-202) exists. \"Infantil\"/\"Juvenil\" in a name is a family label without ages."
+  },
+  {
+   "place_id": "lx-pi-64",
+   "name": "Parque Infantil do Parque de Quinta das Conchas",
+   "address": "Alameda das Linhas de Torres",
+   "area": "Lumiar (Quinta das Conchas)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": null
+  },
+  {
+   "place_id": "lx-pi-203",
+   "name": "Parque Infantil da Bela Vista Zona Centro",
+   "address": "Rua Gomes de Brito",
+   "area": "Marvila (Bela Vista)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": "Sibling \"Parque Juvenil da Bela Vista Zona Centro\" (lx-pi-164)."
+  },
+  {
+   "place_id": "lx-pi-155",
+   "name": "Parque Infantil da Quinta da Granja",
+   "address": "Avenida do Colégio Militar",
+   "area": "Benfica (Quinta da Granja)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": "Same-name sibling lx-pi-165 is a separate play area (see plan 002); no evidence may be copied between them."
+  },
+  {
+   "place_id": "lx-pi-185",
+   "name": "Parque Infantil  do Parque Tejo",
+   "address": "Caminho da Rainha",
+   "area": "Parque das Nações (Parque Tejo)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": null
+  },
+  {
+   "place_id": "lx-pi-141",
+   "name": "Parque Infantil da Praça João do Rio 1",
+   "address": "Praça João do Rio, Jardim",
+   "area": "Areeiro (Praça João do Rio)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": null
+  },
+  {
+   "place_id": "lx-pi-117",
+   "name": "Parque Infantil do Jardim Fernando Peça",
+   "address": "Autoparque Roma",
+   "area": "Areeiro (Jardim Fernando Peça)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": null
+  },
+  {
+   "place_id": "lx-pi-222",
+   "name": "Parque Infantil da Memória",
+   "address": "Largo da Memória",
+   "area": "Ajuda (Largo da Memória)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": "A search for this playground returned nothing."
+  },
+  {
+   "place_id": "lx-pi-4",
+   "name": "Parque Infantil da Praça Rainha Santa",
+   "address": "Praça Rainha Santa",
+   "area": "Lumiar (Praça Rainha Santa)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": null
+  },
+  {
+   "place_id": "lx-pi-216",
+   "name": "Espaço Lúdico II do Campo das Cebolas",
+   "address": "Largo José Saramago",
+   "area": "Santa Maria Maior (Campo das Cebolas)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": "Press describes play structures for small children without an age range."
+  },
+  {
+   "place_id": "lx-pi-232",
+   "name": "Espaço Lúdico do Parque Gonçalo Ribeiro Telles",
+   "address": "Avenida Columbano Bordalo Pinheiro",
+   "area": "Campolide (Parque Gonçalo Ribeiro Telles)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": "Sibling lx-pi-231 is \"Parque Infantil e Juvenil\". A press item mentions a 2009 rule requiring signs of age limits at playground entrances; not read, not used."
+  },
+  {
+   "place_id": "lx-pi-10",
+   "name": "Parque Infantil da Rua de Manhiça",
+   "address": "Rua de Manhiça(antiga Rua E1 e Imp. E da Célula E de Olivais Sul), junto ao lote 463",
+   "area": "Olivais (Rua de Manhiça)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": null
+  },
+  {
+   "place_id": "lx-pi-244",
+   "name": "Espaço Lúdico do Parque Verde de Carnide ",
+   "address": "Estrada da Pontinha",
+   "area": "Carnide (Parque Verde de Carnide)",
+   "evidence": [],
+   "has_label_only": false,
+   "resolution": {
+    "status": "none",
+    "bands": []
+   },
+   "note": null
+  }
+ ]
+}

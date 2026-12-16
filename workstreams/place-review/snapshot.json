@@ -1,0 +1,526 @@
+{
+ "checked": "2026-12-16",
+ "note": "Fields copied from the CC0 / CC BY municipal datasets (dados.gov.pt) so tests need no network.",
+ "records": {
+  "lx-pi-240": {
+   "name": "Parque Infantil da Escola EB Vasco da Gama",
+   "address": "Rua da Ilha dos Amores",
+   "manager": "JF",
+   "coords": [
+    -9.09345570175379,
+    38.7776249626711
+   ]
+  },
+  "lx-pi-242": {
+   "name": "Parque Infantil da Escola Básica 2+3 Pintor Almeida Negreiros",
+   "address": "Rua Vasco da Gama Fernandes(antiga Rua C do Alto do Lumiar)",
+   "manager": "JF",
+   "coords": [
+    -9.14428479686235,
+    38.7773339657924
+   ]
+  },
+  "lx-pi-243": {
+   "name": "Parque Infantil da Escola Básica 2+3 São Vicente",
+   "address": "Rua Fernando Namora(antiga Rua A da Quinta de St. António a Telheiras)",
+   "manager": "JF",
+   "coords": [
+    -9.17311265132208,
+    38.7592251960987
+   ]
+  },
+  "cs-pi-48": {
+   "name": "PI da EB1 nº 2 Alcabideche",
+   "address": "Alcabideche, Alcabideche",
+   "manager": "Outro",
+   "equipment": {
+    "escorregas": "Não",
+    "trepar": "Não",
+    "rotativos": "Não",
+    "baloicos": "Não",
+    "combinados": "Não",
+    "outros": "Não"
+   },
+   "ageUpTo3": "Não",
+   "ageUpTo12": "Não",
+   "lastInspection": null
+  },
+  "cs-pi-58": {
+   "name": "Paque Infantil da Escola EB1 nº 1 do Murtal",
+   "address": "Murtal, U.F. Carcavelos e Parede",
+   "manager": "Junta de Freguesia",
+   "equipment": {
+    "escorregas": "Sim",
+    "trepar": "Sim",
+    "rotativos": "Não",
+    "baloicos": "Não",
+    "combinados": "Não",
+    "outros": "Sim"
+   },
+   "ageUpTo3": "Sim",
+   "ageUpTo12": "Sim",
+   "lastInspection": "2003-07-01"
+  },
+  "cs-pi-76": {
+   "name": "CM, Baden Powell",
+   "address": "Junqueiro, U.F. Carcavelos e Parede",
+   "manager": "EMAC",
+   "equipment": {
+    "escorregas": "Não",
+    "trepar": "Não",
+    "rotativos": "Não",
+    "baloicos": "Não",
+    "combinados": "Não",
+    "outros": "Sim"
+   },
+   "ageUpTo3": "",
+   "ageUpTo12": "",
+   "lastInspection": "2010-06-01"
+  },
+  "cs-pi-99": {
+   "name": "Parque Infantil da Escola Antonio Torrado",
+   "address": "Tires, São Domingos de Rana",
+   "manager": "EMAC",
+   "equipment": {
+    "escorregas": "Não",
+    "trepar": "Sim",
+    "rotativos": "Sim",
+    "baloicos": "Não",
+    "combinados": "Não",
+    "outros": "Sim"
+   },
+   "ageUpTo3": "",
+   "ageUpTo12": "Sim",
+   "lastInspection": null
+  },
+  "cs-pi-100": {
+   "name": "Circuito de Manutenção do Outeiro dos Cucos",
+   "address": "Pai do Vento, Alcabideche",
+   "manager": "EMAC",
+   "equipment": {
+    "escorregas": "",
+    "trepar": "",
+    "rotativos": "",
+    "baloicos": "",
+    "combinados": "",
+    "outros": "Sim"
+   },
+   "ageUpTo3": "",
+   "ageUpTo12": "",
+   "lastInspection": null
+  },
+  "lx-jd-4112": {
+   "name": "Jardins do Palácio Nacional de Belém",
+   "address": "Praça Afonso de Albuquerque - Palácio de Belém;",
+   "parish": "Belém",
+   "coords": [
+    -9.20066840914977,
+    38.6980867717279
+   ],
+   "description": "\"(...) mandado construir em 1726, por D. João V, no local de um antigo palacete quinhentista, nos terrenos das antigas Quinta de Baixo e Quinta do Meio, daí resultando um palácio de recreio com jardim então conhecido por Casa Real de Campo de Belém ou Palácio das Leoneiras. Merecem especial referência o jardim do palácio, subdividido em dois espaços verdes, o Jardim da Cascata e o Jardim Grande, ambos com estátuas e lagos. Neste jardim, para poente, desenvolvem-se os conjuntos do Pátio dos Bichos, do pavilhão da Arrábida e do Jardim da Cascata. Na direção do sul estende-se o Jardim Grande, que termina num mirante, cujo gradeamento prolongado para nascente e poente encontra dois pequenos pavilhões, outrora designados casas de recreação\".\n\nEquipamentos: Estatuária;  Lago\nHorário: Visitas mediante marcação prévia"
+  },
+  "lx-jd-4115": {
+   "name": "Jardim do Palácio Valle Flor",
+   "address": "Calçada de Santo Amaro\nRua Jau",
+   "parish": "Alcântara",
+   "coords": [
+    -9.18807987803429,
+    38.7030348428872
+   ],
+   "description": "Construído nos finais do séc. XIX, o Palácio Valle Flor e os respetivos jardins foram em 1997 classificados como Monumento Nacional. Atualmente no Palácio encontra-se instalado um Hotel. Os jardins, delimitados por muros de cantaria, são um refúgio no bulício da cidade. \n\nEquipamentos: Pavilhão em estilo oriental; Estatuária"
+  },
+  "lx-jd-4127": {
+   "name": "Jardim das Damas",
+   "address": "Alameda dos Pinheiros",
+   "parish": "Ajuda",
+   "coords": [
+    -9.19851990842795,
+    38.7083709240621
+   ],
+   "description": "O Jardim das Damas é um espaço murado, pertencente ao Palácio da Ajuda, de conceção barroca, dotado de um mirante com uma bonita vista sobre a cidade e o Rio Tejo. Embora inacabado, teve uso até 1794, quando um incêndio destruiu o velho Paço. Ao proceder-se ao respetivo restauro, não sofreu qualquer intervenção, pelo que permaneceu assim até ao século XIX, aquando da ocupação do palácio por D. Luís e D. Maria Pia. A partir dessa altura, foi remodelado e adaptado a pomar. Inclui um conjunto de fontes, lagos e uma cascata. A seguir à Implantação da República, sofreu novo abandono, sendo, apenas em 1988, submetido a um projeto de recuperação, por sinal, pioneiro, no âmbito da Conservação do Património Arquitetónico Europeu. Obras e reabertura ao público previstos para breve.\n\nÁrea: 0,7 ha"
+  },
+  "lx-jd-4135": {
+   "name": "Praça de São Bento",
+   "address": "Praça de São Bento",
+   "parish": "Estrela",
+   "coords": [
+    -9.15364338176678,
+    38.7137070463078
+   ],
+   "description": "Pequeno espaço, situado em frente ao novo edifício da Assembleia da República, onde se pode ver a estátua de José Estevão de Magalhães, notável político e orador parlamentar português, da autoria do escultor Vítor Bastos, pertencente às coleções da Assembleia da República.\n\nÁrea: 0,3 ha\nEquipamentos: Estatuária\nHorário: 24 horas"
+  },
+  "lx-jd-4141": {
+   "name": "Largo da Igreja de Santo Condestável",
+   "address": "Rua Francisco Metrass",
+   "parish": "Campo de Ourique",
+   "coords": [
+    -9.16653214816732,
+    38.7153247405368
+   ],
+   "description": "Espaço ajardinado em frente à Igreja de Santo Condestável, inaugurada em 1951.\n\nÁrea: 0,82 ha\nEquipamentos: Mesas\nHorário: 24 horas"
+  },
+  "lx-jd-4144": {
+   "name": "Miradouro Sophia de Mello Breyner Andresen (Miradouro da Graça)",
+   "address": "Largo da Graça",
+   "parish": "São Vicente",
+   "coords": [
+    -9.13158397794973,
+    38.7164287503189
+   ],
+   "description": "Localizado junto à Igreja e antigo Convento da Graça, é um espaço calcetado, que oferece ao traseunte a sombra de alguns pinheiros-mansos e alguns bancos, onde é possível descansar enquanto nos deleitamos com um lindíssimo panorama sobre a cidade de Lisboa e a foz do Rio Tejo. A silhueta altiva do Castelo de São Jorge, recortada de torres contra o céu, é a presença mais próxima que prende o nosso olhar. Deslizando os olhos pela Costa do Castelo abaixo, passamos pelos telhados da Mouraria até à Praça do Martim Moniz. A contemplação pode prosseguir pela Colina de Santana , pela Baixa e subir a São Roque, onde espreitam as ruínas do Convento do Carmo e o arvoredo do Miradouro de São Pedro de Alcântara. Manchas verdes como o Jardim Botânico da Faculdade de Ciências, o Parque Eduardo VII e até o Parque Florestal de Monsanto estão ao alcance da nossa vista. Para Norte, um pouco obstruídos pelas casas da Graça e pelo Miradouro da Senhora do Monte, avistamos ainda as Avenidas Novas e os edifícios de construção mais recente.\n\n\nEquipamentos: Quiosques com esplanada\nHorário: 24 horas"
+  },
+  "lx-jd-4151": {
+   "name": "Miradouro Montes Claros",
+   "address": "Estrada de Montes Claros - \nMiradouro Montes Claros",
+   "parish": "Ajuda",
+   "coords": [
+    -9.20111253008889,
+    38.7178837244829
+   ],
+   "description": "Também designado por Jardim dos Montes Claros, é um espaço associado à arquitetura de um edifício onde funciona um restaurante. Caracteriza-se como um espaço notável, construído durante o Estado Novo, de grande sobriedade, onde se estende um grande lago-tanque povoado por gansos.\n\nÁrea: 1,6 ha\nEquipamentos: Restaurante\nHorário: 24 horas"
+  },
+  "lx-jd-4153": {
+   "name": "Miradouro da Senhora do Monte",
+   "address": "Largo do Monte",
+   "parish": "São Vicente",
+   "coords": [
+    -9.1327896885378,
+    38.7191538766343
+   ],
+   "description": "Junto à Capela da Senhora do Monte, este balcão privilegiado sobre a cidade, oferece uma ampla e rica panorâmica de Lisboa: o Castelo de São Jorge, o Rio Tejo, a Baixa, a colina de São Roque com as ruínas do Convento Carmo, as zonas antigas e intimistas da Colina do Castelo e da Mouraria, a Lisboa das avenidas largas e dos edifícios de construção mais recente para Norte, os principais jardins, entre outras vistas. O espaço do miradouro é pontuado por exemplares como o cipreste, a oliveira e o pinheiro-manso, que proporcionam belas sombras."
+  },
+  "lx-jd-4155": {
+   "name": "Centro Equestre - Centro Hípico de Montes Claros (Encosta do Penedo)",
+   "address": "Estrada do Penedo",
+   "parish": "Ajuda",
+   "coords": [
+    -9.2000667138909,
+    38.7189879879951
+   ],
+   "description": "O Parque Florestal Monsanto dispõe de 2 picadeiros e cavalariças geridos pela Brigada Especial da Floresta e Ambiente da Policia Municipal, junto a Montes Claros. De acordo com programação divulgada são proporcionadas ao público em geral visitas às cavalariças e volteio. \n\nÁrea: 0,6 ha\nEquipamentos: Picadeiros"
+  },
+  "lx-jd-4158": {
+   "name": "Parque Recreativo do Alvito",
+   "address": "Estrada do Alvito",
+   "parish": "Alcântara",
+   "coords": [
+    -9.1864019572149,
+    38.719346053331
+   ],
+   "description": "O Parque Recreativo do Alvito é o parque infantil mais emblemático da cidade\ne do Parque de Monsanto, foi projectado pelo Arq. Keil do Amaral nos anos 50,\ne requalificado entre 2003 e 2005, mantendo a estrutura inicial.\nDispõe de uma oferta variada de equipamentos de recreio, de desporto e lazer,\ndestinada a várias faixas etárias: parques infantis, parques de merendas, um\npolidesportivo, um anfiteatro, zonas de estadia e zona de restauração.\nZonas relvadas, inúmeras árvores e arbustos, a presença de um elemento de\nágua centralizador deste espaço, convidam-nos a um passeio e estadia por\ntoda a área do parque, integrado no cenário privilegiado da mancha florestal de\nMonsanto.\n\nParque Florestal de Monsanto - Estrada do Barcal, Monte das Perdizes | 1500-068 Lisboa | tel 218 170 200/230 | dmevae.dev.dgpfm@cm-lisboa.pt e\nmonsanto@cm-lisboa.pt\nDe salientar um maciço arbóreo classificado de interesse público nos termos do\nDecreto-Lei nº 28 468 de 15 de Fevereiro de 1938, Decreto nº 20985 de 7 de\nMarço de 1932, do Decreto Regulamentar nº 80/2004 de 10 de Abril e da\nPortaria nº 574/2004 de 28 de Maio.\nÉ interdita a entrada de animais domésticos, apenas permitido a entrada de\ncães de assistência, conforme estabelece o Decreto-Lei nº 74/2007, de 27 de\nMarço.\n\nHorário:\nInverno - 9.00 -18.00 H (1 de Outubro a 31 de Março)\nVerão - 9.00- 20.00 H (1 de Abril a 30 de Setembro)\n\nEncerrado no dia 1 DE MAIO\nTransporte Público\nAutocarro: 711, 723, 724"
+  },
+  "lx-jd-4159": {
+   "name": "Alameda Keil do Amaral",
+   "address": "Parque Florestal de Monsanto, Estrada do Alvito",
+   "parish": "Alcântara",
+   "coords": [
+    -9.19268266862341,
+    38.7210742499797
+   ],
+   "description": "A Alameda Keil do Amaral situa-se na Zona Sul do Parque Florestal de Monsanto, junto à Rotunda de Montes Claros, onde foi construído o Anfiteatro com o mesmo nome. Aqui poderá disfrutar de uma magnífica vista sobre o Tejo e a Margem Sul, passear a pé, de bicicleta, fazer um picnic ou, apenas, descansar. É um local especialmente vocacionado para atividades de outdoor e espetáculos.\n\nÁrea: 10 ha\nEquipamentos: Parque infantil; Circuito de manutenção para idosos; Parque de Skate\nHorário: 24 horas"
+  },
+  "lx-jd-4160": {
+   "name": "Miradouro do Moinho do Penedo",
+   "address": "Estacionamento do Penedo, junto à Alameda Keil do Amaral",
+   "parish": "Alcântara",
+   "coords": [
+    -9.19268266862341,
+    38.7210742499797
+   ],
+   "description": "Situado junto a uma área desportiva dedicada ao basquete e à Alameda Keil do Amaral, este miradouro dispõe de muitas sombras e é ideal para um piquenique nos dias quentes de Verão. O moinho aqui localizado, foi o último, dos vários situados em Monsanto, a encerrar. Este espaço está equipado com grelhador.\n\nEquipamentos: Campo de jogos; Mesas\nHorário: 24 horas"
+  },
+  "lx-jd-4167": {
+   "name": "Miradouro do Monte Agudo",
+   "address": "Rua Heliodoro Salgado",
+   "parish": "Arroios",
+   "coords": [
+    -9.13116796158475,
+    38.7257205772308
+   ],
+   "description": "Com uma vista deslumbrante sobre a cidade, o Miradouro do Monte Agudo remonta aos anos 50 e estabelece uma ligação pedonal entre a Rua Heliodoro Salgado, onde se situa a entrada principal, e a Rua Ilha do Príncipe. \n\nÁrea: 1,2 ha\nEquipamentos: Pérgula; Painel de azulejos; Quiosque com esplanada\nHorário: \nAbril a setembro: das 07h30 às 23h00\nOutubro a abril: das 07h30 às 22h00"
+  },
+  "lx-jd-4170": {
+   "name": "Estufa Fria",
+   "address": "Parque Eduardo VII",
+   "parish": "Avenidas Novas",
+   "coords": [
+    -9.15514777221444,
+    38.7290624024852
+   ],
+   "description": "É constituída por três ambientes diferentes, a Estufa Fria, a Estufa Quente e a Estufa Doce, sendo que os dois últimos são envidraçados e permitem a existência de plantas que necessitam de mais calor e humidade.\n\nÉ percorrida por várias linhas de água e cascatas artificiais que terminam em lagos presentes em todo o espaço.\n\nEste jardim possui uma coleção de plantas pertencentes à flora de todo o mundo, com algumas espécies raras, tais como fetos arbóreos, palmeiras, nenúfares e begónias. Possui um jardim de catos, onde se pode encontrar diversas espécies de plantas carnudas.\n\nInclui vários elementos de estatuária, nomeadamente \"Vento Garroa\" de Domingos Soares Branco, \"Nu de mulher\" de Anjos Teixeira (Filho) e \"Menina calçando a meia\" de Leopoldo de Almeida.\n\nEm 2016 foi inaugurado o Centro Interpretativo, onde ocorrem exposições e atividades alusivas à Estufa e à Estrutura Verde da cidade.\n\nExistem folhetos em português, inglês e braille."
+  },
+  "lx-jd-4191": {
+   "name": "Espaço Biodiversidade do PFMonsanto - Fito-ETAR e Cras",
+   "address": "Estrada do Barcal, Monte das Perdizes, junto ao CIM",
+   "parish": "São Domingos de Benfica",
+   "coords": [
+    -9.18411716138906,
+    38.739362633
+   ],
+   "description": "Dezasseis hectares de floresta vedados à entrada de trânsito, animais domésticos, afluência massiva de pessoas e outras possíveis agressões a um ecossistema protegido que permite um passeio de descoberta de sons, cheiros e cores únicos. \nPara conhecer este espaço inscreva-se numa visita guiada em que um conjunto diversificado de informação sobre a história, a geologia, a fauna e a flora do Parque são tema de conversa. Encontra aqui, por entre os diferentes percursos de interpretação possíveis, uma torre de observação da natureza, um lago artificial que recria uma zona húmida com a sua flora e fauna características, sobreiros que nunca foram descortiçados, uma mina de água antiga e ainda equipamentos como a FitoEtar ou um viveiro pedagógico onde pode aprender os segredos de uma floresta, uma horta pedagógica e ainda um Centro de Recuperação de Animais Silvestres (Cras). \n\nA FitoEtar (Estação de Tratamento das Águas Residuais) trata as águas residuais do Centro de Interpretação de Monsanto através de plantas e demonstra a viabilidade dos processos naturais para a depuração das águas sujas, permitindo a sua devolução à natureza ou utilização para rega, limpezas e outras, com parâmetros de acordo com as normas em vigor neste domínio. \n\nO Cras é outro dos equipamentos inseridos no Espaço Biodiversidade e está vocacionado para a recolha, tratamento e devolução à natureza de animais pertencentes à fauna autóctone portuguesa. \n\nÁrea: 16 ha\nEquipamentos: Lago; Viveiro; Mina de água; FitoEtar\nHorário: Para visitas ao Espaço Biodiversidade deverá contactar o CIM - Centro de Interpretação de Monsanto.\nA oferta está disponível para grupos interessados, com o preço de 2,1€ por pessoa, sendo sem custos para escolas."
+  },
+  "lx-jd-4193": {
+   "name": "Centro de Interpretação de Monsanto",
+   "address": "Estrada do Barcal",
+   "parish": "Benfica",
+   "coords": [
+    -9.18692470803086,
+    38.7401914447812
+   ],
+   "description": "Centro de acolhimento, informação e interpretação do Parque Florestal de Monsanto. Aqui pode encontrar um serviço de atendimento que proporciona informação sobre o parque, atividades disponíveis, locais de interesse para visitar e muito mais. Pode visitar a exposição permanente sobre o Plano Verde da Cidade, o Parque Florestal de Monsanto e a Biodiversidade que se pode encontrar nesta mata da cidade. Dispõe também de um auditório com 144 lugares onde decorre teatro infantil aos sábados, mas também se organizam eventos, conferências, formações, palestras etc. Tem como serviços de apoio um Centro de Documentação e Informação onde pode encontrar documentos históricos do Parque, livros e publicações para consulta, acesso ao catálogo de livros da Rede de Bibliotecas Municipais para requisição de livros e ainda um Espaço Infantil com oficinas criativas e pedagógicas.\n \nEquipamentos: Parque Infantil; Cafetaria com esplanada; Miradouro (em obras); Sanitários\n\nHorário\nDe abril a setembro: de segunda a sexta-feira das 09h30 às 17h00; sábados das 09h30 às 18h00; domingos das 14h00 às 18h00\nDe outubro a março: de segunda-feira a sábado das 9h30 às 17h00; domingos das 14h00 às 17h00\n\nTransportes\nAutocarro: 770 (Parque Alto da Serafina)"
+  },
+  "lx-jd-4198": {
+   "name": "Largo Conde de Ottolini",
+   "address": "Largo Conde de Ottolini",
+   "parish": "São Domingos de Benfica",
+   "coords": [
+    -9.17783500529927,
+    38.7430867247743
+   ],
+   "description": "O Largo Conde de Ottolini, espaço de pequenas dimensões que homenageia Manuel Sarmento Ottolini, nascido alfacinha em 1840 e falecido na freguesia de Benfica em 1898. Foi o 1º conde e o 1º visconde de Ottolini, bacharel em Direito pela Universidade de Coimbra e que desempenhou os cargos de governador do Banco Nacional Ultramarino, de membro substituto do conselho de administração da Caixa Geral do Crédito Predial e de presidente da comissão administrativa da Câmara Municipal de Lisboa de 1891 a 1893 inclusive.\n\nÁrea: 0,2ha\nHorário: 24 horas"
+  },
+  "lx-jd-4200": {
+   "name": "Praça Afrânio Peixoto",
+   "address": "Praça Afrânio Peixoto",
+   "parish": "Areeiro",
+   "coords": [
+    -9.13631683776803,
+    38.7449363987482
+   ],
+   "description": "Pequeno jardim, muito agradável, ao qual foi dado o nome de Afrânio Peixoto (1876-1947), brasileiro, foi médico legista, político, professor, crítico, ensaísta, romancista, historiador literário. \n\nÁrea: 0,27 ha\nEquipamentos: Estátua\nHorário: 24 horas"
+  },
+  "lx-jd-4206": {
+   "name": "Miradouro Eduardo Noronha",
+   "address": "Rua Francisco Lourenço da Fonseca",
+   "parish": "Alvalade",
+   "coords": [
+    -9.13210410010153,
+    38.7498370465844
+   ],
+   "description": "Pequeno miradouro assim nomeado em homenagem ao escritor e jornalista, Eduardo Noronha (1859-1948).\n\nÁrea: 0,1 ha\nHorário: 24 horas"
+  },
+  "lx-jd-4209": {
+   "name": "Quinta da Granja - 1ª fase",
+   "address": "Largo da Revista Militar\nAvenida do Colégio Militar",
+   "parish": "Benfica",
+   "coords": [
+    -9.19086688349675,
+    38.7520153447854
+   ],
+   "description": "Integrada no Parque Periférico e executada em 3 fases, a Quinta da Granja, encontra-se situada entre as Avenidas do Uruguai e Lusíada, em Benfica, é um dos raros exemplos de unidade de produção agrícola que ainda permanece em actividade na cidade. Datando do século XVII, parte desta quinta (a Granja de Cima) pertence à família Mesquita desde 1824, mantendo valioso espólio etnográfico através do qual é possível reconstituir aspectos da actividade de lavoura que caracterizava as inúmeras quintas agro-pastoris da que era então a coroa periférica da cidade."
+  },
+  "lx-jd-4214": {
+   "name": "Rua Eugénio de Castro",
+   "address": "Rua Eugénio de Castro",
+   "parish": "Alvalade",
+   "coords": [
+    -9.14662940101285,
+    38.7544244469388
+   ],
+   "description": "Pequeno Jardim de bairro localizado no Bairro de Alvalade circundado pela Av. da Igreja, Campo Grande e Av. de Roma, junto da escola básica nº 33.\n\nÁrea: 0,18 ha\nEquipamentos: Equipamento fitness\nHorário: 24 horas"
+  },
+  "lx-jd-4217": {
+   "name": "Parque da Bela Vista",
+   "address": "Av. Almirante Gago Coutinho / Rua José Régio",
+   "parish": "Marvila",
+   "coords": [
+    -9.12831898201958,
+    38.7559406002868
+   ],
+   "description": "O Parque da Bela Vista, enorme mancha verde nesta zona da Cidade, oferece grandes zonas arborizadas de prado e de relvado, recortadas por uma rede de caminhos. As zonas altas são miradouros que possibilitam uma ampla vista sobre a cidade e o Tejo. As espécies vegetais presentes no Parque da Bela Vista refletem a existência de antigas quintas no local. De realçar, ainda, a existência de uma avifauna muito diversificada. \nÉ neste Parque que tem sido realizado o \"Rock in Rio Lisboa\".\n\nÁrea: 85 ha\nEquipamentos: parque de merendas; polidesportivo; balneários; pérgula; nora; campo de golfe; parque infantil; lago artificial; circuito de manutenção; equipamentos de fitness"
+  },
+  "lx-jd-4219": {
+   "name": "Parque da Bela Vista-Golfe",
+   "address": "Avenida José Régio",
+   "parish": "Marvila",
+   "coords": [
+    -9.12857134074834,
+    38.7567747266244
+   ],
+   "description": "\"Ocupando uma área com cerca de 16ha, o Golf da Belavista, é o primeiro percurso de características municipais construído em Portugal, dispondo de uma área de treino que esta aberta até às 23 horas. Este espaço, foi pensado para satisfazer simultaneamente necessidades turísticas, pois poderá ser jogado por viajantes que fazem escala em Lisboa e que não querem perder uma soberana oportunidade de bater bolas, devido á sua proximidade ao aeroporto, e de curiosos deste desporto.\nEste Golf é caracterizado por um percurso de dimensões curtas, 1947 metros com 9 buracos, mas que oferece um assinalável nível de dificuldade, devido às características do terreno (razoavelmente ondulado), aos vários \"\"bunkers\"\" e à existência de seis lagos artificiais (que servem de recolha da água de chuva, posteriormente utilizada para a rega, e que estão ligados entre si através de canalizações). O campo apresenta três buracos de par 3, sendo os restantes de par 4.\nO recito do Golf, oferece ainda um restaurante e um bar, entre outros serviços.\""
+  },
+  "lx-jd-4223": {
+   "name": "Palácio Pimenta - Jardins",
+   "address": "Campo Grande, 245",
+   "parish": "Alvalade",
+   "coords": [
+    -9.15725558923657,
+    38.7583557304666
+   ],
+   "description": "Palácio do séc. XVIII, classificado como Imóvel de Interesse Público em 1936 e comprado pela Câmara de Lisboa em 1962. \nO jardim tem um belo aspeto selvagem, é uma pequena mata onde crescem grandes exemplares da nossa flora nativa, como sobreiros e zambujeiros, e até buchos de grande porte. Entramos neste jardim conduzidos por tílias, que nos deixam no pátio com quatro árvores dispostas simetricamente. Aqui, entre ciprestes, grevíleas e eucaliptos, destaca-se um grande sobreiro e um grande zambujeiro. \nDividido por um muro alto, encontra-se o Jardim de Buxo ou Jardim Bordallo Pinheiro."
+  },
+  "lx-jd-4228": {
+   "name": "Jardim da Quinta dos Azulejos",
+   "address": "Rua do Norte",
+   "parish": "Carnide",
+   "coords": [
+    -9.18988860029383,
+    38.7609072225071
+   ],
+   "description": "O Jardim da Quinta dos Azulejos é um espaço verde típico do século XVIII, que não sofreu muitas alterações. O seu valor advém não só do requintado tratamento decorativo, mas também da sua conceção arquitetónica. Cercado de altos muros, totalmente revestidos com azulejos, os jardins fecham-se entre si, sem qualquer contacto com o exterior. Tal como no Palácio Fronteira, encontramos uma estrutura espacial, onde se valoriza o passeio, que, com as suas colunas sugerem a transposição para um espaço interior irreal, tendo a cada topo um conjunto de fonte e arcada, que dá acesso a outro passeio que corre ao longo dos muros que o envolve. \nO azulejo surge aqui como uma fina película de brilhos, que reveste todo o espaço envolvente, desdobrando-se em barras, molduras, colunas, vasos, capitéis, medalhões e painéis. A vegetação mistura-se harmoniosamente com o espaço envolvente, todo ele decorado de azulejos.\n\nSob gestão do Colégio Manuel Bernardes, a Quinta dos Azulejos é visitável, sendo necessário fazer marcação prévia através do tel.: 217 570 501.\n\nÁrea: 0,3 ha\nHorário: 24 horas"
+  },
+  "lx-jd-4236": {
+   "name": "Praça Dona Filipa",
+   "address": "Praça Rainha Dona Filipa",
+   "parish": "Lumiar",
+   "coords": [
+    -9.1632939005076,
+    38.767087686435
+   ],
+   "description": "Pequeno jardim de bairro.\n\nÁrea: 0,13 ha\nEquipamentos: Mesas\nHorário: 24 horas"
+  },
+  "lx-jd-4237": {
+   "name": "Jardim Maria de Lourdes Sá Teixeira",
+   "address": null,
+   "parish": "Olivais",
+   "coords": [
+    -9.12308254812744,
+    38.7674782231465
+   ],
+   "description": ""
+  },
+  "lx-jd-4239": {
+   "name": "Praça Rainha Santa",
+   "address": "Praça Rainha Santa",
+   "parish": "Lumiar",
+   "coords": [
+    -9.1618541557521,
+    38.7673037686156
+   ],
+   "description": "Pequeno jardim de bairro muito frequentado pelos moradores da zona.\n\nÁrea: 0,15 ha\nEquipamentos: Parque Infantil; Mesas\nHorário: 24 horas"
+  },
+  "lx-jd-4240": {
+   "name": "Alameda dos Oceanos",
+   "address": "Alameda dos Oceanos",
+   "parish": "Parque das Nações",
+   "coords": [
+    -9.09570922376782,
+    38.7680465319364
+   ],
+   "description": "É uma extensa Alameda com um sistema de jogos de água (vulcões) e um conjunto apreciável de arte pública - reforçando a componente temática de que os Oceanos foram um meio de múltiplas trocas botânicas operadas pelos portugueses ao longo de séculos. É um espaço de repouso, passeio e contemplação, onde a sombra e a frescura predominam e convidam a permanecer. É constituída por uma plataforma central e passeios laterais separados por eixos de circulação viária. Têm três troços distintos, sendo a sua unidade garantida pela uniformidade das alamedas laterais - com alinhamentos de azinheiras - pela grelha dos pavimentos da calçada e pela predominância de carvalhos. \n\nÁrea: 3,7 ha\nEquipamentos: Estatuária\nHorário: 24 horas"
+  },
+  "lx-jd-4244": {
+   "name": "Alameda da Encarnação",
+   "address": "Alameda da Encarnação",
+   "parish": "Olivais",
+   "coords": [
+    -9.11898969374067,
+    38.7726541398041
+   ],
+   "description": "A Alameda da Encarnação, para além de ser a principal via de circulação de acesso ao Bairro da Encarnação, constitui o espaço verde mais importante do bairro, com ligação direta à Igreja da Encarnação. Foi recentemente objeto de requalificação paisagística.\n\nÁrea: 1 ha\nEquipamentos: Equipamento de fitness;\nHorário: 24 h"
+  },
+  "lx-jd-4245": {
+   "name": "Praça de Santo Eugénio",
+   "address": "Alameda da Encarnação",
+   "parish": "Olivais",
+   "coords": [
+    -9.11823144665096,
+    38.7734505580569
+   ],
+   "description": "Espaço ajardinamento e arborização, da responsabilidade do Arquiteto Gonçalo Ribeiro Telles. O jardim adota o nome da Igreja, Santo Eugénio, em homenagem ao nome de Batismo do Papa Pio XII (Eugénio Pacelli).\n\nÁrea: 1 ha\nEquipamentos: Mesas com cadeiras\nHorário: 24 horas"
+  },
+  "lx-jd-4157": {
+   "name": "Parque Recreativo do Alvito",
+   "address": "Estrada do Alvito",
+   "parish": "Alcântara",
+   "coords": [
+    -9.1864019572149,
+    38.719346053331
+   ],
+   "description": "O Parque Recreativo do Alvito é o parque infantil mais emblemático da cidade e do Parque de Monsanto, foi projectado pelo Arq. Keil do Amaral nos anos 50, e requalificado entre 2003 e 2005, mantendo a estrutura inicial.\nDispõe de uma oferta variada de equipamentos de recreio, de desporto e lazer, destinada a várias faixas etárias: parques infantis, parques de merendas, um polidesportivo, um anfiteatro, zonas de estadia e zona de restauração.\nZonas relvadas, inúmeras árvores e arbustos, a presença de um elemento de água centralizador deste espaço, convidam-nos a um passeio e estadia por toda a área do parque, integrado no cenário privilegiado da mancha florestal de\nMonsanto.\n\nParque Florestal de Monsanto - Estrada do Barcal, Monte das Perdizes | 1500-068 Lisboa | tel 218 170 200/230 |dmevae.dev.dgpfm@cm-lisboa.pt e monsanto@cm-lisboa.pt\nDe salientar um maciço arbóreo classificado de interesse público nos termos do Decreto-Lei nº 28 468 de 15 de Fevereiro de 1938, Decreto nº 20985 de 7 de Março de 1932, do Decreto Regulamentar nº 80/2004 de 10 de Abril e da Portaria nº\n574/2004 de 28 de Maio.\nÉ interdita a entrada de animais domésticos, apenas permitido a entrada de cães de assistência, conforme estabelece o Decreto-Lei nº 74/2007, de 27 de Março.\n\nHorário:\nInverno - 9.00 -18.00 H (1 de Outubro a 31 de Março)\nVerão - 9.00- 20.00 H (1 de Abril a 30 de Setembro)\n\nEncerrado no dia 1 de Maio\nTransporte Público\nAutocarro: 711, 723, 724"
+  },
+  "lx-jd-4208": {
+   "name": "Parque Urbano da Quinta da Granja",
+   "address": "Largo da Revista Militar; Avenida do Colégio Militar",
+   "parish": "Benfica",
+   "coords": [
+    -9.19086688349675,
+    38.7520153447854
+   ],
+   "description": "A Quinta da Granja situa-se em Benfica, perto da Estrada de Benfica, no cimo de uma pequena elevação.\nNos finais do século XVII, a Quinta era propriedade de D. Inácia da Cunha que a deixou a sua sobrinha, D. Susana Barbosa de Lima, que a terá vendido a João Coelho de Melo, testamenteiro de sua tia. Em 1703, João Coelho de Melo mandou edificar a casa no cimo de uma pequena elevação e em volta plantar um grande jardim. O edifício teria dois pisos, cujas divisões se abririam em volta de um amplo pátio interior, bem ao estilo mediterrânico. D. João Pedro da Câmara ficou com a quinta em 1795, tendo passado em 1812 para D. Luís da Câmara. Em 1884, D. Duarte Manuel de Noronha comprou a casa, registado como sendo o último proprietário. \nAtualmente esta casa encontra-se inteiramente reabilitada e é um espaço de formação, de treino de competências sociais e de emprego temporário para portadores de Síndrome de Asperger.\n\nA Quinta viu nascer junto a si a Av. do Uruguai e a Av. Lusíada e reúne um interessante espólio representativo de vários aspetos que marcaram o modo de vida tradicional de uma quinta agrícola: o lagar, a coleção de utensílios e maquinaria agrícola e a coleção de cangas. Para além disso foi criado um parque hortícola, conjunto de hortas urbanas integradas numa unidade homogénea e delimitada.\nO recente Parque da Quinta da Granja fica em frente ao Colombo, do outro lado da 2.ª Circular, na Avenida Eusébio da Silva Ferreira. Entra-se pela Avenida do Colégio Militar, pela Estrada de Benfica ou vindo dos lados do Jardim da Luz.\nAo aproximar-se do local, abre-se um espaço de natureza que apetece: verde, arranjo adequado, simples, algum silêncio, espaço para estar ou caminhar. Tem um pequeno quiosque com esplanada, passadeiras para caminhar pelo parque e ainda uma ciclovia.\nO parque oferece um novo espaço de lazer e de contacto com a natureza, mesmo no meio da cidade.\n\n\nÁrea: 11 hectares.\nEquipamentos: quiosque com esplanada, ciclovia, parque infantil e equipamentos de fitness.\nHorário: 24h \nLocalização: Travessa da Granja/Rua Dr. José Baptista de Sousa.\nFreguesia: Benfica\nTransportes\nAutocarros: 703; 729; 746; 750; 758; 767"
+  },
+  "lx-jd-4199": {
+   "name": "Parque da Bela Vista",
+   "address": "Av. Almirante Gago Coutinho / Rua José Régio",
+   "parish": "Marvila",
+   "coords": [
+    -9.12316437422504,
+    38.7447613523332
+   ],
+   "description": "O Parque da Bela Vista, enorme mancha verde nesta zona da Cidade, oferece grandes zonas arborizadas de prado e de relvado, recortadas por uma rede de caminhos. As zonas altas são miradouros que possibilitam uma ampla vista sobre a cidade e o Tejo. As espécies vegetais presentes no Parque da Bela Vista refletem a existência de antigas quintas no local. De realçar, ainda, a existência de uma avifauna muito diversificada. \nÉ neste Parque que tem sido realizado o \"Rock in Rio Lisboa\".\n\nÁrea: 85 ha\nEquipamentos: Parque de merendas; Polidesportivo; Balneários; Pérgola; Nora; Campo de golfe; Parque infantil; Lago artificial; Circuito de manutenção; Equipamentos de fitness"
+  },
+  "lx-jd-4238": {
+   "name": "Jardim Maria de Lourdes Sá Teixeira",
+   "address": "Rua Cidade da Beira",
+   "parish": "Olivais",
+   "coords": [
+    -9.12308254812744,
+    38.7674782231465
+   ],
+   "description": "Situado na zona norte dos Olivais, não muito longe do aeroporto da Portela, nasce agora o jardim Maria de Lourdes Sá Teixeira que recebe o nome daquela que foi a primeira aviadora portuguesa. Maria de Lourdes Sá Teixeira nasceu em 1907, teve de vencer primeiro a resistência no seio da própria família e posteriormente as da sociedade da época para ser admitida como aluna civil na Escola de Aviação Militar em 1925. Em 1928, com 21 anos de idade torna-se na primeira mulher aviadora portuguesa. \n\nÁrea: 0,65ha\nEquipamentos: Equipamento de fitness\nHorário: 24 horas"
+  },
+  "lx-pi-140": {
+   "name": "Parque Aventura do Parque Recreativo do Alvito",
+   "address": "Estrada do Alvito, Parque Infantil do Alvito",
+   "manager": "CML",
+   "coords": [
+    -9.18654796250643,
+    38.7197009812192
+   ]
+  },
+  "lx-pi-155": {
+   "name": "Parque Infantil da Quinta da Granja",
+   "address": "Avenida do Colégio Militar",
+   "manager": "JF",
+   "coords": [
+    -9.1916409600141,
+    38.7509196720466
+   ]
+  },
+  "lx-pi-165": {
+   "name": "Parque Infantil da Quinta da Granja",
+   "address": "Avenida do Colégio Militar",
+   "manager": "JF",
+   "coords": [
+    -9.19133120927486,
+    38.7517666691146
+   ]
+  },
+  "lx-pi-159": {
+   "name": "Parque Infantil da Alameda Keil do Amaral",
+   "address": "Alameda Keil do Amaral",
+   "manager": "CML",
+   "coords": [
+    -9.19049604636185,
+    38.7210549032427
+   ]
+  },
+  "lx-pi-132": {
+   "name": "Parque Infantil da Bela Vista Zona Sul (Área recreativa e desportiva)",
+   "address": "Rua Jorge Amado(antiga Rua M1 da Zona M de Chelas)",
+   "manager": "CML",
+   "coords": [
+    -9.12216709812223,
+    38.7441552577468
+   ]
+  },
+  "lx-pi-203": {
+   "name": "Parque Infantil da Bela Vista Zona Centro",
+   "address": "Rua Gomes de Brito",
+   "manager": "CML",
+   "coords": [
+    -9.12311234235464,
+    38.7486850224904
+   ]
+  },
+  "lx-pi-164": {
+   "name": "Parque Juvenil da Bela Vista Zona Centro",
+   "address": "Rua Gomes de Brito",
+   "manager": "CML",
+   "coords": [
+    -9.12330261907266,
+    38.7485625190855
+   ]
+  }
+ }
+}
