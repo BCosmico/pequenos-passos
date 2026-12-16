@@ -135,3 +135,103 @@ export function upcoming(events, today) {
 export function onDates(event, wanted) {
   return (event.dates.length ? event.dates : [event.start]).some((d) => wanted.includes(d));
 }
+
+// ---------------------------------------------------------------------------------------------
+// Source adapters (research v2, 2026-12-16). Each turns one source record into the source-neutral
+// raw shape above. They never invent an audience or a setting. Fixtures are synthetic.
+// ---------------------------------------------------------------------------------------------
+
+const stripHtml = (s) => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const toHttps = (url, host) => {
+  try { const u = new URL(url); if (u.hostname === host && u.protocol === 'http:') u.protocol = 'https:'; return u.href; } catch { return null; }
+};
+
+export const GEPAC_SOURCE = { id: 'gepacEvents', credit: 'GEPAC, Portal da Cultura (CC BY)' };
+export const GEPAC_HOST = 'culturaportugal.gov.pt';
+
+/**
+ * GEPAC "Eventos do Portal da Cultura" (national, CC BY on dados.gov.pt). Fields: Name, Who (comma list),
+ * Location (municipality), Where (HTML venue), StartDate/EndDate (naive local timestamps whose time part
+ * is a template artefact, so only the DATE is used), Permanent, Url. No id, no cancellation field.
+ * Returns a raw record, or { skip: reason } for permanent, undated, out-of-area or school-only items.
+ */
+export function adaptGepac(item, { municipalities = ['Cascais'] } = {}) {
+  if (!municipalities.includes(item?.Location)) return { skip: 'out-of-area' };
+  if (item.Permanent) return { skip: 'permanent' };
+  if (!item.StartDate) return { skip: 'no-date' };
+  const url = toHttps(item.Url, GEPAC_HOST);
+  const slug = String(item.Url ?? '').split('/').filter(Boolean).slice(-2).join('-'); // e.g. gepac-2026-getting-ready
+  const audience = String(item.Who ?? '').split(',').map(fold).filter(Boolean);
+  if (audience.includes('comunidade escolar') && !audience.includes('familia')) return { skip: 'school-only' };
+  return {
+    uid: `gepac-${slug}`,
+    title: stripHtml(item.Name),
+    url,
+    venue: stripHtml(item.Where) || null,
+    audience,
+    price: stripHtml(item.Price) || null,
+    start: item.StartDate.slice(0, 10),
+    end: (item.EndDate ?? item.StartDate).slice(0, 10),
+  };
+}
+
+export const JSONLD_SOURCE = { id: 'tgvJsonLd', credit: 'Teatro Gil Vicente' };
+
+/**
+ * schema.org Event JSON-LD (Teatro Gil Vicente publishes TheaterEvent nodes on /programacao).
+ * Audience only from an explicit schema.org field (audience.audienceType or typicalAgeRange);
+ * a description that merely sounds child-friendly does not count, so most nodes are skipped.
+ * eventStatus EventCancelled/EventPostponed is honoured. startDate is a real instant; the Lisbon day is used.
+ */
+export function adaptJsonLdEvent(node) {
+  if (!node || !/Event$/.test(String(node['@type']))) return { skip: 'not-event' };
+  if (!node.startDate || !node.url) return { skip: 'invalid' };
+  const status = /Cancelled$/.test(node.eventStatus ?? '') ? 'cancelled' : /Postponed$/.test(node.eventStatus ?? '') ? 'postponed' : 'confirmed';
+  const labels = [];
+  const aud = node.audience?.audienceType ?? node.audience?.name;
+  if (aud) labels.push(...String(aud).split(','));
+  const range = String(node.typicalAgeRange ?? '');
+  if (/^\d+-\d+$/.test(range) && Number(range.split('-')[1]) <= 12) labels.push('criancas');
+  return {
+    uid: `jsonld-${String(node.url).replace(/^https?:\/\/[^/]+\//, '').replace(/[^a-z0-9]+/gi, '-')}`,
+    title: String(node.name ?? ''),
+    url: node.url,
+    venue: node.location?.name ?? null,
+    audience: labels,
+    status: status === 'cancelled' ? 'cancelled' : 'confirmed',
+    occurrences: [{ start: node.startDate, status }],
+  };
+}
+
+/** Run an adapter over a list and normalise; adapter skips are counted with the normaliser's. */
+export function importFrom(adapter, items, source, opts) {
+  const raws = [], adapterSkips = {};
+  for (const it of items) {
+    const r = adapter(it, opts);
+    if (r.skip) adapterSkips[r.skip] = (adapterSkips[r.skip] ?? 0) + 1; else raws.push(r);
+  }
+  const out = normaliseFeed(raws, source);
+  return { ...out, skipped: { ...adapterSkips, ...out.skipped } };
+}
+
+/**
+ * Combine Agenda LX with any number of independent Cascais-side sources. Every source is judged alone by the
+ * production selectEvents rule (all pages ok and at least 50% of the previous volume, otherwise keep previous).
+ * Confirmed duplicates are dropped from the non-Lisbon side, then between non-Lisbon sources (first listed wins).
+ */
+export function combineMany({ lisbon, others }) {
+  const l = selectEvents(lisbon.events, lisbon.previous, lisbon.pagesOk, lisbon.pagesFailed);
+  const health = { lisbon: { ok: l.ok } };
+  const duplicates = [], uncertain = [];
+  const events = [...l.events];
+  for (const [name, s] of Object.entries(others)) {
+    const sel = selectEvents(s.events, s.previous, s.pagesOk, s.pagesFailed);
+    health[name] = { ok: sel.ok };
+    const against = [...l.events, ...events.filter((e) => !l.events.includes(e))];
+    const x = crossMatch(against, sel.events);
+    duplicates.push(...x.duplicates); uncertain.push(...x.uncertain);
+    const drop = new Set(x.duplicates.map((d) => d.cascais));
+    events.push(...sel.events.filter((e) => !drop.has(e.id)));
+  }
+  return { events, health, duplicates, uncertain };
+}
