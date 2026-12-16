@@ -1,12 +1,12 @@
 # Pequenos Passos — family outings in Portugal
 
-[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.2.0 · 15 December 2026
+[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.2.0 · 15 December 2026 (integration of plans 002–003 on 16 December 2026)
 
 [Parallel work plans](plans/README.md) · [Agent coordination](docs/agents.md) · [Publication audit](docs/audit.md) · [Amenities](docs/amenities.md) · [Moderation](docs/moderation.md)
 
 ## Status
 
-The mobile site runs on GitHub Pages in Portuguese and English. The release snapshot contains 489 of 699 municipal records and nine family events before date filtering. The audit withheld 210 candidates including the APEDV entry. The 15 published BLX venues have evidence of a family space. Specific sessions and ages need separate confirmation.
+The mobile site runs on GitHub Pages in Portuguese and English. The release snapshot contains 491 of 699 municipal records and nine family events before date filtering. The audit withheld 208 candidates including the APEDV entry. On 16 December 2026 two Lisbon parks were restored through an explicit ID allow-list, four duplicate IDs were merged with a favourites alias map, and Ribeira dos Mochos now shows an "entrance confirmed, route not confirmed" label (plans 002 and 003; see `docs/audit.md` and `docs/amenities.md`). The 15 published BLX venues have evidence of a family space. Specific sessions and ages need separate confirmation.
 
 Four filters use dated evidence for parking, shade, pushchair entrances and cafés or kiosks. The initial 70 observations cover 53 listings. Playgrounds appear first by default. IPMA forecasts can suggest indoor venues or shade. Saved ages, favourites, theme and language stay on the device.
 

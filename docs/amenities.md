@@ -6,7 +6,7 @@ The 15 December 2026 review recorded 70 facts for 53 published listings. These a
 | --- | ---: | --- |
 | Parking | 14 | A car park serves the site. Space availability and price remain unknown unless separately confirmed. |
 | Shade | 13 | Some part of the grounds has shade. Sun exposure changes with season and time. |
-| Pushchair entrance | 1 | The operator explicitly describes an entrance usable with a pushchair. Interior routes and playground surfaces can have barriers. |
+| Pushchair entrance | 1 | The operator explicitly describes an entrance usable with a pushchair. Interior routes and playground surfaces can have barriers. A generic ramp or accessibility icon never matches. |
 | Café or kiosk | 42 | The grounds have a café or refreshment kiosk. Opening today and visibility of the play area are separate questions. |
 
 ## How to verify a listing
@@ -15,6 +15,17 @@ The 15 December 2026 review recorded 70 facts for 53 published listings. These a
 2. Check each attribute independently. A generic ramp, a restaurant or a photo of trees alone cannot establish pushchair suitability, a café or shade. Keep the field absent when evidence is missing or disputed.
 3. Edit `data/amenities.json` under that ID. Each attribute requires an allowed `value` from `scripts/community.mjs`, an HTTPS source `url`, a Lisbon calendar date `checked` in YYYY-MM-DD format and a short Portuguese paraphrase in `evidence`. Record the review date, even for an older publication. A successful scheduled import does not renew the review.
 4. Run `node scripts/community.mjs` to validate the fields, then `npx playwright test`. Check the published card in both languages and follow the source link. Review any IDs that disappear after an import. The build skips those IDs. If a location changes, review its facts before using the same ID again.
+
+## Pushchair route label (plan 003)
+
+The filter is unchanged: a confirmed pushchair entrance qualifies. When the evidence covers only the entrance, the card adds a short label so nobody reads it as a confirmed route to the play area. Add `route` to the `stroller` fact together with `scope` (who the source says the entrance serves, and where) and `published` (the source's own date, YYYY-MM-DD). `scripts/community.mjs` rejects a `route` on any other field, an unknown code, or a missing `scope` or `published`.
+
+| `route` | Portuguese | English |
+| --- | --- | --- |
+| `entrance_only` | Entrada com carrinho confirmada; percurso até ao parque infantil por confirmar | Pushchair entrance confirmed; route to the playground not confirmed |
+| `entrance_only_sand` | Entrada com carrinho confirmada, depois areia; percurso por confirmar | Pushchair entrance confirmed, then sand; route not confirmed |
+
+The wording is generic on purpose: it says "ramp" only if a future label is written for a ramp specifically. The `workstreams/pushchair/` sample (20 listings, 2026-12-16) found one confirmed pushchair entrance (`cs-pi-66`, Ribeira dos Mochos, notice of 2013-10-17), no confirmed route, and four generic ramp or icon cases (`cs-pi-29`, `cs-pi-33`, `cs-pi-84`, `cs-pi-120`) that stay unmapped. Only `cs-pi-66` is mapped.
 
 ## Evidence notes
 
