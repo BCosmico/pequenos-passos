@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { checkVolume } from '../../scripts/audit.mjs';
-import { normaliseRecord, normaliseFeed, crossMatch, combine, upcoming, onDates, lisbonDay, assertReusable, familyAudience } from './normalise.mjs';
+import { normaliseRecord, normaliseFeed, crossMatch, combine, combineMany, upcoming, onDates, lisbonDay, assertReusable, familyAudience, adaptGepac, adaptJsonLdEvent, importFrom, GEPAC_SOURCE } from './normalise.mjs';
 
 const sources = JSON.parse(readFileSync(new URL('./sources.json', import.meta.url), 'utf8'));
 const prod = JSON.parse(readFileSync(new URL('../../public/data/events.json', import.meta.url), 'utf8'));
@@ -12,36 +12,58 @@ const lx = (id, title, dates, venue) => ({ id, title, venue, dates, start: dates
 const many = (n, prefix) => Array.from({ length: n }, (_, i) => ({ id: `${prefix}${i}`, title: `T${i}`, dates: ['2026-12-20'], start: '2026-12-20', end: '2026-12-20', municipality: prefix === 'cs-ev-' ? 'Cascais' : 'Lisboa' }));
 
 test.describe('sources.json assessment', () => {
-  test('every source has the required fields and an assessment date', () => {
+  const VERDICTS = ['usable-with-attribution', 'needs-permission', 'forbidden', 'no-feed'];
+  test('every source has the required fields, a verdict from the vocabulary and an assessment date', () => {
     expect(sources.assessed).toBe('2026-12-16');
-    expect(sources.sources.length).toBeGreaterThanOrEqual(2);
+    expect(sources.sources.length).toBeGreaterThanOrEqual(8);
     for (const s of sources.sources) {
-      for (const k of ['id', 'publisher', 'url', 'licence', 'accessMethod', 'pagination', 'occurrenceSemantics', 'cancellationSignal', 'assessed', 'decision', 'reason']) expect(s[k], `${s.id}.${k}`).toBeTruthy();
+      for (const k of ['id', 'publisher', 'url', 'feedType', 'robots', 'termsQuote', 'licence', 'familyRelevance', 'accessMethod', 'pagination', 'occurrenceSemantics', 'cancellationSignal', 'assessed', 'decision', 'verdict', 'reason']) expect(s[k], `${s.id}.${k}`).toBeTruthy();
       expect(s.url).toMatch(/^https:\/\//);
+      expect(VERDICTS).toContain(s.verdict);
+      expect(s.decision).toBe(s.verdict);
       expect(s.assessed).toBe('2026-12-16');
       expect(typeof s.reuse.automatedAllowed).toBe('boolean');
     }
+    expect(new Set(sources.sources.map((s) => s.id)).size).toBe(sources.sources.length);
   });
-  test('a source is only "viable" if reuse is explicitly allowed and a machine-readable access exists', () => {
+  test('the municipal portal verdict quotes clauses 8.1 and 8.2 and is forbidden', () => {
+    const m = sources.sources.find((s) => s.id === 'cascais360');
+    expect(m.verdict).toBe('forbidden');
+    expect(m.termsQuote).toContain('8.2.');
+    expect(m.termsQuote).toContain('crawling');
+    expect(m.termsQuote2).toContain('8.1.');
+    expect(m.termsScope).toContain('360.cascais.pt');
+    expect(sources.sources.find((s) => s.id === 'cascaisCultura').verdict).toBe('forbidden');
+  });
+  test('only a source with an express licence is usable, and no source is cleared to run automatically yet', () => {
     for (const s of sources.sources) {
-      if (s.decision === 'viable') {
-        expect(s.reuse.automatedAllowed, s.id).toBe(true);
-        expect(s.reuse.evidenceUrl, s.id).toMatch(/^https:\/\//);
-      } else expect(s.reuse.automatedAllowed, s.id).not.toBe(true);
+      if (s.verdict === 'usable-with-attribution') {
+        expect(s.licence, s.id).toMatch(/CC BY/);
+        expect(s.condition, s.id).toBeTruthy();
+        expect(s.reuse.licenceAllowsReuse, s.id).toBe(true);
+      }
+      if (s.verdict !== 'usable-with-attribution') expect(s.reuse.automatedAllowed, s.id).toBe(false);
+      expect(s.reason.length, s.id).toBeGreaterThan(30);
     }
-  });
-  test('unsuitable sources state why, and no importer is activated', () => {
-    for (const s of sources.sources.filter((x) => x.decision !== 'viable')) expect(s.reason.length, s.id).toBeGreaterThan(30);
     expect(sources.importerActivated).toBe(false);
-    expect(sources.sources.every((s) => !s.reuse.automatedAllowed)).toBe(sources.sources.every((s) => s.decision !== 'viable'));
+    expect(sources.sources.every((s) => s.reuse.automatedAllowed === false)).toBe(true);
+  });
+  test('robots disclosures are recorded', () => {
+    expect(sources.disclosures.length).toBe(2);
+    expect(sources.sources.find((s) => s.id === 'gepacEvents').robots).toContain('/umbraco/');
   });
   test('activation guard refuses any source not cleared for automated reuse', () => {
-    for (const s of sources.sources) {
-      if (s.reuse.automatedAllowed) expect(() => assertReusable(s)).not.toThrow();
-      else expect(() => assertReusable(s)).toThrow(/not cleared/);
-    }
+    for (const s of sources.sources) expect(() => assertReusable(s), s.id).toThrow(/not cleared/);
+    expect(() => assertReusable({ id: 'ok', reuse: { automatedAllowed: true } })).not.toThrow();
     expect(() => assertReusable({ id: 'x', reuse: {} })).toThrow();
     expect(() => assertReusable(undefined)).toThrow();
+  });
+  test('permission request exists, has placeholders and no personal data', () => {
+    const t = readFileSync(new URL('./permission-request.md', import.meta.url), 'utf8');
+    expect(t).toContain('[NOME]');
+    expect(t).toContain('CC BY');
+    expect(t).not.toMatch(/bcosme|gmail|BCosmico/i);
+    expect(t).toMatch(/NÃO ENVIADO|NOT SENT/);
   });
 });
 
@@ -224,5 +246,105 @@ test.describe('source health and volume rule (same rule as the production import
 test.describe('production data unchanged', () => {
   test('current events.json holds Lisbon events only, so this workstream changed nothing', () => {
     expect(prod.every((e) => e.municipality === 'Lisboa')).toBe(true);
+  });
+});
+
+// Synthetic fixtures shaped like the real feeds (field names only; no copied third-party content).
+const gepac = (n, extra = {}) => ({ Name: `Evento ${n}`, Who: 'Crianças,Jovens,Família,Adultos,Idosos', Type: 'Oficinas', Permanent: false, StartDate: '2026-12-19T10:22:02', EndDate: '2026-12-19T10:22:03', Location: 'Cascais', Where: '<p>Sala Fictícia</p>', Price: '<p>Gratuito</p>', Url: `http://culturaportugal.gov.pt/pt/conhecer/eventos/gepac-2026/evento-${n}/`, ...extra });
+const ldNode = (n, extra = {}) => ({ '@type': 'TheaterEvent', name: `Espetáculo ${n}`, startDate: '2026-12-19T16:00:00+00:00', eventStatus: 'https://schema.org/EventScheduled', url: `https://example.org/espetaculos/e${n}`, location: { name: 'Sala Fictícia' }, ...extra });
+
+test.describe('GEPAC adapter (CC BY, national)', () => {
+  test('family event in Cascais is imported with a derived id, https url and credit', () => {
+    const { events, skipped } = importFrom(adaptGepac, [gepac(1)], GEPAC_SOURCE);
+    expect(skipped).toEqual({});
+    expect(events).toHaveLength(1);
+    expect(events[0].id).toBe('cs-ev-gepac-gepac-2026-evento-1');
+    expect(events[0].url).toBe('https://culturaportugal.gov.pt/pt/conhecer/eventos/gepac-2026/evento-1/');
+    expect(events[0].venue).toBe('Sala Fictícia');
+    expect(events[0].credit).toMatch(/CC BY/);
+    expect(events[0].setting).toBe('unknown');
+    expect(events[0].municipality).toBe('Cascais');
+  });
+  test('adult-only, other-municipality, permanent, undated and school-only items are not imported', () => {
+    const { events, skipped } = importFrom(adaptGepac, [
+      gepac(2, { Who: 'Adultos' }), gepac(3, { Location: 'Lisboa' }), gepac(4, { Permanent: true }),
+      gepac(5, { StartDate: null, EndDate: null }), gepac(6, { Who: 'Crianças,Comunidade Escolar' }),
+    ], GEPAC_SOURCE);
+    expect(events).toHaveLength(0);
+    expect(skipped).toEqual({ 'not-family': 1, 'out-of-area': 1, permanent: 1, 'no-date': 1, 'school-only': 1 });
+  });
+  test('the time part is ignored; a range is not expanded; range-only event is flagged', () => {
+    const { events } = importFrom(adaptGepac, [gepac(7, { StartDate: '2026-12-18T23:59:59', EndDate: '2027-01-10T00:00:01' })], GEPAC_SOURCE);
+    expect(events[0].start).toBe('2026-12-18');
+    expect(events[0].end).toBe('2027-01-10');
+    expect(events[0].dates).toEqual([]);
+    expect(events[0].occurrencesKnown).toBe(false);
+    expect(onDates(events[0], ['2026-12-19', '2026-12-20'])).toBe(false);
+  });
+  test('Lisbon area can be added by the owner explicitly, never by default', () => {
+    expect(importFrom(adaptGepac, [gepac(8, { Location: 'Lisboa' })], GEPAC_SOURCE, { municipalities: ['Lisboa'] }).events).toHaveLength(1);
+    expect(importFrom(adaptGepac, [gepac(8, { Location: 'Lisboa' })], GEPAC_SOURCE).events).toHaveLength(0);
+  });
+  test('a "Famílias" label with no explicit baby label gives no ages', () => {
+    expect(importFrom(adaptGepac, [gepac(9)], GEPAC_SOURCE).events[0].ages).toEqual([]);
+  });
+});
+
+test.describe('schema.org JSON-LD adapter (theatre)', () => {
+  test('a show without an explicit audience is skipped, however child-like its description', () => {
+    const { events, skipped } = importFrom(adaptJsonLdEvent, [ldNode(1, { description: 'Um espetáculo para crianças com animais' })], { credit: 'Teatro' });
+    expect(events).toHaveLength(0);
+    expect(skipped).toEqual({ 'not-family': 1 });
+  });
+  test('explicit audience or a child age range qualifies; a cancelled session is reported', () => {
+    const { events, cancelled } = importFrom(adaptJsonLdEvent, [
+      ldNode(2, { audience: { audienceType: 'Famílias' } }),
+      ldNode(3, { typicalAgeRange: '3-8' }),
+      ldNode(4, { typicalAgeRange: '12-99' }),
+      ldNode(5, { audience: { audienceType: 'Famílias' }, eventStatus: 'https://schema.org/EventCancelled' }),
+    ], { credit: 'Teatro' });
+    expect(events.map((e) => e.title).sort()).toEqual(['Espetáculo 2', 'Espetáculo 3']);
+    expect(cancelled).toHaveLength(1);
+  });
+  test('postponed session removes only that date; instants map to the Lisbon day', () => {
+    const fam = { audience: { audienceType: 'Famílias' } };
+    const a = ldNode(6, { ...fam, startDate: '2026-07-01T23:30:00Z' });
+    const b = { ...ldNode(6, fam), startDate: '2026-07-03T16:00:00+01:00', eventStatus: 'https://schema.org/EventPostponed' };
+    const { events } = importFrom(adaptJsonLdEvent, [a, b], { credit: 'Teatro' });
+    expect(events[0].dates).toEqual(['2026-07-02']);
+  });
+  test('non-event nodes and nodes without url are skipped', () => {
+    expect(importFrom(adaptJsonLdEvent, [{ '@type': 'WebSite' }, { '@type': 'TheaterEvent', name: 'x', startDate: '2026-12-19' }], { credit: 'T' }).skipped).toEqual({ 'not-event': 1, invalid: 1 });
+  });
+});
+
+test.describe('several independent sources', () => {
+  const mk = (id, title, date, venue, uidPrefix = 'cs-ev-') => ({ id: uidPrefix + id, title, venue, dates: [date], start: date, end: date, municipality: 'Cascais', setting: 'unknown' });
+  const block = (events, previous = events, pagesOk = 1, pagesFailed = 0) => ({ events, previous, pagesOk, pagesFailed });
+  test('each source is judged alone: a failed GEPAC keeps its previous events and the theatre is unaffected', () => {
+    const prevG = [mk('g1', 'A', '2026-12-19'), mk('g2', 'B', '2026-12-19')];
+    const r = combineMany({
+      lisbon: block(many(3, 'lx-ev-')),
+      others: { gepac: block([], prevG, 0, 1), tgv: block([mk('t1', 'C', '2026-12-20')]) },
+    });
+    expect(r.health).toEqual({ lisbon: { ok: true }, gepac: { ok: false }, tgv: { ok: true } });
+    expect(r.events.map((e) => e.id).sort()).toEqual(['cs-ev-g1', 'cs-ev-g2', 'cs-ev-t1', 'lx-ev-0', 'lx-ev-1', 'lx-ev-2']);
+  });
+  test('a 49% fall in one source is rejected and exactly 50% accepted, per source', () => {
+    const r49 = combineMany({ lisbon: block(many(2, 'lx-ev-')), others: { gepac: block(many(49, 'cs-ev-'), many(100, 'cs-ev-'), 1, 0) } });
+    expect(r49.health.gepac.ok).toBe(false);
+    expect(r49.events.filter((e) => e.id.startsWith('cs-ev-'))).toHaveLength(100);
+    const r50 = combineMany({ lisbon: block(many(2, 'lx-ev-')), others: { gepac: block(many(50, 'cs-ev-'), many(100, 'cs-ev-'), 1, 0) } });
+    expect(r50.health.gepac.ok).toBe(true);
+    expect(r50.events.filter((e) => e.id.startsWith('cs-ev-'))).toHaveLength(50);
+  });
+  test('a duplicate between two Cascais sources is dropped once; a Lisbon duplicate wins over both', () => {
+    const lis = [lx('lx-ev-1', 'Conto', ['2026-12-19'], 'Sala')];
+    const g = mk('g1', 'Conto', '2026-12-19', 'Sala');
+    const t = mk('t1', 'Conto', '2026-12-19', 'Sala');
+    const r = combineMany({ lisbon: block(lis), others: { gepac: block([g]), tgv: block([t]) } });
+    expect(r.events.map((e) => e.id)).toEqual(['lx-ev-1']);
+    const r2 = combineMany({ lisbon: block([]), others: { gepac: block([g]), tgv: block([t]) } });
+    expect(r2.events.map((e) => e.id)).toEqual(['cs-ev-g1']);
   });
 });
