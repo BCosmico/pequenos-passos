@@ -1,6 +1,7 @@
 // Imports open municipal data into static JSON. Run: node scripts/import.mjs
 // Missing evidence stays "unknown"; a failed source never wipes previous data.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cascaisAges } from '../src/ages.mjs';
 import { auditPlaces, checkVolume, selectEvents } from './audit.mjs';
 
 const OUT = new URL('../public/data/', import.meta.url);
@@ -56,9 +57,7 @@ const adapters = {
   }),
   cascaisPlay: (f) => {
     const p = f.properties;
-    const ages = [];
-    if (p.faixas_etarias_ate_tres_anos === 'Sim') ages.push('toddler');
-    if (p.faixas_etarias_ate_doze_anos === 'Sim') ages.push('school');
+    const { ages, ageNote } = cascaisAges(p); // zones 0-3 and 3-12; overlap rule in src/ages.mjs
     return {
       id: `cs-pi-${p.numero}`,
       name: p.designacao,
@@ -67,6 +66,7 @@ const adapters = {
       kind: 'playground',
       setting: 'outdoor',
       ages,
+      ...(ageNote && { ageNote }),
       equipment: Object.entries({ escorregas: 'escorregas', trepar: 'trepar', baloicos: 'baloiços', elementos_rotativos: 'rotativos' })
         .filter(([k]) => p[k] === 'Sim').map(([, v]) => v),
       updated: p.data_actualizacao ?? null,
