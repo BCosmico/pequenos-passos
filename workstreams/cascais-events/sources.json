@@ -1,0 +1,91 @@
+{
+  "schema": "event-sources/1",
+  "assessed": "2026-12-16",
+  "timezone": "Europe/Lisbon",
+  "importerActivated": false,
+  "summary": "No Cascais source qualifies for automated reuse. The municipal portal's terms prohibit automated extraction and offer no open licence; no open dataset, ICS, RSS or JSON feed was found. A standalone normaliser (normalise.mjs) is tested on synthetic fixtures and is not connected to scripts/import.mjs.",
+  "caveat": "Pages were read by a web-fetch sub-agent. Long pages (terms, 360.cascais.pt) were partly returned as a model summary, so quotes from the terms are paraphrased by that summariser. The owner should read section 8 of the terms page directly before relying on or reversing this decision.",
+  "sources": [
+    {
+      "id": "cascais360",
+      "publisher": "Câmara Municipal de Cascais",
+      "name": "Agenda Cascais 360º",
+      "url": "https://360.cascais.pt/",
+      "licence": "none found; footer 'Todos os direitos reservados'",
+      "accessMethod": "HTML pages only (listing and /pt/agenda/<slug>?id=<n> detail). No ICS, RSS, Atom, JSON or REST endpoint found; no JSON-LD found in the rendered text.",
+      "pagination": "not stated",
+      "occurrenceSemantics": "Listing shows a single date (e.g. '16 Jan'27') or a start-end range (e.g. '6 - 20 Dez'26'). No list of occurrences seen, so a range must not be read as daily sessions.",
+      "cancellationSignal": "none found (no 'cancelado' or 'adiado' marker on the pages read)",
+      "audienceSignal": "An 'Infantil' category label exists on some cards; other family items (e.g. 'Conto Contigo! | Hora do Conto') carry no label. Venue not shown on cards.",
+      "robots": "https://360.cascais.pt/robots.txt returned 404 (no rules)",
+      "assessed": "2026-12-16",
+      "decision": "unsuitable",
+      "reason": "Terms of the municipal portal (section 8) reportedly forbid extraction of information by automated means, including crawling, scraping and spiders, and caching or reuse of content. No open licence or attribution rule exists. A missing robots.txt does not grant permission.",
+      "reuse": {
+        "automatedAllowed": false,
+        "evidenceUrl": "https://www.cascais.pt/termos-e-condicoes-do-portal-mycascais",
+        "note": "Terms page is titled for the MyCascais portal; whether it governs 360.cascais.pt is not confirmed. Treated as applicable until the municipality says otherwise."
+      },
+      "unresolved": ["Does an agreement or an ICS/RSS export exist on request? (not contacted)", "Event detail page id=306 not confirmed (read returned a listing)"]
+    },
+    {
+      "id": "cascaisCultura",
+      "publisher": "Câmara Municipal de Cascais",
+      "name": "Cascais Cultura",
+      "url": "https://cultura.cascais.pt/",
+      "licence": "none found; '© Cascais 2026'",
+      "accessMethod": "HTML pages; no feed found",
+      "pagination": "not stated",
+      "occurrenceSemantics": "not established",
+      "cancellationSignal": "not established",
+      "robots": "https://cultura.cascais.pt/robots.txt returned 404",
+      "assessed": "2026-12-16",
+      "decision": "unsuitable",
+      "reason": "Same publisher and no licence statement; the municipal terms forbid automated extraction. Not read in detail beyond the home page, so it adds nothing over cascais360.",
+      "reuse": { "automatedAllowed": false, "evidenceUrl": "https://www.cascais.pt/termos-e-condicoes-do-portal-mycascais", "note": "Inherited from the municipal portal terms." },
+      "unresolved": ["Detailed page structure not reviewed"]
+    },
+    {
+      "id": "dadosGovPtCascaisAgenda",
+      "publisher": "dados.gov.pt (national open data catalogue)",
+      "name": "Catalogue search for a Cascais agenda dataset",
+      "url": "https://dados.gov.pt/api/1/datasets/?q=cascais%20agenda&page_size=10",
+      "licence": "not applicable: no dataset exists",
+      "accessMethod": "CKAN-style JSON API (queries 'cascais agenda' and 'cascais eventos' both returned total 0)",
+      "pagination": "not applicable",
+      "occurrenceSemantics": "not applicable",
+      "cancellationSignal": "not applicable",
+      "robots": "not applicable",
+      "assessed": "2026-12-16",
+      "decision": "unsuitable",
+      "reason": "The open-data catalogue returned zero datasets for both queries, so there is no licensed Cascais events dataset to import. Only two queries were run; other search terms and the data.cascais.pt portal (links to 'Dados abertos' without terms) were not exhausted.",
+      "reuse": { "automatedAllowed": false, "evidenceUrl": "https://dados.gov.pt/api/1/datasets/?q=cascais%20agenda&page_size=10", "note": "Nothing to reuse." },
+      "unresolved": ["Search dados.gov.pt and data.cascais.pt with other terms (cultura, espetáculos, bibliotecas)"]
+    },
+    {
+      "id": "visitCascais",
+      "publisher": "Visit Cascais (tourism)",
+      "name": "Visit Cascais events",
+      "url": "https://www.visitcascais.com/en/upcoming-events",
+      "licence": "not read",
+      "accessMethod": "events URL returned HTTP 404; no other page read",
+      "pagination": "not applicable",
+      "occurrenceSemantics": "not established",
+      "cancellationSignal": "not established",
+      "robots": "https://www.visitcascais.com/robots.txt: 'User-Agent: *' and 'Allow: /' (verbatim as reported). Crawling is not forbidden, but robots.txt is not a reuse licence.",
+      "assessed": "2026-12-16",
+      "decision": "hold",
+      "reason": "The events page was not found and no terms or licence were read, so nothing can be assessed. Operator and exact events URL are unknown; hold until located and its terms read.",
+      "reuse": { "automatedAllowed": false, "evidenceUrl": "https://www.visitcascais.com/robots.txt", "note": "Robots allow all; no terms read." },
+      "unresolved": ["Find the current events page", "Read terms and licence", "Confirm the publisher (municipal company or private)"]
+    }
+  ],
+  "decision": "No importer. Keep Lisbon-only events. Ask the municipality (owner action, not done here: no one was contacted) whether an agreed export or licence exists. Until then use the tested normaliser as a reference only.",
+  "activationChecklist": [
+    "A written licence or terms allowing automated reuse, with attribution text, stored as reuse.evidenceUrl and automatedAllowed: true",
+    "Stable event identifier and a machine-readable occurrence list, or an explicit rule that range-only events show start only",
+    "A cancellation signal, or a decision to treat absence as unknown, never as cancellation",
+    "Per-source fallback in scripts/import.mjs (selectEvents per source) and coverage.json entries for cascaisCal",
+    "Municipality filter and coverage report reviewed together (the muni select currently lists municipalities present in places and events)"
+  ]
+}
