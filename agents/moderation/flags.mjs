@@ -1,7 +1,8 @@
 import { textSafety as ts } from '../contracts/index.mjs';
 
 export const FLAGS = ['removal_request', 'closure_report', 'personal_data', 'abuse', 'spam', 'injection', 'other'];
-const SENDS_TO_HUMAN = new Set(['removal_request', 'personal_data', 'abuse', 'injection']);
+export const HUMAN_FLAGS = ['removal_request', 'personal_data', 'abuse', 'injection'];   // also generated into the Apps Script bundle
+const SENDS_TO_HUMAN = new Set(HUMAN_FLAGS);
 export const sendsToHuman = flag => SENDS_TO_HUMAN.has(flag);
 
 const SUBJECTS = [

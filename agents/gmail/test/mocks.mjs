@@ -1,11 +1,13 @@
 // Mocked Google services for running the real Apps Script source locally in a vm sandbox.
 // Nothing here touches the network. Forbidden services throw on any use.
 import vm from 'node:vm';
-import { readFileSync } from 'node:fs';
-import { randomUUID } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { randomUUID, createHash } from 'node:crypto';
+import { buildOutputs } from '../build.mjs';
 
-const dist = name => readFileSync(fileURLToPath(new URL(`../dist/${name}`, import.meta.url)), 'utf8');
+// The bundle is built in memory from the sources, so these tests never depend on a stale dist/ folder.
+const outputs = buildOutputs();
+const dist = name => outputs[`dist/${name}`];
+const BUNDLE = ['TextSafety.gs', 'Tables.gs', 'ProcessorCore.gs', 'Contracts.gs', 'Code.gs', 'Operations.gs', 'Store.gs'];
 const b64url = s => Buffer.from(s, 'utf8').toString('base64url');
 
 const SUBJECT_WORDS = ['contribuição', 'contribution', 'pedir remoção', 'request removal'];
@@ -20,9 +22,23 @@ function toGmail(m) {
 }
 
 export class FakeSheet {
-  constructor(name) { this.name = name; this.data = []; this.writes = 0; this.failWriteAt = null; this.cleared = 0; }
+  constructor(name, { autoConvert = false } = {}) {
+    this.name = name; this.data = []; this.writes = 0; this.failWriteAt = null; this.cleared = 0;
+    this.autoConvert = autoConvert; this.formats = []; this.maxRows = 1000; this.frozen = 0;
+  }
   getName() { return this.name; }
-  getLastRow() { let n = this.data.length; while (n > 0 && this.data[n - 1].every(c => c === '' || c === undefined)) n--; return n; }
+  getMaxRows() { return this.maxRows; }
+  setFrozenRows(n) { this.frozen = n; }
+  getLastRow() { let n = this.data.length; while (n > 0 && (!this.data[n - 1] || this.data[n - 1].every(c => c === '' || c === undefined))) n--; return n; }
+  isTextColumn(col) { return this.formats.some(f => f.fmt === '@' && col >= f.c && col < f.c + f.nc); }
+  /** Mimics what Sheets does to typed text in a cell that is not plain-text formatted. */
+  convert(v, col, row) {
+    if (!this.autoConvert || typeof v !== 'string' || row === 1 || this.isTextColumn(col)) return v;
+    if (/^-?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(v)) return Number(v);
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(v)) return new Date(v);
+    if (/^(true|false)$/i.test(v)) return v.toLowerCase() === 'true';
+    return v;
+  }
   getRange(r, c, nr = 1, nc = 1) {
     const s = this;
     return {
@@ -30,8 +46,9 @@ export class FakeSheet {
       setValues(vals) {
         s.writes++;
         if (s.failWriteAt !== null && s.writes === s.failWriteAt) { s.failWriteAt = null; throw new Error('Service Spreadsheets failed (simulated)'); }
-        vals.forEach((row, i) => row.forEach((v, j) => { (s.data[r - 1 + i] ??= [])[c - 1 + j] = v; }));
+        vals.forEach((row, i) => row.forEach((v, j) => { (s.data[r - 1 + i] ??= [])[c - 1 + j] = s.convert(v, c + j, r + i); }));
       },
+      setNumberFormat(fmt) { s.formats.push({ r, c, nr, nc, fmt }); return this; },
       clearContent() { s.cleared++; for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++) if (s.data[r - 1 + i]) s.data[r - 1 + i][c - 1 + j] = ''; },
     };
   }
@@ -39,10 +56,22 @@ export class FakeSheet {
   body() { return this.data.slice(1).filter(r => r && r.some(c => c !== '' && c !== undefined)); }
 }
 
-export function createWorld({ messages = [], places = ['lx-pi-39', 'lx-pi-16', 'lx-pi-96'], now = Date.parse('2026-05-10T12:00:00Z'), controlId = 'CONTROL-SHEET-ID-PLACEHOLDER', pageSize } = {}) {
+/** A spreadsheet: named tabs. The fake Sheets REST server and the Apps Script mock can share one instance. */
+export class FakeSpreadsheet {
+  constructor({ autoConvert = false } = {}) { this.sheets = new Map(); this.autoConvert = autoConvert; }
+  getSheetByName(n) { return this.sheets.get(n) ?? null; }
+  insertSheet(n) { const s = new FakeSheet(n, { autoConvert: this.autoConvert }); this.sheets.set(n, s); return s; }
+}
+
+export function createWorld({ messages = [], places = ['lx-pi-39', 'lx-pi-16', 'lx-pi-96'], now = Date.parse('2026-05-10T12:00:00Z'), controlId = 'CONTROL-SHEET-ID-PLACEHOLDER', pageSize,
+  workId = 'WORK-SHEET-ID-PLACEHOLDER', work = null, autoConvert = false, deterministicIds = false } = {}) {
   const clock = { t: now };
   const state = { messages: [...messages], failGet: new Map(), calls: { list: 0, get: 0, getIds: [], sleeps: [], triggersCreated: 0 }, lockHeldByOther: false,
-    logs: [], props: {}, triggers: [], sheets: new Map() };
+    logs: [], props: {}, triggers: [], sheets: new Map(), uuids: 0 };
+  const control = new FakeSpreadsheet({ autoConvert });
+  state.sheets = control.sheets;
+  const workSheet = work ?? new FakeSpreadsheet({ autoConvert });
+  state.work = workSheet;
   const forbidden = name => new Proxy({}, { get() { throw new Error(`${name} must never be used by the intake`); } });
 
   const Gmail = { Users: { Messages: {
@@ -72,8 +101,9 @@ export function createWorld({ messages = [], places = ['lx-pi-39', 'lx-pi-16', '
   } } };
 
   const ssFactory = id => {
-    if (id !== controlId) throw new Error('No access to spreadsheet');
-    return { getSheetByName: n => state.sheets.get(n) ?? null, insertSheet: n => { const s = new FakeSheet(n); state.sheets.set(n, s); return s; } };
+    if (id === controlId) return control;
+    if (id === workId) return workSheet;
+    throw new Error('No access to spreadsheet');
   };
   const props = { getProperty: k => state.props[k] ?? null, setProperty: (k, v) => { state.props[k] = String(v); }, deleteProperty: k => { delete state.props[k]; } };
   const MockDate = class extends Date { constructor(...a) { a.length ? super(...a) : super(clock.t); } static now() { return clock.t; } };
@@ -92,17 +122,19 @@ export function createWorld({ messages = [], places = ['lx-pi-39', 'lx-pi-16', '
       getProjectTriggers: () => [...state.triggers], deleteTrigger: t => { state.triggers = state.triggers.filter(x => x !== t); },
     },
     Utilities: {
-      getUuid: () => randomUUID(), sleep: ms => { state.calls.sleeps.push(ms); clock.t += ms; },
-      formatDate: fmt, base64DecodeWebSafe: s => [...Buffer.from(s, 'base64url')], newBlob: bytes => ({ getDataAsString: () => Buffer.from(bytes).toString('utf8') }),
+      getUuid: () => (deterministicIds ? `00000000-0000-4000-8000-${String(++state.uuids).padStart(12, '0')}` : randomUUID()), sleep: ms => { state.calls.sleeps.push(ms); clock.t += ms; },
+      formatDate: fmt,
+      DigestAlgorithm: { SHA_256: 'SHA_256' }, Charset: { UTF_8: 'UTF_8' },
+      computeDigest: (alg, text) => [...createHash('sha256').update(String(text), 'utf8').digest()].map(b => (b > 127 ? b - 256 : b)),   // Apps Script returns SIGNED bytes
+      base64DecodeWebSafe: s => [...Buffer.from(s, 'base64url')], newBlob: bytes => ({ getDataAsString: () => Buffer.from(bytes).toString('utf8') }),
     },
     console: { log: (...a) => state.logs.push(a.join(' ')), info: (...a) => state.logs.push(a.join(' ')), warn: (...a) => state.logs.push(a.join(' ')), error: (...a) => state.logs.push(a.join(' ')) },
     Logger: { log: (...a) => state.logs.push(a.join(' ')) },
   };
   vm.createContext(sandbox);
-  vm.runInContext(dist('TextSafety.gs'), sandbox, { filename: 'TextSafety.gs' });
-  vm.runInContext(dist('Code.gs'), sandbox, { filename: 'Code.gs' });
+  for (const f of BUNDLE) vm.runInContext(dist(f), sandbox, { filename: f });
   // Owner pre-steps: script property + Places tab (done manually in the real setup).
-  state.props.CONTROL_SHEET_ID = controlId;
+  state.props.CONTROL_SHEET_ID = controlId; state.props.WORK_SHEET_ID = workId;
   const owner = {
     setup() { const r = sandbox.setup(); const p = state.sheets.get('Places'); p.getRange(2, 1, places.length, 1).setValues(places.map(x => [x])); return r; },
   };

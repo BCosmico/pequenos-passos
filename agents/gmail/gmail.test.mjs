@@ -39,7 +39,7 @@ test('source never references mail-sending, modifying, fetching or attachment-re
 test('setup creates tabs and exactly one trigger, even when run repeatedly; shutdown removes it and disables runs', () => {
   const w = createWorld(); w.owner.setup(); w.ctx.setup(); w.ctx.setup();
   assert.equal(w.state.triggers.length, 1);
-  assert.deepEqual([w.state.triggers[0].fn, w.state.triggers[0].n], ['intakeRun', 15]);
+  assert.deepEqual([w.state.triggers[0].fn, w.state.triggers[0].n], ['tick', 15]);
   assert.deepEqual([...w.state.sheets.keys()].sort(), ['Intake', 'Places', 'Status']);
   w.ctx.shutdown();
   assert.equal(w.state.triggers.length, 0);

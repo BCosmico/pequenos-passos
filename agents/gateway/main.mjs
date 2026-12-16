@@ -14,7 +14,22 @@ if (!file) { console.error('Set PP_AGENT_IDENTITIES_FILE (outside the repository
 const identities = new IdentityStore(file);
 let adapter = createMockAdapter([{ taskId: 'tsk_mock00000001', placeId: 'lx-pi-39', type: 'contribution', priority: 2,
   observations: { parking: 'unknown', shade: 'yes', stroller: 'unknown', cafe: 'unknown' }, text: null, status: 'available', version: 2 }]);
-if (process.argv.includes('--sim')) {
+if (process.argv.includes('--sheets')) {
+  if (process.argv.includes('--sim') || process.argv.includes('--mock')) throw new Error('Choose one backend');
+  const { createSheetsAdapter } = await import('./adapters/sheets.mjs');
+  const { readFile, realpath } = await import('node:fs/promises');
+  const { relative, isAbsolute, sep } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const root = await realpath(fileURLToPath(new URL('../../', import.meta.url)));
+  const tokenPath = process.env.PP_SHEETS_TOKEN_FILE;
+  if (!tokenPath || !isAbsolute(tokenPath)) throw new Error('Set PP_SHEETS_TOKEN_FILE outside Git');
+  adapter = createSheetsAdapter({ sheetId: process.env.PP_WORK_SHEET_ID, token: async () => {
+    const file = await realpath(tokenPath);
+    const rel = relative(root, file);
+    if (!isAbsolute(rel) && !rel.startsWith('..' + sep)) throw new Error('Token file must be outside Git');
+    return (await readFile(file, 'utf8')).trim();
+  } });
+} else if (process.argv.includes('--sim')) {
   const { randomBytes } = await import('node:crypto');
   const { QueueEngine, createSpreadsheets } = await import('../queue/engine.mjs');
   const { createQueueAdapter } = await import('./adapters/queue.mjs');

@@ -33,6 +33,7 @@ Local, synthetic-data tooling for plan [001](../plans/001-multi-agent-community-
 
 ## Commands (from the repository root)
 ```sh
+node agents/gmail/build.mjs          # first, including on fresh clones
 node --test "agents/**/*.test.mjs"   # all agent tests (node --test agents/ does not accept a directory on Node 24)
 node agents/tests/rehearsal.mjs      # synthetic end-to-end rehearsal
 node agents/gmail/build.mjs          # regenerate agents/gmail/dist/ (checked by a test)

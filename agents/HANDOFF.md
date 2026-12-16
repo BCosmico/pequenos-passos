@@ -1,6 +1,6 @@
 # Handoff · Dev 2 · Community platform (plan 001)
 
-> **Status: simulator only.** The production Apps Script **operations processor** and the **Sheets API adapter for the gateway are NOT built**. `agents/queue/engine.mjs` is a Node simulator (the executable specification) and `agents/gateway/adapters/queue.mjs` talks to it in memory. Live activation (REST/MCP against real sheets, real review/export flow) needs both written and reviewed first. Only the read-only Gmail intake (`agents/gmail`) is deployable code, and it has been tested against mocks only.
+**Offline validation only.** Intake and the operations processor share one Apps Script trigger. The Sheets gateway is opt-in. Neither has been tested on Google. Keep live access disabled pending a private owner rehearsal and retention decision.
 
 Starting commit: `63a1797` ("Document seven parallel work plans and integration checks"), branch `t3/community-moderation-platform`. Never pushed. Only `agents/` was edited.
 
@@ -78,7 +78,7 @@ A removal request names a **place** (subject `Pedir remoção · <placeId>`; the
 See [ACTIVATION.md](ACTIVATION.md): scopes requested are exactly `gmail.readonly`, `spreadsheets`, `script.scriptapp`. No step was executed.
 
 ## Open decisions for the owner / tech lead
-1. **Apps Script port of the operations processor and a Sheets API adapter for the gateway are not built.** Package B covers intake only (as specified); C is a simulator. Decide who writes the production processor (plan 001 §2 assumes it exists) and whether the local service should call the Sheets API or an Apps Script web app.
+1. The Sheets adapter and operations processor now share the simulator codec and processor rules. Rehearse permissions, owner decisions and export before live use.
 2. Retention/deletion periods for message index, audit and drafts.
 3. Whether `text_not_authorised` (agents cannot propose revised comments until the owner approves an anonymised text) is the intended flow, or the owner prefers agents to see only metadata and only flag.
 4. Strict export blocking (any detected risk) vs owner override.

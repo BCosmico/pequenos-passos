@@ -12,7 +12,8 @@
  * Setup (owner, see agents/ACTIVATION.md):
  *   1. Project Settings → Script properties: CONTROL_SHEET_ID = <id of the PRIVATE control spreadsheet>.
  *   2. Paste the place IDs (node agents/gmail/place-ids.mjs) into the "Places" tab, column A.
- *   3. Run setup() once. It creates tabs and exactly one 15-minute trigger.
+ *   3. Run setup() once. It creates tabs and exactly one 15-minute trigger (tick: intake, then the operations processor).
+ *   3b. For the processor: set WORK_SHEET_ID and run setupOperations() (see Operations.gs and agents/ACTIVATION.md).
  *   4. Rollback: run shutdown().
  */
 
@@ -44,20 +45,20 @@ function setup() {
   ensureTab_(ss, PP.TAB_INTAKE, PP.COLS);
   ensureTab_(ss, PP.TAB_PLACES, ['placeId']);
   ensureTab_(ss, PP.TAB_STATUS, ['key', 'value']);
-  removeTriggers_();
-  ScriptApp.newTrigger('intakeRun').timeBased().everyMinutes(PP.INTERVAL_MINUTES).create();
+  ensureTrigger_();   // one trigger, tick(): intake first, then the operations processor (Operations.gs) when it has been set up
   PropertiesService.getScriptProperties().setProperty('ENABLED', 'true');
   return 'ready: 1 trigger every ' + PP.INTERVAL_MINUTES + ' minutes';
 }
 
-/** Rollback / kill switch: deletes every trigger and disables manual runs too. */
+/** Rollback / kill switch: deletes the intake and processor triggers and disables manual runs too. */
 function shutdown() {
   removeTriggers_();
   PropertiesService.getScriptProperties().setProperty('ENABLED', 'false');
+  PropertiesService.getScriptProperties().setProperty('PROCESS_ENABLED', 'false');
   return 'stopped';
 }
 
-/** Time-driven trigger target. */
+/** Intake only (manual runs and the intake half of tick()). The scheduled trigger is tick() in Operations.gs. */
 function intakeRun() {
   return runIntake_({ scheduled: true });
 }
@@ -273,7 +274,10 @@ function openControl_() {
 }
 function ensureTab_(ss, name, header) {
   var s = ss.getSheetByName(name) || ss.insertSheet(name);
-  if (s.getLastRow() === 0) s.getRange(1, 1, 1, header.length).setValues([header]);
+  if (s.getLastRow() === 0) {
+    s.getRange(1, 1, 1, header.length).setValues([header]);
+    formatText_(s, header.length);   // Store.gs: plain-text cells, so IDs and timestamps are not converted into numbers or dates
+  }
   return s;
 }
 function loadPlaces_(ss) {
@@ -324,5 +328,7 @@ function iso_(ms) { return new Date(ms).toISOString(); }
 
 function removeTriggers_() {
   var ts = ScriptApp.getProjectTriggers();
-  for (var i = 0; i < ts.length; i++) ScriptApp.deleteTrigger(ts[i]);
+  for (var i = 0; i < ts.length; i++) {
+    if (['tick', 'intakeRun'].indexOf(ts[i].getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(ts[i]);
+  }
 }
