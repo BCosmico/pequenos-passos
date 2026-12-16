@@ -1,3 +1,5 @@
+import { idAliases } from '../src/aliases.mjs';
+
 // Cross-checked with the BLX family area and branch directory on 2026-12-15.
 // Match both keys so that an old code reused for another institution fails closed.
 const familyBranches = new Map([
@@ -19,11 +21,16 @@ const familyBranches = new Map([
 ].map(([code, name]) => [`lx-bib-${code}`, name]));
 
 const familyArea = 'https://blx.cm-lisboa.pt/servicos/comunidade/espaco-familia/';
-const duplicates = new Map([
-  ['lx-jd-4158', 'lx-jd-4157'], // Alvito
-  ['lx-jd-4209', 'lx-jd-4208'], // Quinta da Granja, phase 1
-  ['lx-jd-4217', 'lx-jd-4199'], // Bela Vista, same address, different pin
-  ['lx-jd-4237', 'lx-jd-4238'], // Keep the row with the address
+const duplicates = new Map(Object.entries(idAliases));
+
+// Explicit allow-list (plan 002, owner-approved 2026-12-16). The name regex below is NOT loosened.
+// Each entry must match the exact name, so a reused ID fails closed.
+// Evidence for both: municipal park record, https://dados.gov.pt/datasets/jardins-parques-urbanos,
+// checked 2026-12-16 (equipment lists "Parque Infantil", hours "24 horas").
+// lx-jd-4160 shares the pin of lx-jd-4159 and stays withheld.
+const restoredParks = new Map([
+  ['lx-jd-4159', 'Alameda Keil do Amaral'],
+  ['lx-jd-4239', 'Praça Rainha Santa'],
 ]);
 const accessUnclear = new Set([
   'lx-jd-4112', 'lx-jd-4115', 'lx-jd-4127', 'lx-jd-4219', 'lx-jd-4228',
@@ -40,6 +47,7 @@ function reason(p, ids) {
   } else if (p.kind === 'park') {
     if (ids.has(duplicates.get(p.id))) return 'duplicate';
     if (accessUnclear.has(p.id)) return 'access-unverified';
+    if (restoredParks.get(p.id) === p.name) return;
     if (!/^(Jardim|Jardins|Parque|Tapada|Mata|Eucaliptal|Quinta Pedagógica|Palácio Pimenta - Jardim)/i.test(p.name)) {
       return 'park-unverified';
     }

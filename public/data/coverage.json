@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T22:06:55.436Z",
+  "generatedAt": "2026-12-16T11:26:39.965Z",
   "sources": {
     "lisbonPlay": {
       "ok": true,
@@ -31,7 +31,7 @@
       "ok": true,
       "records": 146,
       "candidates": 146,
-      "kept": 115,
+      "kept": 117,
       "license": "cc-zero",
       "withheld": {
         "lx-jd-4112": "access-unverified",
@@ -44,7 +44,6 @@
         "lx-jd-4153": "park-unverified",
         "lx-jd-4155": "park-unverified",
         "lx-jd-4158": "duplicate",
-        "lx-jd-4159": "park-unverified",
         "lx-jd-4160": "park-unverified",
         "lx-jd-4167": "park-unverified",
         "lx-jd-4170": "park-unverified",
@@ -61,7 +60,6 @@
         "lx-jd-4228": "access-unverified",
         "lx-jd-4236": "park-unverified",
         "lx-jd-4237": "duplicate",
-        "lx-jd-4239": "park-unverified",
         "lx-jd-4240": "park-unverified",
         "lx-jd-4244": "park-unverified",
         "lx-jd-4245": "park-unverified"
