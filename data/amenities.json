@@ -80,7 +80,10 @@
       "value": "accessible",
       "url": "https://www.cascais.pt/node/7941",
       "checked": "2026-12-15",
-      "evidence": "A Câmara confirma uma entrada por rampa para carrinhos na Avenida Infante D. Henrique. O piso da zona infantil é de areia."
+      "evidence": "A Câmara confirma uma entrada por rampa para carrinhos na Avenida Infante D. Henrique. O piso da zona infantil é de areia.",
+      "route": "entrance_only_sand",
+      "scope": "pushchair+wheelchair, park entrance on Av. Infante D. Henrique; route to the play area not confirmed",
+      "published": "2013-10-17"
     },
     "shade": {
       "value": "available",

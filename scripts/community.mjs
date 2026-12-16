@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { idAliases } from '../src/aliases.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const valid = new Map([
@@ -7,26 +8,35 @@ const valid = new Map([
   ['stroller', ['easy', 'difficult', 'accessible', 'no']],
   ['cafe', ['onsite', 'nearby', 'view', 'none']],
 ]);
+// Optional route-status code for a pushchair fact (plan 003). It only labels the card; the filter
+// still uses `value`. Codes match LABELS in index.astro.
+const routeCodes = ['entrance_only', 'entrance_only_sand'];
 const isDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) &&
   Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
 
 // Static, reviewed additions only. Never fetch submissions in a visitor's browser.
-export function prepareCommunity(places, facts, approved) {
+export function prepareCommunity(places, facts, approved, aliases = idAliases) {
   const ids = new Set(places.map(p => p.id));
+  const canonical = id => Object.hasOwn(aliases, id) ? aliases[id] : id; // merged duplicates (plan 002)
   const amenities = {}, comments = {};
-  for (const [id, fields] of Object.entries(facts)) {
+  for (const [oldId, fields] of Object.entries(facts)) {
+    const id = canonical(oldId);
     if (!ids.has(id)) continue;
-    amenities[id] = {};
-    for (const [field, { value, url, checked, evidence }] of Object.entries(fields)) {
+    amenities[id] ??= {};
+    for (const [field, { value, url, checked, evidence, route, scope, published }] of Object.entries(fields)) {
       if (!valid.get(field)?.includes(value) || !isDate(checked) ||
-          typeof evidence !== 'string' || !evidence.trim() || new URL(url).protocol !== 'https:') {
-        throw new Error(`Invalid evidence for ${id} / ${field}`);
+          typeof evidence !== 'string' || !evidence.trim() || new URL(url).protocol !== 'https:' ||
+          (route !== undefined && (field !== 'stroller' || !routeCodes.includes(route) || typeof scope !== 'string' || !isDate(published)))) {
+        throw new Error(`Invalid evidence for ${oldId} / ${field}`);
       }
-      amenities[id][field] = { value, url, checked };
+      if (oldId !== id && amenities[id][field]) continue; // the canonical record wins
+      amenities[id][field] = { value, url, checked, ...(route && { route }) };
     }
   }
-  for (const [id, entries] of Object.entries(approved)) {
+  for (const [oldId, list] of Object.entries(approved)) {
+    const id = canonical(oldId);
     if (!ids.has(id)) continue;
+    const entries = [...(comments[id] ?? []), ...list];
     comments[id] = entries.map(({ date, text }) => {
       if (!isDate(date) || typeof text !== 'string' || !text.trim() || text.length > 500) {
         throw new Error(`Invalid approved comment for ${id}`);

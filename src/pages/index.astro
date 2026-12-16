@@ -77,6 +77,7 @@ import community from '../../scripts/community.mjs';
     <script>
       import L from 'leaflet';
       import { mountCommunity, communityStrings } from '../community';
+      import { resolveIds } from '../aliases.mjs';
 
       const positive = {
         parking: ['free', 'paid', 'available'],
@@ -85,7 +86,7 @@ import community from '../../scripts/community.mjs';
         cafe: ['onsite', 'nearby', 'view'],
       };
       type Amenity = keyof typeof positive;
-      type Fact = { value: string; url: string; checked: string };
+      type Fact = { value: string; url: string; checked: string; route?: string };
       const keys = Object.keys(positive) as Amenity[];
       const community = JSON.parse(document.getElementById('community')!.textContent!);
       const amenities: Record<string, Partial<Record<Amenity, Fact>>> = community.amenities;
@@ -103,6 +104,7 @@ import community from '../../scripts/community.mjs';
           theme: 'Tema', language: 'Idioma',
           type: 'Tipo', ages: 'Idades', amenities: 'Estacionamento, sombra e mais', confirmedOnly: 'Só aparecem locais com confirmação de todas as opções escolhidas. A cobertura ainda é limitada.',
           parking: 'Estacionamento', shade: 'Sombra no recinto', stroller: 'Entrada com carrinho', cafe: 'Café ou quiosque',
+          routeEntrance_only: 'Entrada com carrinho confirmada; percurso até ao parque infantil por confirmar', routeEntrance_only_sand: 'Entrada com carrinho confirmada, depois areia; percurso por confirmar',
           familyArea: 'Espaço Família', limits: 'A entrada com carrinho ou a sombra no recinto não garantem essas condições na zona de brincar.',
           paid: 'Pago', available: 'Disponível', noneAvailable: 'Não há', abundant: 'Abundante', partial: 'Parcial', easy: 'Fácil', difficult: 'Difícil', accessible: 'Acessível', no: 'Não', onsite: 'No local', nearby: 'Perto', view: 'Com vista para a zona de brincar',
           visit: 'Planear a visita', evidence: 'Fonte consultada em', heat: 'Hoje em Lisboa, máxima de {t} °C.', heatBtn: 'Ver locais com sombra', loadError: 'Erro ao carregar dados.',
@@ -118,6 +120,7 @@ import community from '../../scripts/community.mjs';
           theme: 'Theme', language: 'Language',
           type: 'Type', ages: 'Ages', amenities: 'Parking, shade and more', confirmedOnly: 'Only places with all selected features confirmed are shown. Coverage is still limited.',
           parking: 'Parking', shade: 'Shade on site', stroller: 'Pushchair entrance', cafe: 'Café or kiosk',
+          routeEntrance_only: 'Pushchair entrance confirmed; route to the playground not confirmed', routeEntrance_only_sand: 'Pushchair entrance confirmed, then sand; route not confirmed',
           familyArea: 'Family area', limits: 'Pushchair access at the entrance or shade on site may not extend to the play area.',
           paid: 'Paid', available: 'Available', noneAvailable: 'None', abundant: 'Plenty', partial: 'Partial', easy: 'Easy', difficult: 'Difficult', accessible: 'Accessible', no: 'No', onsite: 'On site', nearby: 'Nearby', view: 'Overlooks play area',
           visit: 'Plan your visit', evidence: 'Source checked on', heat: 'High of {t} °C in Lisbon today.', heatBtn: 'Show places with shade', loadError: 'Failed to load data.',
@@ -137,9 +140,16 @@ import community from '../../scripts/community.mjs';
         amenities: new Set<Amenity>(),
         lang: store.get('lang', navigator.language.startsWith('pt') ? 'pt' : 'en'),
         tab: 'places', indoor: false, ages: new Set<string>(store.get<string[]>('ages', [])),
-        kind: '', muni: '', when: '', q: '', favsOnly: false, favs: new Set<string>(store.get<string[]>('favs', [])),
+        kind: '', muni: '', when: '', q: '', favsOnly: false, favs: new Set<string>(),
         pos: null as null | { lat: number; lon: number }, shown: 40, mapOn: false,
       };
+      // Favourites saved under a merged place's old ID resolve to the canonical ID (plan 002).
+      {
+        const saved = store.get<unknown>('favs', []);
+        const resolved = resolveIds(saved);
+        state.favs = new Set(resolved);
+        if (Array.isArray(saved) && (saved.length !== resolved.length || saved.some((id, i) => id !== resolved[i]))) store.set('favs', resolved);
+      }
       let places: Place[] = [], events: Ev[] = [];
       const t = (k: string) => T[state.lang][k] ?? k;
 
@@ -213,8 +223,9 @@ import community from '../../scripts/community.mjs';
             : t('unknown');
           return `<div><dt>${t(key)}</dt><dd>${value}</dd></div>`;
         });
+        const route = facts?.stroller?.route && matches(id, 'stroller') ? `<p class="meta route" data-route="${esc(facts.stroller.route)}">${t('route' + facts.stroller.route.replace(/^./, (c) => c.toUpperCase()))}</p>` : '';
         const limits = matches(id, 'shade') || matches(id, 'stroller') ? `<p class="meta">${t('limits')}</p>` : '';
-        return `<details class="visit" ${facts && Object.keys(facts).length ? 'open' : ''}><summary>${t('visit')}</summary><dl>${items.join('')}</dl>${limits}</details>`;
+        return `<details class="visit" ${facts && Object.keys(facts).length ? 'open' : ''}><summary>${t('visit')}</summary><dl>${items.join('')}</dl>${route}${limits}</details>`;
       }
 
       function card(r: any) {
