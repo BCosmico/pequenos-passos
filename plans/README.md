@@ -6,7 +6,14 @@
 - **001 closed** — superseded by 008. Skip local deployment.
 - **002–007 completed** — original assignments delivered. Remaining gaps are recorded below.
 
-Update this summary and the matching status in AGENTS.md when a plan changes.
+## Handoff checklist
+
+This index is the source of truth for pending plans. Before finishing or pausing, the responsible agent must check the following. Edit only what changed.
+
+1. **Index** — Update the date, counts and one line per open plan with priority, status, owner, next action or blocker and a direct link to the relevant section. Include paused and blocked work. When closing a plan, record the outcome and link any successor.
+2. **Plan** — Refresh “Resume here” with verified progress, tests run or still needed, decisions, unresolved risks, required approvals and the next concrete step. Distinguish local changes, deployed code and live services. Keep credentials and personal data out.
+3. **Shared summary** — Sync the top of [AGENTS.md](../AGENTS.md), its known gaps and [README status](../README.md#status). Update relevant docs when behaviour or decisions change. Replace stale guidance instead of appending a session log.
+4. **Verify** — Check counts, statuses and links against the plan files. In parallel work, the integration owner consolidates handoffs before closing the task.
 
 ## Closed plans · reference only
 

@@ -1,6 +1,8 @@
 # AGENTS.md — Pequenos Passos
 
-**Only open plan · [008 · Cloud moderation](plans/008-cloud-moderation.md)** (P0, planned). 001 closed as superseded by 008. 002–007 completed. See the [plan index](plans/README.md) for status. Skip closed plans unless you need historical context.
+**Only open plan · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here)** (P0, planned). 001 closed as superseded by 008. 002–007 completed. See the [plan index](plans/README.md) for status. Skip closed plans unless you need historical context.
+
+**Required handoff.** Before finishing or pausing work, check the [plan index](plans/README.md#handoff-checklist). If pending work, decisions or project state changed, update this file’s summary and known gaps, the index and the affected plan in the same change. Keep this summary short. Link to the next action and put details in the plan. Parallel contributors report changes to the integration owner, who updates shared files.
 
 Read this guide, the status in [README.md](README.md) and the relevant docs for your task.
 

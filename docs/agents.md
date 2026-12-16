@@ -17,6 +17,8 @@ Ler [AGENTS.md](../AGENTS.md), [estado](../README.md), [arquitetura](architectur
 3. Na passagem de trabalho, indicar ficheiros, IDs afetados, fontes, comandos executados, resultados, dúvidas e decisões pendentes. Não incluir texto bruto de emails nem dados de contacto dos autores.
 4. A integração cruza os IDs com o catálogo final e revê as exclusões. Executar `npm run build` e `npx playwright test`. Seguir o [runbook](runbook.md) para publicar com autorização. As tarefas individuais terminam sem push.
 
+Antes de terminar ou pausar, seguir a [lista de passagem de trabalho](../plans/README.md#handoff-checklist). Em trabalho paralelo, o responsável pela integração atualiza o índice, o resumo de AGENTS.md e os planos afetados.
+
 ## Próximos lotes
 
 - **Confiança** — 39 casos revistos no plano 002. Reabrir os 33 casos retidos apenas com novas provas de acesso.
