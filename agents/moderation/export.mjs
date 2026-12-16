@@ -19,27 +19,39 @@ export function lisbonDate(utcIso) {
 export function buildExport({ approved, placeIds, removals, existing = {} }) {
   const comments = {}, rejected = [], suspended = new Set();
   const sus = removals?.suspendedPlaces?.() ?? new Set();
+  const gone = new Set(removals?.toWithdraw?.() ?? []);   // removal resolved as "removed": the place's earlier comments are withdrawn
   for (const rec of approved) {
+    const cut = gone.has(rec.placeId) ? removals.withdrawnAt(rec.placeId) : null;
+    if (rec.withdrawn || (cut !== null && String(rec.decidedAtUtc) <= cut)) { rejected.push({ taskId: rec.taskId, reason: 'withdrawn' }); continue; }
     const why = exportBlocker(rec);
     if (why) { rejected.push({ taskId: rec.taskId, reason: why }); continue; }
     if (!placeIds.has(rec.placeId)) { rejected.push({ taskId: rec.taskId, reason: 'unknown_place' }); continue; }
     if (sus.has(rec.placeId)) { suspended.add(rec.placeId); rejected.push({ taskId: rec.taskId, reason: 'removal_pending' }); continue; }
-    (comments[rec.placeId] ??= []).push({ date: lisbonDate(rec.decidedAtUtc), text: rec.finalText });
+    pushUnique((comments[rec.placeId] ??= []), { date: lisbonDate(rec.decidedAtUtc), text: rec.finalText });
   }
   // Places with an open removal also lose already-published comments from the proposed file.
   const merged = {};
-  for (const [id, list] of Object.entries(existing)) if (!sus.has(id) && placeIds.has(id)) merged[id] = list.map(e => ({ ...e }));
+  for (const [id, list] of Object.entries(existing)) {
+    if (sus.has(id) || !placeIds.has(id) || gone.has(id)) continue;
+    const kept = []; for (const e of list) pushUnique(kept, { ...e });
+    merged[id] = kept;
+  }
   for (const id of sus) if (existing[id]?.length) suspended.add(id);
-  for (const [id, list] of Object.entries(comments)) (merged[id] ??= []).push(...list);
+  for (const [id, list] of Object.entries(comments)) { const into = (merged[id] ??= []); for (const e of list) pushUnique(into, e); }
   for (const list of Object.values(merged)) list.sort((a, b) => b.date.localeCompare(a.date) || a.text.localeCompare(b.text));
-  return { comments: merged, added: comments, rejected, suspended: [...suspended].sort(), diff: diffComments(existing, merged) };
+  for (const id of Object.keys(merged)) if (!merged[id].length) delete merged[id];
+  return { comments: merged, added: comments, rejected, suspended: [...suspended].sort(), withdrawn: [...gone].sort(), diff: diffComments(existing, merged) };
 }
 
+const sameEntry = (x, y) => x.date === y.date && x.text === y.text;
+function pushUnique(list, entry) { if (!list.some(e => sameEntry(e, entry))) list.push(entry); }
+
+/** Count-aware: an entry present twice before and once after is one removal. */
 export function diffComments(before, after) {
-  const key = (id, e) => `${id}|${e.date}|${e.text}`;
-  const b = new Set(Object.entries(before).flatMap(([id, l]) => l.map(e => key(id, e))));
-  const a = new Set(Object.entries(after).flatMap(([id, l]) => l.map(e => key(id, e))));
-  return { added: [...a].filter(k => !b.has(k)), removed: [...b].filter(k => !a.has(k)) };
+  const count = obj => { const m = new Map(); for (const [id, l] of Object.entries(obj)) for (const e of l) { const k = `${id}|${e.date}|${e.text}`; m.set(k, (m.get(k) ?? 0) + 1); } return m; };
+  const b = count(before), a = count(after);
+  const delta = (x, y) => [...x].flatMap(([k, n]) => Array(Math.max(0, n - (y.get(k) ?? 0))).fill(k));
+  return { added: delta(a, b), removed: delta(b, a) };
 }
 
 /** Writes a proposal for the owner to diff. Never writes into data/ itself. */

@@ -58,5 +58,12 @@ class Handle {
     this.sheet._write(() => Object.assign(row, neutralise(structuredClone(patch))));
     return true;
   }
+  /** Merge `patch` into EVERY row matching `match`. Returns how many rows changed. */
+  updateAll(tab, match, patch) {
+    this._guard();
+    const rows = (this.sheet.tabs[tab] ?? []).filter(r => Object.entries(match).every(([k, v]) => r[k] === v));
+    for (const row of rows) this.sheet._write(() => Object.assign(row, neutralise(structuredClone(patch))));
+    return rows.length;
+  }
   replaceAll(tab, newRows) { this._guard(); this.sheet._write(() => { this.sheet.tabs[tab] = neutralise(structuredClone(newRows)); }); }
 }

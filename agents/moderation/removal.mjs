@@ -15,5 +15,10 @@ export class RemovalRegistry {
   suspendedPlaces() { return new Set(this.entries.filter(e => e.status === 'open').map(e => e.placeId)); }
   isSuspended(placeId) { return this.suspendedPlaces().has(placeId); }
   /** Places whose published comments the owner must delete from data/comments.json. */
+  /** Latest resolution time of a "removed" outcome for the place, or null. Approvals decided at or before it are withdrawn. */
+  withdrawnAt(placeId) {
+    const times = this.entries.filter(e => e.status === 'resolved' && e.outcome === 'removed' && e.placeId === placeId).map(e => e.resolvedAtUtc ?? '').sort();
+    return times.length ? times.at(-1) : null;
+  }
   toWithdraw() { return this.entries.filter(e => e.status === 'resolved' && e.outcome === 'removed').map(e => e.placeId); }
 }

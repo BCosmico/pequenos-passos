@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createWorld } from '../gmail/test/mocks.mjs';
 import { rowsToDrafts } from '../gmail/bridge.mjs';
-import { messages, PLACES } from '../contracts/fixtures/messages.mjs';
+import { messages, dstMessages, PLACES } from '../contracts/fixtures/messages.mjs';
 import { makeEngine, Clock } from '../queue/testkit.mjs';
 import { IdentityStore, mintIdentity, revokeIdentity } from '../permissions/identities.mjs';
 import { createService } from '../gateway/service.mjs';
@@ -61,10 +61,13 @@ export async function runRehearsal({ log = () => {} } = {}) {
   const url = `http://127.0.0.1:${port}`;
   const rest = createRestBackend({ baseUrl: url, token: tokens.codex });           // "Codex": REST adapter
   const mcpBackend = createRestBackend({ baseUrl: url, token: tokens.claude });    // "Claude": MCP → gateway
+  const wire = [];                                                                  // everything agents received, for the privacy sweep
+  for (const b of [rest, mcpBackend]) { const orig = b.call.bind(b); b.call = async (...a) => { const r = await orig(...a); wire.push(JSON.stringify(r)); return r; }; }
   const mcp = async (name, args) => { const m = await handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }, { backend: mcpBackend }); return m.result.structuredContent; };
   const opResult = async (get, id) => (await get('get_operation', { operationId: id })).operation.result;
   const getRest = async (n, a) => (await rest.call(n, a)).body;
 
+  let exportPath, exportOut;
   try {
     const list = (await rest.call('list_pending_contributions', {})).body.tasks;
     check(list.length > 0 && list.every(t => t.text === null && !('messageId' in t)), 'agents see metadata only');
@@ -136,10 +139,31 @@ export async function runRehearsal({ log = () => {} } = {}) {
     check(out.comments[PLACES.a]?.length === 1 && out.rejected.length === 0, 'export resumes after resolution');
     const prepareCommunity = await (await import('../moderation/site-compat.mjs')).loadPrepareCommunity();
     prepareCommunity(places, {}, out.comments);
-    const exportPath = join(dir, 'comments.export.json');
+    exportPath = join(dir, 'comments.export.json');
     writeExportFile(exportPath, out.comments);
     check(readFileSync(root('data/comments.json'), 'utf8') === commentsBefore, 'rehearsal never touches data/comments.json');
+    const publishedBefore = out.comments;
     step('removal and export', `diff: +${out.diff.added.length} −${out.diff.removed.length}; accepted by scripts/community.mjs`);
+
+    // 8b · A removal resolved as "removed" withdraws the place's comments, and they stay gone on every later export.
+    const again = draft => k.engine.ingest([draft]);
+    again({ messageId: 'rehearsal-rem-0001', taskId: 'tsk_rehearsalrm1', threadId: 'rehearsal-th-1', receivedAtUtc: clock.now().toISOString(), placeId: PLACES.a, type: 'removal', priority: 0,
+      status: 'new', reason: 'ok', lang: 'pt', flags: ['removal_request'], observations: { parking: 'unknown', shade: 'unknown', stroller: 'unknown', cafe: 'unknown' } });
+    await k.engine.process();
+    const reg2 = new RemovalRegistry(k.owner.removals());
+    const held = buildExport({ approved: k.owner.approvedRecords(), placeIds, removals: reg2, existing: publishedBefore });
+    check(held.suspended.includes(PLACES.a) && !held.comments[PLACES.a], 'new removal request suspends the place again');
+    k.owner.resolveRemoval('tsk_rehearsalrm1', 'removed');
+    check(k.owner.approvedRecords().length === 0 && k.owner.withdrawnPlaces().join() === PLACES.a, 'decisions withdrawn');
+    const reg3 = new RemovalRegistry(k.owner.removals());
+    const gone = buildExport({ approved: k.owner.approvedRecords(), placeIds, removals: reg3, existing: publishedBefore });
+    check(!gone.comments[PLACES.a] && gone.diff.removed.length === 1 && gone.diff.added.length === 0 && gone.withdrawn.includes(PLACES.a), 'published comment removed from the proposal');
+    const gone2 = buildExport({ approved: k.owner.approvedRecords(), placeIds, removals: reg3, existing: gone.comments });
+    check(JSON.stringify(gone2.comments) === JSON.stringify(gone.comments) && !gone2.diff.added.length && !gone2.diff.removed.length, 'second export is identical (idempotent)');
+    const stale = buildExport({ approved: [record], placeIds, removals: reg3, existing: publishedBefore });
+    check(!stale.comments[PLACES.a], 'even the old approval record, if replayed, does not bring it back');
+    exportOut = gone.comments;
+    step('removal resolved as removed', 'comment withdrawn; later exports stay clean');
 
     // 9 · Revocation and rollback.
     revokeIdentity(file, 'codex-agent');
@@ -149,13 +173,22 @@ export async function runRehearsal({ log = () => {} } = {}) {
     check(world.state.triggers.length === 0 && json(world.ctx.intakeRun()).skipped === 'disabled', 'triggers removed, intake disabled');
     k.work.revoke('service:gateway');
     check((await mcpBackend.call('list_pending_contributions', {})).status === 503, 'work sheet access removed');
-    check(k.owner.pendingReview().length >= 0 && k.control.rawTab('tasks').length === drafts.length, 'private queue preserved for reconciliation');
+    check(k.owner.pendingReview().length >= 0 && k.control.rawTab('tasks').length === drafts.length + 1, 'private queue preserved for reconciliation');
     step('revocation and rollback');
 
-    // 10 · Privacy sweep over everything an agent-facing component could have seen.
-    const seen = JSON.stringify([k.work.tabs, gwLogs]);
-    for (const secret of ['example.invalid', 'visitante', 'Tomás', 'evil.example', ...Object.values(tokens)]) check(!seen.includes(secret), `no ${secret.slice(0, 12)} in work sheet or logs`);
-    step('privacy sweep');
+    // 10 · Privacy sweep over everything any component could have stored or emitted: work sheet, gateway logs, the Intake/Places/Status
+    //      sheets, both export files and everything the agents received over REST and MCP. Senders, headers and bodies must appear nowhere.
+    writeExportFile(join(dir, 'comments.after-removal.json'), exportOut);
+    const intakeDump = JSON.stringify([...world.state.sheets.values()].map(s => s.data));
+    const exportDump = readFileSync(exportPath, 'utf8') + readFileSync(join(dir, 'comments.after-removal.json'), 'utf8');
+    const bodyLines = [...messages, ...dstMessages].flatMap(m => String(m.body ?? '').split('\n')).map(l => l.trim())
+      .filter(l => l.length >= 12 && !/^\S+ · \S+$/.test(l) && !/escorrega/.test(l) && !/^(.)\1+$/.test(l));   // the approved text is meant to be visible
+    const senders = [...new Set([...messages, ...dstMessages].map(m => m.from))];
+    const secrets = ['example.invalid', 'visitante', 'Visitante', 'Tomás', 'evil.example', 'From:', 'Reply-To', 'Received:', ...senders, ...bodyLines, ...Object.values(tokens)];
+    const scanned = { 'work sheet': JSON.stringify(k.work.tabs), 'gateway logs': JSON.stringify(gwLogs), 'Intake/Status sheets': intakeDump, 'export files': exportDump, 'REST/MCP output': wire.join('\n') };
+    check(wire.length > 10 && intakeDump.length > 500 && exportDump.length > 50, 'sweep has something to scan');
+    for (const [where, dump] of Object.entries(scanned)) for (const secret of secrets) check(!dump.includes(secret), `no ${secret.slice(0, 14)} in ${where}`);
+    step('privacy sweep', Object.keys(scanned).join(', '));
   } finally { await gw.close(); }
   return report;
 }

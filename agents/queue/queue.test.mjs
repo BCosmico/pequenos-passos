@@ -327,3 +327,49 @@ test('revocation in the identities file also stops operations that were already 
   await k.engine.process();
   assert.equal(k.client.getOperation('agent-b', ok.operationId).result.outcome, 'accepted');
 });
+
+test('removal resolved as removed: matching approved decisions are withdrawn, the registry reports the place, nothing is exportable', async () => {
+  const k = makeEngine();
+  const ok = draft(), rem = draft({ type: 'removal', priority: 0, status: 'new' });
+  k.engine.ingest([ok, rem]); await k.engine.process();
+  k.owner.authoriseText(ok.taskId, 'Há sombra.');
+  // push the contribution to an approved decision via the owner path
+  k.engine.c.update('tasks', { taskId: ok.taskId }, { status: 'human_review' });
+  k.owner.approve(ok.taskId, 'Há sombra.');
+  assert.equal(k.owner.approvedRecords().length, 1);
+  k.owner.resolveRemoval(rem.taskId, 'removed');
+  assert.equal(k.owner.approvedRecords().length, 0, 'no longer exportable');
+  const dec = k.control.rawTab('decisions');
+  const approved = dec.find(d => d.decision === 'approved');
+  assert.equal(approved.withdrawn, true); assert.ok(approved.withdrawnAtUtc);
+  assert.ok(dec.some(d => d.decision === 'removal_removed'));
+  assert.deepEqual(k.owner.withdrawnPlaces(), [rem.placeId]);
+  // 'kept' withdraws nothing.
+  const k2 = makeEngine();
+  const ok2 = draft(), rem2 = draft({ type: 'removal', priority: 0 });
+  k2.engine.ingest([ok2, rem2]); await k2.engine.process();
+  k2.engine.c.update('tasks', { taskId: ok2.taskId }, { status: 'human_review' }); k2.owner.approve(ok2.taskId, 'Há sombra.');
+  k2.owner.resolveRemoval(rem2.taskId, 'kept');
+  assert.equal(k2.owner.approvedRecords().length, 1); assert.deepEqual(k2.owner.withdrawnPlaces(), []);
+});
+
+test('resolveRemoval updates every matching removals row, not only the first', async () => {
+  const k = makeEngine();
+  const rem = draft({ type: 'removal', priority: 0 });
+  k.engine.ingest([rem]); await k.engine.process();
+  k.engine.c.append('removals', { placeId: rem.placeId, taskId: rem.taskId, openedAtUtc: '2026-05-10T09:00:00.000Z', status: 'open' });   // e.g. a second flag
+  assert.equal(k.owner.openRemovals().length, 2);
+  k.owner.resolveRemoval(rem.taskId, 'kept');
+  assert.equal(k.owner.openRemovals().length, 0);
+  assert.ok(k.control.rawTab('removals').every(r => r.status === 'resolved' && r.outcome === 'kept'));
+});
+
+test('reject cannot strand an open removal: the owner must resolve it first', async () => {
+  const k = makeEngine();
+  const rem = draft({ type: 'removal', priority: 0 });
+  k.engine.ingest([rem]); await k.engine.process();
+  assert.throws(() => k.owner.reject(rem.taskId, 'no'), /removal_open|resolveRemoval/);
+  assert.equal(k.owner.openRemovals().length, 1, 'still suspended');
+  k.owner.resolveRemoval(rem.taskId, 'kept');
+  assert.equal(k.owner.openRemovals().length, 0);
+});

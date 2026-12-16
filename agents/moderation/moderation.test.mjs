@@ -121,3 +121,52 @@ test('export file is written outside data/ and re-readable', () => {
   M.writeExportFile(path, { [PLACES.a]: [{ date: '2026-05-10', text: 'ok' }] });
   assert.deepEqual(JSON.parse(rf(path, 'utf8')), { [PLACES.a]: [{ date: '2026-05-10', text: 'ok' }] });
 });
+
+test('export is idempotent: exporting twice, or re-exporting on top of its own output, changes nothing', () => {
+  const approved = [rec(), rec({ taskId: 'tsk_cccccccccccc', placeId: PLACES.b, proposedText: 'Outro.' }), rec({ taskId: 'tsk_dddddddddddd' })];   // the last one repeats the first text and date
+  const first = M.buildExport({ approved, placeIds, removals: new M.RemovalRegistry(), existing: {} });
+  assert.equal(first.comments[PLACES.a].length, 1, 'same place, date and text is stored once');
+  const second = M.buildExport({ approved, placeIds, removals: new M.RemovalRegistry(), existing: first.comments });
+  assert.deepEqual(second.comments, first.comments);
+  assert.deepEqual(second.diff, { added: [], removed: [] });
+  const third = M.buildExport({ approved, placeIds, removals: new M.RemovalRegistry(), existing: second.comments });
+  assert.deepEqual(JSON.stringify(third.comments), JSON.stringify(first.comments));
+  // A file that already holds duplicates is cleaned, and the diff reports it (count-aware).
+  const dirty = { [PLACES.a]: [{ date: '2026-05-10', text: 'Há sombra de manhã.' }, { date: '2026-05-10', text: 'Há sombra de manhã.' }] };
+  const cleaned = M.buildExport({ approved: [], placeIds, removals: new M.RemovalRegistry(), existing: dirty });
+  assert.equal(cleaned.comments[PLACES.a].length, 1);
+  assert.deepEqual(cleaned.diff.removed, [`${PLACES.a}|2026-05-10|Há sombra de manhã.`]);
+});
+
+test('diffComments counts occurrences, not just distinct entries', () => {
+  const e = { date: '2026-05-10', text: 'x' };
+  assert.deepEqual(M.diffComments({ p: [e] }, { p: [e, e] }), { added: ['p|2026-05-10|x'], removed: [] });
+  assert.deepEqual(M.diffComments({ p: [e, e] }, { p: [e] }), { added: [], removed: ['p|2026-05-10|x'] });
+  assert.deepEqual(M.diffComments({ p: [e] }, { p: [e] }), { added: [], removed: [] });
+});
+
+test('a removal resolved as removed withdraws the place\'s comments, and they never come back on later exports', () => {
+  const removals = new M.RemovalRegistry();
+  removals.open(PLACES.a, 'tsk_removalaaaa', '2026-05-11T08:00:00Z');
+  removals.resolve('tsk_removalaaaa', 'removed', '2026-05-12T08:00:00Z');
+  const published = [{ date: '2026-04-01', text: 'Antigo.' }];
+  const existing = { [PLACES.a]: published, [PLACES.b]: [{ date: '2026-04-02', text: 'Outro.' }] };
+  const approvedBefore = { ...rec(), withdrawn: true };                       // marked by engine.resolveRemoval
+  const out = M.buildExport({ approved: [approvedBefore, rec({ taskId: 'tsk_cccccccccccc', placeId: PLACES.b, proposedText: 'Novo.' })], placeIds, removals, existing });
+  assert.ok(!out.comments[PLACES.a], 'nothing left for the place');
+  assert.deepEqual(out.diff.removed, [`${PLACES.a}|2026-04-01|Antigo.`]);
+  assert.deepEqual(out.withdrawn, [PLACES.a]);
+  assert.equal(out.rejected.find(r => r.taskId === 'tsk_aaaaaaaaaaaa').reason, 'withdrawn');
+  assert.equal(out.comments[PLACES.b].length, 2);
+  // Later exports (even if the owner never applied the first one, or applied it and the old file is passed again) stay clean.
+  const again = M.buildExport({ approved: [approvedBefore], placeIds, removals, existing });
+  assert.ok(!again.comments[PLACES.a]);
+  const afterApply = M.buildExport({ approved: [approvedBefore], placeIds, removals, existing: out.comments });
+  assert.ok(!afterApply.comments[PLACES.a]); assert.deepEqual(afterApply.diff, { added: [], removed: [] });
+  // Replaying the old approval WITHOUT the withdrawn flag (e.g. a stale record list) must not resurrect it either.
+  const replay = M.buildExport({ approved: [rec()], placeIds, removals, existing: out.comments });
+  assert.ok(!replay.comments[PLACES.a]); assert.equal(replay.rejected[0].reason, 'withdrawn');
+  // A comment approved after the withdrawal is a new decision and is exported.
+  const fresh = M.buildExport({ approved: [approvedBefore, { ...rec({ taskId: 'tsk_eeeeeeeeeeee', proposedText: 'Nova opinião.' }), decidedAtUtc: '2026-05-13T10:00:00Z' }], placeIds, removals, existing });
+  assert.deepEqual(fresh.comments[PLACES.a].map(c => c.text), ['Nova opinião.']);
+});

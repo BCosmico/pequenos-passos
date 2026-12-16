@@ -282,6 +282,9 @@ export class QueueEngine {
       },
       reject(taskId, reason = '') {
         const t = get(taskId, 'private_review', 'human_review');
+        // A task with an open removal request must be resolved with resolveRemoval(); rejecting it would strand the request
+        // (the task would leave human_review and the place would stay suspended for good).
+        if (self.c.rows('removals').some(r => r.taskId === taskId && r.status === 'open')) throw new QueueError('removal_open', 'resolve the removal request first (resolveRemoval)');
         self.c.append('decisions', { taskId, placeId: t.placeId, decision: 'rejected', decidedAtUtc: self.now(), decidedBy: 'owner', reason: String(reason).slice(0, 200) });
         self_move(t, 'rejected', 'reject');
       },
@@ -290,13 +293,22 @@ export class QueueEngine {
       resolveRemoval(taskId, outcome) {
         const t = get(taskId, 'human_review');
         if (!['removed', 'kept'].includes(outcome)) throw new QueueError('invalid_outcome');
-        self.c.update('removals', { taskId }, { status: 'resolved', outcome, resolvedAtUtc: self.now() });
+        const at = self.now();
+        self.c.updateAll('removals', { taskId }, { status: 'resolved', outcome, resolvedAtUtc: at });   // every row for this request
         self.c.update('tasks', { taskId }, { exportSuspended: false });
+        // Scope: a removal request names a PLACE (subject "Pedir remoção · <placeId>"), so "removed" withdraws every community
+        // comment of that place: the owner's earlier approvals are marked withdrawn and never exported again.
+        if (outcome === 'removed') self.c.updateAll('decisions', { placeId: t.placeId, decision: 'approved' }, { withdrawn: true, withdrawnAtUtc: at });
         self.c.append('decisions', { taskId, placeId: t.placeId, decision: `removal_${outcome}`, decidedAtUtc: self.now(), decidedBy: 'owner' });
         self_move(t, outcome === 'removed' ? 'approved' : 'rejected', 'resolve_removal');
       },
       openRemovals() { return self.c.rows('removals').filter(r => r.status === 'open'); },
-      approvedRecords() { return self.c.rows('decisions').filter(d => d.decision === 'approved'); },
+      /** Owner-approved comments that may still be exported (withdrawn ones are excluded). */
+      approvedRecords() { return self.c.rows('decisions').filter(d => d.decision === 'approved' && !d.withdrawn); },
+      /** Every removals row, open or resolved: feed it to RemovalRegistry so exports honour past withdrawals. */
+      removals() { return self.c.rows('removals'); },
+      /** Places whose published comments the owner must drop from data/comments.json. */
+      withdrawnPlaces() { return [...new Set(self.c.rows('removals').filter(r => r.status === 'resolved' && r.outcome === 'removed').map(r => r.placeId))].sort(); },
       audit() { return self.c.rows('audit'); },
       status() { return self.status(); },
     };
