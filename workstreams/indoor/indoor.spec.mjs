@@ -89,11 +89,11 @@ test.describe('acceptance checks', () => {
     expect(hidden).toHaveLength(1);
     expect(ageFilter(l, []).shown).toHaveLength(1); // no filter selected: not hidden
   });
-  test('age buckets need the whole bucket covered by stated ages', () => {
+  test('age buckets use the same lenient overlap as the app', () => {
     const sand = byId['indoor:sandcastle-lisboa'].offers[0].ages; // 1-7
-    expect(['baby', 'toddler', 'preschool', 'school'].map((b) => bucketMatches(sand, b))).toEqual([false, true, true, false]);
+    expect(['baby', 'toddler', 'preschool', 'school'].map((b) => bucketMatches(sand, b))).toEqual([false, true, true, true]);
     const anima = byId['indoor:anima-park-cascais'].offers[0].ages; // 4-14
-    expect(['baby', 'toddler', 'preschool', 'school'].map((b) => bucketMatches(anima, b))).toEqual([false, false, false, true]);
+    expect(['baby', 'toddler', 'preschool', 'school'].map((b) => bucketMatches(anima, b))).toEqual([false, false, true, true]);
     const baby = byId['indoor:oceanario-lisboa'].offers.find((o) => o.name.includes('Bebés')).ages; // 0-3
     expect(['baby', 'toddler', 'preschool'].map((b) => bucketMatches(baby, b))).toEqual([true, true, false]);
     expect(bucketMatches({ min: 6, max: null }, 'school')).toBe(true); // open-ended

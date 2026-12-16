@@ -29,3 +29,8 @@ For repeat checks, resolve each dataset slug at https://dados.gov.pt/api/1/datas
 ## Acceptance checks
 
 A removed page preserves unaffected records. An expired workshop disappears from date search and saved links show its status. A library with no family programme cannot satisfy an indoor baby search. An outdoor event hosted by a museum cannot inherit an indoor tag. A park pin cannot qualify as a verified step-free walk. No search finding zero records may imply that no local activities exist.
+
+
+## Revisão de 16 de dezembro de 2026
+
+A [verificação de espaços interiores](../workstreams/indoor/recheck.md) separa a atividade do edifício. O Laser Maze tem indicação de interior e idade mínima de seis anos. Não se aplica essa indicação ao resto do Playbowling. Não foram ativadas novas fontes. Para Cascais, a lista vazia de eventos remete para a agenda infantil municipal. Os [pedidos de autorização](../workstreams/cascais-events/permission-request.md) são rascunhos.

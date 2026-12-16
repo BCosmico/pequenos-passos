@@ -19,7 +19,7 @@ Unchecked leads: Vasco da Gama, Teatro Armando Cortez, Casa das Histórias, Casa
 Catalogue comparison (done by address and distinctive name tokens against `public/data/places.json`): Hello Park's press address (Estrada da Serafina, 1070-257) equals the catalogue park `lx-jd-4178` and playground `lx-pi-16`: possible co-location, link do not duplicate. MNHNC and Gulbenkian share an operator with parks `lx-jd-4149`, `lx-jd-4183`. Oceanário and Pavilhão are in the same district as `lx-jd-4224/4227/4243`, different places. Name-only collisions are recorded (Playbowling "Chesol", LU.CA "Camões", etc.).
 
 ## Proposal for the integration owner
-Categories, ID scheme (`indoor:<slug>`, `#offer`, `@date`), settings (indoor/mixed/unknown, per offer), age rule (a bucket matches only if the stated range covers the whole bucket) and fallback rules are in `venues.json › proposal`. Production code is untouched; `rules.mjs` is a standalone reference implementation.
+Categories, ID scheme (`indoor:<slug>`, `#offer`, `@date`), settings (indoor/mixed/unknown, per offer), age rule (a bucket matches if the stated range overlaps the bucket) and fallback rules are in `venues.json › proposal`. Production code is untouched; `rules.mjs` is a standalone reference implementation.
 
 ## Tests
 `npx playwright test --config workstreams/indoor/playwright.config.mjs`: **20 passed** (no browser). Covers: ≥12 candidates, both municipalities, every category; validator on every record; evidence link and date per positive claim; no guessed coordinates; catalogue overlaps documented; and the acceptance cases: mixed venue (Playbowling), temporary workshop (Marioneta, expiry on 2027-02-01), unknown ages (LU.CA hidden by any age), event at an indoor venue → setting unknown, library warning untouched, and 8 negative validator cases.
@@ -32,3 +32,5 @@ Main suite after commit: see the final report (18 passed).
 4. Coordinates are required for the map and none are recorded. Which source (official map link or hand-checked OSM/ODbL)?
 5. A "covered" (roofed, open-sided) setting value is needed if the Alto do Duque playground is confirmed.
 6. Cascais agenda items seen (Conto Contigo, Contos à Solta para Bebés) are events: they belong to plan 006.
+
+See [recheck.md](recheck.md) for the later operator review. The original shortlist is retained as a snapshot.

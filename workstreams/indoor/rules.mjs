@@ -3,7 +3,7 @@
 
 export const STATUSES = ['shortlist', 'listing_only', 'hold', 'no_offer_found'];
 export const CATEGORIES = ['indoor_play_centre', 'shopping_centre_play', 'museum_science', 'theatre_performance', 'workshop_class'];
-export const BUCKETS = { baby: [0, 1], toddler: [1, 3], preschool: [3, 6], school: [6, 12] };
+import { bandsFor } from '../../src/ages.mjs';
 
 const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(s + 'T00:00:00Z').toISOString().startsWith(s);
 
@@ -56,11 +56,10 @@ export function indoorOffers(venues, today) {
     .flatMap((v) => activeOffers(v, today).filter((o) => o.setting === 'indoor').map((o) => ({ venue: v.id, offer: o.id })));
 }
 
-/** A bucket matches only when the stated range covers the whole bucket. Unknown never matches. */
+/** A bucket matches only when the stated range overlaps the bucket. Unknown never matches. */
 export function bucketMatches(ages, bucket) {
   if (!ages) return false;
-  const [lo, hi] = BUCKETS[bucket];
-  return ages.min <= lo && (ages.max === null || ages.max >= hi);
+  return bandsFor(ages).includes(bucket);
 }
 export function ageFilter(offers, selected) {
   const shown = [], hidden = [];

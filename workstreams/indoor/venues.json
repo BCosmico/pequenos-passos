@@ -22,7 +22,7 @@
       "mixed": "Venue-level only: some offers are indoor, others outdoor or unknown. The Indoor filter matches the indoor OFFER, never the venue as a whole.",
       "unknown": "Default. A museum, theatre or aquarium is not assumed indoor."
     },
-    "ageRule": "Ages are stored as a numeric range with the operator's wording. A catalogue age bucket matches only if the stated range covers the whole bucket (baby 0-1, toddler 1-3, preschool 3-6, school 6-12). Non-numeric wording such as 'desde a primeira infância' stays unknown and is hidden when an age is selected.",
+    "ageRule": "Ages are stored as a numeric range with the operator's wording. A catalogue age bucket matches if the stated range overlaps the bucket (baby 0-1, toddler 1-3, preschool 3-6, school 6-12). Non-numeric wording such as 'desde a primeira infância' stays unknown and is hidden when an age is selected.",
     "eventRule": "An event or session at a venue is linked by venueId but its setting is unknown unless the event's own page states one. It never inherits the venue or offer setting.",
     "statuses": {
       "shortlist": "Official page gives concrete facts and an operator statement of indoor setting. Blocked only by coordinates and an owner decision on reuse.",
