@@ -1,0 +1,1060 @@
+{
+  "schema": "indoor-venues/1",
+  "reviewed": "2026-12-16",
+  "timezone": "Europe/Lisbon",
+  "method": "Official operator pages read by web-fetch sub-agents on 2026-12-16. Quotes are short and verbatim as reported by the sub-agent; they were not re-fetched by the author. Press pages (Time Out etc.) were used only to find leads, never as evidence for a positive claim. No page's terms of use were read, so every reuse status is conservative.",
+  "proposal": {
+    "categories": {
+      "indoor_play_centre": "Commercial or public indoor play space with drop-in or booked play (soft play, sandbox, climbing).",
+      "shopping_centre_play": "Play area or children's programme run inside a shopping centre; the centre is the host, the offer is separate.",
+      "museum_science": "Museum or science centre with a family programme. Setting is per offer, never inherited from the building.",
+      "theatre_performance": "Children's theatre or performance venue. Individual shows are events (dated), not venue facts.",
+      "workshop_class": "Recurring class or temporary workshop (offer type recurring or dated)."
+    },
+    "idScheme": {
+      "venue": "indoor:<slug>  e.g. indoor:sandcastle-lisboa (slug = lowercase ascii operator-or-venue name plus municipality; never reused; renames keep the ID)",
+      "offer": "indoor:<slug>#<offer-slug>  e.g. indoor:playbowling-cascais#indoor-activities",
+      "session": "indoor:<slug>#<offer-slug>@YYYY-MM-DD for one dated occurrence (Europe/Lisbon date)"
+    },
+    "settingValues": {
+      "indoor": "Only with a short quote from the operator saying the offer is indoors.",
+      "outdoor": "Only with operator evidence.",
+      "mixed": "Venue-level only: some offers are indoor, others outdoor or unknown. The Indoor filter matches the indoor OFFER, never the venue as a whole.",
+      "unknown": "Default. A museum, theatre or aquarium is not assumed indoor."
+    },
+    "ageRule": "Ages are stored as a numeric range with the operator's wording. A catalogue age bucket matches only if the stated range covers the whole bucket (baby 0-1, toddler 1-3, preschool 3-6, school 6-12). Non-numeric wording such as 'desde a primeira infância' stays unknown and is hidden when an age is selected.",
+    "eventRule": "An event or session at a venue is linked by venueId but its setting is unknown unless the event's own page states one. It never inherits the venue or offer setting.",
+    "statuses": {
+      "shortlist": "Official page gives concrete facts and an operator statement of indoor setting. Blocked only by coordinates and an owner decision on reuse.",
+      "listing_only": "Real family offer on an official page but indoor setting or ages not stated: may be listed with unknowns, must not appear in the Indoor filter.",
+      "hold": "Evidence missing, page unreachable, wrong or unverified domain, or only press evidence.",
+      "no_offer_found": "Official pages read and no children's offer found."
+    },
+    "fallbackRules": [
+      "Re-read each official source at most weekly; hard recheck of the whole record every 90 days.",
+      "HTTP 403/5xx, timeouts or DNS errors never remove a record by themselves (same spirit as the 50% importer rule). Keep the last good record, mark it stale, and hide volatile fields (price, hours) after 30 days without a successful read.",
+      "A 404 or a page that no longer mentions the offer on two consecutive reads moves the offer to hold and hides it from the Indoor filter.",
+      "Dated offers expire after their last Europe/Lisbon date; saved links show 'ended'.",
+      "Coordinates are required for the map. Take them from an official map link or from OpenStreetMap by hand (ODbL attribution); never copy Google Places."
+    ]
+  },
+  "leadsNotChecked": [
+    "Centro Vasco da Gama kids' area (no official page read)",
+    "Teatro Armando Cortez (no verified official domain: teatroarmandocortez.pt is unrelated gambling content)",
+    "Quantum Park, Touro Encarnado (Alcochete), Quinta das Flores (Oeiras): named by press only, outside launch area or unread",
+    "Casa das Histórias Paula Rego and Casa de Santa Maria (official pages not read)"
+  ],
+  "candidates": [
+    {
+      "id": "indoor:sandcastle-lisboa",
+      "status": "shortlist",
+      "name": "SandCastle",
+      "operator": "SandCastle (legal entity not stated)",
+      "municipality": "Lisboa",
+      "address": "Av. Miguel Bombarda 72, 1050-162 Lisboa",
+      "coordinates": null,
+      "category": "indoor_play_centre",
+      "setting": "indoor",
+      "familyOffer": "Drop-in indoor play space and a drop-off DayCare.",
+      "offers": [
+        {
+          "id": "indoor:sandcastle-lisboa#play-space",
+          "name": "Play space (drop-in)",
+          "type": "permanent",
+          "setting": "indoor",
+          "settingQuote": "cozy indoor family space in central Lisbon",
+          "ages": {
+            "min": 1,
+            "max": 7,
+            "quote": "designed for children aged 1 to 7",
+            "statedBy": "operator"
+          },
+          "price": {
+            "status": "stated",
+            "text": "1 hour 13 EUR; +30 min 6 EUR; day pass 50 EUR (as read 2026-12-16)"
+          },
+          "booking": {
+            "status": "stated",
+            "text": "No booking for play sessions; drop-in 10:00-20:00. Booking only for birthday parties."
+          }
+        },
+        {
+          "id": "indoor:sandcastle-lisboa#daycare",
+          "name": "DayCare (drop-off)",
+          "type": "permanent",
+          "setting": "indoor",
+          "settingQuote": "cozy indoor family space in central Lisbon",
+          "ages": {
+            "min": 4,
+            "max": null,
+            "quote": "For kids 4+",
+            "statedBy": "operator"
+          },
+          "price": {
+            "status": "stated",
+            "text": "Day pass 50 EUR"
+          },
+          "booking": {
+            "status": "unknown",
+            "text": ""
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://sandcastle.pt",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [
+            "address",
+            "indoor",
+            "ages 1-7",
+            "prices",
+            "drop-in rule"
+          ],
+          "notes": "www.sandcastle.pt fails TLS (certificate for another host); the apex domain is the operator page (address and ola@ contact printed)."
+        }
+      ],
+      "reuse": {
+        "status": "terms-not-read",
+        "note": "No terms found on the page. Publish own-words facts with a link; do not copy text or photos."
+      },
+      "catalogue": {
+        "matches": [],
+        "note": "No place with this operator or address in places.json."
+      },
+      "blockers": [
+        "coordinates",
+        "owner decision on reuse"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:anima-park-cascais",
+      "status": "shortlist",
+      "name": "Anima Park Cascais",
+      "operator": "Anima Park",
+      "municipality": "Cascais",
+      "address": "Rua Hermenegildo Pulquério, 246, 2645-089 Cascais (as printed; press places it in Alcabideche)",
+      "coordinates": null,
+      "category": "indoor_play_centre",
+      "setting": "indoor",
+      "familyOffer": "Two indoor children's play parks.",
+      "offers": [
+        {
+          "id": "indoor:anima-park-cascais#play-parks",
+          "name": "Indoor play parks",
+          "type": "permanent",
+          "setting": "indoor",
+          "settingQuote": "dois parques infantis indoor",
+          "ages": {
+            "min": 4,
+            "max": 14,
+            "quote": "dos 4 aos 14 anos",
+            "statedBy": "operator"
+          },
+          "price": {
+            "status": "unknown",
+            "text": ""
+          },
+          "booking": {
+            "status": "unknown",
+            "text": ""
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://animapark.pt",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [
+            "address",
+            "indoor",
+            "ages 4-14"
+          ],
+          "notes": "A press article says from age 1 with a baby area up to 3; the official page says 4-14. Only the official range is recorded. Ask the operator before widening it."
+        }
+      ],
+      "reuse": {
+        "status": "terms-not-read",
+        "note": "No licence statement seen."
+      },
+      "catalogue": {
+        "matches": [],
+        "note": "No match."
+      },
+      "blockers": [
+        "coordinates",
+        "price and opening hours not stated",
+        "age conflict with press to resolve",
+        "owner decision on reuse"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:playbowling-cascais",
+      "status": "listing_only",
+      "name": "Playbowling de Cascais",
+      "operator": "Playbowling",
+      "municipality": "Cascais",
+      "address": "Rua Chesol 35, 2750-024 Cascais",
+      "coordinates": null,
+      "category": "indoor_play_centre",
+      "setting": "mixed",
+      "familyOffer": "Bowling and activity venue; birthday parties for 5-17.",
+      "offers": [
+        {
+          "id": "indoor:playbowling-cascais#indoor-activities",
+          "name": "Indoor activities",
+          "type": "permanent",
+          "setting": "indoor",
+          "settingQuote": "Indoor · 7 atividades",
+          "ages": null,
+          "price": {
+            "status": "unknown",
+            "text": ""
+          },
+          "booking": {
+            "status": "stated",
+            "text": "Reservations by phone/form (as read)"
+          }
+        },
+        {
+          "id": "indoor:playbowling-cascais#birthday-parties",
+          "name": "Birthday parties",
+          "type": "permanent",
+          "setting": "unknown",
+          "settingQuote": null,
+          "ages": {
+            "min": 5,
+            "max": 17,
+            "quote": "Dos 5 aos 17 anos",
+            "statedBy": "operator"
+          },
+          "price": {
+            "status": "unknown",
+            "text": ""
+          },
+          "booking": {
+            "status": "stated",
+            "text": "Reservations by phone/form (as read)"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.playbowling.pt/",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [
+            "address",
+            "7 of 16 activities indoor",
+            "party ages 5-17"
+          ],
+          "notes": "Site lists 16 activities, 7 indoor; the other 9 are not stated as outdoor, so venue setting is mixed. Activities page not read."
+        }
+      ],
+      "reuse": {
+        "status": "terms-not-read",
+        "note": "Only privacy and cookies links."
+      },
+      "catalogue": {
+        "matches": [
+          {
+            "id": "cs-pi-11",
+            "relation": "name-collision",
+            "note": "Chesol is a street/neighbourhood name; the catalogue playgrounds are in other localities. Not the same place. Do not merge."
+          },
+          {
+            "id": "cs-pi-47",
+            "relation": "name-collision",
+            "note": "Same as above."
+          }
+        ],
+        "note": "Mixed-venue test case."
+      },
+      "blockers": [
+        "coordinates",
+        "activity-level read (/atividades/)",
+        "no age evidence for the indoor offer"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:pavilhao-conhecimento-lisboa",
+      "status": "listing_only",
+      "name": "Pavilhão do Conhecimento - Centro Ciência Viva",
+      "operator": "Pavilhão do Conhecimento - Centro Ciência Viva",
+      "municipality": "Lisboa",
+      "address": "Largo José Mariano Gago, nº1, Parque das Nações, 1990-073 Lisboa",
+      "coordinates": null,
+      "category": "museum_science",
+      "setting": "unknown",
+      "familyOffer": "Weekend family activities and school-holiday programmes.",
+      "offers": [
+        {
+          "id": "indoor:pavilhao-conhecimento-lisboa#weekend-activities",
+          "name": "Atividades de fim de semana",
+          "type": "recurring",
+          "setting": "unknown",
+          "settingQuote": null,
+          "ages": null,
+          "price": {
+            "status": "unknown",
+            "text": "General entry stated (child 3-17 10 EUR, adult 15 EUR, family 35 EUR, under 2 free); price of the activities themselves not stated"
+          },
+          "booking": {
+            "status": "unknown",
+            "text": "Online ticket office mentioned for entry"
+          }
+        },
+        {
+          "id": "indoor:pavilhao-conhecimento-lisboa#oficina-steam-2026-12-19",
+          "name": "Oficina STEAM",
+          "type": "dated",
+          "dates": [
+            "2026-12-19"
+          ],
+          "setting": "unknown",
+          "settingQuote": null,
+          "ages": null,
+          "price": {
+            "status": "unknown",
+            "text": ""
+          },
+          "booking": {
+            "status": "unknown",
+            "text": ""
+          }
+        },
+        {
+          "id": "indoor:pavilhao-conhecimento-lisboa#cozinha-laboratorio-2026-12-26",
+          "name": "A Cozinha é um Laboratório",
+          "type": "dated",
+          "dates": [
+            "2026-12-26"
+          ],
+          "setting": "unknown",
+          "settingQuote": null,
+          "ages": null,
+          "price": {
+            "status": "unknown",
+            "text": ""
+          },
+          "booking": {
+            "status": "unknown",
+            "text": ""
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pavconhecimento.pt/educativo/familias/atividadesfimdesemana",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [
+            "weekend family activity names"
+          ],
+          "notes": "No ages, price or indoor statement. The page footer says 1999-2022."
+        },
+        {
+          "url": "https://www.pavconhecimento.pt/pt/visite-nos/bilheteira",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [
+            "general entry prices"
+          ],
+          "notes": "Two official pages disagree on the accompanying-adult rule (under 13 vs up to 14); do not publish either."
+        },
+        {
+          "url": "https://www.pavconhecimento.pt/",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [
+            "dated sessions 19 and 26 Dec 2026"
+          ]
+        }
+      ],
+      "reuse": {
+        "status": "restricted-images",
+        "note": "Official page says images may not be reproduced without prior consent. Terms de Utilização not read. Link out; no images."
+      },
+      "catalogue": {
+        "matches": [
+          {
+            "id": "lx-jd-4224",
+            "relation": "same-district",
+            "note": "Parque das Nações garden; a different place. Do not merge."
+          },
+          {
+            "id": "lx-jd-4227",
+            "relation": "same-district",
+            "note": "Jardins da Água; different place."
+          },
+          {
+            "id": "lx-jd-4243",
+            "relation": "same-district",
+            "note": "Jardim Garcia de Orta, Parque das Nações; different place."
+          },
+          {
+            "id": "cs-pi-102",
+            "relation": "name-collision",
+            "note": "Pavilhão Desportivo dos Lombos (Cascais), unrelated."
+          },
+          {
+            "id": "lx-jd-4149",
+            "relation": "name-collision",
+            "note": "Jardim Botânico - Museu Nacional de História Natural e da Ciência: shares the word Ciência only; different operator."
+          }
+        ],
+        "note": "Link by district only."
+      },
+      "blockers": [
+        "indoor setting not stated",
+        "ages not stated",
+        "coordinates"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:oceanario-lisboa",
+      "status": "listing_only",
+      "name": "Oceanário de Lisboa",
+      "operator": "Oceanário de Lisboa",
+      "municipality": "Lisboa",
+      "address": "Doca dos Olivais, Parque das Nações, Lisboa (street number not printed on pages read)",
+      "coordinates": null,
+      "category": "museum_science",
+      "setting": "unknown",
+      "familyOffer": "Family programmes with stated age bands: baby concert, toddler activity, school-age activity.",
+      "offers": [
+        {
+          "id": "indoor:oceanario-lisboa#concerto-para-bebes",
+          "name": "Concerto para Bebés",
+          "type": "recurring",
+          "setting": "unknown",
+          "settingQuote": null,
+          "ages": {
+            "min": 0,
+            "max": 3,
+            "quote": "Até aos 3 anos",
+            "statedBy": "operator"
+          },
+          "price": {
+            "status": "unknown",
+            "text": "General entry from 27 EUR; under-3s free (as read)"
+          },
+          "booking": {
+            "status": "stated",
+            "text": "Online ticket office tickets.oceanario.pt or physical ticket office"
+          }
+        },
+        {
+          "id": "indoor:oceanario-lisboa#a-pequena-baleia",
+          "name": "A Pequena Baleia",
+          "type": "recurring",
+          "setting": "unknown",
+          "settingQuote": null,
+          "ages": {
+            "min": 3,
+            "max": 5,
+            "quote": "Dos 3 aos 5 anos",
+            "statedBy": "operator"
+          },
+          "price": {
+            "status": "unknown",
+            "text": ""
+          },
+          "booking": {
+            "status": "stated",
+            "text": "Online ticket office"
+          }
+        },
+        {
+          "id": "indoor:oceanario-lisboa#super-oceanarios",
+          "name": "Super Oceanários",
+          "type": "recurring",
+          "setting": "unknown",
+          "settingQuote": null,
+          "ages": {
+            "min": 5,
+            "max": 10,
+            "quote": "Dos 5 aos 10 anos",
+            "statedBy": "operator"
+          },
+          "price": {
+            "status": "unknown",
+            "text": ""
+          },
+          "booking": {
+            "status": "stated",
+            "text": "Online ticket office"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oceanario.pt/experiencias/familias/",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [
+            "programme names and age bands"
+          ],
+          "notes": "Recurrence and dates not stated."
+        },
+        {
+          "url": "https://oceanario.pt/planear-visita/",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [
+            "location text",
+            "entry prices"
+          ]
+        }
+      ],
+      "reuse": {
+        "status": "terms-not-read",
+        "note": "'Termos e Condições de Uso' linked but not read."
+      },
+      "catalogue": {
+        "matches": [
+          {
+            "id": "lx-jd-4224",
+            "relation": "same-district",
+            "note": "Parque das Nações garden; different place."
+          }
+        ],
+        "note": "Link by district only."
+      },
+      "blockers": [
+        "indoor not stated by operator (an aquarium is not assumed indoor)",
+        "dates/recurrence",
+        "coordinates",
+        "terms"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:museu-marioneta-lisboa",
+      "status": "listing_only",
+      "name": "Museu da Marioneta",
+      "operator": "EGEAC - Empresa de Gestão de Equipamentos e Animação Cultural",
+      "municipality": "Lisboa",
+      "address": "Convento das Bernardas, Rua da Esperança 146, 1200-660 Lisboa",
+      "coordinates": null,
+      "category": "museum_science",
+      "setting": "unknown",
+      "familyOffer": "Educational service with workshops for children and families; dated workshop on 2027-01-31.",
+      "offers": [
+        {
+          "id": "indoor:museu-marioneta-lisboa#manha-criativa-2027-01-31",
+          "name": "Bingo! Quem será o vencedor? | Manhã Criativa",
+          "type": "dated",
+          "dates": [
+            "2027-01-31"
+          ],
+          "setting": "unknown",
+          "settingQuote": null,
+          "ages": {
+            "min": 6,
+            "max": null,
+            "quote": "Mais de 6 anos",
+            "statedBy": "operator"
+          },
+          "price": {
+            "status": "stated",
+            "text": "10 EUR (adult + child), as read"
+          },
+          "booking": {
+            "status": "unknown",
+            "text": "Ticket purchase mentioned, rule not stated"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.museudamarioneta.pt/programacao/bingo-quem-sera-o-vencedor-manha-criativa/",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [
+            "date 2027-01-31 10:30",
+            "age",
+            "price",
+            "2 hours"
+          ]
+        },
+        {
+          "url": "https://www.museudamarioneta.pt/horarios-e-bilheteira/",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [
+            "hours Tue-Sun 10-18",
+            "museum entry 5 EUR, free to 12"
+          ]
+        }
+      ],
+      "reuse": {
+        "status": "terms-not-read",
+        "note": "Only consumer-arbitration text seen."
+      },
+      "catalogue": {
+        "matches": [],
+        "note": "No match."
+      },
+      "blockers": [
+        "indoor not stated",
+        "temporary workshop only; venue family offer beyond it not read",
+        "coordinates"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:luca-teatro-lisboa",
+      "status": "listing_only",
+      "name": "LU.CA - Teatro Luís de Camões",
+      "operator": "EGEAC Lisboa Cultura",
+      "municipality": "Lisboa",
+      "address": "Calçada da Ajuda 76-80, 1300-015 Lisboa",
+      "coordinates": null,
+      "category": "theatre_performance",
+      "setting": "unknown",
+      "familyOffer": "Programming for children and young people from early childhood.",
+      "offers": [
+        {
+          "id": "indoor:luca-teatro-lisboa#programacao-infantil",
+          "name": "Programação para crianças e jovens",
+          "type": "recurring",
+          "setting": "unknown",
+          "settingQuote": null,
+          "ages": null,
+          "agesNote": "Operator wording 'desde a primeira infância' is non-numeric; treated as unknown",
+          "price": {
+            "status": "unknown",
+            "text": ""
+          },
+          "booking": {
+            "status": "stated",
+            "text": "Online ticket office luca.bol.pt (prices not on the page)"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://egeac.pt/espacos/lu-ca-teatro-luis-de-camoes/",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [
+            "address",
+            "programme for children and young people"
+          ]
+        }
+      ],
+      "reuse": {
+        "status": "terms-not-read",
+        "note": "Not stated."
+      },
+      "catalogue": {
+        "matches": [
+          {
+            "id": "lx-bib-209",
+            "relation": "name-collision",
+            "note": "Biblioteca Camões, Largo do Calhariz: shares the name Camões only."
+          }
+        ],
+        "note": "No match."
+      },
+      "blockers": [
+        "venue's own site www.lucateatroluisdecamoes.pt not read",
+        "no dated shows",
+        "ages non-numeric"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:cascais-museus-oficinas",
+      "status": "hold",
+      "name": "Cascais municipal museums: family workshops",
+      "operator": "Câmara Municipal de Cascais",
+      "municipality": "Cascais",
+      "address": null,
+      "coordinates": null,
+      "category": "workshop_class",
+      "setting": "unknown",
+      "familyOffer": "Listing shows visita-ateliê and children's workshops at several municipal museums.",
+      "offers": [],
+      "sources": [
+        {
+          "url": "https://360.cascais.pt/pt/visitar/museus",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [
+            "listing titles only"
+          ],
+          "notes": "Content read through a summarising fetch; the Museu do Mar detail page shows no date, age, price, address or setting."
+        }
+      ],
+      "reuse": {
+        "status": "unknown",
+        "note": "No licence found; cascais.pt says all rights reserved."
+      },
+      "catalogue": {
+        "matches": [],
+        "note": "No match."
+      },
+      "holdReason": "Detail pages carry no dates, ages, prices or setting; listing read only via a summary; reuse terms unknown.",
+      "blockers": [
+        "per-museum official pages",
+        "terms"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:hello-park-lisboa",
+      "status": "hold",
+      "name": "Hello Park (Parque da Serafina)",
+      "operator": "Hello Park",
+      "municipality": "Lisboa",
+      "address": null,
+      "coordinates": null,
+      "category": "indoor_play_centre",
+      "setting": "unknown",
+      "familyOffer": "Unverified.",
+      "offers": [],
+      "sources": [
+        {
+          "url": "https://hellopark.pt",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [],
+          "notes": "HTTP 500; nothing read."
+        }
+      ],
+      "reuse": {
+        "status": "unknown",
+        "note": ""
+      },
+      "catalogue": {
+        "matches": [
+          {
+            "id": "lx-jd-4178",
+            "relation": "possible-co-location",
+            "note": "Press gives Estrada da Serafina, 1070-257 Lisboa, identical to this catalogue park address. Address is from press only; verify with the operator before linking."
+          },
+          {
+            "id": "lx-pi-16",
+            "relation": "possible-co-location",
+            "note": "Playground on the same road (Estrada da Serafina)."
+          },
+          {
+            "id": "lx-jd-4164",
+            "relation": "name-collision",
+            "note": "Parque da Pedra, Pedreira da Serafina: shares the toponym only; different coordinates and name."
+          }
+        ],
+        "note": "Possibly a paid operator inside an existing municipal park. Link, never duplicate."
+      },
+      "holdReason": "Official site unavailable; only press evidence, which is not accepted for a positive claim. Setting possibly outdoor.",
+      "blockers": [
+        "official evidence"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:hide-and-sip-cascais",
+      "status": "hold",
+      "name": "Hide and Sip",
+      "operator": "unknown",
+      "municipality": "Cascais",
+      "address": null,
+      "coordinates": null,
+      "category": "indoor_play_centre",
+      "setting": "unknown",
+      "familyOffer": "Press describes an indoor play area for ages 0-6.",
+      "offers": [],
+      "sources": [
+        {
+          "url": "https://hideandsip.pt",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [],
+          "notes": "Tried hideandsip.pt, hideandsip.com and www.hideandsip.com: DNS failures. No official page located."
+        }
+      ],
+      "reuse": {
+        "status": "unknown",
+        "note": ""
+      },
+      "catalogue": {
+        "matches": [],
+        "note": ""
+      },
+      "holdReason": "No reachable official page; domains tried were guesses.",
+      "blockers": [
+        "official page"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:til-teatro-infantil-lisboa",
+      "status": "hold",
+      "name": "TIL - Teatro Infantil de Lisboa",
+      "operator": "unknown",
+      "municipality": "Lisboa",
+      "address": null,
+      "coordinates": null,
+      "category": "theatre_performance",
+      "setting": "unknown",
+      "familyOffer": "Press says a resident company at Teatro Armando Cortez with workshops.",
+      "offers": [],
+      "sources": [
+        {
+          "url": "https://www.til.pt",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [],
+          "notes": "Domain belongs to an unrelated property company (TIL - Transacções Imobiliárias de Lisboa). teatroarmandocortez.pt serves unrelated gambling content. Neither is evidence."
+        }
+      ],
+      "reuse": {
+        "status": "unknown",
+        "note": ""
+      },
+      "catalogue": {
+        "matches": [],
+        "note": ""
+      },
+      "holdReason": "No verifiable official site. Two look-alike domains were rejected.",
+      "blockers": [
+        "official site"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:alto-do-duque-lisboa",
+      "status": "hold",
+      "name": "Covered playground, Parque Urbano do Alto do Duque (Monsanto)",
+      "operator": "Câmara Municipal de Lisboa (per press)",
+      "municipality": "Lisboa",
+      "address": null,
+      "coordinates": null,
+      "category": "indoor_play_centre",
+      "setting": "unknown",
+      "familyOffer": "Press says it is the city's first covered free playground.",
+      "offers": [],
+      "sources": [
+        {
+          "url": "https://www.cm-lisboa.pt",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [],
+          "notes": "HTTP 403; not bypassed."
+        }
+      ],
+      "reuse": {
+        "status": "unknown",
+        "note": ""
+      },
+      "catalogue": {
+        "matches": [],
+        "note": "May already be one of the Lisbon playground points; compare once an official name is found. 'Covered' is not 'indoor': a new setting value would be needed. Address search for Alto do Duque found no catalogue place."
+      },
+      "holdReason": "Official municipal page not reachable; claim rests on a press article.",
+      "blockers": [
+        "official page",
+        "setting taxonomy (covered vs indoor)"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:mhnc-lisboa",
+      "status": "hold",
+      "name": "Museu Nacional de História Natural e da Ciência",
+      "operator": "Universidade de Lisboa",
+      "municipality": "Lisboa",
+      "address": null,
+      "coordinates": null,
+      "category": "museum_science",
+      "setting": "unknown",
+      "familyOffer": "Unverified.",
+      "offers": [],
+      "sources": [
+        {
+          "url": "https://www.mhnc.ul.pt",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [],
+          "notes": "DNS failure: the domain was a guess, not the operator's real address."
+        }
+      ],
+      "reuse": {
+        "status": "unknown",
+        "note": ""
+      },
+      "catalogue": {
+        "matches": [
+          {
+            "id": "lx-jd-4149",
+            "relation": "same-operator",
+            "note": "Jardim Botânico - MNHNC is already in the catalogue as a park. A museum offer must link to it, not duplicate it."
+          }
+        ],
+        "note": ""
+      },
+      "holdReason": "No official page read.",
+      "blockers": [
+        "official page"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:museu-agua-lisboa",
+      "status": "hold",
+      "name": "Museu da Água (EPAL)",
+      "operator": "EPAL",
+      "municipality": "Lisboa",
+      "address": null,
+      "coordinates": null,
+      "category": "museum_science",
+      "setting": "unknown",
+      "familyOffer": "Press mentions a baby theatre show hosted there (Lagoa Pequena); undated.",
+      "offers": [],
+      "sources": [
+        {
+          "url": "https://www.epal.pt",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [],
+          "notes": "HTTP 403; not bypassed."
+        }
+      ],
+      "reuse": {
+        "status": "unknown",
+        "note": ""
+      },
+      "catalogue": {
+        "matches": [],
+        "note": ""
+      },
+      "holdReason": "Official page returned 403; not retried or bypassed.",
+      "blockers": [
+        "official page"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:colombo-lisboa",
+      "status": "no_offer_found",
+      "name": "Centro Colombo",
+      "operator": "Centro Colombo",
+      "municipality": "Lisboa",
+      "address": null,
+      "coordinates": null,
+      "category": "shopping_centre_play",
+      "setting": "unknown",
+      "familyOffer": "None found. Only a dated Father Christmas visit (2026-11-28 to 2026-12-24).",
+      "offers": [],
+      "sources": [
+        {
+          "url": "https://www.colombo.pt/servicos/",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [],
+          "notes": "Filters 'Crianças' and 'Família' return 'Nenhum resultado encontrado'. Events page: 'Família' category empty. Bowling City not found on any page read."
+        }
+      ],
+      "reuse": {
+        "status": "unknown",
+        "note": ""
+      },
+      "catalogue": {
+        "matches": [],
+        "note": ""
+      },
+      "holdReason": "No permanent or recurring children's offer on official pages. A seasonal visit is an event, not a venue fact.",
+      "blockers": [],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:cascaishopping-cascais",
+      "status": "no_offer_found",
+      "name": "CascaiShopping",
+      "operator": "Sierra (as printed in footer)",
+      "municipality": "Cascais",
+      "address": null,
+      "coordinates": null,
+      "category": "shopping_centre_play",
+      "setting": "unknown",
+      "familyOffer": "None found. A 'Vai.Volta' service for parents with babies exists; it is a service, not a play area.",
+      "offers": [],
+      "sources": [
+        {
+          "url": "https://www.cascaishopping.pt/",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [],
+          "notes": "Not read: /servicos/vai-volta/, /lifestyle/events/."
+        }
+      ],
+      "reuse": {
+        "status": "unknown",
+        "note": ""
+      },
+      "catalogue": {
+        "matches": [],
+        "note": ""
+      },
+      "holdReason": "No play area or children's programme found on pages read; two linked pages unread.",
+      "blockers": [
+        "read /lifestyle/events/"
+      ],
+      "reviewed": "2026-12-16"
+    },
+    {
+      "id": "indoor:gulbenkian-lisboa",
+      "status": "no_offer_found",
+      "name": "Fundação Calouste Gulbenkian",
+      "operator": "Fundação Calouste Gulbenkian",
+      "municipality": "Lisboa",
+      "address": null,
+      "coordinates": null,
+      "category": "museum_science",
+      "setting": "unknown",
+      "familyOffer": "None found on the home and education-access pages (those cover grants and after-school study centres).",
+      "offers": [],
+      "sources": [
+        {
+          "url": "https://gulbenkian.pt/acesso-a-educacao/",
+          "kind": "official",
+          "fetched": "2026-12-16",
+          "claims": [],
+          "notes": "Museum or family programme pages were not read."
+        }
+      ],
+      "reuse": {
+        "status": "unknown",
+        "note": ""
+      },
+      "catalogue": {
+        "matches": [
+          {
+            "id": "lx-jd-4183",
+            "relation": "same-operator",
+            "note": "Jardim da Fundação Calouste Gulbenkian is in the catalogue. Any museum offer must link to it."
+          },
+          {
+            "id": "cs-pi-88",
+            "relation": "name-collision",
+            "note": "Praceta da India - Bº C Gulbenkian (Cascais): shares the name only."
+          }
+        ],
+        "note": ""
+      },
+      "holdReason": "Pages read had no family offer; the museum/programme pages are unread, so this is not a final negative.",
+      "blockers": [
+        "read museum and 'famílias' programme pages"
+      ],
+      "reviewed": "2026-12-16"
+    }
+  ]
+}
