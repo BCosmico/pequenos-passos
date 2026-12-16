@@ -184,7 +184,7 @@ import community from '../../scripts/community.mjs';
             if ([...state.amenities].some((key) => !matches(p.id, key))) continue;
             if (state.favsOnly && !state.favs.has(p.id)) continue;
             if (q && !norm(`${p.name} ${p.address ?? ''}`).includes(q)) continue;
-            if (state.ages.size && !ageOk(p.ages)) { hiddenAges++; continue; }
+            if (state.ages.size && !ageOk(p.ages)) { if (!p.ages.length) hiddenAges++; continue; }
             rows.push({ ...p, _kind: 'p', d: state.pos ? dist(state.pos, p) : undefined });
           }
         } else {
@@ -194,7 +194,7 @@ import community from '../../scripts/community.mjs';
             if (state.indoor) { hiddenIndoor++; continue; }
             if (state.favsOnly && !state.favs.has(e.id)) continue;
             if (q && !norm(`${e.title} ${e.venue ?? ''}`).includes(q)) continue;
-            if (state.ages.size && !ageOk(e.ages)) { hiddenAges++; continue; }
+            if (state.ages.size && !ageOk(e.ages)) { if (!e.ages.length) hiddenAges++; continue; }
             const dates = e.dates.length ? e.dates : [e.start];
             const future = dates.filter((d) => d >= today);
             if (!future.length) continue;

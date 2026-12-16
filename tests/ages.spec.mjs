@@ -98,10 +98,8 @@ test.describe('UI', () => {
     const unknown = cascais.filter((p) => !p.ages.length).length;
     expect(unknown).toBeGreaterThan(0);
     await page.click('[data-age=baby]');
-    // Existing behaviour: every place that does not match the chip is counted as hidden, unknown ones included.
-    const hidden = cascais.filter((p) => !p.ages.includes('baby')).length;
-    expect(hidden).toBeGreaterThanOrEqual(unknown);
-    await expect(page.locator('#status')).toContainText(`${hidden} ocultos por falta de idade confirmada`);
+    // Only places with NO age data count as "hidden: age not confirmed"; places with other known ages are simply filtered out.
+    await expect(page.locator('#status')).toContainText(`${unknown} ocultos por falta de idade confirmada`);
     await expect(page.locator('.card:has-text("Idades: desconhecido")')).toHaveCount(0);
   });
 });
