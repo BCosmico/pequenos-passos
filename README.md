@@ -2,7 +2,7 @@
 
 [Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.2.0 · 15 December 2026
 
-[Agent work plan](docs/agents.md) · [Publication audit](docs/audit.md) · [Amenities](docs/amenities.md) · [Moderation](docs/moderation.md)
+[Parallel work plans](plans/README.md) · [Agent coordination](docs/agents.md) · [Publication audit](docs/audit.md) · [Amenities](docs/amenities.md) · [Moderation](docs/moderation.md)
 
 ## Status
 
