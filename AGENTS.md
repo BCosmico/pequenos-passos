@@ -28,7 +28,7 @@ Run the tests before every push. The site is served under `/pequenos-passos/`, s
 - `docs/` — `architecture.md`, `sources.md`, `listings.md`, `budget.md`, `runbook.md`.
 
 ## Non-negotiable rules
-1. **Never guess data.** Missing facts show as "unknown". A selected age needs positive evidence, so unknown ages are hidden and counted. Events never inherit an indoor tag. Libraries are labelled "children's activities not confirmed".
+1. **Never guess data.** Missing facts show as "unknown". A selected age needs positive evidence: a place or event matches an age chip only if its documented age range overlaps that chip at all (lenient overlap, `src/ages.mjs`), and the card shows the provider's own wording. Unknown ages never match, are hidden and are counted. Events never inherit an indoor tag. Libraries are labelled "children's activities not confirmed".
 2. **A failed or shrunken source keeps its previous data** (record count under 50% of the last run). Never let an import wipe the dataset.
 3. **Zero spend.** No paid APIs, accounts or services. Don't copy Google Places or other restricted data. Weather is IPMA (Open-Meteo's free tier is non-commercial, so it is rejected).
 4. **Privacy.** No registration, no tracking, no ads yet. Ages, favourites, language and theme live only in `localStorage` (always wrapped in try/catch; private mode must not break the app). Don't add analytics or third-party scripts without a consent plan (AdSense in Portugal needs a certified consent platform).

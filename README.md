@@ -8,6 +8,8 @@
 
 The mobile site runs on GitHub Pages in Portuguese and English. The release snapshot contains 491 of 699 municipal records and nine family events before date filtering. The audit withheld 208 candidates including the APEDV entry. On 16 December 2026 two Lisbon parks were restored through an explicit ID allow-list, four duplicate IDs were merged with a favourites alias map, and Ribeira dos Mochos now shows an "entrance confirmed, route not confirmed" label (plans 002 and 003; see `docs/audit.md` and `docs/amenities.md`). The 15 published BLX venues have evidence of a family space. Specific sessions and ages need separate confirmation.
 
+Age chips use a lenient overlap rule (owner decision, plan 005): a place appears if its documented age range overlaps the chip at all, and the card shows the provider's own wording ("Idades (segundo a Câmara de Cascais): zona até 3 anos · zona até 12 anos"). Only Cascais has age data (58 of 142 playgrounds); Lisbon places stay unknown and are hidden and counted when an age is chosen. See `docs/architecture.md`.
+
 Four filters use dated evidence for parking, shade, pushchair entrances and cafés or kiosks. The initial 70 observations cover 53 listings. Playgrounds appear first by default. IPMA forecasts can suggest indoor venues or shade. Saved ages, favourites, theme and language stay on the device.
 
 Visitors can write, copy and share notes. A public contact address enables draft emails. Only approved comments from the reviewed file appear on cards. No mailbox or AI moderation service is provisioned by this build.
