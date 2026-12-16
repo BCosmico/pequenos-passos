@@ -29,9 +29,11 @@ export function createSpreadsheets({ dir = null } = {}) {
 }
 
 export class QueueEngine {
-  constructor({ control, work, ownerKey, clock = () => new Date(), placeIds = null }) {
+  constructor({ control, work, ownerKey, clock = () => new Date(), placeIds, identityCheck = null }) {
+    if (!(placeIds instanceof Set) || placeIds.size === 0) throw new Error('placeIds (a non-empty Set from public/data/places.json) is required: the engine always re-validates place IDs');
     if (!ownerKey || ownerKey.length < 12) throw new Error('ownerKey (>= 12 chars, from the environment) is required');
     this.control = control; this.work = work; this._ownerKey = ownerKey; this.clock = clock; this.placeIds = placeIds;
+    this.identityCheck = identityCheck;   // optional (agentId) => boolean, e.g. the identities file: lets a revocation there reach queued operations
     this.lockHeld = false;
     this.c = control.open(APPS);
     this.w = work.open(APPS);
@@ -62,7 +64,7 @@ export class QueueEngine {
     for (const t of this.c.rows('tasks').filter(x => x.status === 'new')) {
       let to = 'available';
       if (t.type === 'removal') to = 'human_review';
-      else if (this.placeIds && !this.placeIds.has(t.placeId)) to = 'private_review';
+      else if (!this.placeIds.has(t.placeId)) to = 'private_review';
       this._move(t, to, 'system', 'triage');
       if (t.type === 'removal') this._openRemoval(t);
       moved++;
@@ -136,7 +138,7 @@ export class QueueEngine {
     const stamp = this.now();
     const agent = this.c.rows('agents').find(a => a.agentId === op.actor);
     if (!agent) return { result: this._reject('unknown_agent'), patches: [] };
-    if (!agent.active) return { result: this._reject('agent_revoked'), patches: [] };
+    if (!agent.active || (this.identityCheck && !this.identityCheck(op.actor))) return { result: this._reject('agent_revoked'), patches: [] };
     const toolName = OP_TOOL[op.type];
     if (!toolName) return { result: this._reject('unknown_operation'), patches: [] };
     // Defence in depth: the operations table is writable by the service identity, so re-validate.

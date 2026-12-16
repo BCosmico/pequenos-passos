@@ -54,3 +54,13 @@ test('identity files inside the repository are refused', () => {
   assert.ok(isInsideRepo('agents/permissions/x.json'));
   assert.throws(() => mintIdentity(new URL('./inside.json', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'), { agentId: 'agent-z' }), /inside the repository/);
 });
+
+test('isActive: true only for a non-revoked, non-expired identity', () => {
+  const now = new Date('2026-05-10T10:00:00Z');
+  const store = new IdentityStore([
+    { agentId: 'live-agent', role: 'moderator', tokenSha256: 'a'.repeat(64) },
+    { agentId: 'gone-agent', role: 'moderator', tokenSha256: 'b'.repeat(64), revoked: true },
+    { agentId: 'old-agent', role: 'moderator', tokenSha256: 'c'.repeat(64), expiresAt: '2026-05-01T00:00:00Z' },
+    { agentId: 'bad-role', role: 'root', tokenSha256: 'd'.repeat(64) }], { clock: () => now });
+  assert.deepEqual(['live-agent', 'gone-agent', 'old-agent', 'bad-role', 'nobody'].map(a => store.isActive(a)), [true, false, false, false, false]);
+});

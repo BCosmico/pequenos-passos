@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createWorld } from './test/mocks.mjs';
 import { messages, dstMessages, PLACES } from '../contracts/fixtures/messages.mjs';
 import { parseSubject, classify } from '../moderation/flags.mjs';
-import { rowsToDrafts, INTAKE_COLS } from './bridge.mjs';
+import { rowsToDrafts, INTAKE_COLS, syncIntakeStatuses } from './bridge.mjs';
 import { makeEngine } from '../queue/testkit.mjs';
 import { validate, schemas } from '../contracts/index.mjs';
 
@@ -186,7 +186,7 @@ test('lock: a concurrent execution is skipped without touching the mailbox; the 
   w.state.lockHeldByOther = true;
   assert.deepEqual(json(w.ctx.intakeRun()), { skipped: 'locked' });
   assert.equal(w.state.calls.list, 0);
-  assert.equal(w.status().lastResult, 'skipped_locked');
+  assert.deepEqual(w.status(), {}, 'a run that does not hold the lock must not write any status (it could interleave with the holder)');
   w.state.lockHeldByOther = false;
   w.ctx.intakeRun();
   assert.equal(w.state.lockHeld, false);
@@ -263,4 +263,58 @@ test('Intake rows feed the queue processor: duplicates collapse, removal is esca
   assert.equal(t.a1f0000000000007.status, 'private_review');
   assert.equal(t.a1f0000000000001.status, 'available');
   assert.equal(k.client.listTasks().every(x => !('messageId' in x)), true);
+});
+
+test('prototype property names are never accepted as place IDs (Places lookup, known IDs, retry counters)', () => {
+  const names = ['constructor', 'toString', 'valueOf', 'hasOwnProperty', '__proto__', 'isPrototypeOf', 'toLocaleString'];
+  const msgs = names.map((n, i) => ({ ...messages[0], id: `proto${String(i).padStart(8, '0')}`, threadId: `pt${i}`, subject: `Contribution · ${n}`, internalDate: Date.parse('2026-05-09T10:00:00Z') + i }));
+  const w = setup({ messages: msgs });
+  w.ctx.intakeRun();
+  const rows = w.intake().body().map(rowObj);
+  assert.equal(rows.length, names.length);
+  for (const r of rows) assert.deepEqual([r.status, r.reason], ['private_review', 'unknown_place'], r.placeId);
+  // A Gmail message whose ID is a prototype name must not look "already known" or crash the retry counters either.
+  const w2 = setup({ messages: [{ ...messages[0], id: 'constructor', threadId: 'tc' }, { ...messages[0], id: '__proto__', threadId: 'tp' }] });
+  w2.ctx.intakeRun();
+  assert.deepEqual(w2.intake().body().map(r => r[0]).sort(), ['__proto__', 'constructor']);
+  w2.state.failGet.set('toString', 'always');
+  w2.state.messages.push({ ...messages[0], id: 'toString', threadId: 'tt', internalDate: w2.clock.t - 60000 });
+  w2.ctx.intakeRun();
+  assert.equal(w2.status().lastResult, 'incomplete');
+});
+
+test('the engine re-checks place IDs itself: prototype names and unknown IDs go to private review; a missing catalogue is refused', async () => {
+  assert.throws(() => makeEngine({ placeIds: null }), /placeIds/);
+  const k = makeEngine({ placeIds: new Set(Object.values(PLACES)) });
+  const names = ['constructor', 'toString', '__proto__', 'hasOwnProperty'];
+  k.engine.ingest(names.map(n => ({ ...draftFor(n) })));
+  await k.engine.process();
+  for (const t of k.control.rawTab('tasks')) assert.equal(t.status, 'private_review', t.placeId);
+});
+const draftFor = (placeId) => ({ messageId: 'm' + placeId.replace(/\W/g, '').padEnd(8, '0'), taskId: 'tsk_' + (placeId.replace(/[^a-z]/gi, '').toLowerCase() + 'aaaaaaaaaaaa').slice(0, 12), threadId: 'th1', receivedAtUtc: '2026-05-10T08:00:00.000Z',
+  placeId, type: 'contribution', priority: 2, status: 'new', reason: 'ok', lang: 'pt', flags: [], observations: { parking: 'unknown', shade: 'unknown', stroller: 'unknown', cafe: 'unknown' } });
+
+test('dashboard counts current state: pending intake and oldest age fall as tasks are ingested and closed', async () => {
+  const t0 = Date.parse('2026-05-10T12:00:00Z');
+  const w = setup({ messages: messages.slice(0, 3), now: t0 + 48 * 3600000 });
+  w.ctx.intakeRun();
+  assert.equal(w.status().pendingIntake, '3');
+  const k = makeEngine({ placeIds: new Set(Object.values(PLACES)) });
+  k.engine.ingest(rowsToDrafts(w.intake().body()));
+  await k.engine.process();
+  // The processor mirrors queue state into the Intake tab (bridge.syncIntakeStatuses).
+  w.clock.t += 15 * 60000;
+  syncIntakeStatuses(w.intake(), k.engine);
+  w.ctx.intakeRun();
+  assert.equal(w.status().pendingIntake, '3', 'tasks still being worked count as pending');
+  // Every task reaches a terminal state.
+  for (const t of k.control.rawTab('tasks')) { k.engine.c.update('tasks', { taskId: t.taskId }, { status: 'closed' }); }
+  syncIntakeStatuses(w.intake(), k.engine);
+  w.clock.t += 15 * 60000;
+  w.ctx.intakeRun();
+  assert.equal(w.status().pendingIntake, '0');
+  assert.equal(w.status().oldestPendingUtc, '');
+  assert.equal(w.status().oldestPendingAgeHours, '');
+  assert.equal(w.intake().body().length, 3, 'rows are kept, only their status changes');
+  assert.ok(w.intake().body().every(r => r[8] === 'closed'));
 });

@@ -46,6 +46,10 @@ export class IdentityStore {
     if (!ROLES[match.role]) return null;
     return { agentId: match.agentId, role: match.role, capabilities: capabilitiesFor(match.role) };
   }
+  /** True if some identity with this agentId is currently usable (not revoked, not expired, known role). */
+  isActive(agentId) {
+    return this._load().some(e => e.agentId === agentId && !e.revoked && ROLES[e.role] && !(e.expiresAt && new Date(e.expiresAt) <= this.clock()));
+  }
   list() { return this._load().map(({ agentId, role, revoked, expiresAt }) => ({ agentId, role, revoked: !!revoked, expiresAt })); }
 }
 

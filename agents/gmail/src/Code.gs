@@ -77,7 +77,8 @@ function runIntake_(opts) {
   if (props.getProperty('ENABLED') !== 'true') return { skipped: 'disabled' };
   var lock = LockService.getScriptLock();
   var started = Date.now();
-  if (!lock.tryLock(PP.LOCK_WAIT_MS)) { writeStatus_({ lastRunUtc: iso_(started), lastResult: 'skipped_locked' }, null); return { skipped: 'locked' }; }
+  // Another run holds the lock: do not touch the sheets at all (even a status write could interleave with its writes).
+  if (!lock.tryLock(PP.LOCK_WAIT_MS)) return { skipped: 'locked' };
   try {
     var ss = openControl_();
     var sheet = ss.getSheetByName(PP.TAB_INTAKE);
@@ -104,11 +105,11 @@ function runIntake_(opts) {
     if (pageToken) complete = false;
 
     // Dedupe by Gmail MESSAGE id (never by thread): two messages in one thread are two tasks.
-    var fresh = [], seen = {};
+    var fresh = [], seen = dict_();
     for (var j = 0; j < ids.length; j++) { if (!known[ids[j]] && !seen[ids[j]]) { seen[ids[j]] = true; fresh.push(ids[j]); } }
     if (fresh.length > PP.MAX_NEW_PER_RUN) { fresh = fresh.slice(0, PP.MAX_NEW_PER_RUN); complete = false; }
 
-    var fails = JSON.parse(props.getProperty('FAILS') || '{}');
+    var fails = dict_(JSON.parse(props.getProperty('FAILS') || '{}'));
     var rows = [], written = 0, failed = 0, ingestedAt = iso_(Date.now());
     var flush = function () {
       if (!rows.length) return;
@@ -130,7 +131,7 @@ function runIntake_(opts) {
       if (row) { rows.push(row); if (rows.length >= PP.CHUNK) flush(); }
     }
     flush();
-    props.setProperty('FAILS', JSON.stringify(fails));
+    props.setProperty('FAILS', JSON.stringify(fails));   // null-prototype dictionaries stringify like plain objects
 
     // Progress is saved only after every write above succeeded and nothing was left over.
     if (opts.scheduled && complete) props.setProperty('WATERMARK_MS', String(started));
@@ -276,14 +277,14 @@ function ensureTab_(ss, name, header) {
   return s;
 }
 function loadPlaces_(ss) {
-  var s = ss.getSheetByName(PP.TAB_PLACES), out = {};
+  var s = ss.getSheetByName(PP.TAB_PLACES), out = dict_();
   if (!s || s.getLastRow() < 2) throw new Error('The Places tab is empty; refusing to classify every message as unknown');
   var v = s.getRange(2, 1, s.getLastRow() - 1, 1).getValues();
   for (var i = 0; i < v.length; i++) if (v[i][0]) out[String(v[i][0])] = true;
   return out;
 }
 function loadKnownIds_(sheet) {
-  var out = {}, last = sheet.getLastRow();
+  var out = dict_(), last = sheet.getLastRow();
   if (last < 2) return out;
   var v = sheet.getRange(2, 1, last - 1, 1).getValues();
   for (var i = 0; i < v.length; i++) if (v[i][0]) out[String(v[i][0])] = true;
@@ -292,7 +293,7 @@ function loadKnownIds_(sheet) {
 function writeStatus_(kv, intakeSheet) {
   var ss = openControl_();
   var s = ensureTab_(ss, PP.TAB_STATUS, ['key', 'value']);
-  var cur = {};
+  var cur = dict_();
   if (s.getLastRow() > 1) { var v = s.getRange(2, 1, s.getLastRow() - 1, 2).getValues(); for (var i = 0; i < v.length; i++) cur[v[i][0]] = v[i][1]; }
   for (var k in kv) if (kv[k] !== undefined) cur[k] = kv[k];
   if (intakeSheet && intakeSheet.getLastRow() > 1) {
@@ -300,7 +301,7 @@ function writeStatus_(kv, intakeSheet) {
     var pending = 0, oldest = null;
     for (var r = 0; r < rows.length; r++) {
       var st = rows[r][5];
-      if (st === 'new' || st === 'private_review') { pending++; if (!oldest || rows[r][0] < oldest) oldest = rows[r][0]; }
+      if (CLOSED_STATUSES_[st] !== 1) { pending++; if (!oldest || rows[r][0] < oldest) oldest = rows[r][0]; }
     }
     cur.pendingIntake = String(pending);
     cur.oldestPendingUtc = oldest || '';
@@ -311,6 +312,14 @@ function writeStatus_(kv, intakeSheet) {
   if (s.getLastRow() > 1) s.getRange(2, 1, s.getLastRow() - 1, 2).clearContent();
   if (out.length) s.getRange(2, 1, out.length, 2).setValues(out);
 }
+/** Dictionary without a prototype: keys such as 'constructor', 'toString' or '__proto__' are ordinary, absent keys. */
+function dict_(from) {
+  var d = Object.create(null);
+  if (from) for (var k in from) if (Object.prototype.hasOwnProperty.call(from, k)) d[k] = from[k];
+  return d;
+}
+// Intake.status mirrors the queue state (see agents/gmail/bridge.mjs syncIntakeStatuses). Pending = anything not finished.
+var CLOSED_STATUSES_ = { ignored: 1, approved: 1, rejected: 1, closed: 1, '': 1 };
 function iso_(ms) { return new Date(ms).toISOString(); }
 
 function removeTriggers_() {

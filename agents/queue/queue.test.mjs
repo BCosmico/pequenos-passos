@@ -312,3 +312,18 @@ test('operations dashboard: pending count and age of the oldest task', async () 
   assert.equal(s.pending, 2); assert.equal(s.oldestAgeHours, 48);
   assert.equal(s.byStatus.available, 2);
 });
+
+test('revocation in the identities file also stops operations that were already queued (identityCheck)', async () => {
+  const active = new Set(['agent-a', 'agent-b']);
+  const k = makeEngine();
+  k.engine.identityCheck = id => active.has(id);
+  const d = draft(); k.engine.ingest([d]); await k.engine.process();
+  const sub = k.client.submit('agent-a', { type: 'claim', taskId: d.taskId, idempotencyKey: key(), payload: {} });
+  active.delete('agent-a');                                  // revoked in the identities file after the submit, before processing
+  await k.engine.process();
+  assert.equal(k.client.getOperation('agent-a', sub.operationId).result.code, 'agent_revoked');
+  assert.equal(k.control.rawTab('tasks')[0].status, 'available', 'nothing was applied');
+  const ok = k.client.submit('agent-b', { type: 'claim', taskId: d.taskId, idempotencyKey: key(), payload: {} });
+  await k.engine.process();
+  assert.equal(k.client.getOperation('agent-b', ok.operationId).result.outcome, 'accepted');
+});

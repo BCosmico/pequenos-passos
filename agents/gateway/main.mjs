@@ -18,9 +18,13 @@ if (process.argv.includes('--sim')) {
   const { randomBytes } = await import('node:crypto');
   const { QueueEngine, createSpreadsheets } = await import('../queue/engine.mjs');
   const { createQueueAdapter } = await import('./adapters/queue.mjs');
-  const engine = new QueueEngine({ ...createSpreadsheets(), ownerKey: randomBytes(24).toString('hex'), placeIds: null });
+  const { readFileSync } = await import('node:fs');
+  const places = JSON.parse(readFileSync(new URL('../../public/data/places.json', import.meta.url), 'utf8'));
+  const placeIds = new Set((Array.isArray(places) ? places : places.places).map(p => p.id));
+  const engine = new QueueEngine({ ...createSpreadsheets(), ownerKey: randomBytes(24).toString('hex'), placeIds,
+    identityCheck: id => identities.isActive(id) });   // a revocation in the identities file also stops operations already queued
   const owner = engine.owner(engine._ownerKey);
-  for (const i of identities.list()) owner.registerAgent(i.agentId);
+  for (const i of identities.list()) if (identities.isActive(i.agentId)) owner.registerAgent(i.agentId);   // never register revoked or expired identities
   engine.ingest([{ messageId: 'sim00000001', taskId: 'tsk_sim000000001', threadId: 'sim00000001', receivedAtUtc: new Date().toISOString(), placeId: 'lx-pi-39',
     type: 'contribution', priority: 2, status: 'new', reason: 'ok', lang: 'pt', flags: [], observations: { parking: 'unknown', shade: 'yes', stroller: 'unknown', cafe: 'unknown' } }]);
   setInterval(() => engine.process().catch(e => console.error('process failed:', e.name)), 1000).unref();
