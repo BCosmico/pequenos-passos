@@ -1,6 +1,8 @@
 # 006 · Assess a Cascais family events feed
 
-**P2 · Ready to start** · [Parallel work rules](README.md)
+**P2 · Completed · 16 December 2026** · [Plan index](README.md) · [Handoff](../workstreams/cascais-events/HANDOFF.md)
+
+Assessment and fixtures complete. Official agenda linked. [Permission requests](../workstreams/cascais-events/permission-request.md) unsent. Automated sources remain off.
 
 Extend event coverage beyond Agenda LX while preserving Lisbon results during source failures.
 

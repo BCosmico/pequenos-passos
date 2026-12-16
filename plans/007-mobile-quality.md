@@ -1,6 +1,8 @@
 # 007 · Check mobile usability and accessibility
 
-**P1 · Ready to start** · [Parallel work rules](README.md)
+**P1 · Completed · 16 December 2026** · [Plan index](README.md) · [Handoff](../workstreams/mobile-quality/HANDOFF.md)
+
+Audit and main fixes shipped. [Deferred items](../workstreams/mobile-quality/findings.md) include text zoom, category state, location feedback and theme announcement.
 
 Identify barriers to finding and saving a suitable outing on a small screen. Work against the current site using deterministic fixtures.
 

@@ -1,6 +1,8 @@
 # 004 · Find indoor family venues and classes
 
-**P1 · Ready to start** · [Parallel work rules](README.md)
+**P1 · Completed · 16 December 2026** · [Plan index](README.md) · [Handoff](../workstreams/indoor/HANDOFF.md)
+
+17 candidates assessed and seven rechecked. [Evidence holds](../workstreams/indoor/recheck.md) remain. No new feed activated.
 
 Find year-round indoor options beyond libraries in Lisbon and Cascais. Start with the leads in the [source register](../docs/sources.md).
 

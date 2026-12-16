@@ -1,6 +1,8 @@
 # 005 · Verify age guidance in Lisbon
 
-**P1 · Ready to start** · [Parallel work rules](README.md)
+**P1 · Completed · 16 December 2026** · [Plan index](README.md) · [Handoff](../workstreams/lisbon-ages/HANDOFF.md)
+
+20 checked, no usable Lisbon ranges. Owner chose lenient overlap everywhere. Use [production rules](../src/ages.mjs) over early proposals.
 
 Improve strict age searches for existing Lisbon listings using explicit provider guidance. Keep this sample independent of new indoor candidates.
 

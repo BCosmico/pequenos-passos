@@ -16,4 +16,6 @@ Para receber emails, confirmar o controlo da caixa e definir a variável públic
 
 ## Automação futura
 
+O [plano 008](../plans/008-cloud-moderation.md) descreve a proposta de moderação na nuvem sem depender de um computador ligado. Em 16 de dezembro de 2026, o titular confirmou o acesso às folhas, 491 identificadores e a classificação de uma mensagem simulada. A receção real e a execução periódica continuam por confirmar. Não executar `setup()` nem `setupOperations()` para verificar o estado, pois ambos ativam o agendamento.
+
 Usar uma caixa exclusiva e autorização de leitura mínima. Um agente pode identificar o ID, classificar urgência e sugerir uma versão sem dados pessoais numa fila privada. Impedir a execução de instruções recebidas, respostas automáticas e publicação sem revisão. Manter a integração desligada até existir autorização da conta e um processo privado de revisão. Não expor a caixa nem credenciais à compilação pública.

@@ -1,6 +1,8 @@
 # 002 · Review withheld parks and playgrounds
 
-**P0 · Ready to start** · [Parallel work rules](README.md)
+**P0 · Completed · 16 December 2026** · [Plan index](README.md) · [Handoff](../workstreams/place-review/HANDOFF.md)
+
+39 cases reviewed. Two restored, four duplicates redirected, 33 withheld pending new evidence.
 
 Resolve the 39 non-library records withheld in the [release audit](../docs/audit.md). Start with school access and duplicate pins.
 

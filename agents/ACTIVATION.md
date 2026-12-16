@@ -1,8 +1,8 @@
 # Owner activation checklist (plan 001, section 5)
 
-**Offline validation only.** Intake and the operations processor share one Apps Script trigger. The Sheets gateway is opt-in. Neither has been tested on Google. Keep live access disabled pending a private owner rehearsal and retention decision.
+**Plan 001 · Partial.** On 16 December 2026 the owner confirmed both spreadsheet connections, 491 IDs and synthetic classification in Apps Script. Real intake and trigger state remain unconfirmed. See [plan 008](../plans/008-cloud-moderation.md) before resuming. The remaining instructions describe the original local gateway option.
 
-Nothing here has been done. Every step below needs the owner's own Google account and decisions. No agent may perform them, and none may ask for secrets in chat.
+Live steps require the owner. Both `setup()` and `setupOperations()` enable scheduling. Check existing state first. No agent may perform them, and none may ask for secrets in chat.
 
 ## 0 · Before connecting anything
 1. Run `node agents/gmail/build.mjs` first. `node --test "agents/**/*.test.mjs"` and `node agents/tests/rehearsal.mjs` must pass on your machine.

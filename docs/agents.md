@@ -19,8 +19,8 @@ Ler [AGENTS.md](../AGENTS.md), [estado](../README.md), [arquitetura](architectur
 
 ## Próximos lotes
 
-- **P0 · Confiança** — rever os 39 casos retidos fora das bibliotecas, começando pelos acessos escolares e duplicados. Exigir prova de acesso antes de repor uma ficha. Rever nomes e moradas quando um ID mudar de utilização.
-- **P0 · Comunidade** — ativar uma caixa dedicada após confirmar a titularidade. Ensaiar receção, moderação e remoção com um exemplo sintético. Medir a fila sem registar visitantes.
+- **Confiança** — 39 casos revistos no plano 002. Reabrir os 33 casos retidos apenas com novas provas de acesso.
+- **P0 · Comunidade** — seguir o [plano 008](../plans/008-cloud-moderation.md). O titular confirmou o acesso às duas folhas, 491 IDs e o teste sintético. Confirmar o estado dos acionadores antes de qualquer ensaio real.
 - **P1 · Carrinhos** — verificar entradas e percurso até à zona infantil separadamente nos parques de Cascais e Lisboa. Registar o piso, degraus e localização da entrada. Testar limites e casos desconhecidos.
 - **P1 · Interior** — avaliar fontes para teatros, ateliers, museus e parques cobertos, incluindo centros comerciais. Cada publicação exige evidência de oferta infantil, condições de acesso, licença e fonte de atualização.
 - **P2 · Cobertura** — procurar eventos de Cascais, quintas com animais, praias, matas e coworking com oferta familiar. Antes de abrir outra região, validar o percurso de descoberta com famílias em Portugal e documentar as lacunas.

@@ -1,6 +1,6 @@
 # Handoff · Dev 2 · Community platform (plan 001)
 
-**Offline validation only.** Intake and the operations processor share one Apps Script trigger. The Sheets gateway is opt-in. Neither has been tested on Google. Keep live access disabled pending a private owner rehearsal and retention decision.
+**Plan 001 · Partial.** On 16 December 2026 the owner confirmed both spreadsheet connections, 491 IDs and synthetic classification in Apps Script. Real intake and trigger state remain unconfirmed. See [plan 008](../plans/008-cloud-moderation.md) before resuming. The remaining instructions describe the original local gateway option.
 
 Starting commit: `63a1797` ("Document seven parallel work plans and integration checks"), branch `t3/community-moderation-platform`. Never pushed. Only `agents/` was edited.
 

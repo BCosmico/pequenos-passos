@@ -1,6 +1,8 @@
 # 003 · Verify pushchair access
 
-**P1 · Ready to start** · [Parallel work rules](README.md)
+**P1 · Completed · 16 December 2026** · [Plan index](README.md) · [Handoff](../workstreams/pushchair/HANDOFF.md)
+
+20 destinations checked. Owner kept verified entrances eligible. Route and surface remain separate. Only one entrance documented.
 
 Help families distinguish a usable entrance from a continuous route to the play area. Use [existing evidence](../docs/amenities.md) for Ribeira dos Mochos as the first regression case.
 

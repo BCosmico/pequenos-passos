@@ -1,16 +1,22 @@
-# Parallel work plans
+# Work plans
 
-Pick one unclaimed row. All seven plans can start independently. Priority reflects the order for reviewing results. Within plan 001, start with package A before assigning dependent work.
+Updated 16 December 2026 after [deployment of 21c501c](https://github.com/BCosmico/pequenos-passos/actions/runs/49801535351). Completed means the original assignment was delivered. Outstanding evidence, permissions and follow-ups are listed below. Historical task descriptions remain for traceability.
 
-| Priority | Plan | Exclusive working area |
+## Next implementation
+
+**P0 · [008 · Cloud moderation without a local machine](008-cloud-moderation.md)** — planned, unassigned. Start with the readiness check. The owner requested documentation only. This plan grants no live permissions.
+
+## Earlier assignments
+
+| Plan | Status | Handoff and remaining work |
 | --- | --- | --- |
-| P0 | [001 · Community submissions and multi-agent moderation](001-multi-agent-community-moderation.md) | `agents/` |
-| P0 | [002 · Review withheld parks and playgrounds](002-place-review.md) | `workstreams/place-review/` |
-| P1 | [003 · Verify pushchair access](003-pushchair-access.md) | `workstreams/pushchair/` |
-| P1 | [004 · Find indoor family venues and classes](004-indoor-venues.md) | `workstreams/indoor/` |
-| P1 | [005 · Verify age guidance in Lisbon](005-lisbon-ages.md) | `workstreams/lisbon-ages/` |
-| P2 | [006 · Assess a Cascais family events feed](006-cascais-events.md) | `workstreams/cascais-events/` |
-| P1 | [007 · Check mobile usability and accessibility](007-mobile-quality.md) | `workstreams/mobile-quality/` |
+| [001 · Community moderation foundation](001-multi-agent-community-moderation.md) | Partial | [Handoff](../agents/HANDOFF.md) · Offline implementation complete. Owner verified sheet access, 491 IDs and synthetic classification. Live operation unconfirmed. Continue in [008](008-cloud-moderation.md). |
+| [002 · Place review](002-place-review.md) | Completed | [Handoff](../workstreams/place-review/HANDOFF.md) · 39 cases reviewed. Two restored, four duplicates redirected, 33 withheld pending new evidence. |
+| [003 · Pushchair access](003-pushchair-access.md) | Completed | [Handoff](../workstreams/pushchair/HANDOFF.md) · 20 destinations checked. Owner kept verified entrances eligible. Route and surface remain separate. Only one entrance documented. |
+| [004 · Indoor venue research](004-indoor-venues.md) | Completed | [Handoff](../workstreams/indoor/HANDOFF.md) · 17 candidates assessed and seven rechecked. [Evidence holds](../workstreams/indoor/recheck.md) remain. No new feed activated. |
+| [005 · Lisbon age research](005-lisbon-ages.md) | Completed | [Handoff](../workstreams/lisbon-ages/HANDOFF.md) · 20 checked, no usable Lisbon ranges. Owner chose lenient overlap everywhere. Use [production rules](../src/ages.mjs) over early proposals. |
+| [006 · Cascais event feed assessment](006-cascais-events.md) | Completed | [Handoff](../workstreams/cascais-events/HANDOFF.md) · Assessment and fixtures complete. Official agenda linked. [Permission requests](../workstreams/cascais-events/permission-request.md) unsent. Automated sources remain off. |
+| [007 · Mobile audit](007-mobile-quality.md) | Completed | [Handoff](../workstreams/mobile-quality/HANDOFF.md) · Audit and main fixes shipped. [Deferred items](../workstreams/mobile-quality/findings.md) include text zoom, category state, location feedback and theme announcement. |
 
 ## How to start
 
