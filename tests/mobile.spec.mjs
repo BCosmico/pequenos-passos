@@ -208,6 +208,10 @@ for (const [lang] of LANGS) {
     expect(await count(page)).toBe(0);
     await expect(page.locator('.empty')).toContainText('Cascais');
     await expect(page.locator('.empty')).toContainText(lang === 'pt' ? 'Ainda não temos eventos' : 'We don’t have events');
+    const agenda = page.locator('.empty a');
+    await expect(agenda).toHaveText(lang === 'pt' ? 'Ver a agenda infantil oficial' : 'See the official children’s agenda');
+    await expect(agenda).toHaveAttribute('href', /^https:\/\/360\.cascais\.pt\//);
+    await expect(agenda).toHaveAttribute('rel', 'noopener');
     await page.locator('#clear').click();
     expect(await count(page)).toBe(2);
   });

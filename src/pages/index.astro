@@ -101,7 +101,7 @@ import community from '../../scripts/community.mjs';
           foot2: 'Informação não confirmada aparece como “desconhecido”. Confirme sempre junto do local antes de sair.',
           all: 'Categorias', allMuni: 'Municípios', anyDate: 'Qualquer data', today: 'Hoje', tomorrow: 'Amanhã', weekend: 'Fim de semana',
           ...communityStrings.pt,
-          theme: 'Tema', langName: 'English (EN)', save: 'Guardar', result: 'resultado', clear: 'Limpar filtros', retry: 'Tentar novamente', noSaved: 'Ainda não guardou nenhum local. Toque no ♡ de um cartão para guardar.', noEventsMuni: 'Ainda não temos eventos para {m}.', tilesFail: 'Mapa indisponível; a lista continua a funcionar.',
+          theme: 'Tema', langName: 'English (EN)', save: 'Guardar', result: 'resultado', clear: 'Limpar filtros', retry: 'Tentar novamente', noSaved: 'Ainda não guardou nenhum local. Toque no ♡ de um cartão para guardar.', noEventsMuni: 'Ainda não temos eventos para {m}.', muniAgenda: 'Ver a agenda infantil oficial', tilesFail: 'Mapa indisponível; a lista continua a funcionar.',
           type: 'Tipo', ages: 'Idades', amenities: 'Estacionamento, sombra e mais', confirmedOnly: 'Só aparecem locais com confirmação de todas as opções escolhidas. A cobertura ainda é limitada.',
           parking: 'Estacionamento', shade: 'Sombra no recinto', stroller: 'Entrada com carrinho', cafe: 'Café ou quiosque',
           routeEntrance_only: 'Entrada com carrinho confirmada; percurso até ao parque infantil por confirmar', routeEntrance_only_sand: 'Entrada com carrinho confirmada, depois areia; percurso por confirmar',
@@ -117,7 +117,7 @@ import community from '../../scripts/community.mjs';
           foot2: 'Unconfirmed information is shown as “unknown”. Always check with the venue before you go.',
           all: 'Categories', allMuni: 'Municipalities', anyDate: 'Any date', today: 'Today', tomorrow: 'Tomorrow', weekend: 'Weekend',
           ...communityStrings.en,
-          theme: 'Theme', langName: 'Português (PT)', save: 'Save', result: 'result', clear: 'Clear filters', retry: 'Retry', noSaved: 'Nothing saved yet. Tap the ♡ on a card to save it.', noEventsMuni: 'We don’t have events for {m} yet.', tilesFail: 'Map unavailable; the list still works.',
+          theme: 'Theme', langName: 'Português (PT)', save: 'Save', result: 'result', clear: 'Clear filters', retry: 'Retry', noSaved: 'Nothing saved yet. Tap the ♡ on a card to save it.', noEventsMuni: 'We don’t have events for {m} yet.', muniAgenda: 'See the official children’s agenda', tilesFail: 'Map unavailable; the list still works.',
           type: 'Type', ages: 'Ages', amenities: 'Parking, shade and more', confirmedOnly: 'Only places with all selected features confirmed are shown. Coverage is still limited.',
           parking: 'Parking', shade: 'Shade on site', stroller: 'Pushchair entrance', cafe: 'Café or kiosk',
           routeEntrance_only: 'Pushchair entrance confirmed; route to the playground not confirmed', routeEntrance_only_sand: 'Pushchair entrance confirmed, then sand; route not confirmed',
@@ -230,11 +230,14 @@ import community from '../../scripts/community.mjs';
         return `<details class="visit" ${facts && Object.keys(facts).length ? 'open' : ''}><summary>${t('visit')}</summary><dl>${items.join('')}</dl>${route}${limits}</details>`;
       }
 
+      const officialAgenda: Record<string, string> = { Cascais: 'https://360.cascais.pt/en/agenda/children' };
       function emptyHtml() {
         if (failed[state.tab === 'places' ? 'places' : 'events']) return `<li class="empty">${t('loadError')} <button id="retry" class="chip">${t('retry')}</button></li>`;
         if (state.favsOnly && !state.favs.size) return `<li class="empty">${t('noSaved')}</li>`;
         const noMuni = state.tab === 'events' && state.muni && !events.some((e) => e.municipality === state.muni);
-        return `<li class="empty">${noMuni ? esc(t('noEventsMuni').replace('{m}', state.muni)) : t('none')}<br><button id="clear" class="chip">${t('clear')}</button></li>`;
+        // Plain link-out to the municipality's own agenda: its terms forbid automated extraction, not linking (plan 006).
+        const agenda = noMuni && officialAgenda[state.muni] ? ` <a href="${officialAgenda[state.muni]}" target="_blank" rel="noopener">${t('muniAgenda')}</a>` : '';
+        return `<li class="empty">${noMuni ? esc(t('noEventsMuni').replace('{m}', state.muni)) + agenda : t('none')}<br><button id="clear" class="chip">${t('clear')}</button></li>`;
       }
 
       function card(r: any) {
