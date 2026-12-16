@@ -175,3 +175,15 @@ test('queue adapter: identity comes from the credential; end-to-end claim, propo
     assert.equal(down.status, 503); assert.ok(!/Forbidden|service:gateway/.test(JSON.stringify(down.json)));
   } finally { await t.gw.close(); }
 });
+
+test('a malformed percent-encoding in the path is a 400 bad_request, not a 500', async () => {
+  const t = await start({ adapter: createMockAdapter() });
+  try {
+    for (const p of ['/v1/tasks/%E0%A4%A', '/v1/tasks/%', '/v1/operations/%ZZ']) {
+      const r = await t.call('a', 'GET', p);
+      assert.equal(r.status, 400, p); assert.equal(r.json.error.code, 'bad_request', p);
+    }
+    assert.equal((await t.call('a', 'GET', '/v1/tasks/tsk_000000000000')).status, 404, 'valid but unknown IDs still behave as before');
+    assert.ok(!t.logs.some(l => l.status === 500));
+  } finally { await t.gw.close(); }
+});

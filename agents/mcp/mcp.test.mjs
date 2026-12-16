@@ -163,3 +163,22 @@ test('local-model helper: tool-call arguments are parsed safely and never carry 
     return createInProcessBackend({ service, identity: { agentId: 'agent-a', role: 'moderator', capabilities: Object.values({ a: 'queue:read', b: 'task:claim' }) } });
   }
 });
+
+test('stdio: an oversize line is cut while it is being read, never buffered whole', async () => {
+  const w = await world();
+  try {
+    const input = new PassThrough(), output = new PassThrough();
+    const lines = []; output.on('data', c => lines.push(...c.toString().split('\n').filter(Boolean)));
+    const done = serve({ input, output, backend: createInProcessBackend({ service: w.service, identity: w.identities.authenticate(w.token) }) });
+    input.write('y'.repeat(70 * 1024));                 // no newline yet: the limit must already have fired
+    await new Promise(r => setTimeout(r, 50));
+    assert.deepEqual(lines.map(l => JSON.parse(l).error?.code), [-32600], 'answered before the line ended');
+    input.write('y'.repeat(5 * 1024 * 1024));           // the rest of the same line is dropped, not accumulated
+    input.write('\n' + JSON.stringify(rpc('ping', undefined, 9)) + '\n');
+    input.end();
+    await done;
+    const msgs = lines.map(l => JSON.parse(l));
+    assert.equal(msgs.filter(m => m.error).length, 1, 'one error for the one oversize line');
+    assert.deepEqual(msgs.find(m => m.id === 9).result, {});
+  } finally { await w.gw.close(); }
+});

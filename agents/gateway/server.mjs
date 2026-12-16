@@ -60,6 +60,7 @@ export function createGateway({ service, identities, host = '127.0.0.1', port = 
         if (knownPath(url.pathname)) { fail(res, 405, 'method_not_allowed', 'Method not allowed'); return done(405); }
         fail(res, 404, 'not_found', 'Not found'); return done(404);
       }
+      if (matched.badRequest) { fail(res, 400, 'bad_request', 'Malformed path'); return done(400); }
       route = matched.tool.name;
       let input = {};
       if (req.method === 'POST') {

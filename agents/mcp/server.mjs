@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // MCP server over stdio (newline-delimited JSON-RPC 2.0). Dependency-free.
 // stdout carries ONLY protocol messages; everything else goes to stderr.
-import { createInterface } from 'node:readline';
 import { pathToFileURL } from 'node:url';
 import { TOOLS, toolByName } from '../contracts/index.mjs';
 
@@ -43,22 +42,44 @@ export async function handleMessage(msg, { backend }) {
   }
 }
 
+/**
+ * Newline-delimited framing with the size limit enforced WHILE reading: bytes are counted as they arrive, a line that
+ * passes MAX_LINE is answered at once and the rest of it is discarded up to the next newline (never accumulated).
+ */
 export function serve({ input, output, backend, log = () => {} }) {
   const write = obj => output.write(JSON.stringify(obj) + '\n');
-  const rl = createInterface({ input, crlfDelay: Infinity });
   const pending = new Set();
-  rl.on('line', line => {
+  let chunks = [], size = 0, discarding = false;
+  const onLine = buf => {
+    const line = buf.toString('utf8').replace(/\r$/, '');
     if (!line.trim()) return;
     const job = (async () => {
-      if (line.length > MAX_LINE) return write(rpcError(null, -32600, 'Message too large'));
       let msg;
       try { msg = JSON.parse(line); } catch { return write(rpcError(null, -32700, 'Parse error')); }
       try { const res = await handleMessage(msg, { backend }); if (res) write(res); }
       catch { log('handler error'); write(rpcError(msg?.id, -32603, 'Internal error')); }
     })();
     pending.add(job); job.finally(() => pending.delete(job));
+  };
+  const push = part => {
+    if (discarding) return;
+    if (size + part.length > MAX_LINE) { chunks = []; size = 0; discarding = true; write(rpcError(null, -32600, 'Message too large')); return; }
+    chunks.push(part); size += part.length;
+  };
+  const endLine = () => {
+    const buf = discarding ? null : Buffer.concat(chunks);
+    chunks = []; size = 0; discarding = false;
+    if (buf) onLine(buf);
+  };
+  input.on('data', data => {
+    const chunk = Buffer.isBuffer(data) ? data : Buffer.from(data);
+    let start = 0;
+    for (let i = chunk.indexOf(10, start); i !== -1; i = chunk.indexOf(10, start)) {
+      push(chunk.subarray(start, i)); endLine(); start = i + 1;
+    }
+    push(chunk.subarray(start));
   });
-  return new Promise(resolve => rl.on('close', async () => { await Promise.all(pending); resolve(); }));
+  return new Promise(resolve => input.on('end', async () => { if (!discarding && size) endLine(); await Promise.all(pending); resolve(); }));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

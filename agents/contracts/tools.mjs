@@ -29,14 +29,17 @@ export const TOOLS = Object.freeze([
 
 export const toolByName = name => TOOLS.find(t => t.name === name);
 
-/** Match "METHOD /v1/..." to a tool and extract path parameters. */
+/** Match "METHOD /v1/..." to a tool and extract path parameters. Returns {badRequest:true} for undecodable path parameters. */
 export function matchRoute(method, pathname) {
   for (const tool of TOOLS) {
     if (tool.method !== method) continue;
     const names = [];
     const re = new RegExp('^' + tool.path.replace(/\{(\w+)\}/g, (_, n) => (names.push(n), '([^/]+)')) + '$');
     const m = re.exec(pathname);
-    if (m) return { tool, params: Object.fromEntries(names.map((n, i) => [n, decodeURIComponent(m[i + 1])])) };
+    if (m) {
+      try { return { tool, params: Object.fromEntries(names.map((n, i) => [n, decodeURIComponent(m[i + 1])])) }; }
+      catch { return { badRequest: true }; }   // malformed percent-encoding, e.g. %E0%A4%A
+    }
   }
   return null;
 }
