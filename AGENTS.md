@@ -1,13 +1,13 @@
 # AGENTS.md — Pequenos Passos
 
-**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) and [009 · Amadora catalogue and refresh recovery](plans/009-municipality-expansion.md#resume-here) (P1) are planned. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
+**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned. [009 · Amadora catalogue and refresh recovery](plans/009-municipality-expansion.md#resume-here) (P1) is implemented locally and awaits owner approval to push, then flag removal (S6). [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
 
 **Required handoff.** Before finishing or pausing work, check the [plan index](plans/README.md#handoff-checklist). If pending work, decisions or project state changed, update this file’s summary and known gaps, the index and the affected plan in the same change. Keep this summary short. Link to the next action and put details in the plan. Parallel contributors report changes to the integration owner, who updates shared files.
 
 Read this guide, the status in [README.md](README.md) and the relevant docs for your task.
 
 ## What this is
-A free, installable mobile website helping parents in Portugal (launch area: Lisbon + Cascais) find places and events for babies, toddlers and kids up to 12, with an indoor filter, map and weather-aware suggestions. Built and operated by AI agents with **zero spend**.
+A free, installable mobile website helping parents in Portugal (launch area: Lisbon + Cascais; Amadora pilot from reviewed OSM data pending deployment) find places and events for babies, toddlers and kids up to 12, with an indoor filter, map and weather-aware suggestions. Built and operated by AI agents with **zero spend**.
 
 - Live: https://bcosmico.github.io/pequenos-passos/
 - Repo: https://github.com/BCosmico/pequenos-passos (public; owner GitHub login `BCosmico`)
@@ -26,7 +26,7 @@ Run the tests before every push. The site is served under `/pequenos-passos/`, s
 
 ## Layout
 - `src/pages/index.astro` — the whole app: markup, CSS, and one client-side TypeScript script (i18n PT/EN, filters, map, weather, favourites, theme).
-- `scripts/import.mjs` — data importer (see `docs/architecture.md`).
+- `scripts/import.mjs` — data importer I/O. Logic in `scripts/pipeline.mjs`, `catalogue.mjs` (reviewed `data/catalogue/` overlay) and `recovery.mjs` (previous = last verified deployment via `data/release.json`). See `docs/architecture.md` and `docs/runbook.md`.
 - `public/data/` — generated `places.json`, `events.json`, `coverage.json`. Committed, so a failed refresh keeps previous data.
 - `tests/app.spec.mjs` — Playwright tests (Pixel 7, `pt-PT`, `Europe/Lisbon`).
 - `docs/` — `architecture.md`, `sources.md`, `listings.md`, `budget.md`, `runbook.md`.
@@ -58,5 +58,5 @@ Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming 
 4. Only one pushchair entrance has documented evidence. Increase coverage without assuming routes are accessible.
 5. Brand name and domain are unchecked (trademark and availability).
 6. GitHub Pages remains the host. Review hosting, consent and local favourites before any future migration or monetisation (010).
-7. Amadora portal and IPMA free terms restrict commercial reuse. See [ads review](docs/sources.md#advertising-review) and plan 009.
-8. A fresh runner can fall back to older committed data. [Plan 009](plans/009-municipality-expansion.md#recovery-across-scheduled-runs) covers recovery from the latest verified deployment.
+7. Amadora portal and IPMA free terms restrict commercial reuse. Amadora places come from OSM (ODbL, owner-approved) instead. See [ads review](docs/sources.md#advertising-review).
+8. Cross-run recovery (plan 009) is untested in real Actions. The first push runs with `ALLOW_LEGACY_LIVE`, which must be removed after a `verified-release` run.

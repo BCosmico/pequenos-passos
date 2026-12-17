@@ -4,23 +4,38 @@ on:
   schedule:
     - cron: '17 5,17 * * *'   # twice daily; keep runs few to stay inside free minutes
   workflow_dispatch:
+    inputs:
+      recovery:
+        description: 'Previous data: live = last verified deployment (default); committed = MANUAL OVERRIDE, see docs/runbook.md'
+        type: choice
+        options: [live, committed]
+        default: live
 concurrency: { group: refresh, cancel-in-progress: false }
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions: { contents: read }
+    timeout-minutes: 15       # recovery may wait for Pages propagation (4 x 45 s)
+    permissions: { contents: read, actions: read }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm run import      # failed sources keep previous data; see coverage.json
+      # Previous data = the last verified deployment (data/release.json), not the committed JSON.
+      # Any doubt fails the job here, before deploy. A failed source keeps its previous rows; see coverage.json.
+      - run: npm run import
+        env:
+          RECOVERY: ${{ inputs.recovery || 'live' }}   # push and schedule have no inputs, so they always use live
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # One-time migration: the live site has no release.json yet. Plan 009 slice S6 removes this line
+          # after the first verified-release run. Leaving it on weakens recovery.
+          ALLOW_LEGACY_LIVE: '1'
       - run: npm run build
         env:
           PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
+      - run: npm run verify-dist   # dist/data/*.json must match dist/data/release.json
       - uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
+        with: { path: dist, retention-days: 14 }   # keeps a restorable copy for the runbook's manual override
   deploy:
     needs: refresh
     runs-on: ubuntu-latest

@@ -1,0 +1,1370 @@
+{
+  "schema": 1,
+  "municipality": "Amadora",
+  "idPrefix": "am",
+  "source": "amadoraOsm",
+  "idSeq": {
+    "pi": 20,
+    "jd": 0
+  },
+  "bbox": {
+    "minLon": -9.28,
+    "maxLon": -9.19,
+    "minLat": 38.72,
+    "maxLat": 38.78
+  },
+  "boundary": {
+    "ev": "ev-boundary",
+    "checked": "2026-12-17"
+  },
+  "evidence": {
+    "ev-relation-18108492": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/relation/18108492",
+      "originalId": {
+        "type": "relation",
+        "id": 18108492
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park relation 18108492. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2024-09-30",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-631906625": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/631906625",
+      "originalId": {
+        "type": "way",
+        "id": 631906625
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 631906625 computed from its node coordinates, rounded to 5 decimals; playground chosen as the largest of 3 mapped playgrounds in the park by area (ties: lowest OSM id); not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2024-09-16",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-relation-8766025": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/relation/8766025",
+      "originalId": {
+        "type": "relation",
+        "id": 8766025
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park relation 8766025. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2026-03-21",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-629903936": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/629903936",
+      "originalId": {
+        "type": "way",
+        "id": 629903936
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 629903936 computed from its node coordinates, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2018-10-02",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-100444567": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/100444567",
+      "originalId": {
+        "type": "way",
+        "id": 100444567
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 100444567. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2024-07-19",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-node-4358700291": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/node/4358700291",
+      "originalId": {
+        "type": "node",
+        "id": 4358700291
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = position of playground node 4358700291, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2019-04-04",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-1060236347": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1060236347",
+      "originalId": {
+        "type": "way",
+        "id": 1060236347
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 1060236347. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2025-07-14",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-1060236254": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1060236254",
+      "originalId": {
+        "type": "way",
+        "id": 1060236254
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1060236254 computed from its node coordinates, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2022-05-15",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-1092674267": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1092674267",
+      "originalId": {
+        "type": "way",
+        "id": 1092674267
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 1092674267. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2022-09-07",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-1092674273": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1092674273",
+      "originalId": {
+        "type": "way",
+        "id": 1092674273
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1092674273 computed from its node coordinates, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2022-09-07",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-1116210583": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1116210583",
+      "originalId": {
+        "type": "way",
+        "id": 1116210583
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 1116210583. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2022-11-22",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-1116210585": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1116210585",
+      "originalId": {
+        "type": "way",
+        "id": 1116210585
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1116210585 computed from its node coordinates, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2022-11-22",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-1305660769": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1305660769",
+      "originalId": {
+        "type": "way",
+        "id": 1305660769
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 1305660769. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2024-09-11",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-1305660385": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1305660385",
+      "originalId": {
+        "type": "way",
+        "id": 1305660385
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1305660385 computed from its node coordinates, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2024-08-05",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-1501117284": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1501117284",
+      "originalId": {
+        "type": "way",
+        "id": 1501117284
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 1501117284. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2026-08-09",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-node-13742928458": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/node/13742928458",
+      "originalId": {
+        "type": "node",
+        "id": 13742928458
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = position of playground node 13742928458, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2026-08-09",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-234053374": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/234053374",
+      "originalId": {
+        "type": "way",
+        "id": 234053374
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 234053374. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2025-11-16",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-node-6402373837": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/node/6402373837",
+      "originalId": {
+        "type": "node",
+        "id": 6402373837
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = position of playground node 6402373837, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2022-07-20",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-336723772": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/336723772",
+      "originalId": {
+        "type": "way",
+        "id": 336723772
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 336723772. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2024-12-26",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-node-12998237417": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/node/12998237417",
+      "originalId": {
+        "type": "node",
+        "id": 12998237417
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = position of playground node 12998237417, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2025-07-13",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-369730724": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/369730724",
+      "originalId": {
+        "type": "way",
+        "id": 369730724
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 369730724. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2024-09-12",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-815877859": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/815877859",
+      "originalId": {
+        "type": "way",
+        "id": 815877859
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 815877859 computed from its node coordinates, rounded to 5 decimals; playground chosen as the largest of 5 mapped playgrounds in the park by area (ties: lowest OSM id); not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2024-09-02",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-388722441": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/388722441",
+      "originalId": {
+        "type": "way",
+        "id": 388722441
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 388722441. The park's own geometry is not published; the pin is the playground's, not the park's. Address joined unchanged from addr:street and addr:city.",
+      "providerUpdated": "2022-06-07",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-813435234": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/813435234",
+      "originalId": {
+        "type": "way",
+        "id": 813435234
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 813435234 computed from its node coordinates, rounded to 5 decimals; playground chosen as the largest of 5 mapped playgrounds in the park by area (ties: lowest OSM id); not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2020-06-06",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-452903405": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/452903405",
+      "originalId": {
+        "type": "way",
+        "id": 452903405
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 452903405. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2023-10-06",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-860753730": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/860753730",
+      "originalId": {
+        "type": "way",
+        "id": 860753730
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 860753730 computed from its node coordinates, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2020-10-19",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-470077940": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/470077940",
+      "originalId": {
+        "type": "way",
+        "id": 470077940
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 470077940. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2023-10-05",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-860715545": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/860715545",
+      "originalId": {
+        "type": "way",
+        "id": 860715545
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 860715545 computed from its node coordinates, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2023-10-05",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-489199001": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/489199001",
+      "originalId": {
+        "type": "way",
+        "id": 489199001
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 489199001. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2026-09-13",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-1558593672": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1558593672",
+      "originalId": {
+        "type": "way",
+        "id": 1558593672
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1558593672 computed from its node coordinates, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2026-09-13",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-771618934": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/771618934",
+      "originalId": {
+        "type": "way",
+        "id": 771618934
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 771618934. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2026-05-29",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-771619052": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/771619052",
+      "originalId": {
+        "type": "way",
+        "id": 771619052
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 771619052 computed from its node coordinates, rounded to 5 decimals; playground chosen as the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2020-11-15",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-776510438": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/776510438",
+      "originalId": {
+        "type": "way",
+        "id": 776510438
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 776510438. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2026-05-29",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-776509633": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/776509633",
+      "originalId": {
+        "type": "way",
+        "id": 776509633
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 776509633 computed from its node coordinates, rounded to 5 decimals; playground chosen as the largest of 2 mapped playgrounds in the park by area (ties: lowest OSM id); not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2025-01-12",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-1002721381": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1002721381",
+      "originalId": {
+        "type": "way",
+        "id": 1002721381
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name, kind and setting copied unchanged from the playground object (leisure=playground, outdoor). Pin = area-weighted centroid of playground way 1002721381 computed from its node coordinates, rounded to 5 decimals; not an entrance.",
+      "providerUpdated": "2024-09-17",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-626853993": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/626853993",
+      "originalId": {
+        "type": "way",
+        "id": 626853993
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name, kind and setting copied unchanged from the playground object (leisure=playground, outdoor). Pin = area-weighted centroid of playground way 626853993 computed from its node coordinates, rounded to 5 decimals; not an entrance.",
+      "providerUpdated": "2022-10-07",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-way-626853996": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/626853996",
+      "originalId": {
+        "type": "way",
+        "id": 626853996
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name, kind and setting copied unchanged from the playground object (leisure=playground, outdoor). Pin = area-weighted centroid of playground way 626853996 computed from its node coordinates, rounded to 5 decimals; not an entrance.",
+      "providerUpdated": "2018-09-20",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    },
+    "ev-boundary": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/relation/5400888",
+      "originalId": {
+        "type": "relation",
+        "id": 5400888
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Municipal boundary (admin_level 7, ref:ine 1115, source DGT CAOP 2022) used only to check that each pin lies inside Amadora. Not published.",
+      "providerUpdated": "2026-12-05",
+      "snapshot": "2026-12-16",
+      "reviewed": "2026-12-17"
+    }
+  },
+  "places": [
+    {
+      "id": "am-pi-1",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "relation",
+          "id": 18108492,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 631906625,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque da Ribeira de Alfragide",
+        "lat": 38.72956,
+        "lon": -9.21296,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-relation-18108492"
+        ],
+        "location": [
+          "ev-way-631906625"
+        ],
+        "kind": [
+          "ev-way-631906625"
+        ],
+        "setting": [
+          "ev-way-631906625"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-2",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "relation",
+          "id": 8766025,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 629903936,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque das Artes e do Desporto",
+        "lat": 38.77408,
+        "lon": -9.22893,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-relation-8766025"
+        ],
+        "location": [
+          "ev-way-629903936"
+        ],
+        "kind": [
+          "ev-way-629903936"
+        ],
+        "setting": [
+          "ev-way-629903936"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-3",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 100444567,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "node",
+          "id": 4358700291,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Central da Amadora",
+        "lat": 38.75979,
+        "lon": -9.23408,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-100444567"
+        ],
+        "location": [
+          "ev-node-4358700291"
+        ],
+        "kind": [
+          "ev-node-4358700291"
+        ],
+        "setting": [
+          "ev-node-4358700291"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-4",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1060236347,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1060236254,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque do Vento",
+        "lat": 38.76853,
+        "lon": -9.24596,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1060236347"
+        ],
+        "location": [
+          "ev-way-1060236254"
+        ],
+        "kind": [
+          "ev-way-1060236254"
+        ],
+        "setting": [
+          "ev-way-1060236254"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-5",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1092674267,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1092674273,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque 25 de Abril",
+        "lat": 38.74779,
+        "lon": -9.21622,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1092674267"
+        ],
+        "location": [
+          "ev-way-1092674273"
+        ],
+        "kind": [
+          "ev-way-1092674273"
+        ],
+        "setting": [
+          "ev-way-1092674273"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-6",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1116210583,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1116210585,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque dos Capitães de Abril",
+        "lat": 38.76649,
+        "lon": -9.20765,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1116210583"
+        ],
+        "location": [
+          "ev-way-1116210585"
+        ],
+        "kind": [
+          "ev-way-1116210585"
+        ],
+        "setting": [
+          "ev-way-1116210585"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-7",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1305660769,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1305660385,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Pinheiro Borges",
+        "lat": 38.73338,
+        "lon": -9.21901,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1305660769"
+        ],
+        "location": [
+          "ev-way-1305660385"
+        ],
+        "kind": [
+          "ev-way-1305660385"
+        ],
+        "setting": [
+          "ev-way-1305660385"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-8",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1501117284,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "node",
+          "id": 13742928458,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque da Liberdade",
+        "lat": 38.74507,
+        "lon": -9.23051,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1501117284"
+        ],
+        "location": [
+          "ev-node-13742928458"
+        ],
+        "kind": [
+          "ev-node-13742928458"
+        ],
+        "setting": [
+          "ev-node-13742928458"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-9",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 234053374,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "node",
+          "id": 6402373837,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque do Neudel",
+        "lat": 38.74313,
+        "lon": -9.22338,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-234053374"
+        ],
+        "location": [
+          "ev-node-6402373837"
+        ],
+        "kind": [
+          "ev-node-6402373837"
+        ],
+        "setting": [
+          "ev-node-6402373837"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-10",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 336723772,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "node",
+          "id": 12998237417,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim dos Aromas",
+        "lat": 38.74191,
+        "lon": -9.20988,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-336723772"
+        ],
+        "location": [
+          "ev-node-12998237417"
+        ],
+        "kind": [
+          "ev-node-12998237417"
+        ],
+        "setting": [
+          "ev-node-12998237417"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-11",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 369730724,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 815877859,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque da Fantasia",
+        "lat": 38.74877,
+        "lon": -9.2364,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-369730724"
+        ],
+        "location": [
+          "ev-way-815877859"
+        ],
+        "kind": [
+          "ev-way-815877859"
+        ],
+        "setting": [
+          "ev-way-815877859"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-12",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 388722441,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 813435234,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque da BD – Turma da Mônica / Maurício de Sousa",
+        "lat": 38.75551,
+        "lon": -9.22553,
+        "setting": "outdoor",
+        "address": "Rua das Industrias, Amadora"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-388722441"
+        ],
+        "location": [
+          "ev-way-813435234"
+        ],
+        "kind": [
+          "ev-way-813435234"
+        ],
+        "setting": [
+          "ev-way-813435234"
+        ],
+        "address": [
+          "ev-way-388722441"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-13",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 452903405,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 860753730,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Central de São Brás",
+        "lat": 38.76793,
+        "lon": -9.22884,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-452903405"
+        ],
+        "location": [
+          "ev-way-860753730"
+        ],
+        "kind": [
+          "ev-way-860753730"
+        ],
+        "setting": [
+          "ev-way-860753730"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-14",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 470077940,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 860715545,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Doutor António Macedo",
+        "lat": 38.76849,
+        "lon": -9.23195,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-470077940"
+        ],
+        "location": [
+          "ev-way-860715545"
+        ],
+        "kind": [
+          "ev-way-860715545"
+        ],
+        "setting": [
+          "ev-way-860715545"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-15",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 489199001,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1558593672,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Urbano Dr. Armando Romão",
+        "lat": 38.74951,
+        "lon": -9.22674,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-489199001"
+        ],
+        "location": [
+          "ev-way-1558593672"
+        ],
+        "kind": [
+          "ev-way-1558593672"
+        ],
+        "setting": [
+          "ev-way-1558593672"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-16",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 771618934,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 771619052,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Rua da Liberdade",
+        "lat": 38.76758,
+        "lon": -9.2214,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-771618934"
+        ],
+        "location": [
+          "ev-way-771619052"
+        ],
+        "kind": [
+          "ev-way-771619052"
+        ],
+        "setting": [
+          "ev-way-771619052"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-17",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 776510438,
+          "retired": false
+        },
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 776509633,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque do Rio da Costa",
+        "lat": 38.77593,
+        "lon": -9.2172,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-776510438"
+        ],
+        "location": [
+          "ev-way-776509633"
+        ],
+        "kind": [
+          "ev-way-776509633"
+        ],
+        "setting": [
+          "ev-way-776509633"
+        ]
+      },
+      "rejected": [
+        {
+          "field": "ages",
+          "reason": "the park has several playground areas and conflicting age statements; ages left unknown"
+        }
+      ],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-18",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1002721381,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Revolução 25 de Abril",
+        "lat": 38.75106,
+        "lon": -9.23075,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1002721381"
+        ],
+        "location": [
+          "ev-way-1002721381"
+        ],
+        "kind": [
+          "ev-way-1002721381"
+        ],
+        "setting": [
+          "ev-way-1002721381"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-19",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 626853993,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Infantil Luís de Camões",
+        "lat": 38.76532,
+        "lon": -9.21458,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-626853993"
+        ],
+        "location": [
+          "ev-way-626853993"
+        ],
+        "kind": [
+          "ev-way-626853993"
+        ],
+        "setting": [
+          "ev-way-626853993"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "am-pi-20",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 626853996,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Infantil João Villaret",
+        "lat": 38.76939,
+        "lon": -9.2151,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-626853996"
+        ],
+        "location": [
+          "ev-way-626853996"
+        ],
+        "kind": [
+          "ev-way-626853996"
+        ],
+        "setting": [
+          "ev-way-626853996"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    }
+  ],
+  "mappings": [],
+  "withdrawn": [],
+  "aliases": {}
+}

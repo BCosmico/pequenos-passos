@@ -4,6 +4,7 @@
 dados.gov.pt (CKAN) ─┐
 Agenda LX (WP REST) ─┼─> scripts/import.mjs ─> public/data/{places,events,coverage}.json
                      │                                   │
+data/catalogue/* ────┤ (reviewed overlay)               │
 IPMA forecast ───────┼── (browser, at runtime)           ▼
                      └────────────────────────> Astro static build ─> dist/ ─> GitHub Pages
 ```
@@ -19,14 +20,34 @@ GitHub Pages and the combined static JSON files remain the delivery path for [Am
   - Cascais: the dataset splits each playground into a 0–3 zone (`faixas_etarias_ate_tres_anos` = "Sim" → `baby`, `toddler`) and a 3–12 zone (`faixas_etarias_ate_doze_anos` = "Sim" → `preschool`, `school`). Both → all four. `ageNote` = `{ source: 'cascais', zones: ['upto3', 'upto12'] }`. This is our reading of the field names as zones, not a quoted range; the card says "zona até 3 anos" / "zona até 12 anos", which are the provider's field labels.
   - Agenda LX: audience `bebes` → `baby`; no other age is inferred. Lisbon places carry no age data and stay unknown (the plan 005 sample found no usable range).
 - **Setting**: libraries are `indoor`; parks and playgrounds are outdoor; events are unknown.
-- **Safety**: 3 retries with backoff and 20 s timeouts. A failed source or a drop below 50% triggers fallback to the local snapshot. On a fresh Actions runner the committed files can predate the latest deployment. [Recovery across runs](../plans/009-municipality-expansion.md#recovery-across-scheduled-runs) is planned. `coverage.json` records per-source status, counts and the run time, and is linked from the footer.
+- **Safety**: 3 retries with backoff and 20 s timeouts. A failed source or a drop below 50% triggers fallback to that source's previous rows. "Previous" is the last verified deployment, see [Recovery across runs](#recovery-across-runs). `coverage.json` records per-source status, counts and the run time, and is linked from the footer.
 - The [audit](audit.md) filters candidates before publication. Source counts and withheld IDs are available in coverage.json. The eligibility rules also apply to fallback records. Failed event pages retain the committed snapshot.
 - At build time, scripts/community.mjs validates [facility evidence](amenities.md) and [approved comments](moderation.md) against the published IDs. These data are embedded in the HTML. Runtime requests never send drafts to a server. Drafts live in a module-level in-memory map, so they survive list re-renders but not a reload, and are never written to `localStorage`. `places.json` and `events.json` load independently; a failed file shows an error and a retry button only on its own tab. Optional email opens the visitor's mail client.
 
+## Reviewed catalogue (`data/catalogue/`)
+Hand and agent-reviewed inputs, kept in git and never edited in generated JSON. `sources.json` is the source register (licence, credit, `redistribution`, `commercial`, `status`, snapshot, `rebaseline`). `amadora.json` holds one record per place with per-field evidence (OSM URL, original ID, licence, credit, changes, dates), `rejected` claims, `mappings` to feed rows, `withdrawn` IDs and `aliases`. `scripts/catalogue.mjs` validates both, builds public rows field by field from an allow-list and withholds a record with a reason from a closed list when its evidence is missing, restricted or mismatched. The importer overlays the rows on the feeds. A catalogue addition survives every refresh because it is input, not output.
+
+- IDs: `am-pi-<n>` (playground) and `am-jd-<n>` (park), allocated from `idSeq`, never reused. `lx-` and `cs-` IDs and saved favourites are untouched.
+- Licence classes never merge: OSM rows carry `licences: ["ODbL-1.0"]` and are published as a distinct ODbL portion (see [sources](sources.md#amadora--openstreetmap-catalogue-plan-009)). The importer also writes `odbl-extract.json` with only those rows.
+- Public safety gate: `assertPublicSafe` runs on the final rows. It checks the key allow-list, the licence of every row and that no value contains a restricted host.
+- A future D1 database would hold the same shapes: `toTables` and `fromTables` convert and a test round-trips them. Nothing is provisioned in plan 009.
+
+## Recovery across runs
+A fresh Actions runner checks out committed JSON, which can predate what parents see, because the workflow deploys without committing. The importer therefore takes the **last successful deployment** as its previous data.
+
+1. Each build writes `data/release.json` (run ID, SHA, SHA-256 and size of `places.json`, `events.json`, `coverage.json`, catalogue hashes and per-source `lastGood` counts).
+2. The next run asks the GitHub API for the latest successful `refresh.yml` run, fetches the live `data/release.json`, and requires the run ID and every file hash to match. Pages may lag, so an identity mismatch is retried (4 attempts, 45 s apart).
+3. Each source then advances or falls back on its own. It advances when candidates and eligible rows are both at least 50% of its stored `lastGood`. Otherwise its prior rows are re-audited under the current rules and published, `lastGood` stays unchanged and `consecutiveFailures` grows. A healthy source is never held back by another. Withdrawn, quarantined or withheld records are never resurrected.
+4. Any doubt about the previous release fails the job before `upload-pages-artifact`, so `deploy` does not run and the live site stays on the last good release. `npm run verify-dist` re-hashes `dist/data/*.json` against the manifest after the build.
+5. Bootstrap: with no earlier successful run the committed JSON is used. One-time migration: while the live site has no manifest, `ALLOW_LEGACY_LIVE=1` lets the first run take the live files as previous. It is removed after the first verified-release run (see the [runbook](runbook.md#recovery-failures)).
+
+Local runs default to `RECOVERY=committed` and need no network for this step.
+
 ## Front end (`src/pages/index.astro`)
 - Single page, static output, client-side script. Display playgrounds before parks and libraries, prioritising more documented amenities within each type. Geolocation orders by distance. Facility filters combine with AND and require affirmative evidence. State: tab (places/events), indoor toggle, age chips, category/municipality/date selects, search, near-me sort (geolocation, optional), map toggle, favourites filter, pagination of 40.
-- Map: Leaflet, circle markers (teal outdoor, orange indoor). Directions open Google Maps URL links.
-- Weather: IPMA daily forecast for Lisbon; when `precipitaProb >= 50` a banner offers the indoor filter. Otherwise a maximum of at least 28 °C can suggest shade. Only today’s Lisbon forecast is used.
+- Map: Leaflet, circle markers (teal outdoor, orange indoor). Directions open Google Maps URL links. Attribution: "© OpenStreetMap contributors", linked to the OSM copyright page.
+- Partial coverage: municipalities in the hand-maintained `partialMunis` list in `index.astro` (Amadora) show a note on both tabs ("verified playgrounds and parks only … no events, indoor activities or local forecast"). Their events tab says there are no events in this version and offers no agenda link. The ODbL footer credit appears only while a published place carries `ODbL-1.0`. A selected age hides and counts places with unknown ages, as for every municipality.
+- Weather: IPMA daily forecast for Lisbon; when `precipitaProb >= 50` a banner offers the indoor filter. Otherwise a maximum of at least 28 °C can suggest shade. Only today’s Lisbon forecast is used, and the text always says Lisbon, including when another municipality is selected.
 - Theme: follows the system, with a manual ◐ override stored in `localStorage` (`pp:theme`; ages, favourites and language use the `store` helper) and applied by an inline head script to avoid a flash. CSS uses variables and `:root[data-theme]`.
 - i18n: PT/EN dictionaries inline; default from `navigator.language`.
 

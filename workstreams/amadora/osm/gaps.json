@@ -1,0 +1,578 @@
+{
+ "council_without_osm_name_match": [
+  {
+   "article": "1972",
+   "slug": "parque-fonte-das-avencas",
+   "council_play_signal": "Mention",
+   "osm_name_matches": []
+  },
+  {
+   "article": "694",
+   "slug": "jardim-amadora-este",
+   "council_play_signal": "Unconfirmed",
+   "osm_name_matches": []
+  },
+  {
+   "article": "820",
+   "slug": "jardim-dos-platanos",
+   "council_play_signal": "Mention",
+   "osm_name_matches": []
+  },
+  {
+   "article": "911",
+   "slug": "parque-bairro-janeiro",
+   "council_play_signal": "Mention",
+   "osm_name_matches": []
+  },
+  {
+   "article": "822",
+   "slug": "parque-goa",
+   "council_play_signal": "Unconfirmed",
+   "osm_name_matches": []
+  },
+  {
+   "article": "715",
+   "slug": "parque-terra-da-bonita",
+   "council_play_signal": "Unconfirmed",
+   "osm_name_matches": []
+  },
+  {
+   "article": "893",
+   "slug": "parque-urbano-do-alto-da-mira",
+   "council_play_signal": "Mention",
+   "osm_name_matches": []
+  },
+  {
+   "article": "703",
+   "slug": "portas-de-benfica",
+   "council_play_signal": "Unconfirmed",
+   "osm_name_matches": []
+  },
+  {
+   "article": "705",
+   "slug": "porta-de-monsanto",
+   "council_play_signal": "Unconfirmed",
+   "osm_name_matches": []
+  },
+  {
+   "article": "707",
+   "slug": "parque-da-pista-de-alfornelos",
+   "council_play_signal": "Mention",
+   "osm_name_matches": []
+  },
+  {
+   "article": "708",
+   "slug": "corredor-verde-do-ic-17-cril",
+   "council_play_signal": "Mention",
+   "osm_name_matches": []
+  },
+  {
+   "article": "712",
+   "slug": "matinha-da-venda-nova",
+   "council_play_signal": "Mention",
+   "osm_name_matches": []
+  }
+ ],
+ "council_with_match": [
+  {
+   "article": "666",
+   "slug": "parque-aventura",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/100720308",
+     "name": "Parque Aventura",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": []
+    }
+   ]
+  },
+  {
+   "article": "667",
+   "slug": "parque-da-bd-turma-da-monica-mauricio-de-sousa",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/388722441",
+     "name": "Parque da BD – Turma da Mônica / Maurício de Sousa",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "way/813435234",
+      "way/813435235",
+      "way/813435236",
+      "way/813435241",
+      "way/813435243"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "2412",
+   "slug": "parque-urbano-do-neudel",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/234053374",
+     "name": "Parque do Neudel",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "node/6402373837"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "671",
+   "slug": "parque-central",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/100444567",
+     "name": "Parque Central da Amadora",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "node/4358700291"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "684",
+   "slug": "parque-delfim-guimaraes",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/26979110",
+     "name": "Parque Delfim Guimarães",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": []
+    }
+   ]
+  },
+  {
+   "article": "688",
+   "slug": "parque-da-fantasia",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/369730724",
+     "name": "Parque da Fantasia",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "way/815877859",
+      "way/815877860",
+      "way/815877861",
+      "way/815877862",
+      "way/815877869"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "691",
+   "slug": "parque-da-ilha-magica-do-lido",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/563313925",
+     "name": "Parque da Ilha Mágica do Lido",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": []
+    }
+   ]
+  },
+  {
+   "article": "672",
+   "slug": "parque-da-juventude",
+   "council_play_signal": "Unconfirmed",
+   "osm_name_matches": [
+    {
+     "osm": "way/388722440",
+     "name": "Parque da Juventude",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": []
+    }
+   ]
+  },
+  {
+   "article": "9724",
+   "slug": "parque-da-liberdade",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/1501117284",
+     "name": "Parque da Liberdade",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "node/13742928458"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "2428",
+   "slug": "parque-linear-alfornelos",
+   "council_play_signal": "Unconfirmed",
+   "osm_name_matches": [
+    {
+     "osm": "way/875517559",
+     "name": "Parque Linear de Alfornelos",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": []
+    }
+   ]
+  },
+  {
+   "article": "714",
+   "slug": "jardim-dr-antonio-macedo",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/470077940",
+     "name": "Jardim Doutor António Macedo",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "way/860715545"
+     ],
+     "manual": true,
+     "weak": false
+    }
+   ]
+  },
+  {
+   "article": "697",
+   "slug": "jardim-dos-aromas",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/336723772",
+     "name": "Jardim dos Aromas",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "node/12998237417"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "875",
+   "slug": "jardim-central-de-sao-bras",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/452903405",
+     "name": "Jardim Central de São Brás",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "way/860753730"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "698",
+   "slug": "jardim-da-mina",
+   "council_play_signal": "Unconfirmed",
+   "osm_name_matches": [
+    {
+     "osm": "way/470077925",
+     "name": "Mina de Agua",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": []
+    }
+   ]
+  },
+  {
+   "article": "699",
+   "slug": "jardim-25-de-abril",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/1092674267",
+     "name": "Parque 25 de Abril",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "way/1092674273"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "914",
+   "slug": "parque-das-artes-e-do-desporto",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "relation/8766025",
+     "name": "Parque das Artes e do Desporto",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "way/629903936"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "891",
+   "slug": "parque-dos-capitaes-de-abril",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/1116210583",
+     "name": "Parque dos Capitães de Abril",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "way/1116210585"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "910",
+   "slug": "parque-conde-castro-guimaraes",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/470079390",
+     "name": "Parque Conde Castro Guimarães",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": []
+    }
+   ]
+  },
+  {
+   "article": "819",
+   "slug": "parque-do-largo-da-parreirinha",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/940178768",
+     "name": "Largo Parreirinha",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": []
+    }
+   ]
+  },
+  {
+   "article": "700",
+   "slug": "parque-luis-vaz-de-camoes",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/626853989",
+     "name": "Jardim Luís de Camões",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": [],
+     "manual": true,
+     "weak": false
+    },
+    {
+     "osm": "way/626853993",
+     "name": "Parque Infantil Luís de Camões",
+     "kind": "playground",
+     "decision": "candidate",
+     "playgrounds": [],
+     "manual": true,
+     "weak": false
+    }
+   ]
+  },
+  {
+   "article": "821",
+   "slug": "parque-pinheiro-borges",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/1305660769",
+     "name": "Parque Pinheiro Borges",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "way/1305660385"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "704",
+   "slug": "parque-da-ribeira",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "relation/18108492",
+     "name": "Parque da Ribeira de Alfragide",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "way/631906625",
+      "way/631906626",
+      "way/631906627"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "683",
+   "slug": "parque-urbano-dr-armando-romao",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/489199001",
+     "name": "Parque Urbano Dr. Armando Romão",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "way/1558593672"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "716",
+   "slug": "parque-urbano-da-buraca",
+   "council_play_signal": "Unconfirmed",
+   "osm_name_matches": [
+    {
+     "osm": "way/336723775",
+     "name": "Parque Urbano da Buraca",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": []
+    }
+   ]
+  },
+  {
+   "article": "701",
+   "slug": "parque-urbano-do-rio-da-costa",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/776510438",
+     "name": "Parque do Rio da Costa",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "way/776509633",
+      "way/776509634"
+     ]
+    }
+   ]
+  },
+  {
+   "article": "892",
+   "slug": "parque-urbano-do-moinho-do-guizo",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/113045626",
+     "name": "Parque Infantil do Moinho",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": []
+    }
+   ]
+  },
+  {
+   "article": "702",
+   "slug": "parque-do-zambujal",
+   "council_play_signal": "Unconfirmed",
+   "osm_name_matches": [
+    {
+     "osm": "way/1316823464",
+     "name": "Parque do Casal do Zambujal",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": []
+    }
+   ]
+  },
+  {
+   "article": "717",
+   "slug": "parque-do-casal-do-zambujal",
+   "council_play_signal": "Unconfirmed",
+   "osm_name_matches": [
+    {
+     "osm": "way/1316823464",
+     "name": "Parque do Casal do Zambujal",
+     "kind": "park",
+     "decision": "withheld",
+     "playgrounds": []
+    }
+   ]
+  },
+  {
+   "article": "713",
+   "slug": "parque-do-vento",
+   "council_play_signal": "Mention",
+   "osm_name_matches": [
+    {
+     "osm": "way/1060236347",
+     "name": "Parque do Vento",
+     "kind": "park",
+     "decision": "candidate",
+     "playgrounds": [
+      "way/1060236254"
+     ]
+    }
+   ]
+  }
+ ],
+ "osm_candidate_parks_without_council_name_match": [
+  {
+   "osm": "relation/13831539",
+   "name": "Parque dos Eucaliptos"
+  },
+  {
+   "osm": "way/1212070085",
+   "name": "Praça de Angola"
+  },
+  {
+   "osm": "way/182612817",
+   "name": "Parque Terra da Eira de Alfragide"
+  },
+  {
+   "osm": "way/470077932",
+   "name": "Parque Infantil de Vila Chã"
+  },
+  {
+   "osm": "way/470077941",
+   "name": "Parque Daniel Filipe"
+  },
+  {
+   "osm": "way/550682759",
+   "name": "Parque da Atalaia"
+  },
+  {
+   "osm": "way/710557342",
+   "name": "Largo da Igreja"
+  },
+  {
+   "osm": "way/771618934",
+   "name": "Jardim Rua da Liberdade"
+  },
+  {
+   "osm": "way/815444963",
+   "name": "Parque Cristovão da Gama"
+  }
+ ]
+}

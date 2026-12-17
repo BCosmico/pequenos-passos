@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "sources": {
+    "zzOsm": {
+      "publisher": "Exemplo Mapeadores",
+      "licence": { "id": "ODbL-1.0", "url": "https://opendatacommons.org/licenses/odbl/1-0/", "class": "odbl" },
+      "credit": "Exemplo Mapeadores (ODbL)",
+      "redistribution": true, "commercial": true, "shareAlike": true,
+      "status": "active", "rebaseline": null
+    },
+    "zzOperator": {
+      "publisher": "Operador Exemplo",
+      "licence": { "id": "CC-BY-4.0", "class": "ccby" },
+      "credit": "Operador Exemplo (CC BY 4.0)",
+      "redistribution": true, "commercial": true,
+      "status": "active", "rebaseline": null
+    },
+    "zzCouncil": {
+      "publisher": "Camara Exemplo",
+      "licence": { "id": "non-profit-only", "class": "restricted" },
+      "redistribution": false, "commercial": false,
+      "status": "quarantined", "reason": "synthetic restricted source",
+      "restrictedHosts": ["council.example.invalid"]
+    }
+  }
+}

@@ -1,0 +1,631 @@
+[
+ {
+  "osm": "relation/18108492",
+  "name": "Parque da Ribeira de Alfragide",
+  "kind": "park",
+  "centroid": [
+   38.72958,
+   -9.21293
+  ],
+  "candidate_playgrounds": [
+   "way/631906625",
+   "way/631906626",
+   "way/631906627"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "704",
+    "slug": "parque-da-ribeira",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "relation/8766025",
+  "name": "Parque das Artes e do Desporto",
+  "kind": "park",
+  "centroid": [
+   38.77419,
+   -9.22736
+  ],
+  "candidate_playgrounds": [
+   "way/629903936"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "914",
+    "slug": "parque-das-artes-e-do-desporto",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/100444567",
+  "name": "Parque Central da Amadora",
+  "kind": "park",
+  "centroid": [
+   38.76116,
+   -9.23473
+  ],
+  "candidate_playgrounds": [
+   "node/4358700291"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "671",
+    "slug": "parque-central",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/1060236347",
+  "name": "Parque do Vento",
+  "kind": "park",
+  "centroid": [
+   38.76836,
+   -9.24734
+  ],
+  "candidate_playgrounds": [
+   "way/1060236254"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {
+   "opening_hours": "24/7"
+  },
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "713",
+    "slug": "parque-do-vento",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/1092674267",
+  "name": "Parque 25 de Abril",
+  "kind": "park",
+  "centroid": [
+   38.74781,
+   -9.21637
+  ],
+  "candidate_playgrounds": [
+   "way/1092674273"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "699",
+    "slug": "jardim-25-de-abril",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/1116210583",
+  "name": "Parque dos Capitães de Abril",
+  "kind": "park",
+  "centroid": [
+   38.76673,
+   -9.20771
+  ],
+  "candidate_playgrounds": [
+   "way/1116210585"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "891",
+    "slug": "parque-dos-capitaes-de-abril",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/1305660769",
+  "name": "Parque Pinheiro Borges",
+  "kind": "park",
+  "centroid": [
+   38.73303,
+   -9.21894
+  ],
+  "candidate_playgrounds": [
+   "way/1305660385"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {
+   "operator": "Câmara Municipal da Amadora"
+  },
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "821",
+    "slug": "parque-pinheiro-borges",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/1501117284",
+  "name": "Parque da Liberdade",
+  "kind": "park",
+  "centroid": [
+   38.74493,
+   -9.23016
+  ],
+  "candidate_playgrounds": [
+   "node/13742928458"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {
+   "opening_hours": "Mo-Su 07:00-17:00"
+  },
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "9724",
+    "slug": "parque-da-liberdade",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/234053374",
+  "name": "Parque do Neudel",
+  "kind": "park",
+  "centroid": [
+   38.7432,
+   -9.22412
+  ],
+  "candidate_playgrounds": [
+   "node/6402373837"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "2412",
+    "slug": "parque-urbano-do-neudel",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/336723772",
+  "name": "Jardim dos Aromas",
+  "kind": "park",
+  "centroid": [
+   38.74279,
+   -9.21016
+  ],
+  "candidate_playgrounds": [
+   "node/12998237417"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "697",
+    "slug": "jardim-dos-aromas",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/369730724",
+  "name": "Parque da Fantasia",
+  "kind": "park",
+  "centroid": [
+   38.74872,
+   -9.23658
+  ],
+  "candidate_playgrounds": [
+   "way/815877859",
+   "way/815877860",
+   "way/815877861",
+   "way/815877862",
+   "way/815877869"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "688",
+    "slug": "parque-da-fantasia",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/388722441",
+  "name": "Parque da BD – Turma da Mônica / Maurício de Sousa",
+  "kind": "park",
+  "centroid": [
+   38.75545,
+   -9.22571
+  ],
+  "candidate_playgrounds": [
+   "way/813435234",
+   "way/813435235",
+   "way/813435236",
+   "way/813435241",
+   "way/813435243"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "667",
+    "slug": "parque-da-bd-turma-da-monica-mauricio-de-sousa",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/452903405",
+  "name": "Jardim Central de São Brás",
+  "kind": "park",
+  "centroid": [
+   38.76806,
+   -9.22883
+  ],
+  "candidate_playgrounds": [
+   "way/860753730"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "875",
+    "slug": "jardim-central-de-sao-bras",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/470077940",
+  "name": "Jardim Doutor António Macedo",
+  "kind": "park",
+  "centroid": [
+   38.76849,
+   -9.23189
+  ],
+  "candidate_playgrounds": [
+   "way/860715545"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "714",
+    "slug": "jardim-dr-antonio-macedo",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/489199001",
+  "name": "Parque Urbano Dr. Armando Romão",
+  "kind": "park",
+  "centroid": [
+   38.74967,
+   -9.22716
+  ],
+  "candidate_playgrounds": [
+   "way/1558593672"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "683",
+    "slug": "parque-urbano-dr-armando-romao",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/771618934",
+  "name": "Jardim Rua da Liberdade",
+  "kind": "park",
+  "centroid": [
+   38.76772,
+   -9.22133
+  ],
+  "candidate_playgrounds": [
+   "way/771619052"
+  ],
+  "osm_access_tag": "yes",
+  "osm_tags": {},
+  "flags": [],
+  "council_directory": [],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/776510438",
+  "name": "Parque do Rio da Costa",
+  "kind": "park",
+  "centroid": [
+   38.77581,
+   -9.21652
+  ],
+  "candidate_playgrounds": [
+   "way/776509633",
+   "way/776509634"
+  ],
+  "osm_access_tag": null,
+  "osm_tags": {},
+  "flags": [
+   "within_150m_of_boundary",
+   "access_unspecified"
+  ],
+  "council_directory": [
+   {
+    "article": "701",
+    "slug": "parque-urbano-do-rio-da-costa",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/1002721381",
+  "name": "Parque Revolução 25 de Abril",
+  "kind": "playground",
+  "centroid": [
+   38.75106,
+   -9.23075
+  ],
+  "candidate_playgrounds": [
+   "way/1002721381"
+  ],
+  "osm_access_tag": "yes",
+  "osm_tags": {},
+  "flags": [],
+  "council_directory": [],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/626853993",
+  "name": "Parque Infantil Luís de Camões",
+  "kind": "playground",
+  "centroid": [
+   38.76532,
+   -9.21458
+  ],
+  "candidate_playgrounds": [
+   "way/626853993"
+  ],
+  "osm_access_tag": "yes",
+  "osm_tags": {},
+  "flags": [],
+  "council_directory": [
+   {
+    "article": "700",
+    "slug": "parque-luis-vaz-de-camoes",
+    "play_signal_from_text_screen_2026-12-16": "Mention",
+    "match": "name"
+   }
+  ],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ },
+ {
+  "osm": "way/626853996",
+  "name": "Parque Infantil João Villaret",
+  "kind": "playground",
+  "centroid": [
+   38.76939,
+   -9.21516
+  ],
+  "candidate_playgrounds": [
+   "way/626853996"
+  ],
+  "osm_access_tag": "yes",
+  "osm_tags": {},
+  "flags": [],
+  "council_directory": [],
+  "unknown": [
+   "entrance",
+   "ages",
+   "shade",
+   "toilets",
+   "opening status"
+  ]
+ }
+]

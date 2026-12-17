@@ -1,0 +1,24 @@
+# Data licences
+
+The files in this folder are a combined dataset. Each place row says where it comes from (`source`, `credit`, and for catalogue rows `licences`). The rows keep the licence of their source. This notice is published with the data and does not replace the licences.
+
+| Rows | Source | Licence |
+| --- | --- | --- |
+| `source: "lisbonPlay"` and other Lisbon rows | Câmara Municipal de Lisboa | CC0 |
+| Cascais rows | Câmara Municipal de Cascais | CC BY |
+| Events | Agenda Cultural de Lisboa | CC BY |
+| Rows with `licences` containing `ODbL-1.0` (`source: "amadoraOsm"`, municipality Amadora) | © OpenStreetMap contributors | Open Database Licence (ODbL) 1.0 |
+
+## OpenStreetMap rows (ODbL)
+
+Rows whose `licences` contain `ODbL-1.0` contain data derived from OpenStreetMap, extracted from the Geofabrik Portugal extract (snapshot recorded in `data/catalogue/sources.json`), filtered, reviewed by hand and with a centroid computed for each pin. They are a derivative database under the [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+- You may copy, distribute and adapt these rows, including commercially, if you credit OpenStreetMap contributors, keep this notice, and share any adapted database under ODbL.
+- `odbl-extract.json` (when present in this folder) contains only the ODbL rows, with the licence, attribution, snapshot and method in its header. It is generated on each data refresh.
+- Method and filter: the reviewed catalogue lives in the public repository under `data/catalogue/` (one evidence record per OpenStreetMap object, with its URL and the changes made) and the importer logic in `scripts/catalogue.mjs`.
+- No value from a CC0 or CC BY source is copied into an ODbL row, and no OpenStreetMap value is copied into the other rows.
+- A pin is the centroid of a mapped playground, not an entrance. Ages, equipment, shade, toilets and opening hours are unknown unless a row says otherwise.
+
+## Other rows
+
+Lisbon and Cascais rows and events keep the licences above. Their credit is shown on each card. Weather comes from IPMA and is not part of these files.

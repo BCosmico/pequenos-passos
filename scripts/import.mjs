@@ -1,10 +1,15 @@
 // Imports open municipal data into static JSON. Run: node scripts/import.mjs
 // Missing evidence stays "unknown"; a failed source never wipes previous data.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+// I/O wiring only: fetch feeds, read the catalogue, resolve the previous release, run the pipeline, write files.
+// Recovery and decisions live in recovery.mjs and pipeline.mjs (plan 009).
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { cascaisAges } from '../src/ages.mjs';
-import { auditPlaces, checkVolume, selectEvents } from './audit.mjs';
+import { RecoveryError, resolvePrevious } from './recovery.mjs';
+import { runPipeline } from './pipeline.mjs';
+import { guessCatalogueSource } from './catalogue.mjs';
 
 const OUT = new URL('../public/data/', import.meta.url);
+const CATALOGUE = new URL('../data/catalogue/', import.meta.url);
 const CKAN = 'https://dados.gov.pt/api/1/datasets/';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -94,91 +99,107 @@ const adapters = {
   }),
 };
 
-async function loadPrevious(name) {
-  try { return JSON.parse(await readFile(new URL(name, OUT), 'utf8')); } catch { return null; }
-}
+const readJson = async (url) => { try { return JSON.parse(await readFile(url, 'utf8')); } catch { return null; } };
 
-const report = { generatedAt: new Date().toISOString(), sources: {} };
-const places = [];
-const previous = await loadPrevious('places.json');
-const previousReport = await loadPrevious('coverage.json');
+// Committed JSON: the local default and the first-ever deployment.
+const readCommitted = async () => ({
+  places: (await readJson(new URL('places.json', OUT))) ?? [],
+  events: (await readJson(new URL('events.json', OUT))) ?? [],
+  coverage: await readJson(new URL('coverage.json', OUT)),
+  release: await readJson(new URL('release.json', OUT)),
+});
 
-for (const [key, s] of Object.entries(SOURCES)) {
-  const prior = previousReport?.sources?.[key];
-  // Apply current publication rules even to a fallback from an older release.
-  const prev = previous?.filter((p) => p.source === key) ?? [];
-  const fallback = auditPlaces(prev);
-  try {
-    const { url, license, page } = await resourceUrl(s.slug, s.format);
-    const data = await getJson(url);
-    const rows = [];
-    for (const f of data.features) {
-      if (!f.geometry || f.properties.INF_ACTIVO === 0) continue;
-      const [lon, lat] = centroid(f.geometry);
-      const rec = adapters[key](f);
-      if (!rec.name || !inLisbonArea([lon, lat])) continue;
-      rows.push({ ...rec, lat: round(lat), lon: round(lon), source: key, credit: s.credit, sourcePage: page });
-    }
-    // Measure both candidate and eligible volumes, independently per source.
-    checkVolume(rows.length, prior?.candidates ?? prev.length);
-    const result = auditPlaces(rows);
-    checkVolume(result.places.length, fallback.places.length);
-    places.push(...result.places);
-    report.sources[key] = {
-      ok: true, records: data.features.length, candidates: rows.length,
-      kept: result.places.length, license, withheld: result.withheld,
-    };
-  } catch (e) {
-    places.push(...fallback.places);
-    report.sources[key] = {
-      ok: false, error: e.message, keptPrevious: fallback.places.length,
-      candidates: prior?.candidates ?? prev.length,
-      withheld: { ...prior?.withheld, ...fallback.withheld },
-    };
+const feedAdapter = (key) => async () => {
+  const s = SOURCES[key];
+  const { url, license, page } = await resourceUrl(s.slug, s.format);
+  const data = await getJson(url);
+  const rows = [];
+  for (const f of data.features) {
+    if (!f.geometry || f.properties.INF_ACTIVO === 0) continue;
+    const [lon, lat] = centroid(f.geometry);
+    const rec = adapters[key](f);
+    if (!rec.name || !inLisbonArea([lon, lat])) continue;
+    rows.push({ ...rec, lat: round(lat), lon: round(lon), source: key, credit: s.credit, sourcePage: page });
   }
-}
-
-// Events (Agenda Cultural de Lisboa): tolerate failing pages.
-const events = [];
-let pagesOk = 0, pagesFailed = 0;
-for (let page = 1; page <= 12; page++) {
-  try {
-    const a = await getJson(`https://www.agendalx.pt/wp-json/agendalx/v1/events?page=${page}`, 2);
-    if (!a.length) break;
-    pagesOk++;
-    for (const x of a) {
-      const aud = Object.keys(x.target_audience ?? {});
-      const ages = aud.includes('bebes') ? ['baby'] : [];
-      if (!aud.some((t) => ['criancas', 'familias', 'bebes'].includes(t))) continue;
-      const venue = Object.values(x.venue ?? {})[0];
-      events.push({
-        id: `lx-ev-${x.id}`,
-        title: x.title?.rendered?.replace(/&#8211;|&#8217;|&amp;/g, (m) => ({ '&#8211;': '–', '&#8217;': '’', '&amp;': '&' })[m]),
-        url: x.link,
-        venue: venue?.name ?? null,
-        dates: (x.occurences ?? []).slice(0, 400),
-        start: x.StartDate, end: x.LastDate,
-        price: x.price_cat ? Object.values(x.price_cat)[0]?.name ?? null : null,
-        audience: aud,
-        ages,
-        setting: 'unknown',
-        municipality: 'Lisboa',
-        credit: 'Agenda Cultural de Lisboa (CC BY)',
-      });
-    }
-  } catch { pagesFailed++; }
-  await sleep(400);
-}
-const prevEvents = await loadPrevious('events.json') ?? [];
-const { ok, events: finalEvents } = selectEvents(events, prevEvents, pagesOk, pagesFailed);
-report.sources.events = {
-  ok, pagesOk, pagesFailed, familyEvents: finalEvents.length,
-  keptPrevious: ok ? undefined : prevEvents.length,
+  return { rows, records: data.features.length, license };
 };
 
-await mkdir(OUT, { recursive: true });
-await writeFile(new URL('places.json', OUT), JSON.stringify(places));
-await writeFile(new URL('events.json', OUT), JSON.stringify(finalEvents));
-await writeFile(new URL('coverage.json', OUT), JSON.stringify(report, null, 2));
-console.log(JSON.stringify(report, (key, value) => key === 'withheld' ? Object.keys(value).length : value, 2),
-  `\nplaces: ${places.length}, events: ${finalEvents.length}`);
+// Events (Agenda Cultural de Lisboa): tolerate failing pages.
+async function loadEvents() {
+  const events = [];
+  let pagesOk = 0, pagesFailed = 0;
+  for (let page = 1; page <= 12; page++) {
+    try {
+      const a = await getJson(`https://www.agendalx.pt/wp-json/agendalx/v1/events?page=${page}`, 2);
+      if (!a.length) break;
+      pagesOk++;
+      for (const x of a) {
+        const aud = Object.keys(x.target_audience ?? {});
+        const ages = aud.includes('bebes') ? ['baby'] : [];
+        if (!aud.some((t) => ['criancas', 'familias', 'bebes'].includes(t))) continue;
+        const venue = Object.values(x.venue ?? {})[0];
+        events.push({
+          id: `lx-ev-${x.id}`,
+          title: x.title?.rendered?.replace(/&#8211;|&#8217;|&amp;/g, (m) => ({ '&#8211;': '–', '&#8217;': '’', '&amp;': '&' })[m]),
+          url: x.link,
+          venue: venue?.name ?? null,
+          dates: (x.occurences ?? []).slice(0, 400),
+          start: x.StartDate, end: x.LastDate,
+          price: x.price_cat ? Object.values(x.price_cat)[0]?.name ?? null : null,
+          audience: aud,
+          ages,
+          setting: 'unknown',
+          municipality: 'Lisboa',
+          credit: 'Agenda Cultural de Lisboa (CC BY)',
+        });
+      }
+    } catch { pagesFailed++; }
+    await sleep(400);
+  }
+  return { events, pagesOk, pagesFailed };
+}
+
+// Reviewed catalogue inputs (data/catalogue). No catalogue files is fine; the pipeline falls back for known sources.
+async function readCatalogue() {
+  let registerBytes = null;
+  try { registerBytes = await readFile(new URL('sources.json', CATALOGUE)); } catch {}
+  let names = [];
+  try { names = (await readdir(CATALOGUE)).filter((n) => n.endsWith('.json') && n !== 'sources.json').sort(); } catch {}
+  // Catalogue files without a register are a broken checkout, not a takedown: never publish with every row withdrawn.
+  if (names.length && !registerBytes) throw new Error('data/catalogue/sources.json is missing but catalogue files exist; refusing to continue');
+  const register = registerBytes ? JSON.parse(registerBytes.toString('utf8')) : null;
+  const catalogues = [];
+  const catalogueFiles = {};
+  for (const n of names) {
+    const bytes = await readFile(new URL(n, CATALOGUE));
+    catalogueFiles[n] = bytes;
+    try { catalogues.push(JSON.parse(bytes.toString('utf8'))); } catch {
+      // Report the real source (register + file name) as catalogue-invalid, not an invented key.
+      catalogues.push({ schema: 'unparseable', source: guessCatalogueSource(n, bytes.toString('utf8'), register), idPrefix: n.replace(/\.json$/, '') });
+    }
+  }
+  return { register, registerBytes, catalogues, catalogueFiles };
+}
+
+try {
+  const env = process.env;
+  const previous = await resolvePrevious({ env, fetch, readCommitted, now: () => new Date(), sleep });
+  const cat = await readCatalogue();
+  const result = await runPipeline({
+    previous,
+    adapters: { sources: Object.fromEntries(Object.keys(SOURCES).map((k) => [k, feedAdapter(k)])), events: loadEvents },
+    ...cat,
+    run: { runId: env.GITHUB_RUN_ID ?? 'local', runAttempt: Number(env.GITHUB_RUN_ATTEMPT ?? 1), sha: env.GITHUB_SHA ?? null, ref: env.GITHUB_REF ?? null },
+    now: () => new Date(),
+  });
+  await mkdir(OUT, { recursive: true });
+  // Data files first (including odbl-extract.json), the manifest last.
+  for (const name of Object.keys(result.files)) await writeFile(new URL(name, OUT), result.files[name]);
+  console.log(JSON.stringify(result.coverage, (key, value) => key === 'withheld' ? Object.keys(value).length : value, 2),
+    `\nplaces: ${result.places.length}, events: ${result.events.length}, previous: ${previous.kind}`);
+} catch (e) {
+  if (e instanceof RecoveryError) {
+    console.error(`Recovery failed: ${e.message}\nNothing was written; the live site keeps its last good release.`);
+  } else console.error(e);
+  process.exit(1);
+}

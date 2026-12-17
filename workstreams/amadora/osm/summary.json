@@ -1,0 +1,35 @@
+{
+ "snapshot": "2026-12-16T21:21:18Z",
+ "boundary_relation": 5400888,
+ "boundary_area_km2": 23.65,
+ "playground_features_in_extract_bbox": 242,
+ "playgrounds_inside_boundary": 99,
+ "playgrounds_by_type": {
+  "node": 12,
+  "way": 86,
+  "relation": 1
+ },
+ "playgrounds_outside_within_150m": 10,
+ "park_garden_in_bbox": 478,
+ "parks_inside": 109,
+ "gardens_inside": 73,
+ "duplicates_inside": 1,
+ "access_restricted": 2,
+ "access_unspecified": 78,
+ "access_explicit_yes": 19,
+ "border_sites_playgrounds_inside": 11,
+ "school_grounds": 8,
+ "unnamed_playgrounds": 81,
+ "unnamed_with_named_park": 29,
+ "playgrounds_in_a_park_or_garden": 60,
+ "parks_gardens_with_playground": 43,
+ "equipment_points_unmatched": 3,
+ "candidates_playground": 46,
+ "candidates_park_garden": 25,
+ "withheld": {
+  "equipment": 3,
+  "garden": 78,
+  "park": 100,
+  "playground": 63
+ }
+}

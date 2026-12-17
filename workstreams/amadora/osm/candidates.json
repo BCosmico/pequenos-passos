@@ -1,0 +1,6495 @@
+{
+ "source": "© OpenStreetMap contributors, ODbL 1.0",
+ "snapshot": "2026-12-16T21:21:18Z",
+ "boundary_relation": 5400888,
+ "note": "Decisions are screening only. Centroids are not entrances. Not verified on the ground.",
+ "items": [
+  {
+   "osm": "node/10697996565",
+   "kind": "equipment",
+   "name": "Baloiço Panorâmico da Venteira",
+   "tags": {
+    "playground": "swing"
+   },
+   "centroid": [
+    38.74478,
+    -9.23582
+   ],
+   "containing_park": null,
+   "flags": [
+    "equipment_only"
+   ],
+   "decision": "withheld",
+   "reason": "playground equipment tag without leisure=playground area; evidence only"
+  },
+  {
+   "osm": "node/11383338616",
+   "kind": "equipment",
+   "name": null,
+   "tags": {
+    "max_age": "65",
+    "min_age": "5",
+    "playground": "balancebeam",
+    "wheelchair": "limited"
+   },
+   "centroid": [
+    38.76087,
+    -9.22994
+   ],
+   "containing_park": "way/100720308",
+   "flags": [
+    "equipment_only"
+   ],
+   "decision": "withheld",
+   "reason": "playground equipment tag without leisure=playground area; evidence only"
+  },
+  {
+   "osm": "node/11383338617",
+   "kind": "equipment",
+   "name": null,
+   "tags": {
+    "playground": "balancebeam",
+    "wheelchair": "limited"
+   },
+   "centroid": [
+    38.76084,
+    -9.22993
+   ],
+   "containing_park": "way/100720308",
+   "flags": [
+    "equipment_only"
+   ],
+   "decision": "withheld",
+   "reason": "playground equipment tag without leisure=playground area; evidence only"
+  },
+  {
+   "osm": "way/1024884398",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.76832,
+    -9.21838
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1024909033",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.7715,
+    -9.2252
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1053671832",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.78225,
+    -9.22248
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1053671835",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.78312,
+    -9.22231
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1053671837",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.78142,
+    -9.22355
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1053671851",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.78061,
+    -9.22405
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1053671873",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77822,
+    -9.22483
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1053671874",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77814,
+    -9.22542
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1053672031",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.7831,
+    -9.22647
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220354",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.78115,
+    -9.23667
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220359",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.78114,
+    -9.23425
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220360",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.78399,
+    -9.23156
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220445",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77984,
+    -9.23167
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220474",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77921,
+    -9.23284
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220475",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77934,
+    -9.23361
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220477",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77903,
+    -9.23348
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220482",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77905,
+    -9.23446
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220483",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77866,
+    -9.23421
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220484",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77883,
+    -9.23503
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220487",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77941,
+    -9.23539
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220488",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77919,
+    -9.23575
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220489",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77854,
+    -9.23536
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220490",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77846,
+    -9.23479
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056224536",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77954,
+    -9.23304
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056224537",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77944,
+    -9.23341
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056224538",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77859,
+    -9.23175
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056224539",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.7785,
+    -9.23131
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056224540",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77838,
+    -9.23074
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056224541",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.7779,
+    -9.22979
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056224543",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77829,
+    -9.22933
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056224544",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77853,
+    -9.22981
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056236512",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.7802,
+    -9.23343
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1059917074",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77754,
+    -9.23724
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1059917077",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77148,
+    -9.23082
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1060238241",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.76962,
+    -9.24302
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1120184437",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.75485,
+    -9.21557
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1151069864",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.75775,
+    -9.24696
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1212085294",
+   "kind": "garden",
+   "name": "Jardim da Casa Roque Gameiro",
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.75788,
+    -9.24241
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1220178676",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.74852,
+    -9.22555
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1312123015",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "access": "no",
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.76325,
+    -9.20345
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_restricted:no"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1314236451",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "garden:type": "residential",
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.73525,
+    -9.21767
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "garden_private_type"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1314501074",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "garden:type": "residential",
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.7322,
+    -9.21511
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "garden_private_type"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1316252451",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "garden:type": "residential",
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.73406,
+    -9.21809
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "garden_private_type"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1316252452",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "garden:type": "residential",
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.73363,
+    -9.21746
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "garden_private_type"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1316252453",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "garden:type": "residential",
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.7338,
+    -9.21767
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "garden_private_type"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1316252454",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "garden:type": "residential",
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.73399,
+    -9.21789
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "garden_private_type"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1316252455",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "garden:type": "residential",
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.73435,
+    -9.2183
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "garden_private_type"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1316287104",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.72727,
+    -9.21789
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1316287105",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.72763,
+    -9.2179
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1316287106",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.7275,
+    -9.21773
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/146421067",
+   "kind": "garden",
+   "name": "Jardim da Cortiçada",
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.74544,
+    -9.20565
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1504400835",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.72782,
+    -9.21589
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1504400843",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.72752,
+    -9.21512
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/26957508",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.75814,
+    -9.23427
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/26978988",
+   "kind": "garden",
+   "name": "Jardim Alfredo Roque Gameiro",
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.75837,
+    -9.2394
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/27197313",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.75732,
+    -9.23949
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/27203322",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.757,
+    -9.24577
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/461374952",
+   "kind": "garden",
+   "name": "Jardim Residencial",
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.75924,
+    -9.24017
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/461374953",
+   "kind": "garden",
+   "name": "Jardim Residencial",
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.75986,
+    -9.24026
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/461374954",
+   "kind": "garden",
+   "name": "Jardim Residencial",
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.75916,
+    -9.2391
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/461376833",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.78381,
+    -9.23282
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/467861637",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.74392,
+    -9.24744
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/537529306",
+   "kind": "garden",
+   "name": "Jardim Caracol do Victor",
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.73475,
+    -9.2079
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/544367803",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.75311,
+    -9.21112
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/744661600",
+   "kind": "garden",
+   "name": "Urban garden",
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.78287,
+    -9.216
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/744679638",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.76876,
+    -9.22081
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/813435253",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.75624,
+    -9.22799
+   ],
+   "contained_playgrounds": [
+    "node/7598383357"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/815444988",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.74705,
+    -9.2118
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/815444989",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.74684,
+    -9.21108
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/815444990",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.74669,
+    -9.21067
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/815444991",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.74707,
+    -9.21147
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/815445011",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.74917,
+    -9.21384
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/849876049",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.74294,
+    -9.21259
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/849876050",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.74264,
+    -9.21181
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/860753771",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77161,
+    -9.22781
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/860753772",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.7717,
+    -9.22738
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/860753785",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.77045,
+    -9.22577
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/915803405",
+   "kind": "garden",
+   "name": null,
+   "tags": {
+    "leisure": "garden"
+   },
+   "centroid": [
+    38.75419,
+    -9.23041
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "node/11438343503",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park",
+    "wheelchair": "yes"
+   },
+   "centroid": [
+    38.76398,
+    -9.23063
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "relation/11771573",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76675,
+    -9.23859
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "relation/11919357",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76246,
+    -9.22612
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "relation/13831539",
+   "kind": "park",
+   "name": "Parque dos Eucaliptos",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.78111,
+    -9.23344
+   ],
+   "contained_playgrounds": [
+    "way/1056220346",
+    "way/1056220347"
+   ],
+   "candidate_playgrounds": [
+    "way/1056220346",
+    "way/1056220347"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "relation/18108492",
+   "kind": "park",
+   "name": "Parque da Ribeira de Alfragide",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.72958,
+    -9.21293
+   ],
+   "contained_playgrounds": [
+    "way/631906625",
+    "way/631906626",
+    "way/631906627"
+   ],
+   "candidate_playgrounds": [
+    "way/631906625",
+    "way/631906626",
+    "way/631906627"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "relation/8766025",
+   "kind": "park",
+   "name": "Parque das Artes e do Desporto",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.77419,
+    -9.22736
+   ],
+   "contained_playgrounds": [
+    "way/629903936"
+   ],
+   "candidate_playgrounds": [
+    "way/629903936"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/1002161597",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76244,
+    -9.2434
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/100444567",
+   "kind": "park",
+   "name": "Parque Central da Amadora",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76116,
+    -9.23473
+   ],
+   "contained_playgrounds": [
+    "node/4358700291"
+   ],
+   "candidate_playgrounds": [
+    "node/4358700291"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/100720308",
+   "kind": "park",
+   "name": "Parque Aventura",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76297,
+    -9.23005
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1023643767",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.77319,
+    -9.21644
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1024884413",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76896,
+    -9.21698
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1033667536",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.77774,
+    -9.23165
+   ],
+   "contained_playgrounds": [
+    "way/1056220512",
+    "way/1056220513"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/1051555178",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.78962,
+    -9.22559
+   ],
+   "contained_playgrounds": [
+    "way/1051555180"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/1051555189",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.79046,
+    -9.22615
+   ],
+   "contained_playgrounds": [
+    "way/1051555190"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/1051555191",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.7903,
+    -9.22645
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1051555197",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.7932,
+    -9.22696
+   ],
+   "contained_playgrounds": [
+    "way/1051555109"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/1053671848",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.78228,
+    -9.22599
+   ],
+   "contained_playgrounds": [
+    "way/1053671840"
+   ],
+   "candidate_playgrounds": [
+    "way/1053671840"
+   ],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed"
+  },
+  {
+   "osm": "way/1053672058",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.78785,
+    -9.22787
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1053931691",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.79217,
+    -9.2318
+   ],
+   "contained_playgrounds": [
+    "way/1053931688"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/1054406430",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.79627,
+    -9.23482
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1056220357",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.78222,
+    -9.23448
+   ],
+   "contained_playgrounds": [
+    "way/461376781",
+    "way/1291718913"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/1059916981",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.77436,
+    -9.23574
+   ],
+   "contained_playgrounds": [
+    "way/1059916980"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/1060236332",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76734,
+    -9.25511
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1060236347",
+   "kind": "park",
+   "name": "Parque do Vento",
+   "tags": {
+    "leisure": "park",
+    "opening_hours": "24/7"
+   },
+   "centroid": [
+    38.76836,
+    -9.24734
+   ],
+   "contained_playgrounds": [
+    "way/1060236254"
+   ],
+   "candidate_playgrounds": [
+    "way/1060236254"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/1062310906",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.77172,
+    -9.25099
+   ],
+   "contained_playgrounds": [
+    "way/1062310861"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/1064477713",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74338,
+    -9.21694
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1064480937",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74066,
+    -9.21678
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1064480938",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74144,
+    -9.22094
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1064487328",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.7425,
+    -9.22078
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1064487329",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74334,
+    -9.21989
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1092674267",
+   "kind": "park",
+   "name": "Parque 25 de Abril",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74781,
+    -9.21637
+   ],
+   "contained_playgrounds": [
+    "way/1092674273"
+   ],
+   "candidate_playgrounds": [
+    "way/1092674273"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/1116210580",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.7642,
+    -9.20396
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1116210583",
+   "kind": "park",
+   "name": "Parque dos Capitães de Abril",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76673,
+    -9.20771
+   ],
+   "contained_playgrounds": [
+    "way/1116210585"
+   ],
+   "candidate_playgrounds": [
+    "way/1116210585"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/1120319750",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75638,
+    -9.2081
+   ],
+   "contained_playgrounds": [
+    "way/1120319749"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/1120347078",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75731,
+    -9.20928
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1120602108",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76016,
+    -9.20594
+   ],
+   "contained_playgrounds": [
+    "way/1120602102"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/1120602127",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76245,
+    -9.20653
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1120747768",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76587,
+    -9.20849
+   ],
+   "contained_playgrounds": [
+    "way/1116210500"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/1125321856",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76239,
+    -9.25221
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/113045626",
+   "kind": "park",
+   "name": "Parque Infantil do Moinho",
+   "tags": {
+    "leisure": "park",
+    "surface": "grass"
+   },
+   "centroid": [
+    38.73629,
+    -9.22217
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1175882994",
+   "kind": "park",
+   "name": "Parquinho das crias",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76195,
+    -9.22927
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1205225665",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75477,
+    -9.20679
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1205225667",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75381,
+    -9.20743
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1205225668",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75439,
+    -9.20777
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1205225669",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75476,
+    -9.20726
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1205225670",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75448,
+    -9.20739
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1205225671",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75426,
+    -9.20763
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1205225672",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75369,
+    -9.20788
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1205225673",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75345,
+    -9.20817
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1205225674",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75333,
+    -9.20775
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1212070085",
+   "kind": "park",
+   "name": "Praça de Angola",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75752,
+    -9.2431
+   ],
+   "contained_playgrounds": [
+    "node/7600379645"
+   ],
+   "candidate_playgrounds": [
+    "node/7600379645"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/1213310183",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76723,
+    -9.2332
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1305660769",
+   "kind": "park",
+   "name": "Parque Pinheiro Borges",
+   "tags": {
+    "leisure": "park",
+    "operator": "Câmara Municipal da Amadora"
+   },
+   "centroid": [
+    38.73303,
+    -9.21894
+   ],
+   "contained_playgrounds": [
+    "way/1305660385"
+   ],
+   "candidate_playgrounds": [
+    "way/1305660385"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/1316823464",
+   "kind": "park",
+   "name": "Parque do Casal do Zambujal",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.73643,
+    -9.20778
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/145073995",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76612,
+    -9.21304
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/145074091",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76545,
+    -9.21256
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/145289862",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75672,
+    -9.22518
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/1501117284",
+   "kind": "park",
+   "name": "Parque da Liberdade",
+   "tags": {
+    "leisure": "park",
+    "opening_hours": "Mo-Su 07:00-17:00"
+   },
+   "centroid": [
+    38.74493,
+    -9.23016
+   ],
+   "contained_playgrounds": [
+    "node/13742928458"
+   ],
+   "candidate_playgrounds": [
+    "node/13742928458"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/182612817",
+   "kind": "park",
+   "name": "Parque Terra da Eira de Alfragide",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.73421,
+    -9.21285
+   ],
+   "contained_playgrounds": [
+    "way/1105415054"
+   ],
+   "candidate_playgrounds": [
+    "way/1105415054"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/234053374",
+   "kind": "park",
+   "name": "Parque do Neudel",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.7432,
+    -9.22412
+   ],
+   "contained_playgrounds": [
+    "node/6402373837"
+   ],
+   "candidate_playgrounds": [
+    "node/6402373837"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/26956829",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74638,
+    -9.24642
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/26979110",
+   "kind": "park",
+   "name": "Parque Delfim Guimarães",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.759,
+    -9.23657
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/336723772",
+   "kind": "park",
+   "name": "Jardim dos Aromas",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74279,
+    -9.21016
+   ],
+   "contained_playgrounds": [
+    "node/12998237417"
+   ],
+   "candidate_playgrounds": [
+    "node/12998237417"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/336723775",
+   "kind": "park",
+   "name": "Parque Urbano da Buraca",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.7451,
+    -9.20969
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/369730724",
+   "kind": "park",
+   "name": "Parque da Fantasia",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74872,
+    -9.23658
+   ],
+   "contained_playgrounds": [
+    "way/815877859",
+    "way/815877860",
+    "way/815877861",
+    "way/815877862",
+    "way/815877869"
+   ],
+   "candidate_playgrounds": [
+    "way/815877859",
+    "way/815877860",
+    "way/815877861",
+    "way/815877862",
+    "way/815877869"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/388722440",
+   "kind": "park",
+   "name": "Parque da Juventude",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75551,
+    -9.22919
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/388722441",
+   "kind": "park",
+   "name": "Parque da BD – Turma da Mônica / Maurício de Sousa",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75545,
+    -9.22571
+   ],
+   "contained_playgrounds": [
+    "way/813435234",
+    "way/813435235",
+    "way/813435236",
+    "way/813435241",
+    "way/813435243"
+   ],
+   "candidate_playgrounds": [
+    "way/813435234",
+    "way/813435235",
+    "way/813435236",
+    "way/813435241",
+    "way/813435243"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/452903405",
+   "kind": "park",
+   "name": "Jardim Central de São Brás",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76806,
+    -9.22883
+   ],
+   "contained_playgrounds": [
+    "way/860753730"
+   ],
+   "candidate_playgrounds": [
+    "way/860753730"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/461376780",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.78273,
+    -9.23402
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/468673622",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75934,
+    -9.20315
+   ],
+   "contained_playgrounds": [
+    "way/448576174"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/470077925",
+   "kind": "park",
+   "name": "Mina de Agua",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76244,
+    -9.23628
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/470077930",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76601,
+    -9.23696
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/470077932",
+   "kind": "park",
+   "name": "Parque Infantil de Vila Chã",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76679,
+    -9.23743
+   ],
+   "contained_playgrounds": [
+    "way/470077931",
+    "way/860677892"
+   ],
+   "candidate_playgrounds": [
+    "way/470077931",
+    "way/860677892"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/470077937",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.767,
+    -9.23535
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/470077939",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76719,
+    -9.23361
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/470077940",
+   "kind": "park",
+   "name": "Jardim Doutor António Macedo",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76849,
+    -9.23189
+   ],
+   "contained_playgrounds": [
+    "way/860715545"
+   ],
+   "candidate_playgrounds": [
+    "way/860715545"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/470077941",
+   "kind": "park",
+   "name": "Parque Daniel Filipe",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76861,
+    -9.23306
+   ],
+   "contained_playgrounds": [
+    "way/860715536",
+    "way/860715537"
+   ],
+   "candidate_playgrounds": [
+    "way/860715536",
+    "way/860715537"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/470077943",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76814,
+    -9.23589
+   ],
+   "contained_playgrounds": [
+    "node/4643207236"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/470079389",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75643,
+    -9.23422
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/470079390",
+   "kind": "park",
+   "name": "Parque Conde Castro Guimarães",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75376,
+    -9.2338
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/470079394",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75238,
+    -9.23271
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/470079399",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75056,
+    -9.23402
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/470079748",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75608,
+    -9.2332
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/475059657",
+   "kind": "park",
+   "name": "Parque Professor Doutor António Flores",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74715,
+    -9.23252
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/484796333",
+   "kind": "park",
+   "name": "Parque Urbano do Alto da Cabreira",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.72494,
+    -9.21104
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/489199001",
+   "kind": "park",
+   "name": "Parque Urbano Dr. Armando Romão",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74967,
+    -9.22716
+   ],
+   "contained_playgrounds": [
+    "way/1558593672"
+   ],
+   "candidate_playgrounds": [
+    "way/1558593672"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/518543557",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75863,
+    -9.21854
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/518543558",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75832,
+    -9.21769
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/537529308",
+   "kind": "park",
+   "name": "Jardim Porta do Viveiro de Alfragide",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.73948,
+    -9.20755
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/541864216",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.7248,
+    -9.20833
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/543799481",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76628,
+    -9.23193
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/544008916",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.7638,
+    -9.20676
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/546907232",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74849,
+    -9.22052
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/546907234",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74648,
+    -9.22192
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/546907235",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74645,
+    -9.21547
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/550682759",
+   "kind": "park",
+   "name": "Parque da Atalaia",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74625,
+    -9.22695
+   ],
+   "contained_playgrounds": [
+    "way/475062442"
+   ],
+   "candidate_playgrounds": [
+    "way/475062442"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/563313925",
+   "kind": "park",
+   "name": "Parque da Ilha Mágica do Lido",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75822,
+    -9.24895
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/626853989",
+   "kind": "park",
+   "name": "Jardim Luís de Camões",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76561,
+    -9.21392
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/626853995",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76947,
+    -9.21517
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/646130280",
+   "kind": "park",
+   "name": "Praça Ernesto Melo Antunes",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76075,
+    -9.24259
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/662834339",
+   "kind": "park",
+   "name": "Quinta do Bom Pastor",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74352,
+    -9.20414
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/710382275",
+   "kind": "park",
+   "name": "Jardim Carvalho Araújo",
+   "tags": {
+    "landuse": "grass",
+    "leisure": "park",
+    "opening_hours": "24/7"
+   },
+   "centroid": [
+    38.74697,
+    -9.21885
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/710557342",
+   "kind": "park",
+   "name": "Largo da Igreja",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74597,
+    -9.21916
+   ],
+   "contained_playgrounds": [
+    "way/1078275175"
+   ],
+   "candidate_playgrounds": [
+    "way/1078275175"
+   ],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/768037150",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74407,
+    -9.20618
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/768037151",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74327,
+    -9.20529
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/771618934",
+   "kind": "park",
+   "name": "Jardim Rua da Liberdade",
+   "tags": {
+    "access": "yes",
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76772,
+    -9.22133
+   ],
+   "contained_playgrounds": [
+    "way/771619052"
+   ],
+   "candidate_playgrounds": [
+    "way/771619052"
+   ],
+   "flags": [],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/776510438",
+   "kind": "park",
+   "name": "Parque do Rio da Costa",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.77581,
+    -9.21652
+   ],
+   "contained_playgrounds": [
+    "way/776509633",
+    "way/776509634"
+   ],
+   "candidate_playgrounds": [
+    "way/776509633",
+    "way/776509634"
+   ],
+   "flags": [
+    "within_150m_of_boundary",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/813420723",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76057,
+    -9.24534
+   ],
+   "contained_playgrounds": [
+    "way/813420724"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/813667484",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75345,
+    -9.23103
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/815444963",
+   "kind": "park",
+   "name": "Parque Cristovão da Gama",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74855,
+    -9.21194
+   ],
+   "contained_playgrounds": [
+    "way/815444964"
+   ],
+   "candidate_playgrounds": [
+    "way/815444964"
+   ],
+   "flags": [
+    "within_150m_of_boundary",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "park/garden containing candidate playground(s)"
+  },
+  {
+   "osm": "way/815445016",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74971,
+    -9.2121
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/815445022",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.74969,
+    -9.21345
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/815707034",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.73999,
+    -9.21845
+   ],
+   "contained_playgrounds": [
+    "way/815707032",
+    "way/815707033"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/860677852",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76815,
+    -9.24414
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/860677894",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76648,
+    -9.23832
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/860677901",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76761,
+    -9.23781
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/860753794",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76577,
+    -9.22897
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/860753827",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76423,
+    -9.22904
+   ],
+   "contained_playgrounds": [
+    "relation/11772120"
+   ],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "all contained playgrounds withheld"
+  },
+  {
+   "osm": "way/860753852",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76209,
+    -9.22623
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/874917217",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.77124,
+    -9.21466
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/875517559",
+   "kind": "park",
+   "name": "Parque Linear de Alfornelos",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76044,
+    -9.20715
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/915803404",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.75517,
+    -9.23187
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/940178768",
+   "kind": "park",
+   "name": "Largo Parreirinha",
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76976,
+    -9.2146
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/943305404",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.76067,
+    -9.24946
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "way/952067911",
+   "kind": "park",
+   "name": null,
+   "tags": {
+    "leisure": "park"
+   },
+   "centroid": [
+    38.73364,
+    -9.23077
+   ],
+   "contained_playgrounds": [],
+   "candidate_playgrounds": [],
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m); no playground mapped inside (not evidence of none)"
+  },
+  {
+   "osm": "node/10264129285",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74504,
+    -9.24062
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "node/11229148002",
+   "kind": "playground",
+   "name": "Parque Infantil da Praceta Dona Filipa de Lencastre",
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75594,
+    -9.24128
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "node/11875062303",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.7584,
+    -9.22686
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "node/12998237417",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74191,
+    -9.20988
+   ],
+   "containing_park": "way/336723772",
+   "containing_park_name": "Jardim dos Aromas",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "node/13742928458",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74507,
+    -9.23051
+   ],
+   "containing_park": "way/1501117284",
+   "containing_park_name": "Parque da Liberdade",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "node/14466969715",
+   "kind": "playground",
+   "name": "Fábrica da Bolinha",
+   "tags": {
+    "access": "customers",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.77857,
+    -9.23505
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "access_restricted:customers"
+   ],
+   "decision": "withheld",
+   "reason": "access tag restricts public use"
+  },
+  {
+   "osm": "node/4358700291",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75979,
+    -9.23408
+   ],
+   "containing_park": "way/100444567",
+   "containing_park_name": "Parque Central da Amadora",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "node/4643207236",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76816,
+    -9.23589
+   ],
+   "containing_park": "way/470077943",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "node/5446365054",
+   "kind": "playground",
+   "name": "Parque Infantil da Rua Maria Violante Vieira",
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74476,
+    -9.20656
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m; neighbouring municipality)"
+  },
+  {
+   "osm": "node/5446365080",
+   "kind": "playground",
+   "name": "Parque Infantil da Rua Doutor Cunha Seixas 2",
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74969,
+    -9.21026
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m; neighbouring municipality)"
+  },
+  {
+   "osm": "node/6402373837",
+   "kind": "playground",
+   "name": "Navio Pirata",
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74313,
+    -9.22338
+   ],
+   "containing_park": "way/234053374",
+   "containing_park_name": "Parque do Neudel",
+   "flags": [],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "node/7598383357",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75626,
+    -9.22801
+   ],
+   "containing_park": "way/813435253",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "node/7600379645",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75738,
+    -9.24307
+   ],
+   "containing_park": "way/1212070085",
+   "containing_park_name": "Praça de Angola",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "node/8022353178",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76774,
+    -9.23429
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "relation/11772120",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.7643,
+    -9.22917
+   ],
+   "containing_park": "way/860753827",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1002721381",
+   "kind": "playground",
+   "name": "Parque Revolução 25 de Abril",
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75106,
+    -9.23075
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/1024892975",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.7668,
+    -9.21978
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "school_grounds"
+   ],
+   "decision": "withheld",
+   "reason": "inside kindergarten grounds way/142948294, public access not stated"
+  },
+  {
+   "osm": "way/1051555109",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.79266,
+    -9.22654
+   ],
+   "containing_park": "way/1051555197",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1051555180",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.78957,
+    -9.22568
+   ],
+   "containing_park": "way/1051555178",
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1051555190",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.7905,
+    -9.22617
+   ],
+   "containing_park": "way/1051555189",
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1053671831",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "private",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.78291,
+    -9.22202
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_restricted:private",
+    "school_grounds"
+   ],
+   "decision": "withheld",
+   "reason": "access tag restricts public use; inside kindergarten grounds way/1253363343, public access not stated"
+  },
+  {
+   "osm": "way/1053671833",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.78152,
+    -9.22279
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1053671840",
+   "kind": "playground",
+   "name": "Parque Infantil da Rua 5 de Outubro",
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.7823,
+    -9.22597
+   ],
+   "containing_park": "way/1053671848",
+   "containing_park_name": null,
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/1053671863",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.78057,
+    -9.22653
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "school_grounds"
+   ],
+   "decision": "withheld",
+   "reason": "inside school grounds way/1053671862, public access not stated"
+  },
+  {
+   "osm": "way/1053671864",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.78091,
+    -9.22652
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1053671876",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.77756,
+    -9.22439
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "school_grounds"
+   ],
+   "decision": "withheld",
+   "reason": "inside school grounds way/1053671875, public access not stated"
+  },
+  {
+   "osm": "way/1053672001",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.78309,
+    -9.2283
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1053931626",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.78989,
+    -9.231
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "school_grounds"
+   ],
+   "decision": "withheld",
+   "reason": "inside kindergarten grounds way/1053931633, public access not stated"
+  },
+  {
+   "osm": "way/1053931688",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.79227,
+    -9.23191
+   ],
+   "containing_park": "way/1053931691",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1053931689",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.79188,
+    -9.23172
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1053931690",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.79261,
+    -9.23184
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1054406397",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.79544,
+    -9.23483
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1054406443",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.79354,
+    -9.23348
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1054406446",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.79752,
+    -9.23601
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m; neighbouring municipality)"
+  },
+  {
+   "osm": "way/1056220346",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.78044,
+    -9.23378
+   ],
+   "containing_park": "relation/13831539",
+   "containing_park_name": "Parque dos Eucaliptos",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/1056220347",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.7803,
+    -9.2337
+   ],
+   "containing_park": "relation/13831539",
+   "containing_park_name": "Parque dos Eucaliptos",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/1056220512",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.77778,
+    -9.23159
+   ],
+   "containing_park": "way/1033667536",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1056220513",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.77776,
+    -9.23159
+   ],
+   "containing_park": "way/1033667536",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1059916980",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.77434,
+    -9.23581
+   ],
+   "containing_park": "way/1059916981",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1060236254",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76852,
+    -9.24596
+   ],
+   "containing_park": "way/1060236347",
+   "containing_park_name": "Parque do Vento",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/1062310861",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.77164,
+    -9.25101
+   ],
+   "containing_park": "way/1062310906",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1062310904",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.77109,
+    -9.24934
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "school_grounds"
+   ],
+   "decision": "withheld",
+   "reason": "inside school grounds way/1062310902, public access not stated"
+  },
+  {
+   "osm": "way/1062310905",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.77097,
+    -9.24926
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "school_grounds"
+   ],
+   "decision": "withheld",
+   "reason": "inside school grounds way/1062310902, public access not stated"
+  },
+  {
+   "osm": "way/1078275175",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74585,
+    -9.21892
+   ],
+   "containing_park": "way/710557342",
+   "containing_park_name": "Largo da Igreja",
+   "flags": [
+    "unnamed"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/1092674273",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74779,
+    -9.21621
+   ],
+   "containing_park": "way/1092674267",
+   "containing_park_name": "Parque 25 de Abril",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/1105415054",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.73404,
+    -9.21236
+   ],
+   "containing_park": "way/182612817",
+   "containing_park_name": "Parque Terra da Eira de Alfragide",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/1116210473",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.7628,
+    -9.20183
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m; neighbouring municipality)"
+  },
+  {
+   "osm": "way/1116210500",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.7659,
+    -9.20849
+   ],
+   "containing_park": "way/1120747768",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1116210585",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76647,
+    -9.20765
+   ],
+   "containing_park": "way/1116210583",
+   "containing_park_name": "Parque dos Capitães de Abril",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/1120184399",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75578,
+    -9.22353
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1120319749",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75624,
+    -9.20821
+   ],
+   "containing_park": "way/1120319750",
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1120347123",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75754,
+    -9.20648
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1120602102",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76018,
+    -9.20611
+   ],
+   "containing_park": "way/1120602108",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1120747754",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76327,
+    -9.20546
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1120987597",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76437,
+    -9.20157
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m; neighbouring municipality)"
+  },
+  {
+   "osm": "way/1123953992",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74225,
+    -9.24128
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1123953993",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74424,
+    -9.23953
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1123953994",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74357,
+    -9.24135
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1125321852",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76201,
+    -9.2517
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m; neighbouring municipality)"
+  },
+  {
+   "osm": "way/1133856267",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.73415,
+    -9.23424
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m; neighbouring municipality)"
+  },
+  {
+   "osm": "way/1133856311",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.7336,
+    -9.23233
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m; neighbouring municipality)"
+  },
+  {
+   "osm": "way/1241872055",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.73781,
+    -9.21795
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1291718913",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.78221,
+    -9.23449
+   ],
+   "containing_park": "way/1056220357",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "duplicate"
+   ],
+   "decision": "withheld",
+   "reason": "duplicate of way/461376781 (centroid inside other playground)"
+  },
+  {
+   "osm": "way/1291719713",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75038,
+    -9.20927
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m; neighbouring municipality)"
+  },
+  {
+   "osm": "way/1305660385",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.73336,
+    -9.219
+   ],
+   "containing_park": "way/1305660769",
+   "containing_park_name": "Parque Pinheiro Borges",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/1316955822",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.73904,
+    -9.20793
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1317709059",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.73899,
+    -9.22252
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1328613875",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74669,
+    -9.20954
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1426113082",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74564,
+    -9.22131
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified",
+    "school_grounds"
+   ],
+   "decision": "withheld",
+   "reason": "inside school grounds way/638349004, public access not stated"
+  },
+  {
+   "osm": "way/1549678376",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.78293,
+    -9.22593
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/1558593672",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74957,
+    -9.22675
+   ],
+   "containing_park": "way/489199001",
+   "containing_park_name": "Parque Urbano Dr. Armando Romão",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/448576174",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75982,
+    -9.20201
+   ],
+   "containing_park": "way/468673622",
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/461376781",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.78222,
+    -9.23448
+   ],
+   "containing_park": "way/1056220357",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/470077931",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76685,
+    -9.23763
+   ],
+   "containing_park": "way/470077932",
+   "containing_park_name": "Parque Infantil de Vila Chã",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/475059658",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74847,
+    -9.23257
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/475062442",
+   "kind": "playground",
+   "name": "Parque Infantil da Atalaia",
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74635,
+    -9.22682
+   ],
+   "containing_park": "way/550682759",
+   "containing_park_name": "Parque da Atalaia",
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/610285533",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground",
+    "surface": "paved"
+   },
+   "centroid": [
+    38.73724,
+    -9.22669
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/626853993",
+   "kind": "playground",
+   "name": "Parque Infantil Luís de Camões",
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76532,
+    -9.21458
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/626853996",
+   "kind": "playground",
+   "name": "Parque Infantil João Villaret",
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76939,
+    -9.21516
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/629903936",
+   "kind": "playground",
+   "name": "Parque Infantil do Parque Desportivo e Cultural da Boba",
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.77409,
+    -9.22893
+   ],
+   "containing_park": "relation/8766025",
+   "containing_park_name": "Parque das Artes e do Desporto",
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/631906625",
+   "kind": "playground",
+   "name": "Parque Infantil Parque da Ribeira 3",
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.72958,
+    -9.21296
+   ],
+   "containing_park": "relation/18108492",
+   "containing_park_name": "Parque da Ribeira de Alfragide",
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/631906626",
+   "kind": "playground",
+   "name": "Parque Infantil Parque da Ribeira 2",
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.72962,
+    -9.21293
+   ],
+   "containing_park": "relation/18108492",
+   "containing_park_name": "Parque da Ribeira de Alfragide",
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/631906627",
+   "kind": "playground",
+   "name": "Parque Infantil Parque da Ribeira 1",
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.72978,
+    -9.21276
+   ],
+   "containing_park": "relation/18108492",
+   "containing_park_name": "Parque da Ribeira de Alfragide",
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/710382276",
+   "kind": "playground",
+   "name": "Parque Infantil Paço Aliados",
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74675,
+    -9.22148
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/771619052",
+   "kind": "playground",
+   "name": "Parque Infantil Rua da Liberdade",
+   "tags": {
+    "access": "yes",
+    "leisure": "playground",
+    "playground:theme": "playground"
+   },
+   "centroid": [
+    38.76759,
+    -9.22141
+   ],
+   "containing_park": "way/771618934",
+   "containing_park_name": "Jardim Rua da Liberdade",
+   "flags": [],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/776509633",
+   "kind": "playground",
+   "name": "Parque Infantil Rio da Costa",
+   "tags": {
+    "leisure": "playground",
+    "operator": "Câmara Municipal da Amadora",
+    "playground:theme": "playground"
+   },
+   "centroid": [
+    38.77593,
+    -9.2172
+   ],
+   "containing_park": "way/776510438",
+   "containing_park_name": "Parque do Rio da Costa",
+   "flags": [
+    "within_150m_of_boundary",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/776509634",
+   "kind": "playground",
+   "name": "Ponte Aventura",
+   "tags": {
+    "leisure": "playground",
+    "min_age": "12",
+    "playground:theme": "adventure"
+   },
+   "centroid": [
+    38.77564,
+    -9.21695
+   ],
+   "containing_park": "way/776510438",
+   "containing_park_name": "Parque do Rio da Costa",
+   "flags": [
+    "within_150m_of_boundary",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/776514361",
+   "kind": "playground",
+   "name": "Casal Branco Playground",
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.78546,
+    -9.22402
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/813420724",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76057,
+    -9.24529
+   ],
+   "containing_park": "way/813420723",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/813435234",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75551,
+    -9.22553
+   ],
+   "containing_park": "way/388722441",
+   "containing_park_name": "Parque da BD – Turma da Mônica / Maurício de Sousa",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/813435235",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75538,
+    -9.22563
+   ],
+   "containing_park": "way/388722441",
+   "containing_park_name": "Parque da BD – Turma da Mônica / Maurício de Sousa",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/813435236",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75525,
+    -9.22553
+   ],
+   "containing_park": "way/388722441",
+   "containing_park_name": "Parque da BD – Turma da Mônica / Maurício de Sousa",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/813435241",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75513,
+    -9.22537
+   ],
+   "containing_park": "way/388722441",
+   "containing_park_name": "Parque da BD – Turma da Mônica / Maurício de Sousa",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/813435243",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75539,
+    -9.2254
+   ],
+   "containing_park": "way/388722441",
+   "containing_park_name": "Parque da BD – Turma da Mônica / Maurício de Sousa",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/815444964",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.7486,
+    -9.21188
+   ],
+   "containing_park": "way/815444963",
+   "containing_park_name": "Parque Cristovão da Gama",
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/815707032",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74006,
+    -9.21833
+   ],
+   "containing_park": "way/815707034",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/815707033",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74001,
+    -9.2189
+   ],
+   "containing_park": "way/815707034",
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  },
+  {
+   "osm": "way/815877859",
+   "kind": "playground",
+   "name": "Parque Infantil Castelo",
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74878,
+    -9.2364
+   ],
+   "containing_park": "way/369730724",
+   "containing_park_name": "Parque da Fantasia",
+   "flags": [],
+   "decision": "candidate",
+   "reason": "named playground"
+  },
+  {
+   "osm": "way/815877860",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74859,
+    -9.23663
+   ],
+   "containing_park": "way/369730724",
+   "containing_park_name": "Parque da Fantasia",
+   "flags": [
+    "unnamed"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/815877861",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74833,
+    -9.23651
+   ],
+   "containing_park": "way/369730724",
+   "containing_park_name": "Parque da Fantasia",
+   "flags": [
+    "unnamed"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/815877862",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74836,
+    -9.23664
+   ],
+   "containing_park": "way/369730724",
+   "containing_park_name": "Parque da Fantasia",
+   "flags": [
+    "unnamed"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/815877869",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "access": "yes",
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.74886,
+    -9.23669
+   ],
+   "containing_park": "way/369730724",
+   "containing_park_name": "Parque da Fantasia",
+   "flags": [
+    "unnamed"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/821982269",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.75914,
+    -9.1967
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "within_150m_of_boundary",
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "outside Amadora boundary (within 150 m; neighbouring municipality)"
+  },
+  {
+   "osm": "way/860677892",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76675,
+    -9.23755
+   ],
+   "containing_park": "way/470077932",
+   "containing_park_name": "Parque Infantil de Vila Chã",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/860715536",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76876,
+    -9.23297
+   ],
+   "containing_park": "way/470077941",
+   "containing_park_name": "Parque Daniel Filipe",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/860715537",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76888,
+    -9.23289
+   ],
+   "containing_park": "way/470077941",
+   "containing_park_name": "Parque Daniel Filipe",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/860715545",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.7685,
+    -9.23196
+   ],
+   "containing_park": "way/470077940",
+   "containing_park_name": "Jardim Doutor António Macedo",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/860753730",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.76789,
+    -9.22883
+   ],
+   "containing_park": "way/452903405",
+   "containing_park_name": "Jardim Central de São Brás",
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "candidate",
+   "reason": "unnamed, inside named park"
+  },
+  {
+   "osm": "way/874917214",
+   "kind": "playground",
+   "name": null,
+   "tags": {
+    "leisure": "playground"
+   },
+   "centroid": [
+    38.77052,
+    -9.21468
+   ],
+   "containing_park": null,
+   "containing_park_name": null,
+   "flags": [
+    "unnamed",
+    "access_unspecified"
+   ],
+   "decision": "withheld",
+   "reason": "unnamed and not inside a named park/garden"
+  }
+ ]
+}

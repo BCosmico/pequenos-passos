@@ -35,6 +35,26 @@ A removed page preserves unaffected records. An expired workshop disappears from
 
 A [verificação de espaços interiores](../workstreams/indoor/recheck.md) separa a atividade do edifício. O Laser Maze tem indicação de interior e idade mínima de seis anos. Não se aplica essa indicação ao resto do Playbowling. Não foram ativadas novas fontes. Para Cascais, a lista vazia de eventos remete para a agenda infantil municipal. Os [pedidos de autorização](../workstreams/cascais-events/permission-request.md) são rascunhos.
 
+## Amadora · OpenStreetMap catalogue (plan 009)
+
+Reviewed 17 December 2026. Only active for Amadora's playgrounds and the parks that contain them. Events, indoor places and local weather are not covered.
+
+| Item | Detail |
+| --- | --- |
+| Source key | `amadoraOsm` in the [register](../data/catalogue/sources.json) |
+| Publisher and credit | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), shown as "OpenStreetMap contributors (ODbL)" |
+| Licence | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Commercial reuse is allowed with attribution and share-alike |
+| Snapshot | Geofabrik Portugal extract, data timestamp 2026-12-16T21:21:18Z (register: `snapshot.date` 2026-12-16, `filterId` `amadora-play-v1`). Boundary: OSM relation 5400888 (`ref:ine` 1115, DGT CAOP 2022) |
+| Filter and screening | [workstreams/amadora/osm](../workstreams/amadora/osm/README.md) (reproducible scripts, candidates, shortlist) and the [review log](../workstreams/amadora/osm/review.md) |
+| Published rows | `data/catalogue/amadora.json`, IDs `am-pi-<n>`. One row per shortlisted destination, each checked by hand against openstreetmap.org. Name copied unchanged from OSM, pin = centroid of the mapped playground (not an entrance). Ages, equipment, shade, toilets and opening hours are unknown |
+| Refresh | A reviewed snapshot, not a live feed. The importer never fetches OSM. A change needs a new extract, a new review and a pull request touching `data/catalogue/` (volume rule: a deliberate drop of over 50% needs `rebaseline` in the register) |
+
+**Licence position (owner approved 17 December 2026; not legal advice).** The importer selects, filters and computes values from OSM, so its output is a Derivative Database, not a Collective Database ([design section 6](../workstreams/amadora/design.md#6-osm-licence-and-attribution-assessment)). OSM rows therefore ship as a distinct ODbL portion of the combined `places.json`: `source: "amadoraOsm"`, `licences: ["ODbL-1.0"]`, a credit on every card, a standalone `odbl-extract.json`, and the notices in `public/data/LICENCE.md` and `data/catalogue/LICENCE.md`. No value is copied between OSM rows and CC0 or CC BY rows. Residual risk: if the whole file were held to be one derivative database, the CC BY (Cascais) rows would need an owner decision. Escape hatch: `partitionByLicence` in `scripts/catalogue.mjs` can split the OSM rows into their own file.
+
+**Attribution in the app.** Footer: "Places in Amadora: © OpenStreetMap contributors (ODbL)" with links to the copyright page, the ODbL text and `data/LICENCE.md`. It appears only while a published row carries `ODbL-1.0`. The map attribution reads "© OpenStreetMap contributors" and links to the copyright page. Tiles are covered by the [tile policy](https://operations.osmfoundation.org/policies/tiles/), separately from the data.
+
+**Council pages are leads only.** The [Amadora directory](../workstreams/amadora/README.md) allows non-profit reuse only (see the advertising review below). The register lists it as `amadoraCouncil`, `quarantined`. Its URLs and text never enter `data/catalogue/` or `tests/fixtures/`; a test greps for the hosts.
+
 ## Advertising review
 
 16 December 2026. Rechecked the five imported datasets through the national catalogue API using the slugs above. This review covers feed licences only. Recheck terms at launch.

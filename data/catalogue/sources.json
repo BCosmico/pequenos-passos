@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "sources": {
+    "amadoraOsm": {
+      "publisher": "OpenStreetMap contributors",
+      "title": "OpenStreetMap, Portugal extract",
+      "url": "https://www.openstreetmap.org/copyright",
+      "licence": {
+        "id": "ODbL-1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "class": "odbl"
+      },
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "redistribution": true,
+      "commercial": true,
+      "shareAlike": true,
+      "status": "active",
+      "snapshot": {
+        "date": "2026-12-16",
+        "filterId": "amadora-play-v1"
+      },
+      "rebaseline": null
+    },
+    "amadoraCouncil": {
+      "publisher": "Câmara Municipal da Amadora",
+      "licence": {
+        "id": "non-profit-only",
+        "class": "restricted"
+      },
+      "redistribution": false,
+      "commercial": false,
+      "status": "quarantined",
+      "reason": "non-profit reuse only; docs/sources.md#advertising-review",
+      "restrictedHosts": [
+        "cm-amadora.pt",
+        "geoportal.cm-amadora.pt"
+      ]
+    }
+  }
+}

@@ -1,0 +1,267 @@
+// Import pipeline without I/O: decides per source whether to advance or fall back, and builds the four files.
+// Plan 009 design sections 3-5. import.mjs does the fetching, reading and writing around it.
+import { auditPlaces, selectEvents } from './audit.mjs';
+import {
+  CatalogueError, applyMappings, assertPublicSafe, assertUniqueIds, catalogueRows, emptyRegister, lisbonDate, loadCatalogue, loadRegister,
+  partitionByLicence, sourceGate,
+} from './catalogue.mjs';
+import { buildRelease, decideSource, nextSourceState } from './recovery.mjs';
+
+const toIso = (now) => {
+  const v = typeof now === 'function' ? now() : now ?? new Date();
+  return (v instanceof Date ? v : new Date(v)).toISOString();
+};
+
+const dropMessage = (state, dec, candidates, eligible) => {
+  const last = state.lastGood;
+  return dec.reason === 'candidate-drop' ? `record count fell ${last.candidates} -> ${candidates}`
+    : dec.reason === 'eligible-drop' ? `record count fell ${last.eligible} -> ${eligible}` : dec.reason;
+};
+
+// Prior rows may only come back if the register still allows their source and licences.
+function rowEligible(row, reg) {
+  if (!row.catalogue && !row.licences) return true;
+  if (!reg.sources[row.source] || sourceGate(reg, row.source)) return false;
+  const ok = new Set(Object.entries(reg.sources).filter(([k]) => !sourceGate(reg, k)).map(([, s]) => s.licence.id));
+  return (row.licences ?? []).every((l) => ok.has(l));
+}
+
+// Prior rows came from a verified release, so their own prefix/municipality pairs are the trusted baseline
+// when the catalogue that produced them cannot be loaded.
+const prefixesOf = (rows) => Object.fromEntries(rows.filter((r) => r.catalogue === 1).map((r) => [String(r.id).split('-')[0], r.municipality]));
+
+// Defence in depth: a feed row with a missing, non-finite or out-of-range coordinate is never published.
+const goodCoord = (n, max) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= max;
+function auditFeed(rows) {
+  const ok = [];
+  const bad = {};
+  for (const r of rows) {
+    if (goodCoord(r.lat, 90) && goodCoord(r.lon, 180)) ok.push(r);
+    else bad[r.id] = 'invalid';
+  }
+  const out = auditPlaces(ok);
+  return { places: out.places, withheld: { ...out.withheld, ...bad } };
+}
+
+export async function runPipeline({ previous, adapters, catalogues = [], register, run, now, catalogueFiles = {}, registerBytes = null }) {
+  const nowIso = toIso(now);
+  const prev = { kind: 'committed', places: [], events: [], coverage: null, release: null, ...previous };
+  const reg = loadRegister(register ?? emptyRegister(), { today: lisbonDate(nowIso) });
+  // Catalogue files without a register are a broken checkout, not a takedown: fail instead of withdrawing every row.
+  if ((catalogues.length || Object.keys(catalogueFiles).length) && !Object.keys(reg.sources).length) {
+    throw new CatalogueError('data/catalogue/sources.json is missing or empty while catalogue files exist');
+  }
+  const report = {
+    generatedAt: nowIso, sources: {},
+    previous: { kind: prev.kind, runId: prev.release?.runId ?? null, ...(prev.note && { note: prev.note }) },
+  };
+  const states = {};
+  const places = [];
+
+  const priorFor = (key, derive) => {
+    const rs = prev.release?.sources?.[key];
+    if (rs) return { lastGood: rs.lastGood ?? null, consecutiveFailures: rs.consecutiveFailures ?? 0, lastFailure: rs.lastFailure ?? null };
+    return derive();
+  };
+  const finish = (key, dec, entry, review = []) => {
+    states[key] = dec.state;
+    report.sources[key] = {
+      ...entry,
+      status: dec.state.status,
+      fallbackReason: dec.reason,
+      lastGood: dec.state.lastGood,
+      consecutiveFailures: dec.state.consecutiveFailures,
+      lastFailure: dec.state.lastFailure,
+      review,
+    };
+  };
+
+  // 1. Feed sources. Each is decided independently, so one failure never blocks another.
+  for (const [key, load] of Object.entries(adapters.sources ?? {})) {
+    const priorCov = prev.coverage?.sources?.[key];
+    const prevRows = prev.places.filter((p) => p.source === key);
+    // Apply current publication rules even to a fallback from an older release.
+    const fallback = auditFeed(prevRows);
+    const prior = priorFor(key, () => (!priorCov && !prevRows.length ? null : {
+      lastGood: {
+        candidates: priorCov?.candidates ?? prevRows.length, eligible: fallback.places.length,
+        at: prev.coverage?.generatedAt ?? null, runId: null,
+      },
+      consecutiveFailures: priorCov?.consecutiveFailures ?? 0,
+      lastFailure: priorCov?.lastFailure ?? null,
+    }));
+    let dec;
+    let entry;
+    try {
+      const loaded = await load();
+      const result = auditFeed(loaded.rows);
+      dec = decideSource({
+        prior, candidates: loaded.rows.length, eligible: result.places.length,
+        rebaseline: reg.sources[key]?.rebaseline, now: nowIso, run,
+      });
+      if (dec.action === 'advance') {
+        places.push(...result.places);
+        entry = {
+          ok: true, records: loaded.records, candidates: loaded.rows.length,
+          kept: result.places.length, license: loaded.license, withheld: result.withheld,
+        };
+      } else {
+        throw Object.assign(new Error(dropMessage(prior, dec, loaded.rows.length, result.places.length)), { decided: true });
+      }
+    } catch (e) {
+      if (!e.decided) dec = decideSource({ prior, fetchError: e, now: nowIso, run });
+      places.push(...fallback.places);
+      entry = {
+        ok: false, error: e.message, keptPrevious: fallback.places.length,
+        candidates: prior?.lastGood?.candidates ?? prevRows.length,
+        withheld: { ...priorCov?.withheld, ...fallback.withheld },
+      };
+    }
+    finish(key, dec, entry);
+  }
+
+  // 2. Catalogue sources (reviewed inputs overlaid on the feeds).
+  const feedRows = places.slice();
+  const handled = new Set();
+  const aliasChecks = []; // { key, aliases }: targets are verified once all rows are known
+  for (const raw of catalogues) {
+    let cat = null;
+    let invalid = null;
+    try { cat = loadCatalogue(raw, reg); } catch (e) { invalid = e; }
+    const key = cat?.source ?? raw?.source ?? `${raw?.idPrefix ?? 'unknown'}Catalogue`;
+    handled.add(key);
+    const priorCov = prev.coverage?.sources?.[key];
+    const prevRows = prev.places.filter((p) => p.source === key);
+    const prior = priorFor(key, () => (!priorCov && !prevRows.length ? null : {
+      lastGood: {
+        candidates: priorCov?.candidates ?? prevRows.length, eligible: priorCov?.kept ?? priorCov?.keptPrevious ?? prevRows.length,
+        at: prev.coverage?.generatedAt ?? null, runId: null,
+      },
+      consecutiveFailures: priorCov?.consecutiveFailures ?? 0,
+      lastFailure: priorCov?.lastFailure ?? null,
+    }));
+    let dec;
+    let entry;
+    let review = [];
+    let withheld = {};
+    let current = [];
+    let candidates = 0;
+    if (cat) {
+      const loaded = catalogueRows(cat, reg, { now: nowIso });
+      const audit = auditPlaces(loaded.rows, {
+        reviewed: new Set(loaded.rows.map((r) => r.id)), municipalities: { [cat.idPrefix]: cat.municipality },
+      });
+      const merged = applyMappings(audit.places, feedRows, cat.mappings);
+      current = merged.rows.slice(feedRows.length);
+      review = merged.review;
+      withheld = { ...loaded.withheld, ...audit.withheld, ...merged.withheld };
+      candidates = loaded.rows.length;
+      dec = decideSource({ prior, candidates, eligible: current.length, rebaseline: reg.sources[key]?.rebaseline, now: nowIso, run });
+      if (dec.action === 'advance') {
+        places.push(...current);
+        aliasChecks.push({ key, aliases: cat.aliases });
+        const licence = reg.sources[key]?.licence?.id ?? null;
+        entry = { ok: true, records: cat.places.length, candidates, kept: current.length, license: licence, withheld, catalogue: 1 };
+      } else {
+        invalid = Object.assign(new Error(dropMessage(prior, dec, candidates, current.length)), { decided: true });
+      }
+    } else {
+      dec = decideSource({ prior, fetchError: Object.assign(invalid, { code: 'catalogue-invalid' }), now: nowIso, run });
+    }
+    if (invalid) {
+      // Never resurrect: current withdrawals, withheld IDs, alias duplicates and register changes still apply.
+      const blocked = new Set([...Object.keys(withheld), ...Object.keys(cat?.aliases ?? {})]);
+      const rows = prevRows.filter((r) => !blocked.has(r.id) && rowEligible(r, reg));
+      const fb = auditPlaces(rows, {
+        reviewed: new Set(rows.filter((r) => r.catalogue === 1).map((r) => r.id)),
+        municipalities: cat ? { [cat.idPrefix]: cat.municipality } : prefixesOf(rows),
+      });
+      places.push(...fb.places);
+      entry = {
+        ok: false, error: invalid.message, keptPrevious: fb.places.length,
+        candidates: prior?.lastGood?.candidates ?? prevRows.length,
+        withheld: { ...priorCov?.withheld, ...withheld, ...fb.withheld }, catalogue: 1,
+      };
+      if (cat) aliasChecks.push({ key, aliases: cat.aliases });
+    }
+    finish(key, dec, entry, review);
+  }
+  // A catalogue that disappeared must not silently drop its published rows.
+  for (const key of new Set(prev.places.filter((r) => r.catalogue === 1 && !handled.has(r.source)).map((r) => r.source))) {
+    const priorCov = prev.coverage?.sources?.[key];
+    const prevRows = prev.places.filter((p) => p.source === key);
+    const prior = priorFor(key, () => ({
+      lastGood: { candidates: priorCov?.candidates ?? prevRows.length, eligible: prevRows.length, at: prev.coverage?.generatedAt ?? null, runId: null },
+      consecutiveFailures: priorCov?.consecutiveFailures ?? 0, lastFailure: priorCov?.lastFailure ?? null,
+    }));
+    const rows = prevRows.filter((r) => rowEligible(r, reg));
+    const fb = auditPlaces(rows, { reviewed: new Set(rows.map((r) => r.id)), municipalities: prefixesOf(rows) });
+    places.push(...fb.places);
+    finish(key, decideSource({ prior, fetchError: Object.assign(new Error('catalogue file missing'), { code: 'catalogue-invalid' }), now: nowIso, run }), {
+      ok: false, error: 'catalogue file missing', keptPrevious: fb.places.length,
+      candidates: prior.lastGood.candidates, withheld: { ...priorCov?.withheld, ...fb.withheld }, catalogue: 1,
+    });
+  }
+
+  assertUniqueIds(places);
+  // An alias whose target is not published is reported, not fatal: a takedown must still deploy.
+  const published = new Set(places.map((p) => p.id));
+  for (const { key, aliases } of aliasChecks) {
+    for (const [from, to] of Object.entries(aliases)) {
+      if (!published.has(to)) report.sources[key].review.push({ id: from, field: 'alias-target-unpublished', with: to });
+    }
+  }
+  assertPublicSafe(places, reg);
+
+  // 3. Events (Agenda Cultural de Lisboa): page logic stays in selectEvents.
+  const priorEv = priorFor('events', () => null);
+  const baseline = priorEv?.lastGood?.eligible ?? prev.events.length;
+  let loadedEvents;
+  try { loadedEvents = await adapters.events(); } catch { loadedEvents = { events: [], pagesOk: 0, pagesFailed: 1 }; }
+  const { ok, events: finalEvents } = selectEvents(loadedEvents.events, prev.events, loadedEvents.pagesOk, loadedEvents.pagesFailed, baseline);
+  const unique = new Set(loadedEvents.events.map((e) => e.id)).size;
+  const evPrior = priorEv ?? (prev.events.length ? { lastGood: null, consecutiveFailures: 0, lastFailure: null } : null);
+  const evAction = ok ? 'advance' : 'fallback';
+  const evReason = ok ? null : loadedEvents.pagesOk === 0 || loadedEvents.pagesFailed ? 'fetch-failed' : 'eligible-drop';
+  finish('events', {
+    action: evAction, reason: evReason,
+    state: nextSourceState({ prior: evPrior, action: evAction, reason: evReason, candidates: unique, eligible: finalEvents.length, now: nowIso, run }),
+  }, {
+    ok, pagesOk: loadedEvents.pagesOk, pagesFailed: loadedEvents.pagesFailed, familyEvents: finalEvents.length,
+    keptPrevious: ok ? undefined : prev.events.length,
+  });
+
+  // 4. Files and release manifest, from the exact bytes that will be written.
+  const placesText = JSON.stringify(places);
+  const eventsText = JSON.stringify(finalEvents);
+  const coverageText = JSON.stringify(report, null, 2);
+  // ODbL 4.4/4.6 (design section 6): the OSM-derived rows on their own. Listed in the manifest, so its checksum is covered.
+  const osm = Object.values(reg.sources).find((s) => s.licence.id === 'ODbL-1.0');
+  const odbl = partitionByLicence(places).odbl;
+  const odblText = JSON.stringify({
+    licence: 'ODbL-1.0',
+    licenceUrl: 'https://opendatacommons.org/licenses/odbl/1-0/',
+    attribution: '© OpenStreetMap contributors',
+    attributionUrl: 'https://www.openstreetmap.org/copyright',
+    snapshot: osm?.snapshot?.date ?? null,
+    method: 'Reviewed catalogue data/catalogue/*.json, filter workstreams/amadora/osm/, loader scripts/catalogue.mjs. See LICENCE.md next to this file.',
+    rows: odbl,
+  });
+  const release = buildRelease({
+    run: { ...run, generatedAt: nowIso },
+    files: {
+      'places.json': { bytes: placesText, count: places.length },
+      'events.json': { bytes: eventsText, count: finalEvents.length },
+      'coverage.json': { bytes: coverageText },
+      'odbl-extract.json': { bytes: odblText, count: odbl.length },
+    },
+    catalogue: { ...(registerBytes != null && { 'sources.json': registerBytes }), ...catalogueFiles },
+    sources: states,
+    previous: { runId: prev.release?.runId ?? null, kind: prev.kind },
+  });
+  return {
+    places, events: finalEvents, coverage: report, release,
+    // Write order: data files first, the manifest last.
+    files: { 'places.json': placesText, 'events.json': eventsText, 'coverage.json': coverageText, 'odbl-extract.json': odblText, 'release.json': `${JSON.stringify(release, null, 2)}\n` },
+  };
+}

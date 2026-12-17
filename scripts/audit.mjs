@@ -36,6 +36,20 @@ const accessUnclear = new Set([
   'lx-jd-4112', 'lx-jd-4115', 'lx-jd-4127', 'lx-jd-4219', 'lx-jd-4228',
 ]);
 
+// Prefix -> municipality for reviewed catalogue rows. Callers may extend it (opts.municipalities).
+export const MUNICIPALITY_PREFIXES = Object.freeze({ lx: 'Lisboa', cs: 'Cascais', am: 'Amadora' });
+const KINDS = new Set(['playground', 'park', 'library']);
+
+// Reviewed rows come from the catalogue loader (data/catalogue). They skip the Lisbon-specific name rules
+// but keep structural checks. Fail closed: a row is reviewed only if its ID is in opts.reviewed.
+function reviewedReason(p, municipalities) {
+  if (!p.name?.trim() || !/-\d+$/.test(p.id)) return 'invalid';
+  if (municipalities[String(p.id).split('-')[0]] !== p.municipality) return 'invalid';
+  if (!KINDS.has(p.kind)) return 'unknown-kind';
+  const ok = (n, max) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= max;
+  if (!ok(p.lat, 90) || !ok(p.lon, 180)) return 'invalid';
+}
+
 function reason(p, ids) {
   if (!p.name?.trim() || !/-\d+$/.test(p.id)) return 'invalid';
   if (p.kind === 'library') {
@@ -54,13 +68,15 @@ function reason(p, ids) {
   } else return 'unknown-kind';
 }
 
-export function auditPlaces(rows) {
+export function auditPlaces(rows, opts = {}) {
+  const reviewed = opts.reviewed ?? new Set();
+  const municipalities = { ...MUNICIPALITY_PREFIXES, ...opts.municipalities };
   const ids = new Set(rows.map(p => p.id));
   if (ids.size !== rows.length) throw new Error('duplicate place ID');
   const places = [];
   const withheld = {};
   for (const p of rows) {
-    const why = reason(p, ids);
+    const why = reviewed.has(p.id) ? reviewedReason(p, municipalities) : reason(p, ids);
     if (why) withheld[p.id] = why;
     else places.push(p.kind === 'library' ? { ...p, website: familyArea } : p);
   }
@@ -71,8 +87,9 @@ export function checkVolume(count, previousCount) {
   if (count < previousCount * 0.5) throw new Error(`record count fell ${previousCount} -> ${count}`);
 }
 
-export function selectEvents(events, previous, pagesOk, pagesFailed) {
+// baseline: last good family-event count (defaults to the previous list length).
+export function selectEvents(events, previous, pagesOk, pagesFailed, baseline = previous.length) {
   const unique = [...new Map(events.map(event => [event.id, event])).values()];
-  const ok = pagesOk > 0 && !pagesFailed && unique.length >= previous.length * 0.5;
+  const ok = pagesOk > 0 && !pagesFailed && unique.length >= baseline * 0.5;
   return { ok, events: ok || !previous.length ? unique : previous };
 }

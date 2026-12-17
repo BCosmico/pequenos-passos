@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T11:26:39.965Z",
+  "generatedAt": "2026-12-17T17:54:51.228Z",
   "sources": {
     "lisbonPlay": {
       "ok": true,
@@ -11,7 +11,18 @@
         "lx-pi-240": "school-access-unverified",
         "lx-pi-242": "school-access-unverified",
         "lx-pi-243": "school-access-unverified"
-      }
+      },
+      "status": "ok",
+      "fallbackReason": null,
+      "lastGood": {
+        "candidates": 220,
+        "eligible": 217,
+        "at": "2026-12-17T17:54:51.228Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null,
+      "review": []
     },
     "cascaisPlay": {
       "ok": true,
@@ -25,7 +36,18 @@
         "cs-pi-76": "play-unverified",
         "cs-pi-99": "school-access-unverified",
         "cs-pi-100": "play-unverified"
-      }
+      },
+      "status": "ok",
+      "fallbackReason": null,
+      "lastGood": {
+        "candidates": 147,
+        "eligible": 142,
+        "at": "2026-12-17T17:54:51.228Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null,
+      "review": []
     },
     "lisbonParks": {
       "ok": true,
@@ -63,7 +85,18 @@
         "lx-jd-4240": "park-unverified",
         "lx-jd-4244": "park-unverified",
         "lx-jd-4245": "park-unverified"
-      }
+      },
+      "status": "ok",
+      "fallbackReason": null,
+      "lastGood": {
+        "candidates": 146,
+        "eligible": 117,
+        "at": "2026-12-17T17:54:51.228Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null,
+      "review": []
     },
     "lisbonLibs": {
       "ok": true,
@@ -243,13 +276,58 @@
         "lx-bib-354": "family-area-unverified",
         "lx-bib-355": "family-area-unverified",
         "lx-bib-4873": "family-area-unverified"
-      }
+      },
+      "status": "ok",
+      "fallbackReason": null,
+      "lastGood": {
+        "candidates": 186,
+        "eligible": 15,
+        "at": "2026-12-17T17:54:51.228Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null,
+      "review": []
+    },
+    "amadoraOsm": {
+      "ok": true,
+      "records": 20,
+      "candidates": 20,
+      "kept": 20,
+      "license": "ODbL-1.0",
+      "withheld": {},
+      "catalogue": 1,
+      "status": "ok",
+      "fallbackReason": null,
+      "lastGood": {
+        "candidates": 20,
+        "eligible": 20,
+        "at": "2026-12-17T17:54:51.228Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null,
+      "review": []
     },
     "events": {
-      "ok": true,
+      "ok": false,
       "pagesOk": 12,
       "pagesFailed": 0,
-      "familyEvents": 9
+      "familyEvents": 9,
+      "keptPrevious": 9,
+      "status": "fallback",
+      "fallbackReason": "eligible-drop",
+      "lastGood": null,
+      "consecutiveFailures": 2,
+      "lastFailure": {
+        "at": "2026-12-17T17:54:51.228Z",
+        "reason": "eligible-drop"
+      },
+      "review": []
     }
+  },
+  "previous": {
+    "kind": "committed",
+    "runId": "local"
   }
 }

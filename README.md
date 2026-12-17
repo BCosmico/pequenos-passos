@@ -6,7 +6,7 @@
 
 ## Status
 
-GitHub Pages remains the host for Lisbon and Cascais. [009 · Amadora expansion](plans/009-municipality-expansion.md#resume-here) proposes a reusable catalogue with evidence per fact and recovery from the latest verified deployment. The [Amadora assessment](workstreams/amadora/README.md) screened 41 articles. [010 · Cloudflare hosting and D1](plans/010-cloudflare.md#resume-here) is deferred. See the [ads review](docs/sources.md#advertising-review) before monetisation.
+GitHub Pages remains the host. [009 · Amadora expansion](plans/009-municipality-expansion.md#resume-here) is implemented locally and not deployed. It adds a reviewed catalogue (`data/catalogue/`) with evidence per field and 20 Amadora playgrounds from OpenStreetMap (ODbL). Refreshes now recover from the last verified deployment. [010 · Cloudflare hosting and D1](plans/010-cloudflare.md#resume-here) is deferred. See the [ads review](docs/sources.md#advertising-review) before monetisation.
 
 [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) supersedes 001. Live intake remains unconfirmed. Plans 002–007 are complete.
 

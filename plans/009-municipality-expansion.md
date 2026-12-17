@@ -1,14 +1,40 @@
 # 009 · Municipality expansion, starting with Amadora
 
-P1 · Planned · Unassigned · 17 December 2026 · Independent of 008 and 010
+P1 · Implemented locally, not deployed · Manager-led dev team · 17 December 2026 · Independent of 008 and 010
 
 ## Resume here
 
-Start with the [Geofabrik Portugal extract](https://download.geofabrik.de/europe/portugal.html). Work locally outside the public repo. Record the snapshot date and a reproducible filter for parks and playgrounds inside a verified Amadora boundary. Count candidates, duplicates, uncertain access and verified destinations. Check parks containing playgrounds and sites along the border. Compare against the [existing assessment](../workstreams/amadora/README.md) for gaps only.
+**Next step:** get owner approval to commit and push to `main`. A push deploys the site. Then watch the first refresh run. It must report `previous.kind: legacy-live` and publish `data/release.json`. After the next run reports `verified-release`, remove `ALLOW_LEGACY_LIVE` from `.github/workflows/refresh.yml` (slice S6, required).
 
-Review OSM attribution and ODbL share-alike obligations for the proposed combined export before integration. Keep source records distinguishable. If reuse remains unresolved, use independently verified and cleared records or defer publication. Revisit the municipal catalogues only for new evidence or changed terms. See the [ads review](../docs/sources.md#advertising-review).
+**Done locally, uncommitted, on top of `c8f7ed6`:**
+- **Catalogue.** `data/catalogue/` holds the register `sources.json` and `amadora.json`, which has 20 reviewed rows (`am-pi-1` to `am-pi-20`). Each row is named after its OSM park, with the pin at a playground centroid. Ages are unknown and no amenities are claimed.
+- **Snapshot.** OSM data comes from the Geofabrik `portugal-261216` snapshot. The boundary is relation 5400888. The method and counts are in [osm/README.md](../workstreams/amadora/osm/README.md) and the review in [review.md](../workstreams/amadora/osm/review.md). The [design](../workstreams/amadora/design.md) is frozen and amended after review.
+- **Importer.** The importer is split into `scripts/catalogue.mjs`, `recovery.mjs`, `pipeline.mjs` and `verify-dist.mjs`. Previous data comes from the last verified deployment: GitHub API run identity plus checksums in `data/release.json`. Any doubt fails the job before deploy. A manual `recovery=committed` dispatch is the documented override ([runbook](../docs/runbook.md)).
+- **Volume rule.** It applies per source to candidates and eligible rows against the stored last good counts.
+- **App.** It shows a partial-coverage note, an Amadora empty state on the events tab and a Lisbon-only weather note. The ODbL credit appears in PT and EN, and the map attribution is linked.
+- **Licence files.** `public/data/LICENCE.md` is the licence notice. `odbl-extract.json` is generated and listed in the manifest.
+- **Data.** `public/data` was regenerated: 511 places (491 Lisbon and Cascais rows, byte-identical to before, plus 20 in Amadora). Events stay in fallback at 9 because today's feed fell below half.
+- **Reuse.** A reusable [municipality checklist](../workstreams/amadora/checklist.md) covers the next candidate.
 
-Planning only at `217a499`. Screened 41 articles, 30 play leads and two decimal locations. No commercial municipal feed verified. Overpass timed out. No runtime edits, imports, app tests, outreach or deployment. Obtain approval before contacting publishers or publishing. Keep the pilot free and independent of cloud services.
+**Owner decisions (17 December 2026):**
+- Approved the ODbL position: OSM rows ship as a distinct, credited ODbL portion plus extract. The fallback, if challenged, is a separate `places-osm.json`.
+- Approved the one-time `ALLOW_LEGACY_LIVE` migration.
+
+**Verification:**
+- `npx playwright test`: 211 passed.
+- `npm run build` and `node scripts/verify-dist.mjs dist` pass on 4 files.
+- An independent tester passed every executable bullet below.
+- Two independent reviews ran. The four major recovery defects are fixed and rechecked.
+
+**Not run:** a real Actions run (token scope `actions: read`, Pages propagation lag), and a ground check of pins. All 48 OSM objects were rechecked live, but nobody visited the sites.
+
+**Accepted risks:**
+- Two consecutive deploys that report failure but land need the manual override.
+- The partial note list is hand-maintained.
+- The bbox is a rectangle. Every pin was checked against the boundary polygon by hand.
+- Access for 14 rows relies on the absence of restrictions and council listings, which were used as leads only.
+
+**Next municipality:** compare Oeiras, Sintra and Odivelas with the checklist.
 
 ## Delivery on GitHub Pages
 

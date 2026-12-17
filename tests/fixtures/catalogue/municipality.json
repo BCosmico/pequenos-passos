@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "municipality": "Exemploland",
+  "idPrefix": "zz",
+  "source": "zzOsm",
+  "idSeq": { "pi": 4, "jd": 2 },
+  "bbox": { "minLon": -9.3, "maxLon": -9.2, "minLat": 38.7, "maxLat": 38.8 },
+  "boundary": { "ev": "ev-boundary", "checked": "2026-12-17" },
+  "evidence": {
+    "ev-boundary": {
+      "source": "zzOsm", "url": "https://osm.example.invalid/relation/900000100",
+      "originalId": { "type": "relation", "id": 900000100 },
+      "licence": "ODbL-1.0", "credit": "Exemplo Mapeadores (ODbL)",
+      "changes": "Bounding box only.", "snapshot": "2026-12-10", "reviewed": "2026-12-17"
+    },
+    "ev-way-900000001": {
+      "source": "zzOsm", "url": "https://osm.example.invalid/way/900000001",
+      "originalId": { "type": "way", "id": 900000001 },
+      "licence": "ODbL-1.0", "credit": "Exemplo Mapeadores (ODbL)",
+      "changes": "Centroid of way, rounded to 5 decimals. Name copied unchanged.",
+      "providerUpdated": "2026-09-02", "snapshot": "2026-12-10", "reviewed": "2026-12-17"
+    },
+    "ev-way-900000002": {
+      "source": "zzOsm", "url": "https://osm.example.invalid/way/900000002",
+      "originalId": { "type": "way", "id": 900000002 },
+      "licence": "ODbL-1.0", "credit": "Exemplo Mapeadores (ODbL)",
+      "changes": "Centroid of way, rounded to 5 decimals.", "snapshot": "2026-12-10", "reviewed": "2026-12-17"
+    },
+    "ev-way-900000003": {
+      "source": "zzOsm", "url": "https://osm.example.invalid/way/900000003",
+      "originalId": { "type": "way", "id": 900000003 },
+      "licence": "ODbL-1.0", "credit": "Exemplo Mapeadores (ODbL)",
+      "changes": "Centroid of way, rounded to 5 decimals.", "snapshot": "2026-12-10", "reviewed": "2026-12-17"
+    },
+    "ev-op-1": {
+      "source": "zzOperator", "url": "https://operator.example.invalid/equipment",
+      "licence": "CC-BY-4.0", "credit": "Operador Exemplo (CC BY 4.0)",
+      "changes": "Equipment list copied unchanged.", "reviewed": "2026-12-17"
+    }
+  },
+  "places": [
+    {
+      "id": "zz-pi-1", "status": "active", "kind": "playground",
+      "ids": [{ "source": "zzOsm", "type": "way", "id": 900000001, "retired": false }],
+      "values": { "name": "Parque Exemplo", "lat": 38.75, "lon": -9.25, "setting": "outdoor", "address": null },
+      "evidence": {
+        "name": ["ev-way-900000001"], "location": ["ev-way-900000001"],
+        "kind": ["ev-way-900000001"], "setting": ["ev-way-900000001"]
+      },
+      "rejected": [{ "field": "note", "reason": "claim not supported by a reusable source" }],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "zz-pi-2", "status": "active", "kind": "playground",
+      "ids": [{ "source": "zzOsm", "type": "way", "id": 900000002, "retired": false }],
+      "values": { "name": "Parque Mista", "lat": 38.76, "lon": -9.26, "equipment": ["escorregas"] },
+      "evidence": { "name": ["ev-way-900000002"], "location": ["ev-way-900000002"], "equipment": ["ev-op-1"] },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    },
+    {
+      "id": "zz-jd-1", "status": "active", "kind": "park",
+      "ids": [{ "source": "zzOsm", "type": "way", "id": 900000003, "retired": false }],
+      "values": { "name": "Jardim Exemplo", "lat": 38.77, "lon": -9.27, "setting": "outdoor" },
+      "evidence": { "name": ["ev-way-900000003"], "location": ["ev-way-900000003"], "setting": ["ev-way-900000003"] },
+      "rejected": [],
+      "reviewed": "2026-12-17"
+    }
+  ],
+  "mappings": [{ "app": "zz-pi-1", "feed": "lx-pi-900", "relation": "distinct", "decided": "2026-12-17" }],
+  "withdrawn": [{ "id": "zz-pi-4", "at": "2026-12-18", "reason": "duplicate-of:zz-pi-1" }],
+  "aliases": { "zz-pi-4": "zz-pi-1" }
+}

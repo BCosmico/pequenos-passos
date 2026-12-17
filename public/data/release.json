@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "runId": "local",
+  "runAttempt": 1,
+  "sha": null,
+  "ref": null,
+  "generatedAt": "2026-12-17T17:54:51.228Z",
+  "files": {
+    "places.json": {
+      "sha256": "b1f181b9f2720864bb61304ea3f5c67bef370ed6e627cde5557ed54b76f290de",
+      "bytes": 192855,
+      "count": 511
+    },
+    "events.json": {
+      "sha256": "e73fb795ec3d1aa04737acdec1399c812f01bbbdd2ec731a1a01e7fa0857bb9f",
+      "bytes": 17012,
+      "count": 9
+    },
+    "coverage.json": {
+      "sha256": "29953b207ed8df8c6987fdd9fddce242333e30e6a82c9cdb2f9b7d2911b5e0f6",
+      "bytes": 12511
+    },
+    "odbl-extract.json": {
+      "sha256": "0eef3b6408893bf4cd0e6139f0678a95776a6055eb0977d8eef89a7732f1272d",
+      "bytes": 7156,
+      "count": 20
+    }
+  },
+  "catalogue": {
+    "sources.json": "09292bdd33f592320ff0dbc9e7ea0e5e804d6a8d408592aa58120e80aab725dc",
+    "amadora.json": "da5dbe548c8bb462138efebb3000158879d6b7b4a69b6b55bd380fb8b89554fc"
+  },
+  "sources": {
+    "lisbonPlay": {
+      "status": "ok",
+      "lastGood": {
+        "candidates": 220,
+        "eligible": 217,
+        "at": "2026-12-17T17:54:51.228Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null
+    },
+    "cascaisPlay": {
+      "status": "ok",
+      "lastGood": {
+        "candidates": 147,
+        "eligible": 142,
+        "at": "2026-12-17T17:54:51.228Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null
+    },
+    "lisbonParks": {
+      "status": "ok",
+      "lastGood": {
+        "candidates": 146,
+        "eligible": 117,
+        "at": "2026-12-17T17:54:51.228Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null
+    },
+    "lisbonLibs": {
+      "status": "ok",
+      "lastGood": {
+        "candidates": 186,
+        "eligible": 15,
+        "at": "2026-12-17T17:54:51.228Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null
+    },
+    "amadoraOsm": {
+      "status": "ok",
+      "lastGood": {
+        "candidates": 20,
+        "eligible": 20,
+        "at": "2026-12-17T17:54:51.228Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null
+    },
+    "events": {
+      "status": "fallback",
+      "lastGood": null,
+      "consecutiveFailures": 2,
+      "lastFailure": {
+        "at": "2026-12-17T17:54:51.228Z",
+        "reason": "eligible-drop"
+      }
+    }
+  },
+  "previous": {
+    "runId": "local",
+    "kind": "committed"
+  }
+}
