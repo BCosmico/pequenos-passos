@@ -1,6 +1,6 @@
 # AGENTS.md — Pequenos Passos
 
-**Only open plan · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here)** (P0, planned). 001 closed as superseded by 008. 002–007 completed. See the [plan index](plans/README.md) for status. Skip closed plans unless you need historical context.
+**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) and [009 · Amadora catalogue and refresh recovery](plans/009-municipality-expansion.md#resume-here) (P1) are planned. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
 
 **Required handoff.** Before finishing or pausing work, check the [plan index](plans/README.md#handoff-checklist). If pending work, decisions or project state changed, update this file’s summary and known gaps, the index and the affected plan in the same change. Keep this summary short. Link to the next action and put details in the plan. Parallel contributors report changes to the integration owner, who updates shared files.
 
@@ -57,4 +57,6 @@ Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming 
 3. Events cover Lisbon only (Agenda LX); weather is Lisbon only (IPMA id 1110600).
 4. Only one pushchair entrance has documented evidence. Increase coverage without assuming routes are accessible.
 5. Brand name and domain are unchecked (trademark and availability).
-6. No custom domain, no monetisation, no consent banner yet.
+6. GitHub Pages remains the host. Review hosting, consent and local favourites before any future migration or monetisation (010).
+7. Amadora portal and IPMA free terms restrict commercial reuse. See [ads review](docs/sources.md#advertising-review) and plan 009.
+8. A fresh runner can fall back to older committed data. [Plan 009](plans/009-municipality-expansion.md#recovery-across-scheduled-runs) covers recovery from the latest verified deployment.

@@ -34,3 +34,12 @@ A removed page preserves unaffected records. An expired workshop disappears from
 ## Revisão de 16 de dezembro de 2026
 
 A [verificação de espaços interiores](../workstreams/indoor/recheck.md) separa a atividade do edifício. O Laser Maze tem indicação de interior e idade mínima de seis anos. Não se aplica essa indicação ao resto do Playbowling. Não foram ativadas novas fontes. Para Cascais, a lista vazia de eventos remete para a agenda infantil municipal. Os [pedidos de autorização](../workstreams/cascais-events/permission-request.md) são rascunhos.
+
+## Advertising review
+
+16 December 2026. Rechecked the five imported datasets through the national catalogue API using the slugs above. This review covers feed licences only. Recheck terms at launch.
+
+- Lisbon playgrounds, parks and libraries use [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Commercial reuse is permitted.
+- [Cascais playgrounds](https://dadosabertos.cascais.pt/dataset/geocascais-parqueinfantil) and [Agenda Cultural de Lisboa](https://dados.gov.pt/pt/datasets/agenda-cultural-de-lisboa/) use CC BY. The national catalogue displays [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for both. Commercial reuse is permitted. Complete attribution now. Cards already credit publishers. Link the datasets and licence, retain supplied notices and describe filtering, coordinate conversion and event normalization. Keep third-party media and descriptions outside the import.
+- [IPMA API conditions](https://api.ipma.pt/#legal) limit free reuse to non-profit, non-offensive purposes and require source credit and a linked logo for web use. The current text credit needs review now. Obtain commercial permission, replace the forecast with an eligible source or remove it before ads. The same commercial concern applies to the [Amadora directory](../workstreams/amadora/README.md).
+- Review individual amenity evidence, [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/), [hosting limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and [consent requirements](budget.md) separately. No ad deployment authorised.

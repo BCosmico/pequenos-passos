@@ -8,6 +8,10 @@ IPMA forecast ───────┼── (browser, at runtime)           ▼
                      └────────────────────────> Astro static build ─> dist/ ─> GitHub Pages
 ```
 
+## Future hosting option
+
+GitHub Pages and the combined static JSON files remain the delivery path for [Amadora](../plans/009-municipality-expansion.md#delivery-on-github-pages). [Plan 010](../plans/010-cloudflare.md#resume-here) defers two separate decisions. Cloudflare Workers Static Assets could serve the existing build if hosting needs change. A private D1 database could later feed the same exports if editing and review require shared storage. Either change can be evaluated independently.
+
 ## Data pipeline (`scripts/import.mjs`)
 - **Places** (4 sources, resolved per dataset slug through CKAN because file names change): Lisbon playgrounds `parques-infantis`, Cascais playgrounds `parques-infantis-3`, Lisbon parks `jardins-parques-urbanos`, Lisbon libraries/archives `bibliotecas-arquivos-e-centros-de-documentacao`.
 - **Events**: Agenda LX WordPress REST API, pages 1–12, keeping only audiences `criancas`, `familias`, `bebes`.
@@ -15,7 +19,7 @@ IPMA forecast ───────┼── (browser, at runtime)           ▼
   - Cascais: the dataset splits each playground into a 0–3 zone (`faixas_etarias_ate_tres_anos` = "Sim" → `baby`, `toddler`) and a 3–12 zone (`faixas_etarias_ate_doze_anos` = "Sim" → `preschool`, `school`). Both → all four. `ageNote` = `{ source: 'cascais', zones: ['upto3', 'upto12'] }`. This is our reading of the field names as zones, not a quoted range; the card says "zona até 3 anos" / "zona até 12 anos", which are the provider's field labels.
   - Agenda LX: audience `bebes` → `baby`; no other age is inferred. Lisbon places carry no age data and stay unknown (the plan 005 sample found no usable range).
 - **Setting**: libraries are `indoor`; parks and playgrounds are outdoor; events are unknown.
-- **Safety**: 3 retries with backoff and 20 s timeouts. If a source fails or returns under 50% of its previous record count, the previous data is kept. `coverage.json` records per-source status, counts and the run time, and is linked from the footer.
+- **Safety**: 3 retries with backoff and 20 s timeouts. A failed source or a drop below 50% triggers fallback to the local snapshot. On a fresh Actions runner the committed files can predate the latest deployment. [Recovery across runs](../plans/009-municipality-expansion.md#recovery-across-scheduled-runs) is planned. `coverage.json` records per-source status, counts and the run time, and is linked from the footer.
 - The [audit](audit.md) filters candidates before publication. Source counts and withheld IDs are available in coverage.json. The eligibility rules also apply to fallback records. Failed event pages retain the committed snapshot.
 - At build time, scripts/community.mjs validates [facility evidence](amenities.md) and [approved comments](moderation.md) against the published IDs. These data are embedded in the HTML. Runtime requests never send drafts to a server. Drafts live in a module-level in-memory map, so they survive list re-renders but not a reload, and are never written to `localStorage`. `places.json` and `events.json` load independently; a failed file shows an error and a retry button only on its own tab. Optional email opens the visitor's mail client.
 

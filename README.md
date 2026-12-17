@@ -6,7 +6,9 @@
 
 ## Status
 
-**[008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here)** is the only open plan. It supersedes 001. Plans 002–007 are complete. Live intake remains unconfirmed.
+GitHub Pages remains the host for Lisbon and Cascais. [009 · Amadora expansion](plans/009-municipality-expansion.md#resume-here) proposes a reusable catalogue with evidence per fact and recovery from the latest verified deployment. The [Amadora assessment](workstreams/amadora/README.md) screened 41 articles. [010 · Cloudflare hosting and D1](plans/010-cloudflare.md#resume-here) is deferred. See the [ads review](docs/sources.md#advertising-review) before monetisation.
+
+[008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) supersedes 001. Live intake remains unconfirmed. Plans 002–007 are complete.
 
 Deployed 16 December 2026 at [21c501c](https://github.com/BCosmico/pequenos-passos/actions/runs/49801535351). The [indoor evidence review](workstreams/indoor/recheck.md) distinguishes individual activities from mixed venues. Cascais event searches link to the municipal children’s agenda while [reuse requests](workstreams/cascais-events/permission-request.md) remain unsent.
 
