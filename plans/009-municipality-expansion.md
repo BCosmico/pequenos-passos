@@ -1,12 +1,14 @@
 # 009 · Municipality expansion, starting with Amadora
 
-P1 · Implemented locally, not deployed · Manager-led dev team · 17 December 2026 · Independent of 008 and 010
+P1 · Deployed, flag removal pending (S6) · Manager-led dev team · 17 December 2026 · Independent of 008 and 010
 
 ## Resume here
 
-**Next step:** get owner approval to commit and push to `main`. A push deploys the site. Then watch the first refresh run. It must report `previous.kind: legacy-live` and publish `data/release.json`. After the next run reports `verified-release`, remove `ALLOW_LEGACY_LIVE` from `.github/workflows/refresh.yml` (slice S6, required).
+**Next step:** confirm that a refresh after run [50123148113](https://github.com/BCosmico/pequenos-passos/actions/runs/50123148113) reports `previous: verified-release` in its import log. The next scheduled run or any push will do. Then remove `ALLOW_LEGACY_LIVE` from `.github/workflows/refresh.yml` (slice S6, required) and close this plan.
 
-**Done locally, uncommitted, on top of `c8f7ed6`:**
+**Deployed 17 December 2026** at `162ea57`, in run 50123148113 (refresh and deploy both succeeded). The import reported `legacy-live`, so the `actions: read` token reached the API. The live `data/release.json` lists 4 files. The live `places.json` has 511 rows, 20 of them in Amadora.
+
+**Delivered (commit `162ea57`):**
 - **Catalogue.** `data/catalogue/` holds the register `sources.json` and `amadora.json`, which has 20 reviewed rows (`am-pi-1` to `am-pi-20`). Each row is named after its OSM park, with the pin at a playground centroid. Ages are unknown and no amenities are claimed.
 - **Snapshot.** OSM data comes from the Geofabrik `portugal-261216` snapshot. The boundary is relation 5400888. The method and counts are in [osm/README.md](../workstreams/amadora/osm/README.md) and the review in [review.md](../workstreams/amadora/osm/review.md). The [design](../workstreams/amadora/design.md) is frozen and amended after review.
 - **Importer.** The importer is split into `scripts/catalogue.mjs`, `recovery.mjs`, `pipeline.mjs` and `verify-dist.mjs`. Previous data comes from the last verified deployment: GitHub API run identity plus checksums in `data/release.json`. Any doubt fails the job before deploy. A manual `recovery=committed` dispatch is the documented override ([runbook](../docs/runbook.md)).
@@ -26,7 +28,7 @@ P1 · Implemented locally, not deployed · Manager-led dev team · 17 December 2
 - An independent tester passed every executable bullet below.
 - Two independent reviews ran. The four major recovery defects are fixed and rechecked.
 
-**Not run:** a real Actions run (token scope `actions: read`, Pages propagation lag), and a ground check of pins. All 48 OSM objects were rechecked live, but nobody visited the sites.
+**Not run:** a `verified-release` run (S6 gate), and a ground check of pins. All 48 OSM objects were rechecked live, but nobody visited the sites.
 
 **Accepted risks:**
 - Two consecutive deploys that report failure but land need the manual override.

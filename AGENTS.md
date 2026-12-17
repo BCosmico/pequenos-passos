@@ -1,13 +1,13 @@
 # AGENTS.md — Pequenos Passos
 
-**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned. [009 · Amadora catalogue and refresh recovery](plans/009-municipality-expansion.md#resume-here) (P1) is implemented locally and awaits owner approval to push, then flag removal (S6). [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
+**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned. [009 · Amadora catalogue and refresh recovery](plans/009-municipality-expansion.md#resume-here) (P1) is deployed. Remaining: confirm a `verified-release` run, then remove the legacy flag (S6). [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
 
 **Required handoff.** Before finishing or pausing work, check the [plan index](plans/README.md#handoff-checklist). If pending work, decisions or project state changed, update this file’s summary and known gaps, the index and the affected plan in the same change. Keep this summary short. Link to the next action and put details in the plan. Parallel contributors report changes to the integration owner, who updates shared files.
 
 Read this guide, the status in [README.md](README.md) and the relevant docs for your task.
 
 ## What this is
-A free, installable mobile website helping parents in Portugal (launch area: Lisbon + Cascais; Amadora pilot from reviewed OSM data pending deployment) find places and events for babies, toddlers and kids up to 12, with an indoor filter, map and weather-aware suggestions. Built and operated by AI agents with **zero spend**.
+A free, installable mobile website helping parents in Portugal (launch area: Lisbon + Cascais; Amadora pilot from reviewed OSM data) find places and events for babies, toddlers and kids up to 12, with an indoor filter, map and weather-aware suggestions. Built and operated by AI agents with **zero spend**.
 
 - Live: https://bcosmico.github.io/pequenos-passos/
 - Repo: https://github.com/BCosmico/pequenos-passos (public; owner GitHub login `BCosmico`)
@@ -59,4 +59,4 @@ Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming 
 5. Brand name and domain are unchecked (trademark and availability).
 6. GitHub Pages remains the host. Review hosting, consent and local favourites before any future migration or monetisation (010).
 7. Amadora portal and IPMA free terms restrict commercial reuse. Amadora places come from OSM (ODbL, owner-approved) instead. See [ads review](docs/sources.md#advertising-review).
-8. Cross-run recovery (plan 009) is untested in real Actions. The first push runs with `ALLOW_LEGACY_LIVE`, which must be removed after a `verified-release` run.
+8. Cross-run recovery (plan 009) has run once in Actions, as `legacy-live`. `ALLOW_LEGACY_LIVE` must be removed after the first `verified-release` run.
