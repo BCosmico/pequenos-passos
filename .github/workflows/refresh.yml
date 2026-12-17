@@ -27,9 +27,6 @@ jobs:
         env:
           RECOVERY: ${{ inputs.recovery || 'live' }}   # push and schedule have no inputs, so they always use live
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # One-time migration: the live site has no release.json yet. Plan 009 slice S6 removes this line
-          # after the first verified-release run. Leaving it on weakens recovery.
-          ALLOW_LEGACY_LIVE: '1'
       - run: npm run build
         env:
           PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}

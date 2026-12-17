@@ -1,12 +1,11 @@
 # Work plans
 
-**3 open · 7 closed** · 17 December 2026
+**2 open · 8 closed** · 17 December 2026
 
 - **[008 · Cloud moderation](008-cloud-moderation.md#resume-here)** — P0, planned and unassigned. Start at “Resume here”. No live activation authorised.
-- **[009 · Municipality expansion](009-municipality-expansion.md#resume-here)** — P1, deployed at `162ea57` (legacy-live migration run succeeded). Next: confirm a `verified-release` run, then remove `ALLOW_LEGACY_LIVE` (S6) and close.
 - **[010 · Cloudflare hosting and D1](010-cloudflare.md#resume-here)** — P2, deferred and unassigned. Keep GitHub Pages. Reassess only when the owner reopens the hosting or database decision.
 - **001 closed** — superseded by 008. Skip local deployment.
-- **002–007 completed** — original assignments delivered. Remaining gaps are recorded below.
+- **002–007 and 009 completed** — original assignments delivered. Remaining gaps are recorded below.
 
 ## Handoff checklist
 
@@ -27,6 +26,7 @@ This index is the source of truth for pending plans. Before finishing or pausing
 | [004 · Indoor venue research](004-indoor-venues.md) | Completed | [Handoff](../workstreams/indoor/HANDOFF.md) · 17 candidates assessed and seven rechecked. [Evidence holds](../workstreams/indoor/recheck.md) remain. No new feed activated. |
 | [005 · Lisbon age research](005-lisbon-ages.md) | Completed | [Handoff](../workstreams/lisbon-ages/HANDOFF.md) · 20 checked, no usable Lisbon ranges. Owner chose lenient overlap everywhere. Use [production rules](../src/ages.mjs) over early proposals. |
 | [006 · Cascais event feed assessment](006-cascais-events.md) | Completed | [Handoff](../workstreams/cascais-events/HANDOFF.md) · Assessment and fixtures complete. Official agenda linked. [Permission requests](../workstreams/cascais-events/permission-request.md) unsent. Automated sources remain off. |
+| [009 · Municipality expansion](009-municipality-expansion.md) | Completed · v0.3.0 | [Checklist](../workstreams/amadora/checklist.md) · 20 Amadora playgrounds from OSM (ODbL) live. Recovery verified in Actions; legacy flag removed. Next municipality and pin ground-checks open. |
 | [007 · Mobile audit](007-mobile-quality.md) | Completed | [Handoff](../workstreams/mobile-quality/HANDOFF.md) · Audit and main fixes shipped. [Deferred items](../workstreams/mobile-quality/findings.md) include text zoom, category state, location feedback and theme announcement. |
 
 ## How to start

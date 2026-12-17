@@ -44,7 +44,7 @@ Each override is a deliberate, owner-approved action. Record it in the plan hand
 
 **Local check without the network.** `RECOVERY=committed npm run import` uses the committed JSON as previous (recorded as `committed` off CI, `committed-override` in CI). Do not regenerate `public/data` unless you are the importer owner.
 
-**`ALLOW_LEGACY_LIVE`.** It is a one-time migration for a live site that has no `data/release.json`. After the first run reports `verified-release` in `coverage.json` (`previous.kind`), delete the `ALLOW_LEGACY_LIVE` line from `.github/workflows/refresh.yml` (plan 009 slice S6). Leaving it on weakens recovery.
+**`ALLOW_LEGACY_LIVE`.** It was a one-time migration for a live site that had no `data/release.json`. It ran on 17 December 2026 and was removed from `.github/workflows/refresh.yml` after the next run reported `verified-release` (plan 009 slice S6). A test keeps it out of the workflow. The importer still honours the variable, but use the `recovery=committed` override above instead.
 
 ## Adding a data source
 1. Confirm the licence allows reuse and record it in `docs/sources.md` with a credit line.

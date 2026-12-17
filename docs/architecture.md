@@ -39,7 +39,7 @@ A fresh Actions runner checks out committed JSON, which can predate what parents
 2. The next run asks the GitHub API for the latest successful `refresh.yml` run, fetches the live `data/release.json`, and requires the run ID and every file hash to match. Pages may lag, so an identity mismatch is retried (4 attempts, 45 s apart).
 3. Each source then advances or falls back on its own. It advances when candidates and eligible rows are both at least 50% of its stored `lastGood`. Otherwise its prior rows are re-audited under the current rules and published, `lastGood` stays unchanged and `consecutiveFailures` grows. A healthy source is never held back by another. Withdrawn, quarantined or withheld records are never resurrected.
 4. Any doubt about the previous release fails the job before `upload-pages-artifact`, so `deploy` does not run and the live site stays on the last good release. `npm run verify-dist` re-hashes `dist/data/*.json` against the manifest after the build.
-5. Bootstrap: with no earlier successful run the committed JSON is used. One-time migration: while the live site has no manifest, `ALLOW_LEGACY_LIVE=1` lets the first run take the live files as previous. It is removed after the first verified-release run (see the [runbook](runbook.md#recovery-failures)).
+5. Bootstrap: with no earlier successful run the committed JSON is used. The one-time migration (`ALLOW_LEGACY_LIVE=1`, which took the manifest-less live files as previous) ran on 17 December 2026 in run 50123148113. The flag was removed from the workflow after run 50124487918 reported `verified-release`.
 
 Local runs default to `RECOVERY=committed` and need no network for this step.
 

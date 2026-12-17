@@ -1,6 +1,6 @@
 # AGENTS.md — Pequenos Passos
 
-**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned. [009 · Amadora catalogue and refresh recovery](plans/009-municipality-expansion.md#resume-here) (P1) is deployed. Remaining: confirm a `verified-release` run, then remove the legacy flag (S6). [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
+**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
 
 **Required handoff.** Before finishing or pausing work, check the [plan index](plans/README.md#handoff-checklist). If pending work, decisions or project state changed, update this file’s summary and known gaps, the index and the affected plan in the same change. Keep this summary short. Link to the next action and put details in the plan. Parallel contributors report changes to the integration owner, who updates shared files.
 
@@ -43,6 +43,7 @@ Run the tests before every push. The site is served under `/pequenos-passos/`, s
 
 ## Conventions
 - Commit messages end with the `Co-Authored-By` line given by your harness.
+- **Every push to `main` deploys, so it must bump the version** in `package.json` and `package-lock.json` (`npm version X.Y.Z --no-git-tag-version`) and the README header, then tag `vX.Y.Z` and push the tag. Before 1.0, use minor for new features, sources, municipalities or data rules, and patch for fixes, content or data corrections, docs and config.
 - Keep the app dependency-light: Astro, Leaflet, Fontsource fonts only. Map tiles use the public OSM server, which is fine for a pilot but must be replaced before real traffic (see `docs/runbook.md`).
 - Add a Playwright test for any new filter or data rule.
 - Update `README.md` status and `docs/` when behaviour or decisions change.
@@ -59,4 +60,4 @@ Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming 
 5. Brand name and domain are unchecked (trademark and availability).
 6. GitHub Pages remains the host. Review hosting, consent and local favourites before any future migration or monetisation (010).
 7. Amadora portal and IPMA free terms restrict commercial reuse. Amadora places come from OSM (ODbL, owner-approved) instead. See [ads review](docs/sources.md#advertising-review).
-8. Cross-run recovery (plan 009) has run once in Actions, as `legacy-live`. `ALLOW_LEGACY_LIVE` must be removed after the first `verified-release` run.
+8. Amadora has 20 OSM playgrounds without on-site checks; no events, ages or local forecast. Next municipality: see the [checklist](workstreams/amadora/checklist.md).

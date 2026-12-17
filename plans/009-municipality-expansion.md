@@ -1,10 +1,10 @@
 # 009 · Municipality expansion, starting with Amadora
 
-P1 · Deployed, flag removal pending (S6) · Manager-led dev team · 17 December 2026 · Independent of 008 and 010
+P1 · Completed in v0.3.0 · Manager-led dev team · 17 December 2026 · Independent of 008 and 010
 
 ## Resume here
 
-**Next step:** confirm that a refresh after run [50123148113](https://github.com/BCosmico/pequenos-passos/actions/runs/50123148113) reports `previous: verified-release` in its import log. The next scheduled run or any push will do. Then remove `ALLOW_LEGACY_LIVE` from `.github/workflows/refresh.yml` (slice S6, required) and close this plan.
+**Closed 17 December 2026, v0.3.0.** Run 50124487918 reported `previous: verified-release` against run 50123148113. Slice S6 then removed `ALLOW_LEGACY_LIVE` from the workflow, and a test keeps it out. Follow-ups, none blocking: compare Oeiras, Sintra and Odivelas with the [checklist](../workstreams/amadora/checklist.md), and ground-check Amadora pins.
 
 **Deployed 17 December 2026** at `162ea57`, in run 50123148113 (refresh and deploy both succeeded). The import reported `legacy-live`, so the `actions: read` token reached the API. The live `data/release.json` lists 4 files. The live `places.json` has 511 rows, 20 of them in Amadora.
 
@@ -28,7 +28,7 @@ P1 · Deployed, flag removal pending (S6) · Manager-led dev team · 17 December
 - An independent tester passed every executable bullet below.
 - Two independent reviews ran. The four major recovery defects are fixed and rechecked.
 
-**Not run:** a `verified-release` run (S6 gate), and a ground check of pins. All 48 OSM objects were rechecked live, but nobody visited the sites.
+**Not run:** a ground check of pins. All 48 OSM objects were rechecked live, but nobody visited the sites.
 
 **Accepted risks:**
 - Two consecutive deploys that report failure but land need the manual override.

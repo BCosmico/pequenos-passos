@@ -238,6 +238,11 @@ test('M3/M4: the workflow offers a recovery choice on manual runs and defaults e
   expect(yml).not.toMatch(/RECOVERY: live\s*$/m);
 });
 
+test('S6: the one-time legacy migration flag is gone from the workflow (removed after run 50124487918 verified)', async () => {
+  const yml = await readFile(new URL('../.github/workflows/refresh.yml', import.meta.url), 'utf8');
+  expect(yml).not.toContain('ALLOW_LEGACY_LIVE');
+});
+
 test('Minor 7: a stale data file beside a fresh manifest is retried inside the same budget', async () => {
   const live = makeRelease({ runId: 400, places: [{ id: 'fresh' }] });
   const sleep = sleeps();
