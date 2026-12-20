@@ -1,3 +1,4 @@
+import { thumbnail } from '../src/thumbnails.mjs';
 // Import pipeline without I/O: decides per source whether to advance or fall back, and builds the four files.
 // Plan 009 design sections 3-5. import.mjs does the fetching, reading and writing around it.
 import { auditPlaces, selectEvents } from './audit.mjs';
@@ -56,7 +57,7 @@ export async function runPipeline({ previous, adapters, catalogues = [], registe
     previous: { kind: prev.kind, runId: prev.release?.runId ?? null, ...(prev.note && { note: prev.note }) },
   };
   const states = {};
-  const places = [];
+  let places = [];
 
   const priorFor = (key, derive) => {
     const rs = prev.release?.sources?.[key];
@@ -211,6 +212,7 @@ export async function runPipeline({ previous, adapters, catalogues = [], registe
       if (!published.has(to)) report.sources[key].review.push({ id: from, field: 'alias-target-unpublished', with: to });
     }
   }
+  places = places.map(place => ({ ...place, thumb: thumbnail(place) }));
   assertPublicSafe(places, reg);
 
   // 3. Events (Agenda Cultural de Lisboa): page logic stays in selectEvents.

@@ -1,10 +1,14 @@
 # 011 · Place thumbnails and photo links
 
-P1 · Awaiting style approval · Codex · 20 December 2026
+P1 · Local candidate · Live Maps verification pending · Codex · 20 December 2026
 
 ## Resume here
 
-Step 1 awaits owner style approval. Local ComfyUI generated [playground](../assets/thumbnails/src/playground_00001_.png) and [library](../assets/thumbnails/src/library_00001_.png) samples with adjacent API graphs. All three SHA-256 hashes matched the [licensed distribution](../docs/sources.md#place-illustration-models). After approval start step 2. Skip optional Commons photos this run. No app changes or deployment yet. Build, Playwright, Maps checks and independent review remain pending. Release as v0.4.0 (minor: new data rule and UI).
+Resume on dev-team/thumbnails-a7d3. Verify Google Maps destinations on desktop and Android using the first four records from each of the five sources in the candidate snapshot. All 20 web fetches were inaccessible. The wrong-place rate is unknown. Keep the search wording. Obtain release approval before tagging or pushing. Nothing has been deployed.
+
+The owner approved the style. All three model hashes matched the [licensed distribution](../docs/sources.md#place-illustration-models). Ten local illustrations cover 511 places. Reviewed both themes and replaced two illustrations that showed extra slides. Optional Commons photos excluded. Independent review covered the initial implementation. Follow-up fixes include the forecast outage test, documentation and visual corrections. The local snapshot was transformed without refreshing source data. Checksums for places and the ODbL subset were recomputed and verified.
+
+Build, release manifest verification and 216 Playwright tests passed. Mobile emulation and desktop-width checks verified encoded queries, new tabs with intercepted navigation and no external page-load requests. A Pixel 7 simulation loaded five WebPs and 546,266 bytes of distinct uncompressed files in total. No numeric first-load limit was found. All ten WebPs together use 107,262 bytes, largest 14,082. No physical phone check yet. To avoid a visitor request to IPMA the build snapshots the forecast. A failed forecast fetch hides suggestions until the next successful build.
 
 Goal: every place card shows an image that is honest about what it is and safe to use commercially. Show an illustration chosen from known data. Use an open-licence photo of the actual place when one has been reviewed. Add a link to Google Maps for real photos. The owner cannot photograph most places and wants no permission requests or other paperwork.
 

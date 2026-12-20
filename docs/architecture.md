@@ -5,7 +5,7 @@ dados.gov.pt (CKAN) ─┐
 Agenda LX (WP REST) ─┼─> scripts/import.mjs ─> public/data/{places,events,coverage}.json
                      │                                   │
 data/catalogue/* ────┤ (reviewed overlay)               │
-IPMA forecast ───────┼── (browser, at runtime)           ▼
+IPMA forecast ───────┼── (at build time)                 ▼
                      └────────────────────────> Astro static build ─> dist/ ─> GitHub Pages
 ```
 
@@ -47,9 +47,25 @@ Local runs default to `RECOVERY=committed` and need no network for this step.
 - Single page, static output, client-side script. Display playgrounds before parks and libraries, prioritising more documented amenities within each type. Geolocation orders by distance. Facility filters combine with AND and require affirmative evidence. State: tab (places/events), indoor toggle, age chips, category/municipality/date selects, search, near-me sort (geolocation, optional), map toggle, favourites filter, pagination of 40.
 - Map: Leaflet, circle markers (teal outdoor, orange indoor). Directions open Google Maps URL links. Attribution: "© OpenStreetMap contributors", linked to the OSM copyright page.
 - Partial coverage: municipalities in the hand-maintained `partialMunis` list in `index.astro` (Amadora) show a note on both tabs ("verified playgrounds and parks only … no events, indoor activities or local forecast"). Their events tab says there are no events in this version and offers no agenda link. The ODbL footer credit appears only while a published place carries `ODbL-1.0`. A selected age hides and counts places with unknown ages, as for every municipality.
-- Weather: IPMA daily forecast for Lisbon; when `precipitaProb >= 50` a banner offers the indoor filter. Otherwise a maximum of at least 28 °C can suggest shade. Only today’s Lisbon forecast is used, and the text always says Lisbon, including when another municipality is selected.
+- Weather: the static forecast.json contains Lisbon daily predictions and the UTC retrieval time from IPMA. Builds normally run at 05:17 and 17:17 UTC and on deployment. A failed fetch ships an empty forecast and hides suggestions until a successful rebuild. For rain, when `precipitaProb >= 50` a banner offers the indoor filter. Otherwise a maximum of at least 28 °C can suggest shade. Only today’s Lisbon forecast is used, and the text always says Lisbon, including when another municipality is selected.
 - Theme: follows the system, with a manual ◐ override stored in `localStorage` (`pp:theme`; ages, favourites and language use the `store` helper) and applied by an inline head script to avoid a flash. CSS uses variables and `:root[data-theme]`.
 - i18n: PT/EN dictionaries inline; default from `navigator.language`.
 
 ## Deployment
 `refresh.yml`: job `refresh` (checkout, `npm ci`, import, build, upload Pages artifact), then job `deploy` (`actions/deploy-pages`). Pages is configured with `build_type: workflow`. Astro config sets `site` and `base: /pequenos-passos/`. If a custom domain is added, change `base` to `/` and update the test URLs.
+
+## Place illustrations
+
+The pipeline derives thumb after catalogue and recovery processing. The client uses the same [selector](../src/thumbnails.mjs) for older snapshots and to restrict paths to known assets. Parks and libraries use their kind. Playgrounds default to playground. Only cascaisPlay equipment selects a more specific illustration, in this order.
+
+| Evidence | Asset |
+|---|---|
+| rotativos | spin |
+| trepar and escorregas | tower |
+| trepar and baloiços | combo |
+| trepar | climb |
+| baloiços and escorregas | duo |
+| baloiços | swing |
+| escorregas | slide |
+
+The fixed aspect ratio reserves space before lazy loading. The illustration label is translated and decorative images have empty alt text.

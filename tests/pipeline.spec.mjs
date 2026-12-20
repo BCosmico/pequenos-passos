@@ -133,7 +133,7 @@ test('a same-mapping withdraws the catalogue row in favour of the feed row (no m
   const c = structuredClone(CAT);
   c.mappings = [{ app: 'zz-jd-1', feed: 'lx-pi-1', relation: 'same', decided: '2026-12-18' }];
   const r = await run(empty, { lisbonPlay: feed([good(1, 'lisbonPlay')]) }, withCat(c));
-  expect(r.places.find((p) => p.id === 'lx-pi-1')).toEqual(good(1, 'lisbonPlay'));
+  expect(r.places.find((p) => p.id === 'lx-pi-1')).toEqual({ ...good(1, 'lisbonPlay'), thumb: 'playground' });
   expect(r.places.some((p) => p.id === 'zz-jd-1')).toBe(false);
   expect(r.coverage.sources.zzOsm.withheld['zz-jd-1']).toBe('duplicate-of:lx-pi-1');
 });

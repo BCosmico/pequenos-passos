@@ -9,7 +9,7 @@ export const PUBLIC_PLACE_FIELDS = Object.freeze([
 
 // Every key a published place row may carry (feed rows and catalogue rows).
 export const PUBLIC_ROW_KEYS = Object.freeze([
-  'id', 'municipality', 'kind', 'source', 'credit', 'sourcePage', 'licences', 'catalogue', ...PUBLIC_PLACE_FIELDS,
+  'id', 'municipality', 'kind', 'source', 'credit', 'sourcePage', 'licences', 'catalogue', 'thumb', ...PUBLIC_PLACE_FIELDS,
 ]);
 
 // Closed set. `duplicate-of:<id>` carries the surviving ID.

@@ -75,3 +75,5 @@ Checked 20 December 2026 for local ComfyUI 0.45.6. The [Comfy-Org distribution](
 | [Z-Image-Turbo VAE](https://huggingface.co/Comfy-Org/z_image_turbo/blob/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors) | `ae.safetensors` | Apache 2.0 |
 
 No LoRA is used. These terms permit commercial use and impose no non-commercial restriction on generated illustrations. Review each output for logos, identifiable people and misleading place details before publication. The app ships no weights.
+
+The app uses local category illustrations and links to Google Maps searches. It stores no Google results or photos. IPMA forecast fields are copied at build time for this non-commercial pilot. The advertising and attribution review above still applies.

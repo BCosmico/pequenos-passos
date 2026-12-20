@@ -65,3 +65,9 @@ Each override is a deliberate, owner-approved action. Record it in the plan hand
 
 ## Local environment (Windows)
 Playwright needs `npx playwright install chromium` once. If a stale preview server holds port 4321, stop the node process before re-running tests (`reuseExistingServer` is on).
+
+## Regenerate illustrations
+
+Use the [pinned models](sources.md#place-illustration-models) and ComfyUI 0.45.6. For a new render, load the corresponding API graph from assets/thumbnails/src in ComfyUI, queue it and review the result for unsupported details, people and branding. Save the selected PNG beside the graph as NAME_00001_.png, replacing NAME with the graph stem. Keep prompts and seeds in the graph.
+
+From the project root run `python scripts/export-thumbnails.py` with Pillow installed to rebuild all WebPs from approved PNGs. Run `npx playwright test` and inspect the cards in both themes. Recheck Maps matches after changing search fields.

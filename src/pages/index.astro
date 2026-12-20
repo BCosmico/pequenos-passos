@@ -69,6 +69,7 @@ import community from '../../scripts/community.mjs';
     </main>
 
     <footer>
+      <p data-i18n="mapsPrivacy"></p>
       <p data-i18n="foot1">Dados abertos: Câmara Municipal de Lisboa (CC0), Câmara Municipal de Cascais (CC BY), Agenda Cultural de Lisboa (CC BY). Mapa © OpenStreetMap. Meteorologia: IPMA.</p>
       <p id="osm-credit" hidden></p>
       <p data-i18n="foot2">Informação não confirmada aparece como “desconhecido”. Confirme sempre junto do local antes de sair.</p>
@@ -78,6 +79,7 @@ import community from '../../scripts/community.mjs';
     <script type="application/json" id="community" set:html={JSON.stringify(community).replace(/</g,'\\u003c')} />
     <script>
       import L from 'leaflet';
+      import { thumbnail } from '../thumbnails.mjs';
       import { mountCommunity, communityStrings } from '../community';
       import { resolveIds } from '../aliases.mjs';
 
@@ -94,7 +96,7 @@ import community from '../../scripts/community.mjs';
       const amenities: Record<string, Partial<Record<Amenity, Fact>>> = community.amenities;
       const matches = (id: string, key: Amenity) => positive[key].includes(amenities[id]?.[key]?.value ?? '');
 
-      type Place = { id: string; name: string; address: string | null; municipality: string; kind: string; setting: string; ages: string[]; ageNote?: { source: string; zones: string[] }; lat: number; lon: number; equipment?: string[]; website?: string | null; note?: string | null; credit: string; licences?: string[] };
+      type Place = { source: string; thumb?: string; id: string; name: string; address: string | null; municipality: string; kind: string; setting: string; ages: string[]; ageNote?: { source: string; zones: string[] }; lat: number; lon: number; equipment?: string[]; website?: string | null; note?: string | null; credit: string; licences?: string[] };
       type Ev = { id: string; title: string; url: string; venue: string | null; dates: string[]; start: string; end: string; price: string | null; ages: string[]; setting: string; municipality: string; credit: string };
 
       const T: Record<string, Record<string, string>> = {
@@ -111,6 +113,7 @@ import community from '../../scripts/community.mjs';
           paid: 'Pago', available: 'Disponível', noneAvailable: 'Não há', abundant: 'Abundante', partial: 'Parcial', easy: 'Fácil', difficult: 'Difícil', accessible: 'Acessível', no: 'Não', onsite: 'No local', nearby: 'Perto', view: 'Com vista para a zona de brincar',
           visit: 'Planear a visita', evidence: 'Fonte consultada em', heat: 'Hoje em Lisboa, máxima de {t} °C.', heatBtn: 'Ver locais com sombra', loadError: 'Erro ao carregar dados.',
           playground: 'Parque infantil', park: 'Jardim / parque', library: 'Biblioteca', indoorT: 'Interior', outdoorT: 'Exterior', unknown: 'desconhecido',
+          illustration: 'Ilustração', mapsSearch: 'Pesquisar no Google Maps', mapsPrivacy: 'Ao abrir a pesquisa de fotos no Google Maps, envia o nome, a morada disponível e o município do local à Google.',
           agesConfirmed: 'Indicado para', agesPerCascais: 'Idades (segundo a Câmara de Cascais)', zoneUpto3: 'zona até 3 anos', zoneUpto12: 'zona até 12 anos', agesUnknown: 'Idades: desconhecido', famUnknown: 'Atividades para crianças: não confirmado', directions: 'Direções', site: 'Site', details: 'Mais informação', report: 'Reportar erro',
           results: 'resultados', hiddenAges: 'ocultos por falta de idade confirmada', hiddenIndoor: 'eventos sem local interior confirmado ocultos', none: 'Nenhum resultado com estes filtros. Isto não significa que não existam atividades; a nossa cobertura é parcial.',
           rain: 'Prevê-se chuva em Lisboa hoje ({p}%). Ver só atividades de interior?', rainBtn: 'Mostrar interior', locDenied: 'Sem localização. Pode escolher o município.', km: 'km', free: 'Grátis', search: 'Pesquisar…', eqp: 'Equipamento' },
@@ -127,6 +130,7 @@ import community from '../../scripts/community.mjs';
           paid: 'Paid', available: 'Available', noneAvailable: 'None', abundant: 'Plenty', partial: 'Partial', easy: 'Easy', difficult: 'Difficult', accessible: 'Accessible', no: 'No', onsite: 'On site', nearby: 'Nearby', view: 'Overlooks play area',
           visit: 'Plan your visit', evidence: 'Source checked on', heat: 'High of {t} °C in Lisbon today.', heatBtn: 'Show places with shade', loadError: 'Failed to load data.',
           playground: 'Playground', park: 'Garden / park', library: 'Library', indoorT: 'Indoor', outdoorT: 'Outdoor', unknown: 'unknown',
+          illustration: 'Illustration', mapsSearch: 'Search on Google Maps', mapsPrivacy: 'Opening the Google Maps photo search sends the place name, available address and municipality to Google.',
           agesConfirmed: 'Suitable for', agesPerCascais: 'Ages (per Cascais Municipality)', zoneUpto3: 'area up to 3', zoneUpto12: 'area up to 12', agesUnknown: 'Ages: unknown', famUnknown: 'Children’s activities: not confirmed', directions: 'Directions', site: 'Website', details: 'More info', report: 'Report a problem',
           results: 'results', hiddenAges: 'hidden: age not confirmed', hiddenIndoor: 'events without confirmed indoor venue hidden', none: 'No results with these filters. That does not mean nothing exists; our coverage is partial.',
           rain: 'Rain is forecast in Lisbon today ({p}%). Show indoor only?', rainBtn: 'Show indoor', locDenied: 'Location unavailable. You can pick a municipality.', km: 'km', free: 'Free', search: 'Search…', eqp: 'Equipment' },
@@ -259,14 +263,17 @@ import community from '../../scripts/community.mjs';
         const ageWords = r.ageNote?.source === 'cascais' ? `<p class="meta" data-age-note>${t('agesPerCascais')}: ${r.ageNote.zones.map((z: string) => t('zone' + z.replace(/^./, (c) => c.toUpperCase()))).join(' · ')}</p>` : '';
         const fam = r.kind === 'library' ? `<span class="badge warn">${t('famUnknown')}</span>` : '';
         const d = r.d !== undefined ? ` · ${r.d.toFixed(1)} ${t('km')}` : '';
+        const query = encodeURIComponent([r.name, r.address, r.municipality].filter(Boolean).join(', '));
+        const image = thumbnail(r);
         const dir = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
         return `<li class="card">${heart}<h3>${esc(r.name)}</h3>
+          <figure class="thumb"><img src="img/thumbs/${image}.webp" width="640" height="394" loading="lazy" alt=""><figcaption>${t('illustration')}</figcaption></figure>
           <p class="meta">${kindName(r.kind)} · ${esc(r.municipality)}${d}</p>${r.address ? `<p class="meta">${esc(r.address)}</p>` : ''}
           <p>${settingBadge(r.setting)} ${ages} ${fam}</p>
           ${ageWords}
           ${r.equipment?.length ? `<p class="meta">${t('eqp')}: ${esc(r.equipment.join(', '))}</p>` : ''}
           ${visitInfo(r.id)}
-          <p class="links"><a href="${dir}" target="_blank" rel="noopener">${t('directions')}</a>${r.website ? ` · <a href="${esc(r.website)}" target="_blank" rel="noopener">${t(r.kind === 'library' ? 'familyArea' : 'site')}</a>` : ''}</p>
+          <p class="links"><a href="${dir}" target="_blank" rel="noopener">${t('directions')}</a> · <a class="photo-search" href="https://www.google.com/maps/search/?api=1&amp;query=${query}" target="_blank" rel="noopener noreferrer">${t('mapsSearch')}</a>${r.website ? ` · <a href="${esc(r.website)}" target="_blank" rel="noopener">${t(r.kind === 'library' ? 'familyArea' : 'site')}</a>` : ''}</p>
           <p class="src">${esc(r.credit)}</p>
           <div data-community="${esc(r.id)}"></div></li>`;
       }
@@ -428,7 +435,7 @@ import community from '../../scripts/community.mjs';
           b.innerHTML = `${esc(t('heat').replace('{t}', String(high)))} <button id="heat-btn" class="chip">${t('heatBtn')}</button>`;
         } else b.hidden = true;
       }
-      fetch('https://api.ipma.pt/open-data/forecast/meteorology/cities/daily/1110600.json')
+      fetch('forecast.json')
         .then((r) => r.json())
         .then((j) => {
           const today = j.data?.find((day: {forecastDate: string}) => day.forecastDate === dayOffset(0));
@@ -487,6 +494,9 @@ import community from '../../scripts/community.mjs';
       #map { position: relative; z-index: 0; isolation: isolate; height: 320px; border-radius: 16px; margin: 10px 0; border: 1px solid var(--line); }
       .cards { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 10px; }
       .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; overflow-wrap: anywhere; min-width: 0; }
+      .thumb { position: relative; margin: 12px 0 8px; }
+      .thumb img { display: block; width: 100%; height: auto; border-radius: 12px; }
+      .thumb figcaption { position: absolute; bottom: 6px; left: 6px; padding: 2px 8px; border-radius: 12px; font-size: .75rem; background: var(--card); }
       .card h3 { padding-right: 36px; }
       .visit { margin: 8px 0; border-block: 1px solid var(--line); font-size: .92rem; }
       .visit dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }

@@ -77,7 +77,7 @@ test('plan 003: only Ribeira dos Mochos carries a route label; generic-ramp plac
 });
 
 test('plan 002: a stored favourite under an old ID migrates to the canonical ID, deduped', async ({ page }) => {
-  await page.route('**/api.ipma.pt/**', r => r.fulfill({ json: { data: [{ forecastDate: today(), precipitaProb: '0' }] } }));
+  await page.route('**/forecast.json', r => r.fulfill({ json: { data: [{ forecastDate: today(), precipitaProb: '0' }] } }));
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('seeded')) {
       sessionStorage.setItem('seeded', '1');
@@ -92,14 +92,14 @@ test('plan 002: a stored favourite under an old ID migrates to the canonical ID,
 });
 
 test('plan 002: broken or private storage does not break the app', async ({ page }) => {
-  await page.route('**/api.ipma.pt/**', r => r.fulfill({ json: { data: [] } }));
+  await page.route('**/forecast.json', r => r.fulfill({ json: { data: [] } }));
   await page.addInitScript(() => localStorage.setItem('favs', '{not json'));
   await page.goto('./');
   await expect(page.locator('.card').first()).toBeVisible();
 });
 
 test('plan 003: Ribeira dos Mochos shows the entrance-only label in PT and EN and still passes the filter', async ({ page }) => {
-  await page.route('**/api.ipma.pt/**', r => r.fulfill({ json: { data: [{ forecastDate: today(), precipitaProb: '0' }] } }));
+  await page.route('**/forecast.json', r => r.fulfill({ json: { data: [{ forecastDate: today(), precipitaProb: '0' }] } }));
   await page.goto('./');
   await page.click('#amenities summary');
   await page.click('[data-amenity=stroller]');
@@ -124,7 +124,7 @@ test('plan 003: generic ramp or icon evidence never qualifies for the pushchair 
     id, name: id, municipality: 'Lisboa', ages: [], kind: 'playground', setting: 'outdoor', credit: 'Test',
     equipment: id === 'ramp' ? ['Rampa de acesso'] : [],
   }));
-  await page.route('**/api.ipma.pt/**', r => r.fulfill({ json: { data: [] } }));
+  await page.route('**/forecast.json', r => r.fulfill({ json: { data: [] } }));
   await page.route('**/data/places.json', r => r.fulfill({ json: ps }));
   await page.route('**/pequenos-passos/', async route => {
     const response = await route.fetch();

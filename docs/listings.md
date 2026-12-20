@@ -34,3 +34,7 @@ See [publication rules in use](audit.md), [facility evidence](amenities.md) and 
 
 Ask about their last real outing, what they checked, what went wrong and what they wish they had known. Then ask them to pick an outing unaided, explain why it works and find the entrance. Include a parent who declines location access, a mixed-age family and someone who needs a step-free route. Record failures and missing details without collecting child identities.
 
+
+## Place images
+
+Illustrations represent categories. Use the written equipment list for confirmed features. The Google Maps search opens a separate tab and sends the name, available address and municipality to Google only on selection. Search results may show another place. No third-party photos are stored or embedded.

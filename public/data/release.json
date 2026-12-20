@@ -7,8 +7,8 @@
   "generatedAt": "2026-12-17T17:54:51.228Z",
   "files": {
     "places.json": {
-      "sha256": "b1f181b9f2720864bb61304ea3f5c67bef370ed6e627cde5557ed54b76f290de",
-      "bytes": 192855,
+      "sha256": "05572bbd39dff5583f1206cb712b582f46770192a3019c4c2fbd40c63359ff33",
+      "bytes": 202245,
       "count": 511
     },
     "events.json": {
@@ -21,8 +21,8 @@
       "bytes": 12511
     },
     "odbl-extract.json": {
-      "sha256": "0eef3b6408893bf4cd0e6139f0678a95776a6055eb0977d8eef89a7732f1272d",
-      "bytes": 7156,
+      "sha256": "9e595dd38c6413aa34e8f60459d6161dfc96119ff56e2ab2061dffdf530e604c",
+      "bytes": 7576,
       "count": 20
     }
   },

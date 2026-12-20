@@ -255,7 +255,7 @@ test.describe('2. catalogue: mixed evidence, conflicts, merges, withdrawal, rest
   test('conflicting claims are flagged and never overwrite the feed row', () => {
     const feedIn = feedRow(900, 'feedX', { name: 'Parque Infantil Outro', lat: 38.5, lon: -9.0 });
     const out = first.places.find((p) => p.id === 'lx-pi-900');
-    expect(out).toEqual(feedIn);
+    expect(out).toEqual({ ...feedIn, thumb: 'playground' });
     expect(first.coverage.sources.zvOsm.review).toEqual(expect.arrayContaining([
       { id: 'zv-pi-1', field: 'name', with: 'lx-pi-900' }, { id: 'zv-pi-1', field: 'location', with: 'lx-pi-900' },
     ]));
@@ -373,7 +373,7 @@ test.describe('2. catalogue: mixed evidence, conflicts, merges, withdrawal, rest
     // every produced key is public, and no evidence or review text leaks into any output file
     for (const p of first.places) for (const k of Object.keys(p)) expect(PUBLIC_ROW_KEYS).toContain(k);
     for (const p of zv(first)) {
-      const allowed = ['id', 'name', 'address', 'municipality', 'kind', 'setting', 'ages', 'lat', 'lon', 'source', 'credit', 'sourcePage', 'licences', 'catalogue', 'equipment'];
+      const allowed = ['id', 'name', 'address', 'municipality', 'kind', 'setting', 'ages', 'lat', 'lon', 'source', 'credit', 'sourcePage', 'licences', 'catalogue', 'thumb', 'equipment'];
       for (const k of Object.keys(p)) expect(allowed, `${p.id}.${k}`).toContain(k);
     }
     for (const text of [first.files['places.json'], first.files['events.json']]) {
@@ -401,7 +401,7 @@ test.describe('5. committed artifacts', () => {
   const cov = rdJson('public/data/coverage.json');
   const amadora = places.filter((p) => p.municipality === 'Amadora');
   const cat = rdJson('data/catalogue/amadora.json');
-  const ALLOWED = ['id', 'name', 'address', 'municipality', 'kind', 'setting', 'ages', 'lat', 'lon', 'source', 'credit', 'sourcePage', 'licences', 'catalogue', 'equipment', 'ageNote', 'website', 'note', 'updated'];
+  const ALLOWED = ['id', 'name', 'address', 'municipality', 'kind', 'setting', 'ages', 'lat', 'lon', 'source', 'credit', 'sourcePage', 'licences', 'catalogue', 'thumb', 'equipment', 'ageNote', 'website', 'note', 'updated'];
 
   test('published and withheld counts reconcile by reason', () => {
     let total = 0;
@@ -489,7 +489,7 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
   };
 
   async function open(page, lang, favs) {
-    await page.route('**/api.ipma.pt/**', (r) => r.fulfill({ json: { data: [] } }));
+    await page.route('**/forecast.json', (r) => r.fulfill({ json: { data: [] } }));
     await page.route('**/tile.openstreetmap.org/**', (r) => r.fulfill({ contentType: 'image/png', body: PNG }));
     await page.addInitScript(({ lang, favs }) => {
       try {
@@ -502,9 +502,9 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
   }
   const count = async (page) => Number((await page.locator('#status').innerText()).match(/^(\d+)/)[1]);
 
-  test('baseline: Lisboa and Cascais rows are identical to HEAD, Amadora is new', () => {
+  test('baseline: Lisboa and Cascais source fields match the pre-Amadora baseline, Amadora is new', () => {
     expect(by(baseline, 'Amadora')).toHaveLength(0);
-    for (const m of ['Lisboa', 'Cascais']) expect(by(current, m)).toEqual(by(baseline, m));
+    for (const m of ['Lisboa', 'Cascais']) expect(by(current, m).map(({ thumb, ...original }) => original)).toEqual(by(baseline, m));
     expect(current).toHaveLength(baseline.length + 20);
   });
 

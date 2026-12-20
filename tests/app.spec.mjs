@@ -6,7 +6,7 @@ const today = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Lisbon'}
 const count = async (page) => Number((await page.locator('#status').innerText()).match(/^(\d+)/)[1]);
 
 test.beforeEach(async ({ page }) => {
-  await page.route('**/api.ipma.pt/**', (r) => r.fulfill({ json: { data: [{ forecastDate: today(), precipitaProb: '80' }] } }));
+  await page.route('**/forecast.json', (r) => r.fulfill({ json: { data: [{ forecastDate: today(), precipitaProb: '80' }] } }));
   await page.goto('./');
   await expect(page.locator('.card').first()).toBeVisible();
 });
@@ -45,7 +45,7 @@ test('amenity filters require evidence, combine and work in English on a hot day
       '$1' + JSON.stringify({amenities, comments:{}}) + '</script>');
     await route.fulfill({response, body});
   });
-  await page.route('**/api.ipma.pt/**', r => r.fulfill({json: {data: [
+  await page.route('**/forecast.json', r => r.fulfill({json: {data: [
     {forecastDate: '2000-01-01', precipitaProb: '99'}, {forecastDate: today(), tMax: '30'}
   ]}}));
   await page.reload();

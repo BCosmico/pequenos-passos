@@ -31,7 +31,7 @@ const S = {
 async function open(page, { lang, places = fixture, events = [event], rain = true, favs } = {}) {
   await page.route('**/data/places.json', (r) => r.fulfill({ json: places }));
   await page.route('**/data/events.json', (r) => r.fulfill({ json: events }));
-  await page.route('**/api.ipma.pt/**', (r) => r.fulfill({ json: { data: [{ forecastDate: day(0), precipitaProb: rain ? '80' : '0', tMax: '20' }] } }));
+  await page.route('**/forecast.json', (r) => r.fulfill({ json: { data: [{ forecastDate: day(0), precipitaProb: rain ? '80' : '0', tMax: '20' }] } }));
   await page.route('**/tile.openstreetmap.org/**', (r) => r.fulfill({ contentType: 'image/png', body: PNG }));
   await page.addInitScript(({ lang, favs }) => {
     try {
