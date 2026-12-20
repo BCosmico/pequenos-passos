@@ -1,6 +1,6 @@
 # AGENTS.md — Pequenos Passos
 
-**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
+**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned. [011 · Place thumbnails](plans/011-place-images.md#resume-here) (P1) awaits style approval. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
 
 **Required handoff.** Before finishing or pausing work, check the [plan index](plans/README.md#handoff-checklist). If pending work, decisions or project state changed, update this file’s summary and known gaps, the index and the affected plan in the same change. Keep this summary short. Link to the next action and put details in the plan. Parallel contributors report changes to the integration owner, who updates shared files.
 

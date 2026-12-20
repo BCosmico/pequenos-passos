@@ -63,3 +63,15 @@ Reviewed 17 December 2026. Only active for Amadora's playgrounds and the parks t
 - [Cascais playgrounds](https://dadosabertos.cascais.pt/dataset/geocascais-parqueinfantil) and [Agenda Cultural de Lisboa](https://dados.gov.pt/pt/datasets/agenda-cultural-de-lisboa/) use CC BY. The national catalogue displays [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for both. Commercial reuse is permitted. Complete attribution now. Cards already credit publishers. Link the datasets and licence, retain supplied notices and describe filtering, coordinate conversion and event normalization. Keep third-party media and descriptions outside the import.
 - [IPMA API conditions](https://api.ipma.pt/#legal) limit free reuse to non-profit, non-offensive purposes and require source credit and a linked logo for web use. The current text credit needs review now. Obtain commercial permission, replace the forecast with an eligible source or remove it before ads. The same commercial concern applies to the [Amadora directory](../workstreams/amadora/README.md).
 - Review individual amenity evidence, [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/), [hosting limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and [consent requirements](budget.md) separately. No ad deployment authorised.
+
+## Place illustration models
+
+Checked 20 December 2026 for local ComfyUI 0.45.6. The [Comfy-Org distribution](https://huggingface.co/Comfy-Org/z_image_turbo/tree/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files) lists [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) for these weights. The revision in the link pins all three versions.
+
+| Component | File | Licence |
+|---|---|---|
+| [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) BF16 | `z_image_turbo_bf16.safetensors` | Apache 2.0 |
+| [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B) text encoder | `qwen_3_4b.safetensors` | Apache 2.0 |
+| [Z-Image-Turbo VAE](https://huggingface.co/Comfy-Org/z_image_turbo/blob/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors) | `ae.safetensors` | Apache 2.0 |
+
+No LoRA is used. These terms permit commercial use and impose no non-commercial restriction on generated illustrations. Review each output for logos, identifiable people and misleading place details before publication. The app ships no weights.

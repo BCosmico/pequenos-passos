@@ -1,8 +1,9 @@
 # Work plans
 
-**2 open · 8 closed** · 17 December 2026
+**3 open · 8 closed** · 20 December 2026
 
 - **[008 · Cloud moderation](008-cloud-moderation.md#resume-here)** — P0, planned and unassigned. Start at “Resume here”. No live activation authorised.
+- **[011 · Place thumbnails and photo links](011-place-images.md#resume-here)** — P1, Codex. Model licences checked. Awaiting style approval for the two local samples.
 - **[010 · Cloudflare hosting and D1](010-cloudflare.md#resume-here)** — P2, deferred and unassigned. Keep GitHub Pages. Reassess only when the owner reopens the hosting or database decision.
 - **001 closed** — superseded by 008. Skip local deployment.
 - **002–007 and 009 completed** — original assignments delivered. Remaining gaps are recorded below.

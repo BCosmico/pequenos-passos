@@ -6,7 +6,7 @@
 
 ## Status
 
-GitHub Pages remains the host. [009 · Amadora expansion](plans/009-municipality-expansion.md) shipped in v0.3.0 on 17 December 2026. It adds a reviewed catalogue (`data/catalogue/`) with evidence per field and 20 Amadora playgrounds from OpenStreetMap (ODbL). Refreshes now recover from the last verified deployment. [010 · Cloudflare hosting and D1](plans/010-cloudflare.md#resume-here) is deferred. See the [ads review](docs/sources.md#advertising-review) before monetisation.
+GitHub Pages remains the host. [009 · Amadora expansion](plans/009-municipality-expansion.md) shipped in v0.3.0 on 17 December 2026. It adds a reviewed catalogue (`data/catalogue/`) with evidence per field and 20 Amadora playgrounds from OpenStreetMap (ODbL). Refreshes now recover from the last verified deployment. [011 · Place thumbnails and photo links](plans/011-place-images.md#resume-here) awaits style approval for two local samples. The Maps link and thumbnails are pending. [010 · Cloudflare hosting and D1](plans/010-cloudflare.md#resume-here) is deferred. See the [ads review](docs/sources.md#advertising-review) before monetisation.
 
 [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) supersedes 001. Live intake remains unconfirmed. Plans 002–007 are complete.
 
