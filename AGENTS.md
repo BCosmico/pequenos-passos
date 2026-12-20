@@ -1,6 +1,6 @@
 # AGENTS.md — Pequenos Passos
 
-**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned. [011 · Place thumbnails](plans/011-place-images.md#resume-here) (P1) has a local candidate pending live Maps checks. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
+**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned. [011 · Place thumbnails](plans/011-place-images.md#resume-here) (P1) has live Maps checks pending for v0.4.0. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
 
 **Required handoff.** Before finishing or pausing work, check the [plan index](plans/README.md#handoff-checklist). If pending work, decisions or project state changed, update this file’s summary and known gaps, the index and the affected plan in the same change. Keep this summary short. Link to the next action and put details in the plan. Parallel contributors report changes to the integration owner, who updates shared files.
 
@@ -57,7 +57,7 @@ Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming 
 2. Only Cascais has age data; Lisbon sources have none.
 3. Events cover Lisbon only (Agenda LX); weather is Lisbon only (IPMA id 1110600).
 4. Only one pushchair entrance has documented evidence. Increase coverage without assuming routes are accessible.
-5. Verify Maps search matches and Android handoff before releasing 011. Brand name and domain are unchecked (trademark and availability).
+5. Verify Maps search matches and Android handoff for 011. Brand name and domain are unchecked (trademark and availability).
 6. GitHub Pages remains the host. Review hosting, consent and local favourites before any future migration or monetisation (010).
 7. Amadora portal and IPMA free terms restrict commercial reuse. Amadora places come from OSM (ODbL, owner-approved) instead. See [ads review](docs/sources.md#advertising-review).
 8. Amadora has 20 OSM playgrounds without on-site checks; no events, ages or local forecast. Next municipality: see the [checklist](workstreams/amadora/checklist.md).

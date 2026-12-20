@@ -3,7 +3,7 @@
 **3 open · 8 closed** · 20 December 2026
 
 - **[008 · Cloud moderation](008-cloud-moderation.md#resume-here)** — P0, planned and unassigned. Start at “Resume here”. No live activation authorised.
-- **[011 · Place thumbnails and photo links](011-place-images.md#resume-here)** — P1, Codex. Local v0.4.0 candidate passed 216 tests. Verify live Maps searches and Android handoff before release approval.
+- **[011 · Place thumbnails and photo links](011-place-images.md#resume-here)** — P1, Codex. v0.4.0 passed 216 tests. Verify live Maps search results and Android handoff.
 - **[010 · Cloudflare hosting and D1](010-cloudflare.md#resume-here)** — P2, deferred and unassigned. Keep GitHub Pages. Reassess only when the owner reopens the hosting or database decision.
 - **001 closed** — superseded by 008. Skip local deployment.
 - **002–007 and 009 completed** — original assignments delivered. Remaining gaps are recorded below.

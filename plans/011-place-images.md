@@ -1,10 +1,10 @@
 # 011 · Place thumbnails and photo links
 
-P1 · Local candidate · Live Maps verification pending · Codex · 20 December 2026
+P1 · v0.4.0 · Live Maps verification pending · Codex · 20 December 2026
 
 ## Resume here
 
-Resume on dev-team/thumbnails-a7d3. Verify Google Maps destinations on desktop and Android using the first four records from each of the five sources in the candidate snapshot. All 20 web fetches were inaccessible. The wrong-place rate is unknown. Keep the search wording. Obtain release approval before tagging or pushing. Nothing has been deployed.
+Owner approved release of v0.4.0 on 20 December 2026. Verify Google Maps destinations on desktop and Android using the first four records from each of the five sources in the v0.4.0 snapshot. All 20 web fetches were inaccessible. The wrong-place rate is unknown. Keep the search wording. Check the [Pages workflow](https://github.com/BCosmico/pequenos-passos/actions/workflows/refresh.yml) for deployment status.
 
 The owner approved the style. All three model hashes matched the [licensed distribution](../docs/sources.md#place-illustration-models). Ten local illustrations cover 511 places. Reviewed both themes and replaced two illustrations that showed extra slides. Optional Commons photos excluded. Independent review covered the initial implementation. Follow-up fixes include the forecast outage test, documentation and visual corrections. The local snapshot was transformed without refreshing source data. Checksums for places and the ODbL subset were recomputed and verified.
 
