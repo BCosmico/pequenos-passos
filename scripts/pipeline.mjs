@@ -238,15 +238,17 @@ export async function runPipeline({ previous, adapters, catalogues = [], registe
   const eventsText = JSON.stringify(finalEvents);
   const coverageText = JSON.stringify(report, null, 2);
   // ODbL 4.4/4.6 (design section 6): the OSM-derived rows on their own. Listed in the manifest, so its checksum is covered.
-  const osm = Object.values(reg.sources).find((s) => s.licence.id === 'ODbL-1.0');
   const odbl = partitionByLicence(places).odbl;
+  // One snapshot date per source that has rows here: each OSM extract is taken on its own day.
+  const snapshots = Object.fromEntries([...new Set(odbl.map((r) => r.source))].sort()
+    .map((key) => [key, reg.sources[key]?.snapshot?.date ?? null]));
   const odblText = JSON.stringify({
     licence: 'ODbL-1.0',
     licenceUrl: 'https://opendatacommons.org/licenses/odbl/1-0/',
     attribution: '© OpenStreetMap contributors',
     attributionUrl: 'https://www.openstreetmap.org/copyright',
-    snapshot: osm?.snapshot?.date ?? null,
-    method: 'Reviewed catalogue data/catalogue/*.json, filter workstreams/amadora/osm/, loader scripts/catalogue.mjs. See LICENCE.md next to this file.',
+    snapshots,
+    method: 'Reviewed catalogue data/catalogue/*.json, review logs in workstreams/amadora/osm/ and workstreams/osm-source/, loader scripts/catalogue.mjs. See LICENCE.md next to this file.',
     rows: odbl,
   });
   const release = buildRelease({

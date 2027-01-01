@@ -447,7 +447,9 @@ test.describe('5. committed artifacts', () => {
     expect(x.licence).toBe('ODbL-1.0');
     expect(x.licenceUrl).toMatch(/opendatacommons\.org\/licenses\/odbl/);
     expect(x.attribution).toMatch(/OpenStreetMap/);
-    for (const k of ['snapshot', 'method']) expect(x[k]).toBeTruthy();
+    expect(x.method).toBeTruthy();
+    expect(Object.keys(x.snapshots)).toEqual([...new Set(x.rows.map((p) => p.source))].sort());
+    for (const [key, date] of Object.entries(x.snapshots)) expect(date, key).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(rd('public/data/LICENCE.md').toString()).toMatch(/ODbL/);
   });
 
