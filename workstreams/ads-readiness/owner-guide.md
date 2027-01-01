@@ -8,7 +8,7 @@ This puts the new weather source, map, credits and privacy page online. Read the
 
 ## 2. Decide about 35 place details
 
-The place lists are fine for ads. But 35 of the 70 extra details (parking, shade, café, pushchair entrance) came from websites that forbid commercial use, or whose terms we could not read. See the [audit](audit.md#open-items-and-removals).
+The place lists are fine for ads. But 35 of the 70 details behind the parking, shade, café and pushchair filters came from websites that forbid commercial use, or whose terms we could not read. See the [audit](audit.md#open-items-and-removals).
 
 With ads on, the site leaves those details out by itself. To show them next to ads, get written permission first (Cascais council, Gulbenkian), or read the terms yourself (Lisbon council, its libraries, EMEL, the Zoo). Then ask an agent to add the source to the cleared list. The only confirmed pushchair entrance is one of the 35.
 

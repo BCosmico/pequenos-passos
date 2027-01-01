@@ -66,6 +66,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
               <button class="chip" data-amenity="cafe" aria-pressed="false">☕ <span data-i18n="cafe"></span></button>
             </div>
             <p class="meta" data-i18n="confirmedOnly"></p>
+            <p class="meta" data-i18n="limits"></p>
           </details>
           <div class="panel-foot"><button id="filters-reset" class="ghost" data-i18n="reset">Limpar</button><button id="filters-done" class="chip"></button></div>
         </div>
@@ -119,7 +120,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         cafe: ['onsite', 'nearby', 'view'],
       };
       type Amenity = keyof typeof positive;
-      type Fact = { value: string; url: string; checked: string; route?: string };
+      type Fact = { value: string };
       const keys = Object.keys(positive) as Amenity[];
       const community = JSON.parse(document.getElementById('community')!.textContent!);
       const amenities: Record<string, Partial<Record<Amenity, Fact>>> = community.amenities;
@@ -140,10 +141,8 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
           theme: 'Tema', langName: 'English (EN)', save: 'Guardar', result: 'resultado', clear: 'Limpar filtros', retry: 'Tentar novamente', noSaved: 'Ainda não guardou nenhum local. Toque no ♡ de um cartão para guardar.', noEventsMuni: 'Ainda não temos eventos para {m}.', noEventsPartial: 'Sem eventos para {m} nesta versão.', partialNote: 'Cobertura parcial: só parques infantis e jardins verificados, a partir do OpenStreetMap. Sem eventos, atividades interiores nem previsão local.', osmAll: 'Todos os espaços em {m}', osmSome: 'Alguns espaços em {m}', osmName: 'contribuidores do OpenStreetMap', licenceLink: 'Dados e licença', muniAgenda: 'Ver a agenda infantil oficial', tilesFail: 'Mapa indisponível; a lista continua a funcionar.',
           type: 'Tipo', ages: 'Idades', amenities: 'Estacionamento, sombra e mais', confirmedOnly: 'Só aparecem locais com confirmação de todas as opções escolhidas. A cobertura ainda é limitada.',
           parking: 'Estacionamento', shade: 'Sombra no recinto', stroller: 'Entrada com carrinho', cafe: 'Café ou quiosque',
-          routeEntrance_only: 'Entrada com carrinho confirmada; percurso até ao parque infantil por confirmar', routeEntrance_only_sand: 'Entrada com carrinho confirmada, depois areia; percurso por confirmar',
           familyArea: 'Espaço Família', limits: 'A entrada com carrinho ou a sombra no recinto não garantem essas condições na zona de brincar.',
-          paid: 'Pago', available: 'Disponível', noneAvailable: 'Não há', abundant: 'Abundante', partial: 'Parcial', easy: 'Fácil', difficult: 'Difícil', accessible: 'Acessível', no: 'Não', onsite: 'No local', nearby: 'Perto', view: 'Com vista para a zona de brincar',
-          visit: 'Planear a visita', evidence: 'Fonte consultada em', heat: 'Hoje em Lisboa, máxima de {t} °C.', heatBtn: 'Ver locais com sombra', loadError: 'Erro ao carregar dados.',
+          heat: 'Hoje em Lisboa, máxima de {t} °C.', heatBtn: 'Ver locais com sombra', loadError: 'Erro ao carregar dados.',
           playground: 'Parque infantil', park: 'Jardim / parque', library: 'Biblioteca', indoorT: 'Interior', outdoorT: 'Exterior', unknown: 'desconhecido',
           photoLabel: 'Fotografia', parkPhoto: 'Foto do parque', photoAlt: 'Fotografia de {name}', parkAlt: 'Foto do parque {name}', unknownAuthor: 'autor desconhecido', cropped: 'recortada',
           illustration: 'Ilustração', mapsSearch: 'Pesquisar no Google Maps', mapsPrivacy: 'Ao abrir a pesquisa de fotos no Google Maps, envia o nome, a morada disponível e o município do local à Google.',
@@ -161,10 +160,8 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
           theme: 'Theme', langName: 'Português (PT)', save: 'Save', result: 'result', clear: 'Clear filters', retry: 'Retry', noSaved: 'Nothing saved yet. Tap the ♡ on a card to save it.', noEventsMuni: 'We don’t have events for {m} yet.', noEventsPartial: 'No events for {m} in this version.', partialNote: 'Partial coverage: verified playgrounds and parks only, from OpenStreetMap. No events, indoor activities or local forecast.', osmAll: 'All places in {m}', osmSome: 'Some places in {m}', osmName: 'OpenStreetMap contributors', licenceLink: 'Data and licence', muniAgenda: 'See the official children’s agenda', tilesFail: 'Map unavailable; the list still works.',
           type: 'Type', ages: 'Ages', amenities: 'Parking, shade and more', confirmedOnly: 'Only places with all selected features confirmed are shown. Coverage is still limited.',
           parking: 'Parking', shade: 'Shade on site', stroller: 'Pushchair entrance', cafe: 'Café or kiosk',
-          routeEntrance_only: 'Pushchair entrance confirmed; route to the playground not confirmed', routeEntrance_only_sand: 'Pushchair entrance confirmed, then sand; route not confirmed',
           familyArea: 'Family area', limits: 'Pushchair access at the entrance or shade on site may not extend to the play area.',
-          paid: 'Paid', available: 'Available', noneAvailable: 'None', abundant: 'Plenty', partial: 'Partial', easy: 'Easy', difficult: 'Difficult', accessible: 'Accessible', no: 'No', onsite: 'On site', nearby: 'Nearby', view: 'Overlooks play area',
-          visit: 'Plan your visit', evidence: 'Source checked on', heat: 'High of {t} °C in Lisbon today.', heatBtn: 'Show places with shade', loadError: 'Failed to load data.',
+          heat: 'High of {t} °C in Lisbon today.', heatBtn: 'Show places with shade', loadError: 'Failed to load data.',
           playground: 'Playground', park: 'Garden / park', library: 'Library', indoorT: 'Indoor', outdoorT: 'Outdoor', unknown: 'unknown',
           photoLabel: 'Photo', parkPhoto: 'Photo of the park', photoAlt: 'Photo of {name}', parkAlt: 'Photo of the park {name}', unknownAuthor: 'unknown author', cropped: 'cropped',
           illustration: 'Illustration', mapsSearch: 'Search on Google Maps', mapsPrivacy: 'Opening the Google Maps photo search sends the place name, available address and municipality to Google.',
@@ -289,21 +286,6 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
 
       const kindName = (k: string) => t(k);
       const settingBadge = (s: string) => `<span class="badge ${s}">${s === 'indoor' ? '🏠 ' + t('indoorT') : s === 'outdoor' ? '🌳 ' + t('outdoorT') : t('unknown')}</span>`;
-
-      function visitInfo(id: string) {
-        const facts = amenities[id];
-        const items = keys.map((key) => {
-          const fact = facts?.[key];
-          const value = fact && /^https?:\/\//i.test(fact.url)
-            ? `<a href="${esc(fact.url)}" target="_blank" rel="noopener">${esc(t(fact.value === 'none' ? 'noneAvailable' : fact.value))}</a>
-               <small><span class="sr">${t('evidence')} </span>${esc(fact.checked)}</small>`
-            : t('unknown');
-          return `<div><dt>${t(key)}</dt><dd>${value}</dd></div>`;
-        });
-        const route = facts?.stroller?.route && matches(id, 'stroller') ? `<p class="meta route" data-route="${esc(facts.stroller.route)}">${t('route' + facts.stroller.route.replace(/^./, (c) => c.toUpperCase()))}</p>` : '';
-        const limits = matches(id, 'shade') || matches(id, 'stroller') ? `<p class="meta">${t('limits')}</p>` : '';
-        return `<details class="visit" ${facts && Object.keys(facts).length ? 'open' : ''}><summary>${t('visit')}</summary><dl>${items.join('')}</dl>${route}${limits}</details>`;
-      }
 
       const officialAgenda: Record<string, string> = { Cascais: 'https://360.cascais.pt/en/agenda/children' };
       // Municipalities with a deliberately partial catalogue (no events, indoor places or local forecast). Data-driven note.
@@ -439,7 +421,6 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
           <p>${settingBadge(r.setting)} ${ages} ${fam}</p>
           ${ageWords}
           ${r.equipment?.length ? `<p class="meta">${t('eqp')}: ${esc(r.equipment.join(', '))}</p>` : ''}
-          ${visitInfo(r.id)}
           <p class="links"><a href="${dir}" target="_blank" rel="noopener">${t('directions')}</a> · <a class="photo-search" href="https://www.google.com/maps/search/?api=1&amp;query=${query}" target="_blank" rel="noopener noreferrer">${t('mapsSearch')}</a>${r.website ? ` · <a href="${esc(r.website)}" target="_blank" rel="noopener">${t(r.kind === 'library' ? 'familyArea' : 'site')}</a>` : ''}</p>
           <p class="src">${source ? `<a href="creditos/#${state.lang === 'en' ? 'en-' : ''}${source.id}">${esc(r.credit)}</a>` : esc(r.credit)}</p>${photo ? photoCredit(photo) : ''}
           <div data-community="${esc(r.id)}"></div></li>`;
@@ -836,11 +817,6 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
       .thumb[data-photo] figcaption { top: 6px; bottom: auto; }
       .thumb figcaption { position: absolute; bottom: 6px; left: 6px; padding: 2px 8px; border-radius: 12px; font-size: .75rem; background: var(--card); }
       .card h3 { padding-right: 36px; }
-      .visit { margin: 8px 0; border-block: 1px solid var(--line); font-size: .92rem; }
-      .visit dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
-      .visit dl div { background: var(--bg); padding: 8px; border-radius: 10px; }
-      .visit dt, .visit small { color: var(--muted); font-size: .82rem; display: block; }
-      .visit dd { margin: 0; }
       .card h3 { font-size: 1.1rem; } .card p { margin: 4px 0; } .meta { color: var(--muted); font-size: .92rem; } .src { color: var(--muted); font-size: .78rem; }
       .card a { color: var(--brand); font-weight: 700; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card a { color: #6fd0c3; } } :root[data-theme="dark"] .card a { color: #6fd0c3; }
       .heart { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; font-size: 1.5rem; color: var(--accent); }

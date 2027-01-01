@@ -60,7 +60,6 @@ for (const lang of ['pt', 'en']) {
       // Ages are unknown and nothing else is claimed.
       await expect(page.locator('.card').first()).toContainText(S[lang].unknownAges);
       await expect(page.locator('.card .badge.ok')).toHaveCount(0);
-      await expect(page.locator('.card [data-route]')).toHaveCount(0);
       await page.selectOption('#muni', 'Lisboa');
       await expect(page.locator('#partial')).toBeHidden();
     });

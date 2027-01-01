@@ -1,14 +1,14 @@
 # 015 · Ready for ads
 
-P1 · Local release candidate · Codex · 1 January 2027
+P1 · Local release candidate, waiting for owner approval · 1 January 2027
 
 ## Resume here
 
-The local v0.8.0 candidate is on `dev-team/ads-readiness-7e2a`. It includes the released photos and OpenStreetMap catalogues from v0.7.0. Ads and the Cloudflare deployment job default to off.
+The local v0.8.0 candidate is on `dev-team/ads-readiness-7e2a`. It includes everything released up to v0.7.1 (photos, OpenStreetMap places, simpler cards). Ads and the Cloudflare deployment job default to off. On 1 January 2027 the full suite passed (430 passed, 2 skipped) and the ads-on browser tests passed with a fake Google script. Nothing is pushed. The plan index check by the `project-plans` audit is unavailable because the index is unmanaged.
 
 See the [licence audit](../workstreams/ads-readiness/audit.md), the [owner guide](../workstreams/ads-readiness/owner-guide.md) and the [screenshots](../workstreams/ads-readiness/screenshots/). The independent review flagged photo evidence, the murmurhash-js notice and ad layout shifts. The photo register now links to the prior full-resolution checks, the MIT notice is included, and an empty slot in the viewport closes once it leaves view.
 
-The owner reviews the privacy page, decides whether to retain the 18 Cascais observations in an ads-off release, and approves any release. A separate decision covers account setup, hosting, consent and ads. With ads enabled, the build filters out all 35 uncleared observations.
+Since v0.7.1 cards no longer show the amenity facts, which now only drive the filters. The owner reviews the privacy page, decides whether to retain the 18 Cascais observations in an ads-off release, and approves any release. A separate decision covers account setup, hosting, consent and ads. With ads enabled, the build filters out all 35 uncleared observations.
 
 ## Goal
 

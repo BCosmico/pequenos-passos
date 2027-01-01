@@ -61,7 +61,7 @@ No descriptions or images are copied. The basis is the dataset's CC BY 4.0 licen
 
 ### Parking, shade, café and pushchair facts (`data/amenities.json`)
 
-70 facts on 53 places. The values are our own categories. The `evidence` sentences are short Portuguese paraphrases, not quotations, according to `docs/amenities.md`. We did not re-compare each one with its page in this audit.
+70 facts on 53 places. Since v0.7.1 cards no longer show them; they drive the four filters, and their source links are still embedded in the page. The values are our own categories. The `evidence` sentences are short Portuguese paraphrases, not quotations, according to `docs/amenities.md`. We did not re-compare each one with its page in this audit.
 
 A single fact is generally not protected by copyright. Website terms and database rights can still limit reuse, so a link alone does not settle commercial use.
 
