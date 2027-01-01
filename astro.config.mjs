@@ -1,6 +1,27 @@
+import { writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
+import { siteConfig } from './scripts/site-config.mjs';
+
+// Throws on an invalid setting, which fails every build. See docs/hosting.md.
+const { site, base, ads, adsTxt } = siteConfig();
+
+const adsTxtFile = {
+  name: 'ads-txt',
+  hooks: {
+    'astro:build:done': async ({ dir, logger }) => {
+      if (!adsTxt) return;
+      await writeFile(new URL('ads.txt', dir), adsTxt);
+      if (base !== '/') logger.warn(`ads.txt is published under ${base}, but crawlers look for it at the domain root.`);
+    },
+  },
+};
+
 export default defineConfig({
   output: 'static',
-  site: 'https://bcosmico.github.io',
-  base: '/pequenos-passos/',
+  site,
+  base,
+  integrations: [adsTxtFile],
+  // Validated ad values for page code (types in src/env-ads.d.ts). Two plain string constants, so that with ads off
+  // `if (__ADS_CLIENT__) { ... }` is `if ("")` and the bundler removes the branch.
+  vite: { define: { __ADS_CLIENT__: JSON.stringify(ads.client), __ADS_SLOT__: JSON.stringify(ads.slot) } },
 });
