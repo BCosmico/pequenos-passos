@@ -1,10 +1,10 @@
 # 016 · Same kinds of place in every municipality
 
-P1 · Complete, not released · 1 January 2027
+P1 · Completed · v0.9.0 · 1 January 2027
 
 ## Resume here
 
-Version 0.9.0 is committed on `dev-team/coverage-6a1c` and not pushed. Next: the owner approves the push and tag. Then check the live site and the footer credits.
+The owner approved publishing v0.9.0 on 1 January 2027. The open gaps below are follow-ups; none blocks.
 
 The owner asked for coherent data across parks, museums, libraries and similar places (1 January 2027). The places list grew from 551 to 734.
 

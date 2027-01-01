@@ -1,14 +1,13 @@
 # Work plans
 
-**5 open · 11 closed** · 1 January 2027
+**4 open · 12 closed** · 1 January 2027
 
-- **[016 · Same kinds of place everywhere](016-coverage.md#resume-here)** — P1. v0.9.0 committed on `dev-team/coverage-6a1c`. Next: owner approves push and tag.
 - **[008 · Cloud moderation](008-cloud-moderation.md#resume-here)** — P0, planned and unassigned. Start at “Resume here”. No live activation authorised.
 - **[011 · Place thumbnails and photo links](011-place-images.md#resume-here)** — P1, Codex. v0.4.0 passed 216 tests. Verify live Maps search results and Android handoff.
 - **[015 · Ready for ads](015-ads-readiness.md#resume-here)** — P1, unassigned. v0.8.0 released with ads off. Next: owner steps before ads (identity and contact, new address, AdSense and consent).
 - **[010 · Cloudflare hosting and D1](010-cloudflare.md#resume-here)** — P2, deferred and unassigned. Keep GitHub Pages. Reassess only when the owner reopens the hosting or database decision.
 - **001 closed** — superseded by 008. Skip local deployment.
-- **002–007, 009, 012, 013 and 014 completed** — original assignments delivered. Remaining gaps are recorded below.
+- **002–007, 009, 012, 013, 014 and 016 completed** — original assignments delivered. Remaining gaps are recorded below.
 
 ## Handoff checklist
 
