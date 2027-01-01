@@ -5,7 +5,7 @@ dados.gov.pt (CKAN) ─┐
 Agenda LX (WP REST) ─┼─> scripts/import.mjs ─> public/data/{places,events,coverage}.json
                      │                                   │
 data/catalogue/* ────┤ (reviewed overlay)               │
-IPMA forecast ───────┼── (at build time)                 ▼
+DWD forecast ────────┼── (at build time)                 ▼
                      └────────────────────────> Astro static build ─> dist/ ─> GitHub Pages
 ```
 
@@ -47,14 +47,20 @@ Local runs default to `RECOVERY=committed` and need no network for this step.
 - Single page, static output, client-side script. Display playgrounds before parks and libraries, prioritising more documented amenities within each type. Geolocation orders by distance. Facility filters combine with AND and require affirmative evidence. State: setting (none, indoor or outdoor), ages, type and municipality selects, search, near-me sort (geolocation, optional), map toggle, favourites filter, events list with its own date select, pagination of 40.
 - Page order: filter sentence, weather or partial-coverage banner, events, places. The sentence always states age, area and setting, and opens a panel that is closed on every load. Search and saved are header buttons. `#status` counts places only.
 - Events: a strip shows the next seven days (Europe/Lisbon, today included) or, when empty, all upcoming events. "Ver todos" opens the full list with the date select. Search, area, saved, age and setting apply to events. Type, amenities and near me apply to places only. With an age or setting selected, an event missing that fact is counted in one line and revealed only on request, labelled with what is missing. A documented mismatch is never shown or counted.
-- Map: Leaflet, circle markers (teal outdoor, orange indoor). Directions open Google Maps URL links. Attribution: "© OpenStreetMap contributors", linked to the OSM copyright page.
+- Map: Leaflet, circle markers (teal outdoor, orange indoor) over an OpenFreeMap vector background drawn by MapLibre (`src/basemap.ts`, loaded only when the map opens, about 415 KB compressed, needs WebGL 2). If the background fails, a notice appears and the pins keep working. `STYLE_URL` is the only place that names the service. Directions open Google Maps URL links. Attribution: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap".
 - Partial coverage: municipalities in the hand-maintained `partialMunis` list in `index.astro` (Amadora) show a note under the filter sentence ("verified playgrounds and parks only … no events, indoor activities or local forecast"). Their events section says there are no events in this version and offers no agenda link. The ODbL footer credit appears only while a published place carries `ODbL-1.0`. A selected age hides and counts places with unknown ages, as for every municipality.
-- Weather: the static forecast.json contains Lisbon daily predictions and the UTC retrieval time from IPMA. Builds normally run at 05:17 and 17:17 UTC and on deployment. A failed fetch ships an empty forecast and hides suggestions until a successful rebuild. For rain, when `precipitaProb >= 50` a banner offers the indoor filter. Otherwise, or once Indoor is active, a maximum of at least 28 °C can suggest shade. A banner hides while its filter is active. Only today’s Lisbon forecast is used, and the text always says Lisbon, including when another municipality is selected.
+- Weather: the static forecast.json contains Lisbon daily predictions from DWD MOSMIX station 08579 (`scripts/forecast.mjs`): `precipitaProb` is the chance of more than 0.2 mm from 06 to 18 UTC, `tMax` the daytime maximum. It also holds the issue and retrieval times. Missing values are left out. Builds normally run at 05:17 and 17:17 UTC and on deployment. A failed fetch ships an empty forecast and hides suggestions until a successful rebuild. For rain, when `precipitaProb >= 50` a banner offers the indoor filter. Otherwise, or once Indoor is active, a maximum of at least 28 °C can suggest shade. A banner hides while its filter is active. Only today’s Lisbon forecast is used, and the text always says Lisbon, including when another municipality is selected.
 - Theme: follows the system, with a manual ◐ override stored in `localStorage` (`pp:theme`; ages, favourites and language use the `store` helper) and applied by an inline head script to avoid a flash. CSS uses variables and `:root[data-theme]`.
 - i18n: PT/EN dictionaries inline; default from `navigator.language`.
 
+## Text pages, credits and ads
+- `src/sources.mjs` is the only description of each published source. The credits page (`creditos/`) is built from it. A new source without a group there fails the build. `licencas.txt` collects the licence texts of everything shipped to browsers, including libraries bundled inside MapLibre.
+- `privacidade/` must match what the build does. Its text changes with the host, the contact address and whether ads are on. Recheck it whenever a request, a storage key or a third party is added.
+- Ads are off unless the build gets both AdSense values (`scripts/site-config.mjs`). `src/ads.ts` is then loaded and adds one labelled ad after the sixth card. Its element never leaves the page once loaded, because moving it would reload the ad. Nothing about the visitor is passed to it.
+- With ads on, `scripts/community.mjs` publishes only facts from sources on its allow-list (`CLEARED_FACT_SOURCES`). See the [licence audit](../workstreams/ads-readiness/audit.md).
+
 ## Deployment
-`refresh.yml`: job `refresh` (checkout, `npm ci`, import, build, upload Pages artifact), then job `deploy` (`actions/deploy-pages`). Pages is configured with `build_type: workflow`. Astro config sets `site` and `base: /pequenos-passos/`. If a custom domain is added, change `base` to `/` and update the test URLs.
+`refresh.yml`: job `refresh` (checkout, `npm ci`, import, build, upload Pages artifact), then job `deploy` (`actions/deploy-pages`). Pages is configured with `build_type: workflow`. Astro config sets `site` and `base: /pequenos-passos/`. Address, sub-path and the optional Cloudflare Pages job are settings, see [hosting](hosting.md).
 
 ## Place illustrations
 

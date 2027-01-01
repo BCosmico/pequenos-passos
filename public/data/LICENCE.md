@@ -4,9 +4,9 @@ The files in this folder are a combined dataset. Each place row says where it co
 
 | Rows | Source | Licence |
 | --- | --- | --- |
-| `source: "lisbonPlay"` and other Lisbon rows | Câmara Municipal de Lisboa | CC0 |
-| Cascais rows | Câmara Municipal de Cascais | CC BY |
-| Events | Agenda Cultural de Lisboa | CC BY |
+| `source: "lisbonPlay"`, `"lisbonParks"`, `"lisbonLibs"` | Câmara Municipal de Lisboa: [playgrounds](https://dados.gov.pt/datasets/parques-infantis), [parks](https://dados.gov.pt/datasets/jardins-parques-urbanos), [libraries](https://dados.gov.pt/datasets/bibliotecas-arquivos-e-centros-de-documentacao) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `source: "cascaisPlay"` | Câmara Municipal de Cascais: [playgrounds](https://dados.gov.pt/datasets/parques-infantis-3) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Events | [Agenda Cultural de Lisboa](https://dados.gov.pt/datasets/agenda-cultural-de-lisboa) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Rows with `licences` containing `ODbL-1.0` (`source: "amadoraOsm"`, municipality Amadora) | © OpenStreetMap contributors | Open Database Licence (ODbL) 1.0 |
 
 ## OpenStreetMap rows (ODbL)
@@ -21,4 +21,4 @@ Rows whose `licences` contain `ODbL-1.0` contain data derived from OpenStreetMap
 
 ## Other rows
 
-Lisbon and Cascais rows and events keep the licences above. Their credit is shown on each card. Weather comes from IPMA and is not part of these files.
+Lisbon and Cascais rows and events keep the licences above. Each place row carries its credit. We filtered the records, kept some fields and converted them to our format. The credits page of the site (`../creditos/`) lists the changes per source. The weather forecast is a separate file, `forecast.json`: based on data from Deutscher Wetterdienst (DWD), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -51,7 +51,7 @@ Reviewed 17 December 2026. Only active for Amadora's playgrounds and the parks t
 
 **Licence position (owner approved 17 December 2026; not legal advice).** The importer selects, filters and computes values from OSM, so its output is a Derivative Database, not a Collective Database ([design section 6](../workstreams/amadora/design.md#6-osm-licence-and-attribution-assessment)). OSM rows therefore ship as a distinct ODbL portion of the combined `places.json`: `source: "amadoraOsm"`, `licences: ["ODbL-1.0"]`, a credit on every card, a standalone `odbl-extract.json`, and the notices in `public/data/LICENCE.md` and `data/catalogue/LICENCE.md`. No value is copied between OSM rows and CC0 or CC BY rows. Residual risk: if the whole file were held to be one derivative database, the CC BY (Cascais) rows would need an owner decision. Escape hatch: `partitionByLicence` in `scripts/catalogue.mjs` can split the OSM rows into their own file.
 
-**Attribution in the app.** Footer: "Places in Amadora: © OpenStreetMap contributors (ODbL)" with links to the copyright page, the ODbL text and `data/LICENCE.md`. It appears only while a published row carries `ODbL-1.0`. The map attribution reads "© OpenStreetMap contributors" and links to the copyright page. Tiles are covered by the [tile policy](https://operations.osmfoundation.org/policies/tiles/), separately from the data.
+**Attribution in the app.** Footer: "Places in Amadora: © OpenStreetMap contributors (ODbL)" with links to the copyright page, the ODbL text and `data/LICENCE.md`. It appears only while a published row carries `ODbL-1.0`. The map shows its own attribution, "OpenFreeMap © OpenMapTiles Data from OpenStreetMap", separately from the data credit.
 
 **Council pages are leads only.** The [Amadora directory](../workstreams/amadora/README.md) allows non-profit reuse only (see the advertising review below). The register lists it as `amadoraCouncil`, `quarantined`. Its URLs and text never enter `data/catalogue/` or `tests/fixtures/`; a test greps for the hosts.
 
@@ -61,8 +61,9 @@ Reviewed 17 December 2026. Only active for Amadora's playgrounds and the parks t
 
 - Lisbon playgrounds, parks and libraries use [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Commercial reuse is permitted.
 - [Cascais playgrounds](https://dadosabertos.cascais.pt/dataset/geocascais-parqueinfantil) and [Agenda Cultural de Lisboa](https://dados.gov.pt/pt/datasets/agenda-cultural-de-lisboa/) use CC BY. The national catalogue displays [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for both. Commercial reuse is permitted. Complete attribution now. Cards already credit publishers. Link the datasets and licence, retain supplied notices and describe filtering, coordinate conversion and event normalization. Keep third-party media and descriptions outside the import.
-- [IPMA API conditions](https://api.ipma.pt/#legal) limit free reuse to non-profit, non-offensive purposes and require source credit and a linked logo for web use. The current text credit needs review now. Obtain commercial permission, replace the forecast with an eligible source or remove it before ads. The same commercial concern applies to the [Amadora directory](../workstreams/amadora/README.md).
-- Review individual amenity evidence, [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/), [hosting limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and [consent requirements](budget.md) separately. No ad deployment authorised.
+- **Weather:** [IPMA's conditions](https://api.ipma.pt/#legal) exclude profit-making use, so plan 015 replaced it with [DWD MOSMIX](https://www.dwd.de/EN/service/legal_notice/legal_notice.html) station 08579 (CC BY 4.0, no key). The credit beside the forecast reads "Source: Deutscher Wetterdienst". The [Amadora directory](../workstreams/amadora/README.md) stays restricted.
+- **Map:** [OpenFreeMap](https://openfreemap.org/) allows commercial use with attribution and replaces the public OSM tile server.
+- **Everything else:** the [licence audit](../workstreams/ads-readiness/audit.md) of 1 January 2027 covers each published item. 35 of the 70 parking, shade, café and pushchair facts come from websites not cleared for commercial use. A build with ads on leaves them out. No ad deployment authorised.
 
 ## Place illustration models
 
@@ -76,4 +77,4 @@ Checked 20 December 2026 for local ComfyUI 0.45.6. The [Comfy-Org distribution](
 
 No LoRA is used. These terms permit commercial use and impose no non-commercial restriction on generated illustrations. Review each output for logos, identifiable people and misleading place details before publication. The app ships no weights.
 
-The app uses local category illustrations and links to Google Maps searches. It stores no Google results or photos. IPMA forecast fields are copied at build time for this non-commercial pilot. The advertising and attribution review above still applies.
+The app uses local category illustrations and links to Google Maps searches. It stores no Google results or photos. The forecast is fetched at build time, so visitors never contact the weather service.

@@ -53,8 +53,10 @@ Each override is a deliberate, owner-approved action. Record it in the plan hand
 4. For a reviewed catalogue source (no feed): add it to `data/catalogue/sources.json`, add evidence per field in the municipality file, check every object on its own page, and write a review log. The importer validates the register and the catalogue on every run (a failure falls back with `catalogue-invalid`), and `npx playwright test tests/catalogue.spec.mjs` covers the rules. Never put text or URLs from a restricted source in `data/catalogue/` or `tests/fixtures/`.
 
 ## Before real traffic or ads
-- Replace public OSM tiles with a provider whose free tier permits the expected load, or self-host, since the OSM tile policy forbids heavy use.
-- Add a certified consent platform before AdSense (Portugal/EU). Review `docs/budget.md`.
+- Follow the [owner guide](../workstreams/ads-readiness/owner-guide.md) in order. The code is ready with ads off. Accounts, the address, identity details and the decision are the owner's.
+- **Turn ads off:** delete the repository variable `PUBLIC_ADSENSE_CLIENT` and run the workflow. Do not return to IPMA or the OSM tile server while ads are on.
+- **Map background down:** the list and pins keep working and a notice appears. OpenFreeMap gives no uptime guarantee. To change provider, edit `STYLE_URL` in `src/basemap.ts`, its attribution in `src/basemap-gl.ts`, `src/sources.mjs` and the privacy page.
+- **No weather banner:** look for `DWD forecast unavailable` in the build log. The site works without it, and the next build tries again.
 - Pick a brand name, check trademark and domain, then set `site`/`base` and the manifest.
 - Add a privacy notice covering `localStorage` and geolocation (location is never sent anywhere).
 
@@ -64,7 +66,7 @@ Each override is a deliberate, owner-approved action. Record it in the plan hand
 3. With authorization, push main, check the Pages deployment, verify the live version and catalog, then publish the release tag at the tested commit. For a rollback, revert the release commit, retest and publish with authorization.
 
 ## Local environment (Windows)
-Playwright needs `npx playwright install chromium` once. If a stale preview server holds port 4321, stop the node process before re-running tests (`reuseExistingServer` is on).
+Playwright needs `npx playwright install chromium` once. If something else uses port 4321, set another port with `PP_PORT` (for example `PP_PORT=4331 npx playwright test`). Do not stop a server you did not start.
 
 ## Regenerate illustrations
 
