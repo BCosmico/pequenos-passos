@@ -134,7 +134,8 @@
      "relation": "distinct"
     }
    ],
-   "reason": "Inside the council-operated Jardim Fernanda de Castro, with access=yes on the playground area way/722569799; council row lx-jd-4120 (21 m) is the park. The playground is clearly visible in the 2025 aerial photo."
+   "reason": "Inside the council-operated Jardim Fernanda de Castro, with access=yes on the playground area way/722569799; council row lx-jd-4120 (21 m) is the park. The playground is clearly visible in the 2025 aerial photo.",
+   "pinEdited": "2020-01-11"
   },
   {
    "osm": "node/14270881074",

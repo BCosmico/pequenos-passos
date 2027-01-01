@@ -10,7 +10,7 @@ Plan 014. They extend the Amadora method in [review.md](../amadora/osm/review.md
 
    Otherwise hold. Reject `private`, `restricted`, `customers`, school or kindergarten grounds, hospital, residents-only and paid or commercial venues.
 3. **Name.** The playground's own specific name, or the name of the park around it. Copy it unchanged. A generic name such as "Parque Infantil" is not a name. Only an obvious typing slip (a missing space) may be corrected, and the change is recorded.
-4. **One row per destination.** Several playgrounds in one park make one row, pinned on the largest (ties: lowest OSM id). If a published council playground already stands for that park, the lead is a duplicate even when it is over 50 m away.
+4. **One row per destination.** Several playgrounds in one park make one row, pinned on the largest (ties: lowest OSM id). If a published council playground already stands for that park, the lead is a duplicate even when it is over 50 m away. Parks mapped separately under different names, such as Parque dos Poetas Fase I and Fase II, count as separate destinations. In a very large park, a clearly separate playground is held, not called a duplicate.
 5. **Parks the council already lists.** A council row of kind "park" does not cover the playground inside it. The playground can be added, and the pair is recorded as `distinct`.
 6. **Origin.** OSM objects sourced from a restricted council website are held. Objects sourced from the Lisbon open data are not independent: if the council feed no longer lists the place, hold it.
 7. **Unknown stays unknown.** No guessed ages, equipment, hours or access. Ages need both `min_age` and `max_age` on the same object.

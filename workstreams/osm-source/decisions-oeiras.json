@@ -38,7 +38,8 @@
    "reason": "access=yes, inside Jardim Municipal de Oeiras (leisure=park with opening hours). The node lies within playground way/884902037, which supplies the pin; tree cover on the DGT 2025 photo.",
    "nameFrom": "way/179535214",
    "pinFrom": "way/884902037",
-   "pinWhy": "the only one mapped as an area"
+   "pinWhy": "the only one mapped as an area",
+   "pinEdited": "2026-07-26"
   },
   {
    "osm": "way/144636448",

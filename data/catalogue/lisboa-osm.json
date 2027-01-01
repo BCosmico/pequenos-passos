@@ -153,7 +153,7 @@
       "licence": "ODbL-1.0",
       "credit": "OpenStreetMap contributors (ODbL)",
       "changes": "Pin = area-weighted centroid of playground way 722569799 computed from its node coordinates, rounded to 5 decimals; one of 2 mapped playgrounds in the park (the mapped area at the same spot as the node); not an entrance. Kind and outdoor setting from leisure=playground.",
-      "providerUpdated": null,
+      "providerUpdated": "2020-01-11",
       "snapshot": "2027-01-01",
       "reviewed": "2027-01-01"
     },

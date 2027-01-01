@@ -4,7 +4,7 @@
   "idPrefix": "am",
   "source": "amadoraOsm",
   "idSeq": {
-    "pi": 26,
+    "pi": 25,
     "jd": 0
   },
   "bbox": {
@@ -575,34 +575,6 @@
       "credit": "OpenStreetMap contributors (ODbL)",
       "changes": "Name copied unchanged from park way 550682759. The park's own geometry is not published; the pin is the playground's, not the park's.",
       "providerUpdated": "2018-01-03",
-      "snapshot": "2027-01-01",
-      "reviewed": "2027-01-01"
-    },
-    "ev-way-470077931": {
-      "source": "amadoraOsm",
-      "url": "https://www.openstreetmap.org/way/470077931",
-      "originalId": {
-        "type": "way",
-        "id": 470077931
-      },
-      "licence": "ODbL-1.0",
-      "credit": "OpenStreetMap contributors (ODbL)",
-      "changes": "Pin = area-weighted centroid of playground way 470077931 computed from its node coordinates, rounded to 5 decimals; one of 2 mapped playgrounds in the park (the largest); not an entrance. Kind and outdoor setting from leisure=playground.",
-      "providerUpdated": "2020-10-19",
-      "snapshot": "2027-01-01",
-      "reviewed": "2027-01-01"
-    },
-    "ev-way-470077932": {
-      "source": "amadoraOsm",
-      "url": "https://www.openstreetmap.org/way/470077932",
-      "originalId": {
-        "type": "way",
-        "id": 470077932
-      },
-      "licence": "ODbL-1.0",
-      "credit": "OpenStreetMap contributors (ODbL)",
-      "changes": "Name copied unchanged from park way 470077932. The park's own geometry is not published; the pin is the playground's, not the park's.",
-      "providerUpdated": "2023-10-06",
       "snapshot": "2027-01-01",
       "reviewed": "2027-01-01"
     },
@@ -1580,47 +1552,6 @@
         {
           "source": "amadoraOsm",
           "type": "way",
-          "id": 470077932,
-          "retired": false
-        },
-        {
-          "source": "amadoraOsm",
-          "type": "way",
-          "id": 470077931,
-          "retired": false
-        }
-      ],
-      "values": {
-        "name": "Parque Infantil de Vila Chã",
-        "lat": 38.76683,
-        "lon": -9.23763,
-        "setting": "outdoor"
-      },
-      "evidence": {
-        "name": [
-          "ev-way-470077932"
-        ],
-        "location": [
-          "ev-way-470077931"
-        ],
-        "kind": [
-          "ev-way-470077931"
-        ],
-        "setting": [
-          "ev-way-470077931"
-        ]
-      },
-      "rejected": [],
-      "reviewed": "2027-01-01"
-    },
-    {
-      "id": "am-pi-23",
-      "status": "active",
-      "kind": "playground",
-      "ids": [
-        {
-          "source": "amadoraOsm",
-          "type": "way",
           "id": 815444963,
           "retired": false
         },
@@ -1655,7 +1586,7 @@
       "reviewed": "2027-01-01"
     },
     {
-      "id": "am-pi-24",
+      "id": "am-pi-23",
       "status": "active",
       "kind": "playground",
       "ids": [
@@ -1696,7 +1627,7 @@
       "reviewed": "2027-01-01"
     },
     {
-      "id": "am-pi-25",
+      "id": "am-pi-24",
       "status": "active",
       "kind": "playground",
       "ids": [
@@ -1737,7 +1668,7 @@
       "reviewed": "2027-01-01"
     },
     {
-      "id": "am-pi-26",
+      "id": "am-pi-25",
       "status": "active",
       "kind": "playground",
       "ids": [
