@@ -416,12 +416,7 @@ test('a date with no events says so and keeps the date filter usable', async ({ 
   await page.selectOption('#when', 'today');
   await expect(page.locator('#events-list li.event')).toHaveCount(0);
   await expect(page.locator('#when')).toBeVisible();
-  const message = await page.locator('#events-list').evaluate((el) => {
-    const copy = el.cloneNode(true);
-    copy.querySelectorAll('select').forEach((s) => s.remove());
-    return copy.textContent.trim();
-  });
-  expect(message).not.toBe('');
+  await expect(page.locator('#events-list').getByText('Sem eventos nesta data.')).toBeVisible();
   await page.selectOption('#when', '');
   await expectIds(listed(page), ['a']);
 });
@@ -601,4 +596,104 @@ test('the events strip can be reached and scrolled with the keyboard', async ({ 
     inside = await page.evaluate(() => !!document.activeElement.closest('#events-strip'));
   }
   expect(inside).toBe(true);
+  await page.locator('#events-strip').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => page.locator('#events-strip').evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+});
+
+// ------------------------------------------------------------------ review findings (S3)
+test('the week and "tomorrow" count calendar days across the clock change', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-03-27T23:30:00Z')); // 23:30 in Lisbon, clocks go forward that night
+  const on = (date) => event(date, 0, [], 'unknown', { dates: [date], start: date, end: date });
+  await open(page, { events: ['2027-03-26', '2027-03-27', '2027-03-28', '2027-04-02', '2027-04-03'].map(on) });
+  await expectIds(strip(page), ['2027-03-27', '2027-03-28', '2027-04-02']);
+  await page.click('#events-all');
+  await page.selectOption('#when', 'tomorrow');
+  await expectIds(listed(page), ['2027-03-28']);
+});
+
+test('the date filter stays reachable when every event is unconfirmed', async ({ page }) => {
+  await open(page, { events: [event('a', 0, [], 'unknown')] });
+  await pick(page, '#indoor');
+  await expect(page.locator('#events-all')).toHaveText('Ver todos'); // no count: nothing is confirmed
+  await page.click('#events-all');
+  await expect(page.locator('#when')).toBeVisible();
+  await expect(shown(page)).toHaveCount(0);
+  await page.click('#show-unconfirmed');
+  await expect(revealed(page)).toHaveCount(1);
+});
+
+for (const bad of ['{}', '"toddler"', 'null', '[1,"nope","toddler"]', '{broken']) {
+  test(`unexpected saved ages do not stop the page: ${bad}`, async ({ page }) => {
+    await page.addInitScript((v) => localStorage.setItem('ages', v), bad);
+    await open(page);
+    expect(await count(page)).toBe(bad.startsWith('[') ? 2 : 5);
+    await expect(page.locator('#summary')).toContainText(bad.startsWith('[') ? '1–3 anos' : 'todas as idades');
+  });
+}
+
+test('a retry for events cannot break places already loaded', async ({ page }) => {
+  const fail = { events: true };
+  await open(page, { fail });
+  Object.assign(fail, { events: false, places: true });
+  await page.click('#retry');
+  await expectIds(strip(page), THIS_WEEK);
+  await expect(page.locator('#status')).toContainText('5 resultados');
+  await expect(page.locator('#list li.card')).toHaveCount(5);
+});
+
+test('a slow retry does not take focus from where the user went', async ({ page }) => {
+  const fail = { events: true };
+  await open(page, { fail });
+  let release;
+  const gate = new Promise((done) => { release = done; });
+  await page.route('**/data/events.json', async (r) => { await gate; await r.fulfill({ json: EVENTS }); });
+  await page.click('#retry');
+  await openSearch(page);
+  release();
+  await expectIds(strip(page), THIS_WEEK);
+  await expect(page.locator('#q')).toBeFocused();
+});
+
+test('a late location is ignored after clearing, and keeps focus on the card in use', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.geolocation.getCurrentPosition = (ok) => { window.locate = () => ok({ coords: { latitude: 38.7, longitude: -9.15 } }); };
+  });
+  await open(page);
+  await pick(page, '#near');
+  await page.click('#filters-reset');
+  await page.evaluate(() => window.locate());
+  await expect(page.locator('#near')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#list')).not.toContainText(' km');
+
+  await page.click('#near');
+  await page.locator('#list .heart[data-fav=p-c]').focus();
+  await page.evaluate(() => window.locate());
+  await expect(page.locator('#near')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#list .heart[data-fav=p-c]')).toBeFocused();
+});
+
+test('the result count is not announced again when it has not changed', async ({ page }) => {
+  await open(page);
+  await openSearch(page);
+  await page.fill('#q', 'zz');
+  await expect(page.locator('#status')).toHaveText('0 resultados');
+  await page.evaluate(() => { window.writes = 0; new MutationObserver((m) => { window.writes += m.length; }).observe(document.querySelector('#status'), { childList: true, characterData: true, subtree: true }); });
+  await page.fill('#q', 'zzz');
+  await page.fill('#q', 'zzzz');
+  expect(await page.evaluate(() => window.writes)).toBe(0);
+});
+
+test('the full list is titled as upcoming, and a search hides the no-events line', async ({ page }) => {
+  await open(page);
+  await page.click('#events-all');
+  await expect(page.locator('#events-title')).toHaveText('Próximos eventos');
+  await page.click('#events-all');
+  await expect(page.locator('#events-title')).toHaveText('Esta semana');
+  await openPanel(page);
+  await page.selectOption('#muni', 'Cascais');
+  await expect(page.locator('#events-note')).toBeVisible();
+  await openSearch(page);
+  await page.fill('#q', 'Charlie');
+  await expect(page.locator('#events')).toBeHidden();
 });

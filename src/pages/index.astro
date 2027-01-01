@@ -123,7 +123,7 @@ import community from '../../scripts/community.mjs';
       const T: Record<string, Record<string, string>> = {
         pt: { filters: 'Filtros', places: 'Sítios', events: 'Eventos', indoor: 'Interior', outdoor: 'Exterior', setting: 'Ambiente', area: 'Zona', reset: 'Limpar',
           sayFor: 'Para', sayAllAges: 'todas as idades', sayBaby: 'bebés (0–1)', sayToddler: '1–3 anos', sayPreschool: '3–6 anos', saySchool: '6–12 anos', sayAnywhere: 'qualquer zona', sayBoth: 'interior ou exterior', sayIndoor: 'só interior', sayOutdoor: 'só exterior', sayPlayground: 'só parques infantis', sayPark: 'só jardins e parques', sayLibrary: 'só bibliotecas', sayNear: 'perto de mim', sayWith: 'com', sayParking: 'estacionamento', sayShade: 'sombra no recinto', sayStroller: 'entrada com carrinho', sayCafe: 'café ou quiosque',
-          showPlaces1: 'Ver 1 sítio', showPlaces: 'Ver {n} sítios', weekTitle: 'Esta semana', nextTitle: 'Próximos eventos', seeAll: 'Ver todos ({n})', event1: '1 evento', eventsN: '{n} eventos', thisWeek: ' esta semana', unAge: 'sem idade confirmada', unSetting: 'sem ambiente confirmado', unBoth: 'sem idade ou ambiente confirmado', tagAge: 'Idade por confirmar', tagSetting: 'Ambiente por confirmar', show: 'Ver', hide: 'Esconder', noDate: 'Sem eventos nesta data.',
+          showPlaces1: 'Ver 1 sítio', showPlaces: 'Ver {n} sítios', weekTitle: 'Esta semana', nextTitle: 'Próximos eventos', seeAll: 'Ver todos', event1: '1 evento', eventsN: '{n} eventos', thisWeek: ' esta semana', unAge: 'sem idade confirmada', unSetting: 'sem ambiente confirmado', unBoth: 'sem idade ou ambiente confirmado', tagAge: 'Idade por confirmar', tagSetting: 'Ambiente por confirmar', show: 'Ver', hide: 'Esconder', noDate: 'Sem eventos nesta data.',
           hiddenAge1: 'oculto por falta de idade confirmada', hiddenPlace1: '1 sítio oculto por falta de idade confirmada', hiddenPlaces: '{n} sítios ocultos por falta de idade confirmada', anyAge: 'Ver todas as idades', baby: 'Bebé (0–1)', toddler: '1–3 anos', preschool: '3–6 anos', school: '6–12 anos', near: '📍 Perto de mim', showMap: 'Mostrar mapa', hideMap: 'Esconder mapa', saved: 'Guardados', more: 'Mostrar mais', coverage: 'Estado dos dados',
           foot1: 'Dados abertos: Câmara Municipal de Lisboa (CC0), Câmara Municipal de Cascais (CC BY), Agenda Cultural de Lisboa (CC BY). Mapa © OpenStreetMap. Meteorologia: IPMA.',
           foot2: 'Informação não confirmada aparece como “desconhecido”. Confirme sempre junto do local antes de sair.',
@@ -143,7 +143,7 @@ import community from '../../scripts/community.mjs';
           rain: 'Prevê-se chuva em Lisboa hoje ({p}%). Ver só atividades de interior?', rainBtn: 'Mostrar interior', locDenied: 'Sem localização. Pode escolher o município.', km: 'km', free: 'Grátis', search: 'Pesquisar…', eqp: 'Equipamento' },
         en: { filters: 'Filters', places: 'Places', events: 'Events', indoor: 'Indoor', outdoor: 'Outdoor', setting: 'Setting', area: 'Area', reset: 'Clear',
           sayFor: 'For', sayAllAges: 'all ages', sayBaby: 'babies (0–1)', sayToddler: '1–3 yrs', sayPreschool: '3–6 yrs', saySchool: '6–12 yrs', sayAnywhere: 'anywhere', sayBoth: 'indoor or outdoor', sayIndoor: 'indoor only', sayOutdoor: 'outdoor only', sayPlayground: 'playgrounds only', sayPark: 'gardens and parks only', sayLibrary: 'libraries only', sayNear: 'near me', sayWith: 'with', sayParking: 'parking', sayShade: 'shade on site', sayStroller: 'a pushchair entrance', sayCafe: 'a café or kiosk',
-          showPlaces1: 'Show 1 place', showPlaces: 'Show {n} places', weekTitle: 'This week', nextTitle: 'Upcoming events', seeAll: 'See all ({n})', event1: '1 event', eventsN: '{n} events', thisWeek: ' this week', unAge: 'without confirmed age', unSetting: 'without confirmed setting', unBoth: 'without confirmed age or setting', tagAge: 'Age not confirmed', tagSetting: 'Setting not confirmed', show: 'Show', hide: 'Hide', noDate: 'No events on this date.',
+          showPlaces1: 'Show 1 place', showPlaces: 'Show {n} places', weekTitle: 'This week', nextTitle: 'Upcoming events', seeAll: 'See all', event1: '1 event', eventsN: '{n} events', thisWeek: ' this week', unAge: 'without confirmed age', unSetting: 'without confirmed setting', unBoth: 'without confirmed age or setting', tagAge: 'Age not confirmed', tagSetting: 'Setting not confirmed', show: 'Show', hide: 'Hide', noDate: 'No events on this date.',
           hiddenAge1: 'hidden: age not confirmed', hiddenPlace1: '1 place hidden: age not confirmed', hiddenPlaces: '{n} places hidden: age not confirmed', anyAge: 'Show all ages', baby: 'Baby (0–1)', toddler: '1–3 yrs', preschool: '3–6 yrs', school: '6–12 yrs', near: '📍 Near me', showMap: 'Show map', hideMap: 'Hide map', saved: 'Saved', more: 'Show more', coverage: 'Data status',
           foot1: 'Open data: Lisbon City Council (CC0), Cascais Municipality (CC BY), Agenda Cultural de Lisboa (CC BY). Map © OpenStreetMap. Weather: IPMA.',
           foot2: 'Unconfirmed information is shown as “unknown”. Always check with the venue before you go.',
@@ -170,10 +170,14 @@ import community from '../../scripts/community.mjs';
         set(k: string, v: unknown) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
       };
 
+      const allAges = ['baby', 'toddler', 'preschool', 'school'];
+      // Ignore anything unexpected in storage, so a damaged value cannot stop the page.
+      const savedAges = () => { const v = store.get<unknown>('ages', []); return Array.isArray(v) ? v.filter((a) => allAges.includes(a)) : []; };
+
       const state = {
         amenities: new Set<Amenity>(),
         lang: store.get('lang', navigator.language.startsWith('pt') ? 'pt' : 'en'),
-        setting: '', eventsOpen: false, showUnconfirmed: false, ages: new Set<string>(store.get<string[]>('ages', [])),
+        setting: '', eventsOpen: false, showUnconfirmed: false, ages: new Set<string>(savedAges()),
         kind: '', muni: '', when: '', q: '', favsOnly: false, favs: new Set<string>(),
         pos: null as null | { lat: number; lon: number }, shown: 40, mapOn: false, locMsg: false,
       };
@@ -189,7 +193,8 @@ import community from '../../scripts/community.mjs';
       const t = (k: string) => T[state.lang][k] ?? k;
 
       const fmtDate = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon' }).format(d); // YYYY-MM-DD
-      const dayOffset = (n: number) => fmtDate(new Date(Date.now() + n * 864e5));
+      // Count calendar days, not 24-hour blocks, so clock changes never skip or repeat a day.
+      const dayOffset = (n: number) => new Date(Date.parse(fmtDate(new Date()) + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
       const isWeekend = (iso: string) => { const d = new Date(iso + 'T12:00:00Z').getUTCDay(); return d === 0 || d === 6; };
       const upcomingWeekend = () => { const out: string[] = []; for (let i = 0; i < 8; i++) { const d = dayOffset(i); if (isWeekend(d)) out.push(d); } return out.slice(0, 2); };
 
@@ -340,8 +345,8 @@ import community from '../../scripts/community.mjs';
         const html = failed.events ? '' : shown.map((e) => eventHtml(e, (open && wanted && e.future.find((d) => wanted.includes(d))) || e.future[0])).join('');
 
         const all = $('#events-all');
-        all.hidden = failed.events || !(confirmed.length || (any && (open || unconfirmed.some((e) => hasWeek && !inWeek(e)))));
-        all.textContent = t('seeAll').replace('{n}', String(confirmed.length));
+        all.hidden = failed.events || !any;
+        all.textContent = t('seeAll') + (confirmed.length ? ` (${confirmed.length})` : '');
         all.setAttribute('aria-expanded', String(open));
 
         const line = $('#events-unconfirmed'), n = unknown.length;
@@ -368,7 +373,7 @@ import community from '../../scripts/community.mjs';
         const join = (words: string[]) => new Intl.ListFormat(state.lang === 'pt' ? 'pt-PT' : 'en-GB', { type: 'conjunction' }).format(words);
         const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
         const part = (group: string, text: string, on: unknown) => `<button data-open-filter="${group}" class="${on ? 'on' : ''}">${esc(text)}</button>`;
-        const ages = ['baby', 'toddler', 'preschool', 'school'].filter((a) => state.ages.has(a));
+        const ages = allAges.filter((a) => state.ages.has(a));
         const prep = state.lang === 'pt' ? (state.muni === 'Amadora' ? 'na ' : 'em ') : state.muni ? 'in ' : '';
         const extras = [
           state.kind && t('say' + cap(state.kind)),
@@ -442,8 +447,9 @@ import community from '../../scripts/community.mjs';
         showCredit();
         $('#more').hidden = rows.length <= state.shown;
         const extra = hiddenAges ? ` · ${hiddenAges} ${t(hiddenAges === 1 ? 'hiddenAge1' : 'hiddenAges')}` : '';
-        $('#status').textContent = failed.places ? t('loadError')
+        const status = failed.places ? t('loadError')
           : `${rows.length} ${rows.length === 1 ? t('result') : t('results')}${extra}${state.locMsg ? ' · ' + t('locDenied') : ''}`;
+        if ($('#status').textContent !== status) $('#status').textContent = status; // no repeated announcements
         $('#filters-done').textContent = t(rows.length === 1 ? 'showPlaces1' : 'showPlaces').replace('{n}', String(rows.length));
         drawMap(rows);
       }
@@ -479,6 +485,17 @@ import community from '../../scripts/community.mjs';
         const gap = el.getBoundingClientRect().top - $('.top').offsetHeight;
         if (gap < 8) window.scrollBy(0, gap - 12);
       }
+      // Results that arrive late (location, retry) redraw the list: keep the user's place in it.
+      function keepFocus(redraw: () => void) {
+        const at = document.activeElement, card = at?.closest('#list .card');
+        const stops = (c?: Element | null) => [...(c?.querySelectorAll<HTMLElement>('a, button, summary, input, textarea, select') ?? [])];
+        const id = card?.querySelector<HTMLElement>('.heart')?.dataset.fav, i = stops(card).indexOf(at as HTMLElement);
+        redraw();
+        if (!card || card.isConnected) return;
+        const heart = [...document.querySelectorAll<HTMLElement>('#list .heart')].find((h) => h.dataset.fav === id);
+        const again = stops(heart?.closest('.card'))[i];
+        again ? again.focus({ preventScroll: true }) : focusOn($('#status'));
+      }
       new ResizeObserver(() => { document.documentElement.style.scrollPaddingTop = Math.max(88, $('.top').offsetHeight + 16) + 'px'; }).observe($('.top'));
 
       function syncPressed() {
@@ -506,7 +523,9 @@ import community from '../../scripts/community.mjs';
         $('#search-toggle').focus();
       }
 
+      let locating = 0; // a late answer to an older location request is ignored
       function clearFilters() {
+        locating++;
         Object.assign(state, { setting: '', kind: '', muni: '', when: '', q: '', pos: null, locMsg: false, favsOnly: false, showUnconfirmed: false });
         state.ages.clear(); state.amenities.clear(); store.set('ages', []);
         $<HTMLInputElement>('#q').value = '';
@@ -581,14 +600,19 @@ import community from '../../scripts/community.mjs';
         else if (el.id === 'clear') { clearFilters(); focusOn($('#status')); }
         else if (el.id === 'retry') {
           const inEvents = !!el.closest('#events');
-          load().then(() => focusOn(document.getElementById('retry') ?? (inEvents && !$('#events').hidden ? $('#events-title') : $('#status'))));
+          load().then(() => {
+            // Move focus only if the button went away, not if the user has moved on.
+            if (document.activeElement && document.activeElement !== document.body) return;
+            focusOn(document.getElementById('retry') ?? (inEvents && !$('#events').hidden ? $('#events-title') : $('#status')));
+          });
         }
         else if (el.id === 'near') {
+          const request = ++locating;
           if (state.pos) { state.pos = null; update(); return; }
-          const fail = () => { state.locMsg = true; render(); };
+          const fail = () => { if (request === locating) { state.locMsg = true; keepFocus(render); } };
           if (!navigator.geolocation) return fail();
           navigator.geolocation.getCurrentPosition(
-            (p) => { state.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; state.locMsg = false; update(); },
+            (p) => { if (request !== locating) return; state.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; state.locMsg = false; keepFocus(update); },
             fail, { timeout: 8000 });
         }
       });
@@ -622,14 +646,22 @@ import community from '../../scripts/community.mjs';
 
       syncPressed();
       // Each dataset loads on its own: one failing file must not take the other offline.
+      const loaded = { places: false, events: false };
       async function load() {
-        const get = (u: string) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
-        const [p, e] = await Promise.allSettled([get('data/places.json'), get('data/events.json')]);
-        failed.places = p.status !== 'fulfilled' || !Array.isArray(p.value);
-        failed.events = e.status !== 'fulfilled' || !Array.isArray(e.value);
-        if (!failed.places) places = (p as PromiseFulfilledResult<Place[]>).value;
-        if (!failed.events) events = (e as PromiseFulfilledResult<Ev[]>).value;
-        applyLang();
+        // A retry asks only for what is missing, so it cannot break data already on screen.
+        const get = async (key: 'places' | 'events') => {
+          if (loaded[key]) return;
+          try {
+            const r = await fetch(`data/${key}.json`);
+            const rows = r.ok ? await r.json() : null;
+            if (!Array.isArray(rows)) throw new Error(key);
+            if (key === 'places') places = rows; else events = rows;
+            loaded[key] = true;
+          } catch { /* shown as a load error with a retry */ }
+          failed[key] = !loaded[key];
+        };
+        await Promise.all([get('places'), get('events')]);
+        keepFocus(applyLang);
       }
       load();
     </script>
