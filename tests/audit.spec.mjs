@@ -50,9 +50,12 @@ test('published files are internally consistent and all places pass current rule
   // Reviewed IDs come from the committed catalogue, never from a flag on the published row.
   const json = async (f) => JSON.parse(await readFile(new URL(`../data/catalogue/${f}`, import.meta.url), 'utf8'));
   const register = loadRegister(await json('sources.json'));
-  const cat = loadCatalogue(await json('amadora.json'), register);
-  const reviewed = new Set(catalogueRows(cat, register).rows.map(r => r.id));
-  expect(auditPlaces(places, { reviewed, municipalities: { [cat.idPrefix]: cat.municipality } }).places).toEqual(places);
+  const files = await readdir(new URL('../data/catalogue/', import.meta.url));
+  const catalogues = await Promise.all(files.filter(f => f.endsWith('.json') && f !== 'sources.json')
+    .map(async f => loadCatalogue(await json(f), register)));
+  const reviewed = new Set(catalogues.flatMap(cat => catalogueRows(cat, register).rows.map(r => r.id)));
+  const municipalities = Object.fromEntries(catalogues.map(cat => [cat.idPrefix, cat.municipality]));
+  expect(auditPlaces(places, { reviewed, municipalities }).places).toEqual(places);
   const published = new Set(places.map(p => p.id));
   expect(published.has('lx-bib-310')).toBe(false);
   for (const [source, coverage] of Object.entries(sources)) {

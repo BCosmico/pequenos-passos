@@ -1,0 +1,1066 @@
+{
+  "schema": 1,
+  "municipality": "Lisboa",
+  "idPrefix": "lo",
+  "source": "lisboaOsm",
+  "idSeq": {
+    "pi": 16,
+    "jd": 0
+  },
+  "bbox": {
+    "minLon": -9.24,
+    "maxLon": -9.08,
+    "minLat": 38.68,
+    "maxLat": 38.8
+  },
+  "boundary": {
+    "ev": "ev-boundary",
+    "checked": "2027-01-01"
+  },
+  "evidence": {
+    "ev-boundary": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/relation/5400890",
+      "originalId": {
+        "type": "relation",
+        "id": 5400890
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Municipal boundary (admin_level 7, ref:ine 1106, source DGT CAOP 2021) used only to check that each pin lies inside Lisboa. Not published.",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-node-9589795617": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/node/9589795617",
+      "originalId": {
+        "type": "node",
+        "id": 9589795617
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = position of playground node 9589795617, rounded to 5 decimals; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2022-08-27",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-174668878": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/174668878",
+      "originalId": {
+        "type": "way",
+        "id": 174668878
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = area-weighted centroid of playground way 174668878 computed from its node coordinates, rounded to 5 decimals; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2022-05-13",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-575285984": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/575285984",
+      "originalId": {
+        "type": "way",
+        "id": 575285984
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name \"Parque infantil-Bairro da Encarnação\" changed to \"Parque infantil - Bairro da Encarnação\" (added the missing spaces around the hyphen). Pin = area-weighted centroid of playground way 575285984 computed from its node coordinates, rounded to 5 decimals; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2025-08-16",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-601622139": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/601622139",
+      "originalId": {
+        "type": "way",
+        "id": 601622139
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = area-weighted centroid of playground way 601622139 computed from its node coordinates, rounded to 5 decimals; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2025-08-06",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-733775020": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/733775020",
+      "originalId": {
+        "type": "way",
+        "id": 733775020
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = area-weighted centroid of playground way 733775020 computed from its node coordinates, rounded to 5 decimals; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2025-12-30",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1023095160": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/1023095160",
+      "originalId": {
+        "type": "way",
+        "id": 1023095160
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = area-weighted centroid of playground way 1023095160 computed from its node coordinates, rounded to 5 decimals; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2026-06-10",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-node-4692271436": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/node/4692271436",
+      "originalId": {
+        "type": "node",
+        "id": 4692271436
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = position of playground node 4692271436, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2022-09-03",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-159992191": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/159992191",
+      "originalId": {
+        "type": "way",
+        "id": 159992191
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 159992191. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2025-08-25",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-722569799": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/722569799",
+      "originalId": {
+        "type": "way",
+        "id": 722569799
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 722569799 computed from its node coordinates, rounded to 5 decimals; one of 2 mapped playgrounds in the park (the mapped area at the same spot as the node); not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2020-01-11",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-309096559": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/309096559",
+      "originalId": {
+        "type": "way",
+        "id": 309096559
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 309096559. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2020-08-24",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-node-14270881074": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/node/14270881074",
+      "originalId": {
+        "type": "node",
+        "id": 14270881074
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = position of playground node 14270881074, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2026-10-10",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-804548953": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/804548953",
+      "originalId": {
+        "type": "way",
+        "id": 804548953
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 804548953. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2026-10-10",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-633311250": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/633311250",
+      "originalId": {
+        "type": "way",
+        "id": 633311250
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 633311250 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2024-10-27",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-27258672": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/27258672",
+      "originalId": {
+        "type": "way",
+        "id": 27258672
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 27258672. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2024-09-12",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-681333807": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/681333807",
+      "originalId": {
+        "type": "way",
+        "id": 681333807
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 681333807 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2023-03-28",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-97690267": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/97690267",
+      "originalId": {
+        "type": "way",
+        "id": 97690267
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from garden way 97690267. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2023-07-09",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1116387848": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/1116387848",
+      "originalId": {
+        "type": "way",
+        "id": 1116387848
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1116387848 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2022-11-22",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-27280325": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/27280325",
+      "originalId": {
+        "type": "way",
+        "id": 27280325
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 27280325. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2022-11-22",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1278644659": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/1278644659",
+      "originalId": {
+        "type": "way",
+        "id": 1278644659
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1278644659 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2024-07-15",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-151747288": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/151747288",
+      "originalId": {
+        "type": "way",
+        "id": 151747288
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 151747288. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2026-06-08",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1291722769": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/1291722769",
+      "originalId": {
+        "type": "way",
+        "id": 1291722769
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1291722769 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2025-05-23",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-190596806": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/190596806",
+      "originalId": {
+        "type": "way",
+        "id": 190596806
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 190596806. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2017-11-25",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1312852441": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/1312852441",
+      "originalId": {
+        "type": "way",
+        "id": 1312852441
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1312852441 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2024-09-02",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1312852445": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/1312852445",
+      "originalId": {
+        "type": "way",
+        "id": 1312852445
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 1312852445. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2024-09-02",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1394219863": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/1394219863",
+      "originalId": {
+        "type": "way",
+        "id": 1394219863
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1394219863 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2025-08-22",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-97717705": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/way/97717705",
+      "originalId": {
+        "type": "way",
+        "id": 97717705
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 97717705. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2025-08-22",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    }
+  },
+  "places": [
+    {
+      "id": "lo-pi-1",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "node",
+          "id": 9589795617,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Infantil da Sarmento Beires",
+        "lat": 38.74199,
+        "lon": -9.12804,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-node-9589795617"
+        ],
+        "location": [
+          "ev-node-9589795617"
+        ],
+        "kind": [
+          "ev-node-9589795617"
+        ],
+        "setting": [
+          "ev-node-9589795617"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-2",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 174668878,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Canto da Música",
+        "lat": 38.76945,
+        "lon": -9.09212,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-174668878"
+        ],
+        "location": [
+          "ev-way-174668878"
+        ],
+        "kind": [
+          "ev-way-174668878"
+        ],
+        "setting": [
+          "ev-way-174668878"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-3",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 575285984,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque infantil - Bairro da Encarnação",
+        "lat": 38.77711,
+        "lon": -9.11903,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-575285984"
+        ],
+        "location": [
+          "ev-way-575285984"
+        ],
+        "kind": [
+          "ev-way-575285984"
+        ],
+        "setting": [
+          "ev-way-575285984"
+        ]
+      },
+      "rejected": [
+        {
+          "field": "ages",
+          "reason": "The object has min_age=3 and max_age=6, but the page cannot yet show an OpenStreetMap age wording, so ages are not published."
+        }
+      ],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-4",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 601622139,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Infantil Dona Estefânia",
+        "lat": 38.72949,
+        "lon": -9.14024,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-601622139"
+        ],
+        "location": [
+          "ev-way-601622139"
+        ],
+        "kind": [
+          "ev-way-601622139"
+        ],
+        "setting": [
+          "ev-way-601622139"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-5",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 733775020,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Infantil do Miradouro",
+        "lat": 38.7099,
+        "lon": -9.19067,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-733775020"
+        ],
+        "location": [
+          "ev-way-733775020"
+        ],
+        "kind": [
+          "ev-way-733775020"
+        ],
+        "setting": [
+          "ev-way-733775020"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-6",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 1023095160,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Infantil do Casal dos Machados",
+        "lat": 38.77295,
+        "lon": -9.10431,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1023095160"
+        ],
+        "location": [
+          "ev-way-1023095160"
+        ],
+        "kind": [
+          "ev-way-1023095160"
+        ],
+        "setting": [
+          "ev-way-1023095160"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-7",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 159992191,
+          "retired": false
+        },
+        {
+          "source": "lisboaOsm",
+          "type": "node",
+          "id": 4692271436,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim de Santos",
+        "lat": 38.70728,
+        "lon": -9.15426,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-159992191"
+        ],
+        "location": [
+          "ev-node-4692271436"
+        ],
+        "kind": [
+          "ev-node-4692271436"
+        ],
+        "setting": [
+          "ev-node-4692271436"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-8",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 309096559,
+          "retired": false
+        },
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 722569799,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Fernanda de Castro",
+        "lat": 38.70573,
+        "lon": -9.20902,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-309096559"
+        ],
+        "location": [
+          "ev-way-722569799"
+        ],
+        "kind": [
+          "ev-way-722569799"
+        ],
+        "setting": [
+          "ev-way-722569799"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-9",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 804548953,
+          "retired": false
+        },
+        {
+          "source": "lisboaOsm",
+          "type": "node",
+          "id": 14270881074,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Campo de Ourique",
+        "lat": 38.72315,
+        "lon": -9.16511,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-804548953"
+        ],
+        "location": [
+          "ev-node-14270881074"
+        ],
+        "kind": [
+          "ev-node-14270881074"
+        ],
+        "setting": [
+          "ev-node-14270881074"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-10",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 27258672,
+          "retired": false
+        },
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 633311250,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Alfredo Keil",
+        "lat": 38.71779,
+        "lon": -9.14511,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-27258672"
+        ],
+        "location": [
+          "ev-way-633311250"
+        ],
+        "kind": [
+          "ev-way-633311250"
+        ],
+        "setting": [
+          "ev-way-633311250"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-11",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 97690267,
+          "retired": false
+        },
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 681333807,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim da Parada dos Prazeres - Praça São João Bosco",
+        "lat": 38.71455,
+        "lon": -9.16948,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-97690267"
+        ],
+        "location": [
+          "ev-way-681333807"
+        ],
+        "kind": [
+          "ev-way-681333807"
+        ],
+        "setting": [
+          "ev-way-681333807"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-12",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 27280325,
+          "retired": false
+        },
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 1116387848,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Quinta da Alfarrobeira",
+        "lat": 38.74551,
+        "lon": -9.18789,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-27280325"
+        ],
+        "location": [
+          "ev-way-1116387848"
+        ],
+        "kind": [
+          "ev-way-1116387848"
+        ],
+        "setting": [
+          "ev-way-1116387848"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-13",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 151747288,
+          "retired": false
+        },
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 1278644659,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Henrique Lopes de Mendonça",
+        "lat": 38.73033,
+        "lon": -9.14401,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-151747288"
+        ],
+        "location": [
+          "ev-way-1278644659"
+        ],
+        "kind": [
+          "ev-way-1278644659"
+        ],
+        "setting": [
+          "ev-way-1278644659"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-14",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 190596806,
+          "retired": false
+        },
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 1291722769,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Largo Igreja",
+        "lat": 38.72665,
+        "lon": -9.16856,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-190596806"
+        ],
+        "location": [
+          "ev-way-1291722769"
+        ],
+        "kind": [
+          "ev-way-1291722769"
+        ],
+        "setting": [
+          "ev-way-1291722769"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-15",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 1312852445,
+          "retired": false
+        },
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 1312852441,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Infantil da Rua Gualdim Pais",
+        "lat": 38.73068,
+        "lon": -9.11663,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1312852445"
+        ],
+        "location": [
+          "ev-way-1312852441"
+        ],
+        "kind": [
+          "ev-way-1312852441"
+        ],
+        "setting": [
+          "ev-way-1312852441"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-pi-16",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 97717705,
+          "retired": false
+        },
+        {
+          "source": "lisboaOsm",
+          "type": "way",
+          "id": 1394219863,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Maria de Lourdes Pintasilgo",
+        "lat": 38.72331,
+        "lon": -9.14222,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-97717705"
+        ],
+        "location": [
+          "ev-way-1394219863"
+        ],
+        "kind": [
+          "ev-way-1394219863"
+        ],
+        "setting": [
+          "ev-way-1394219863"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    }
+  ],
+  "mappings": [
+    {
+      "app": "lo-pi-2",
+      "feed": "lx-jd-4243",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "lo-pi-7",
+      "feed": "lx-jd-4124",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "lo-pi-8",
+      "feed": "lx-jd-4120",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "lo-pi-10",
+      "feed": "lx-jd-4147",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "lo-pi-11",
+      "feed": "lx-jd-4138",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "lo-pi-13",
+      "feed": "lx-jd-4171",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    }
+  ],
+  "withdrawn": [],
+  "aliases": {}
+}

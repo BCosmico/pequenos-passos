@@ -15,14 +15,14 @@ const S = {
   pt: {
     partial: 'Cobertura parcial: só parques infantis e jardins verificados, a partir do OpenStreetMap. Sem eventos, atividades interiores nem previsão local.',
     noEvents: 'Sem eventos para Amadora nesta versão.', cascaisNoEvents: 'Ainda não temos eventos para Cascais',
-    credit: 'Espaços em Amadora: © contribuidores do OpenStreetMap (ODbL). Dados e licença',
+    credit: 'Todos os espaços em Amadora: © contribuidores do OpenStreetMap (ODbL). Dados e licença',
     hidden: 'ocultos por falta de idade confirmada', rain: 'Prevê-se chuva em Lisboa hoje', none: 'Nenhum resultado com estes filtros',
     unknownAges: 'Idades: desconhecido',
   },
   en: {
     partial: 'Partial coverage: verified playgrounds and parks only, from OpenStreetMap. No events, indoor activities or local forecast.',
     noEvents: 'No events for Amadora in this version.', cascaisNoEvents: 'We don’t have events for Cascais',
-    credit: 'Places in Amadora: © OpenStreetMap contributors (ODbL). Data and licence',
+    credit: 'All places in Amadora: © OpenStreetMap contributors (ODbL). Data and licence',
     hidden: 'hidden: age not confirmed', rain: 'Rain is forecast in Lisbon today', none: 'No results with these filters',
     unknownAges: 'Ages: unknown',
   },

@@ -1,0 +1,227 @@
+{
+ "decisions": [
+  {
+   "osm": "node/4936666866",
+   "verdict": "reject",
+   "reason": "Duplicate: 'Farol' is one of several play areas inside Parque Recreativo do Alto da Serafina, where council playground lx-pi-16 (81 m) already stands for the park (rule 4)."
+  },
+  {
+   "osm": "node/5446365019",
+   "verdict": "hold",
+   "reason": "Tagged as sourced from the Lisbon open data, but the council playground feed does not list it; the only council row with this name is the park lx-jd-4164, about 2 km from this node (rule 6)."
+  },
+  {
+   "osm": "node/5446365021",
+   "verdict": "reject",
+   "reason": "Duplicate of council playground lx-pi-120, which has the identical name and is 69 m away."
+  },
+  {
+   "osm": "node/6791631001",
+   "verdict": "reject",
+   "reason": "Residents' facility: the node is tagged building=apartments, is named after Bloco E and lies in the walled Villa Restelo residential development; there is no access tag."
+  },
+  {
+   "osm": "node/9589795617",
+   "verdict": "accept",
+   "nameFrom": "self",
+   "reason": "Named standalone playground with opening_hours=24/7 on Rua Sarmento de Beires; no council playground within 450 m and no school within 40 m. Tree cover hides the spot in the 2025 aerial photo, which neither confirms nor contradicts it."
+  },
+  {
+   "osm": "node/11033777276",
+   "verdict": "hold",
+   "reason": "No access, operator, opening hours or containing park, and a kindergarten is mapped 37 m away, so public access has no evidence."
+  },
+  {
+   "osm": "node/11878804721",
+   "verdict": "hold",
+   "reason": "No access tag and the containing park has no name; the 2025 aerial photo shows a courtyard between apartment blocks. Council playground lx-pi-53 (185 m) is a separate visible play area, so this is not clearly a duplicate."
+  },
+  {
+   "osm": "node/11886704388",
+   "verdict": "reject",
+   "reason": "Commercial indoor venue: indoor=yes with a business website and a description offering workshops, parties and events."
+  },
+  {
+   "osm": "way/75193482",
+   "verdict": "reject",
+   "reason": "Paid venue: the pin lies inside the Jardim Zoológico de Lisboa polygon (way/30104081, tourism=zoo) and there is no access tag."
+  },
+  {
+   "osm": "way/174668878",
+   "verdict": "accept",
+   "nameFrom": "self",
+   "mappings": [
+    {
+     "feed": "lx-jd-4243",
+     "relation": "distinct"
+    }
+   ],
+   "reason": "Specifically named, access=yes, inside Jardim de Timor and the council-operated Jardim Garcia de Orta, 24 m inside the municipal border. Council row lx-jd-4243 (279 m) is the park, not this playground."
+  },
+  {
+   "osm": "way/575285984",
+   "verdict": "accept",
+   "nameFrom": "self",
+   "name": "Parque infantil - Bairro da Encarnação",
+   "nameChange": "added the missing spaces around the hyphen",
+   "rejected": [
+    {
+     "field": "ages",
+     "reason": "The object has min_age=3 and max_age=6, but the page cannot yet show an OpenStreetMap age wording, so ages are not published."
+    }
+   ],
+   "reason": "Named standalone fenced playground with access=yes; no council playground within 450 m or on Praça do Norte. The 2025 aerial photo shows a playground in an open public square."
+  },
+  {
+   "osm": "way/601622139",
+   "verdict": "accept",
+   "nameFrom": "self",
+   "reason": "Named standalone playground operated by Junta de Freguesia de Arroios with public opening hours; Hospital Dona Estefânia is mapped nearby but the playground is not inside it. Nearest council playground is lx-pi-99 (310 m), a different garden."
+  },
+  {
+   "osm": "way/665881531",
+   "verdict": "reject",
+   "reason": "Residents-only: no access tag, inside the walled Villa Restelo development next to a block tagged access=residents, and the 2025 aerial photo shows it between the development's ball court and swimming pool."
+  },
+  {
+   "osm": "way/733775020",
+   "verdict": "accept",
+   "nameFrom": "self",
+   "reason": "Named playground with access=yes in the Jardim do Miradouro do Casalinho da Ajuda recreation ground; no council playground within 450 m or by that street or area name. Play equipment is visible in the 2025 aerial photo."
+  },
+  {
+   "osm": "way/1006604805",
+   "verdict": "hold",
+   "reason": "Named playground with access=yes, but the 2025 aerial photo shows an empty sand circle in open view with no equipment, as in Largo do Bebedouro and Parque Daniel Filipe. Needs a visit. Manager changed accept to hold."
+  },
+  {
+   "osm": "way/1023095160",
+   "verdict": "accept",
+   "nameFrom": "self",
+   "reason": "Named playground with access=yes; nearest council playgrounds are lx-pi-52 (350 m) and lx-pi-197 (390 m), both on other streets. The 2025 aerial photo shows a surfaced play area on open ground."
+  },
+  {
+   "osm": "way/1081647722",
+   "verdict": "hold",
+   "reason": "Tagged leisure=playground but also place=square, sport=multi and surface=concrete; the 2025 aerial photo, which changed this verdict, shows a bare paved strip with no visible play equipment."
+  },
+  {
+   "osm": "way/1194282926",
+   "verdict": "reject",
+   "reason": "access=restricted and described as only for children of the paediatric service, inside the Instituto Português de Oncologia."
+  },
+  {
+   "osm": "node/4692271436",
+   "verdict": "accept",
+   "nameFrom": "way/159992191",
+   "mappings": [
+    {
+     "feed": "lx-jd-4124",
+     "relation": "distinct"
+    }
+   ],
+   "reason": "access=yes inside the council-operated Jardim de Santos; council row lx-jd-4124 (31 m) is the park, and no council playground stands for it."
+  },
+  {
+   "osm": "node/5359058352",
+   "verdict": "accept",
+   "nameFrom": "way/309096559",
+   "pinFrom": "way/722569799",
+   "pinWhy": "the mapped area at the same spot as the node",
+   "mappings": [
+    {
+     "feed": "lx-jd-4120",
+     "relation": "distinct"
+    }
+   ],
+   "reason": "Inside the council-operated Jardim Fernanda de Castro, with access=yes on the playground area way/722569799; council row lx-jd-4120 (21 m) is the park. The playground is clearly visible in the 2025 aerial photo.",
+   "pinEdited": "2020-01-11"
+  },
+  {
+   "osm": "node/14270881074",
+   "verdict": "accept",
+   "nameFrom": "way/804548953",
+   "reason": "Inside the named park Jardim Campo de Ourique, with seasonal opening hours, and visible in the 2025 aerial photo. It is about 600 m north of the Jardim da Parada (lx-jd-4148, also called Jardim de Campo de Ourique), a different site."
+  },
+  {
+   "osm": "way/576441581",
+   "verdict": "hold",
+   "reason": "A real, separate playground (access=yes, equipment visible in the 2025 aerial photo), but council playgrounds lx-pi-180 and lx-pi-185 already stand for Parque Tejo about 630 m north, and the rules allow one row per park (rule 4). Adding it needs a rule for very large parks."
+  },
+  {
+   "osm": "way/633311250",
+   "verdict": "accept",
+   "nameFrom": "way/27258672",
+   "mappings": [
+    {
+     "feed": "lx-jd-4147",
+     "relation": "distinct"
+    }
+   ],
+   "reason": "access=yes inside the council-operated Jardim Alfredo Keil; council row lx-jd-4147 (16 m) is the park. The playground is clearly visible in the 2025 aerial photo."
+  },
+  {
+   "osm": "way/681333807",
+   "verdict": "accept",
+   "nameFrom": "way/97690267",
+   "mappings": [
+    {
+     "feed": "lx-jd-4138",
+     "relation": "distinct"
+    }
+   ],
+   "reason": "access=yes inside the council-operated Jardim da Parada dos Prazeres; council row lx-jd-4138 (12 m) is the park. The playground is clearly visible in the 2025 aerial photo."
+  },
+  {
+   "osm": "way/788178445",
+   "verdict": "reject",
+   "reason": "Duplicate: it lies in Parque Infantil do Alvito, where council playground lx-pi-140 (84 m, Parque Recreativo do Alvito) already stands for the park (rule 4)."
+  },
+  {
+   "osm": "way/828456296",
+   "verdict": "reject",
+   "reason": "Duplicate under rule 4: council playground lx-pi-64 (258 m) already stands for the Parque da Quinta das Conchas e dos Lilases."
+  },
+  {
+   "osm": "way/828456302",
+   "verdict": "reject",
+   "reason": "Duplicate under rule 4: council playground lx-pi-64 (155 m) already stands for the Parque da Quinta das Conchas e dos Lilases. Nothing is mapped within 60 m of lx-pi-64, so this may be the same playground with an imprecise council pin."
+  },
+  {
+   "osm": "way/1116387848",
+   "verdict": "accept",
+   "nameFrom": "way/27280325",
+   "reason": "Inside the named park Quinta da Alfarrobeira and visible in the 2025 aerial photo. Council playground lx-pi-13 (188 m) is a separate play area in the Mata de São Domingos de Benfica, across the railway and main roads."
+  },
+  {
+   "osm": "way/1278644659",
+   "verdict": "accept",
+   "nameFrom": "way/151747288",
+   "mappings": [
+    {
+     "feed": "lx-jd-4171",
+     "relation": "distinct"
+    }
+   ],
+   "reason": "access=yes inside the council-operated Jardim Henrique Lopes de Mendonça, not in the school grounds 35 m away; council row lx-jd-4171 (19 m) is the park."
+  },
+  {
+   "osm": "way/1291722769",
+   "verdict": "accept",
+   "nameFrom": "way/190596806",
+   "reason": "access=yes inside the named park Largo Igreja; no council playground within 350 m or by that name. The 2025 aerial photo shows a surfaced play area in an open square."
+  },
+  {
+   "osm": "way/1312852441",
+   "verdict": "accept",
+   "nameFrom": "way/1312852445",
+   "reason": "Inside the named park Parque Infantil da Rua Gualdim Pais; no council playground within 250 m or on that street. Tree cover hides most of it in the 2025 aerial photo."
+  },
+  {
+   "osm": "way/1394219863",
+   "verdict": "accept",
+   "nameFrom": "way/97717705",
+   "reason": "Inside the named park Jardim Maria de Lourdes Pintasilgo, not in the neighbouring hospital grounds; council playground lx-pi-94 (218 m) is in a different garden. Play equipment is visible in the 2025 aerial photo."
+  }
+ ]
+}

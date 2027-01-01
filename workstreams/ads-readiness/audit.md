@@ -40,7 +40,7 @@ Re-checked through `https://dados.gov.pt/api/1/datasets/{slug}/` and the licence
 | `cascaisPlay` | `parques-infantis-3` | `cc-by`, listed as CC BY 4.0. The Cascais portal says "Creative Commons Attribution" with no version |
 | `agendaLx` | `agenda-cultural-de-lisboa` | `cc-by`, listed as CC BY 4.0 |
 
-Published place fields are names, addresses, coordinates, kind, equipment, age zones (as codes, worded by us), opening hours copied from the park description (`note`), one link and our credit. The `setting` and `thumb` values are ours. No photos and no long descriptions are copied.
+Published place fields are names, addresses, coordinates, kind, equipment, age zones (as codes, worded by us), opening hours copied from the park description (`note`), one link and our credit. The `setting` and `thumb` values are ours. The feed contributes no photos or long descriptions. The separate Wikimedia Commons photo register is reviewed below.
 
 ### Event fields
 
@@ -80,7 +80,7 @@ A single fact is generally not protected by copyright. Website terms and databas
 - **Icon**: `public/icon.svg` is a few basic shapes kept in this repository. No third-party source is recorded.
 - **Fonts**: `node_modules/@fontsource-variable/*/LICENSE` are SIL OFL 1.1. Commercial use is allowed; the fonts may not be sold on their own. Each copy should carry the copyright notice and licence. The font files on the live site contain the notice and a licence link, not the licence text.
 - **Leaflet**: `node_modules/leaflet/LICENSE` is BSD 2-Clause, which requires the notice and conditions to travel with the code. The live site's script and stylesheet contain no such notice (checked 2027-01-01).
-- **MapLibre** (added by S5) is not installed yet, so it is not verified here.
+- **MapLibre GL JS** (BSD 3-Clause) and **maplibre-gl-leaflet** (ISC) ship with the published software notices. The transitive notices include the full MIT terms and copyright from the packaged murmurhash-js README.
 
 ### Forecast
 
@@ -101,17 +101,18 @@ Links, as in `https://tiles.openfreemap.org/planet`: OpenFreeMap to `https://ope
 
 OpenFreeMap says commercial use is allowed, with no view limit or key. It gives no uptime guarantee. Its [terms](https://openfreemap.org/tos/) require whoever adds it to a site to be at least 18.
 
+## Reviewed photos
+
+Cross-checked all 28 entries in the [photo register](../../data/photos.json) against the full-original and crop checks in the [plan 013 review](../place-photos/review.md) and their matching source and licence rows in the [published derivative notice](../../public/img/photos/LICENCE.md). Each record has an approved review entry. The 37 cards retain per-photo attribution and the credits page lists each file in both languages. The crops retain the original licence, including ShareAlike. The 19 files held for full-size checks remain excluded.
+
 ## Open items and removals
 
-Nothing below is resolved. Items 1 to 3 are the owner's decision.
+An ad-enabled build excludes the 35 observations below. The default build retains them. The 18 Cascais observations still need an owner decision because the terms also mention personal use.
 
 1. **Cascais website facts (18), places `cs-pi-29`, `30`, `31`, `33`, `34`, `66`, `84`, `85`, `211`.** The terms forbid commercial use, and their "strictly personal" wording also reaches today's site without ads. *Recommendation:* ask the council for written permission. Without it, remove these facts before ads. Removal includes the only confirmed pushchair entrance (`cs-pi-66`), so that filter would show no places. The Cascais playground dataset is a separate CC BY source and is not affected.
 2. **Gulbenkian facts (3), place `lx-jd-4183`.** *Recommendation:* remove before ads, or ask the Foundation. Replace only with facts from an openly licensed source.
 3. **Lisbon web facts (10): `lisboa.pt` shade (`lx-jd-4124`, `4137`, `4139`, `4140`, `4150`, `4162`, `4204`) and `blx.cm-lisboa.pt` cafés (`lx-bib-170`, `297`, `343`).** *Recommendation:* the owner reads the terms in a browser. If they forbid commercial use or cannot be found, ask for permission or remove.
 4. **EMEL (3, `lx-pi-216`, `235`, `236`) and Lisbon Zoo (1, `lx-jd-4202`).** No licence. *Recommendation:* keep as bare facts with links if the owner accepts the small risk; otherwise remove.
-5. **Missing software and font notices.** *Recommendation:* S4 adds the Leaflet BSD text, both OFL texts (with copyright lines) and, after S5, the MapLibre notice to the credits page or a published text file.
-6. **Incomplete credits (S4, S5, S8).** The footer lacks dataset links, licence links and change notes, and still names IPMA. `public/data/LICENCE.md` still names IPMA and gives no CC licence or dataset links. The map still uses `tile.openstreetmap.org` until S5. These must be fixed before ads.
-7. **Visitor comments.** None are published. The email notice says a comment may be published but asks for no licence. *Recommendation:* add one sentence giving permission to publish and adapt, before publishing the first comment.
-8. **Photos (plan 013, another branch).** Reviewed Wikimedia Commons photos will be added by plan 013, credited per file in `data/photos.json`. Not audited here; **check them at integration**, including share-alike and identifiable people.
+5. **Visitor comments.** None are published. The email notice says a comment may be published but asks for no licence. *Recommendation:* add one sentence giving permission to publish and adapt, before publishing the first comment.
 
-Not verified: the terms of `lisboa.pt` and `blx.cm-lisboa.pt`; the amenity paraphrases against their pages; MapLibre's licence; the map styles, fonts and icons that S5's chosen style loads. The hosting terms are handled by plan 015 and `docs/hosting.md`, not by this audit.
+Not verified: the terms of `lisboa.pt` and `blx.cm-lisboa.pt`; the amenity paraphrases against their pages. See [hosting](../../docs/hosting.md) for deployment terms. The ODbL rows for all three municipalities retain the credits and extract from [plan 014](../../plans/014-osm-places.md).

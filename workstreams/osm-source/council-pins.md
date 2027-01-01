@@ -1,0 +1,23 @@
+# Four doubtful Lisbon council playground pins
+
+Checked 2027-01-01. These are proposals only; the owner decides. **No pin has enough evidence to propose hiding.**
+
+## Method
+
+- DGT orthophotos from the WMS on `cartografia.dgterritorio.gov.pt`: `Ortos2025-RGB` at 80 m and 250 m around each pin (700 m for 250 and 252), and `Ortos2018-RGB` for change over time. Credit: **DGT, ortofotos 2025, CC BY** (2018 images: DGT, ortofotos 2018). The index layers returned no capture day, so only the year is known.
+- One Overpass query for all four pins (playground, park, construction, buildings within 250 m), data as of 2027-01-01. Objects farther than 250 m can appear in the reply when part of them is within range. Distances are to object centres. Credit: **© OpenStreetMap contributors, ODbL 1.0**.
+- Council dataset [Parques infantis](https://dados.gov.pt/datasets/parques-infantis) (CC0, last update 2026-10-30). It still lists all four. It has no date or status field per record: only code, address, name, manager (`JF` parish or `CML` council), council service and IDs. Listing alone does not show that a playground is open.
+- No council web pages or commercial map photos were used. No site visit.
+
+## Limits
+
+A 25 cm photo can miss small or shaded equipment. The 2025 photo is at least a year old. OSM absence is not counted against a pin. The 2018 and 2025 photos are one kind of evidence, not two independent signs about today.
+
+## Verdicts
+
+| ID and name | Photo | OSM (last edit) | Dataset | Verdict | Confidence and reason |
+|---|---|---|---|---|---|
+| `lx-pi-250` Parque Infantil do Parque Urbano Mar e Vila | 2025: pin at a wall on the edge of a large building site, with new paths being laid out; no finished playground seen in the park area. 2018: empty land and trees. | Park [way 1258451610](https://www.openstreetmap.org/way/1258451610), centre 116 m, `start_date=2026-04-19`, `fixme=limits` (2026-04-19). Playground [way 1479936412](https://www.openstreetmap.org/way/1479936412), unnamed, 233 m north-north-east in a housing courtyard (2026-02-18); no link to this record shown. No playground mapped at the pin. | Listed, `CML` | **Keep, needs a visit** | Low that it is open at this pin. The building site is older than the park's OSM start date, so the photo may show the park before it opened. Only one sign against (the photo), and it is out of date. |
+| `lx-pi-252` Parque Infantil do Loteamento das Forças Armadas | 2025: pin beside a round shaft inside an active building site with a crane. 2018: rough ground next to an unpaved car park. A small playground-like area with yellow equipment is visible about 110 m north-west, between two large blocks. | Playground [way 1414270920](https://www.openstreetmap.org/way/1414270920), unnamed, 111 m north-west (2025-07-12), at that spot. Nearby development lots are mapped as finished buildings, e.g. [way 1003762784](https://www.openstreetmap.org/way/1003762784) (2024-01-16). No playground or construction area mapped at the pin. | Listed, `CML` | **Keep, needs a visit** (visit this one first) | Low that it exists at this pin. The photo is strong for 2025, but nothing independent shows the state now. The playground 110 m away may or may not be this record: do not move the pin without a visit. |
+| `lx-pi-225` Parque Infantil do Bairro Santos ao Rego | 2025: nothing at the pin itself (trees and verge), but about 30 m east-north-east there is a fenced strip with multicoloured surfacing beside the street, with a building site behind it. 2018: that strip did not have the coloured surface. | No playground within 250 m. Construction area [way 1589942758](https://www.openstreetmap.org/way/1589942758), 208 m south, not at the pin (2026-12-04). | Listed, `JF`, same street as the photo | **Keep, needs a visit** | Medium. The coloured strip looks like a play area put in after 2018, so the pin is probably about 30 m off. Equipment cannot be made out, and it could be a painted games area. |
+| `lx-pi-229` Parque Infantil da Rua Tenente-Coronel Ribeiro dos Reis | 2025: **equipment is visible**. A surfaced playground with red and green flooring and play items about 30 m south of the pin, and a sand square with a wooden frame about 20 m south-west. Both are partly under trees. | Nearest mapped playgrounds are 178 m ([way 986086424](https://www.openstreetmap.org/way/986086424), 2021-09-23) and 206 m ([way 1116387848](https://www.openstreetmap.org/way/1116387848), 2022-11-22); neither is this one. | Listed, `JF` | **Keep** | High. The earlier "no equipment" reading does not hold at closer zoom. The pin could be moved about 30 m south, but that is a separate owner decision. |

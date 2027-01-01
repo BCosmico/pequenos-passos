@@ -417,12 +417,12 @@ test.describe('5. committed artifacts', () => {
       total += published;
     }
     expect(total).toBe(places.length);
-    expect(cov.sources.amadoraOsm).toMatchObject({ ok: true, records: 20, kept: 20, withheld: {}, status: 'ok' });
+    expect(cov.sources.amadoraOsm).toMatchObject({ ok: true, records: 25, kept: 25, withheld: {}, status: 'ok' });
     expect(new Set(places.map((p) => p.id)).size).toBe(places.length);
   });
 
   test('every Amadora row: inside the box, no ages, ODbL, credited, only allow-listed keys', () => {
-    expect(amadora).toHaveLength(20);
+    expect(amadora).toHaveLength(25);
     const b = cat.bbox;
     for (const p of amadora) {
       expect(p.lon, p.id).toBeGreaterThanOrEqual(b.minLon);
@@ -437,7 +437,7 @@ test.describe('5. committed artifacts', () => {
       for (const k of Object.keys(p)) expect(ALLOWED, `${p.id}.${k}`).toContain(k);
       expect(p.ageNote ?? null, p.id).toBeNull();
     }
-    expect(new Set(amadora.map((p) => `${p.lat},${p.lon}`)).size).toBe(20);
+    expect(new Set(amadora.map((p) => `${p.lat},${p.lon}`)).size).toBe(25);
     expect(cat.places.filter((p) => p.status === 'active').map((p) => p.id).sort()).toEqual(amadora.map((p) => p.id).sort());
   });
 
@@ -447,7 +447,9 @@ test.describe('5. committed artifacts', () => {
     expect(x.licence).toBe('ODbL-1.0');
     expect(x.licenceUrl).toMatch(/opendatacommons\.org\/licenses\/odbl/);
     expect(x.attribution).toMatch(/OpenStreetMap/);
-    for (const k of ['snapshot', 'method']) expect(x[k]).toBeTruthy();
+    expect(x.method).toBeTruthy();
+    expect(Object.keys(x.snapshots)).toEqual([...new Set(x.rows.map((p) => p.source))].sort());
+    for (const [key, date] of Object.entries(x.snapshots)) expect(date, key).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(rd('public/data/LICENCE.md').toString()).toMatch(/ODbL/);
   });
 
@@ -483,9 +485,10 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
   const current = rdJson('public/data/places.json');
   const by = (rows, m) => rows.filter((p) => p.municipality === m);
   const AM = by(current, 'Amadora');
+  const oeiras = by(current, 'Oeiras');
   const T = {
-    pt: { hidden: 'ocultos por falta de idade confirmada', none: 'Nenhum resultado com estes filtros', partial: 'Cobertura parcial' },
-    en: { hidden: 'hidden: age not confirmed', none: 'No results with these filters', partial: 'Partial coverage' },
+    pt: { hidden: 'ocultos por falta de idade confirmada', none: 'Nenhum resultado com estes filtros', partial: 'Cobertura parcial', oeirasEvents: 'Sem eventos para Oeiras nesta versão.', osm: ['Todos os espaços em Amadora e Oeiras', 'Alguns espaços em Lisboa'] },
+    en: { hidden: 'hidden: age not confirmed', none: 'No results with these filters', partial: 'Partial coverage', oeirasEvents: 'No events for Oeiras in this version.', osm: ['All places in Amadora and Oeiras', 'Some places in Lisboa'] },
   };
 
   async function open(page, lang, favs) {
@@ -505,26 +508,37 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
 
   test('baseline: Lisboa and Cascais source fields match the pre-Amadora baseline, Amadora is new', () => {
     expect(by(baseline, 'Amadora')).toHaveLength(0);
-    for (const m of ['Lisboa', 'Cascais']) expect(by(current, m).map(({ thumb, ...original }) => original)).toEqual(by(baseline, m));
-    expect(current).toHaveLength(baseline.length + 20);
+    for (const m of ['Lisboa', 'Cascais']) expect(by(current, m).filter((p) => p.catalogue !== 1).map(({ thumb, ...original }) => original)).toEqual(by(baseline, m));
+    expect(current).toHaveLength(baseline.length + 60);
   });
 
   for (const lang of ['pt', 'en']) {
     test.describe(lang, () => {
-      test('selector offers Amadora and municipality counts match the data', async ({ page }) => {
+      test('selector offers Amadora and Oeiras, and municipality counts match the data', async ({ page }) => {
         await open(page, lang);
-        await expect(page.locator('#muni option')).toHaveText([/./, 'Amadora', 'Cascais', 'Lisboa']);
+        await expect(page.locator('#muni option')).toHaveText([/./, 'Amadora', 'Cascais', 'Lisboa', 'Oeiras']);
         expect(await count(page)).toBe(current.length);
         for (const m of ['Lisboa', 'Cascais']) {
           await page.selectOption('#muni', m);
-          expect(await count(page), m).toBe(by(baseline, m).length);
+          expect(await count(page), m).toBe(by(current, m).length);
           await expect(page.locator('#partial')).toBeHidden();
         }
         await page.selectOption('#muni', 'Amadora');
-        expect(await count(page)).toBe(20);
+        expect(await count(page)).toBe(AM.length);
         await expect(page.locator('#partial')).toContainText(T[lang].partial);
-        await expect(page.locator('.card')).toHaveCount(20);
-        await expect(page.locator('.card .src')).toHaveText(Array(20).fill('OpenStreetMap contributors (ODbL)'));
+        await expect(page.locator('.card')).toHaveCount(AM.length);
+        await expect(page.locator('.card .src')).toHaveText(Array(AM.length).fill('OpenStreetMap contributors (ODbL)'));
+      });
+
+      test('Oeiras has partial coverage and the footer distinguishes Lisbon’s mixed sources', async ({ page }) => {
+        await open(page, lang);
+        await page.selectOption('#muni', 'Oeiras');
+        expect(await count(page)).toBe(oeiras.length);
+        await expect(page.locator('#partial')).toContainText(T[lang].partial);
+        await expect(page.getByText(T[lang].oeirasEvents, { exact: true })).toBeVisible();
+        const credit = page.locator('#osm-credit');
+        for (const label of T[lang].osm) await expect(credit).toContainText(label);
+        await expect(credit.locator('a[href="data/LICENCE.md"]')).toBeVisible();
       });
 
       test('map and list agree, combined filters, empty results, clearing', async ({ page }) => {
@@ -532,7 +546,7 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
         await page.selectOption('#muni', 'Amadora');
         await page.click('#toggle-map');
         const pins = page.locator('#map path.leaflet-interactive, #map .leaflet-marker-icon');
-        await expect(pins).toHaveCount(20);
+        await expect(pins).toHaveCount(AM.length);
         await page.selectOption('#kind', 'playground');
         await expect(page.locator('.card')).toHaveCount(AM.filter((p) => p.kind === 'playground').length);
         await expect(pins).toHaveCount(AM.filter((p) => p.kind === 'playground').length);
@@ -560,12 +574,12 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
         for (const age of ['baby', 'toddler', 'preschool', 'school']) {
           await page.click(`[data-age=${age}]`);
           expect(await count(page), age).toBe(0);
-          await expect(page.locator('#status')).toContainText(`20 ${T[lang].hidden}`);
+          await expect(page.locator('#status')).toContainText(`${AM.length} ${T[lang].hidden}`);
           await expect(page.locator('.card')).toHaveCount(0);
           await expect(page.locator('.empty')).toContainText(T[lang].none);
           await page.click(`[data-age=${age}]`);
         }
-        await expect(page.locator('.card')).toHaveCount(20);
+        await expect(page.locator('.card')).toHaveCount(AM.length);
       });
 
       test('a saved Amadora place survives reload; existing Lisbon and Cascais favourites still resolve', async ({ page }) => {

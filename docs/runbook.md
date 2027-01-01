@@ -40,7 +40,7 @@ Use this only when the live `data/release.json` or a live data file is corrupt o
 Each override is a deliberate, owner-approved action. Record it in the plan handoff.
 
 ### Withdraw, local check and migration
-**Withdraw a source or a place.** Set the source `status` to `withdrawn` (or `quarantined`) in `data/catalogue/sources.json`, or add the ID to `withdrawn` (with a reason) in `data/catalogue/amadora.json`. Its rows then stop being published, fallback included. Rebuild and deploy. **During a recovery failure** (every run fails closed) the takedown cannot deploy normally: commit it, then follow the [manual override](#manual-override-corrupt-live-release). If more than half of a source is removed deliberately, set `rebaseline` `{date, reason}` in the register in the same pull request, or the volume rule restores the old rows.
+**Withdraw a source or a place.** Set the source `status` to `withdrawn` (or `quarantined`) in `data/catalogue/sources.json`, or add the ID to `withdrawn` (with a reason) in that source's file in `data/catalogue/`. Its rows then stop being published, fallback included. Rebuild and deploy. **During a recovery failure** (every run fails closed) the takedown cannot deploy normally: commit it, then follow the [manual override](#manual-override-corrupt-live-release). If more than half of a source is removed deliberately, set `rebaseline` `{date, reason}` in the register in the same pull request, or the volume rule restores the old rows.
 
 **Local check without the network.** `RECOVERY=committed npm run import` uses the committed JSON as previous (recorded as `committed` off CI, `committed-override` in CI). Do not regenerate `public/data` unless you are the importer owner.
 

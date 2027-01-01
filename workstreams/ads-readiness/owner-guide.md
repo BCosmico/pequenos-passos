@@ -1,6 +1,6 @@
 # Before you turn ads on
 
-A guide for the site owner. Everything here is optional until you want ads. The site works the same without them. This is not legal or tax advice.
+Review the privacy page and approve the release first. Steps 2 to 6 apply before turning on ads.
 
 ## 1. Approve the release, with ads off
 
@@ -12,7 +12,7 @@ The place lists are fine for ads. But 35 of the 70 extra details (parking, shade
 
 With ads on, the site leaves those details out by itself. To show them next to ads, get written permission first (Cascais council, Gulbenkian), or read the terms yourself (Lisbon council, its libraries, EMEL, the Zoo). Then ask an agent to add the source to the cleared list. The only confirmed pushchair entrance is one of the 35.
 
-Cascais's terms also limit use to personal purposes, which could apply to today's site without ads. Removing its 18 details now is the cautious choice.
+Cascais's terms also limit use to personal purposes, which could apply to today's site without ads. Decide whether to remove those 18 details from the ads-off site or seek permission to keep them.
 
 ## 3. Decide what the site says about you
 

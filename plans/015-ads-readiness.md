@@ -1,12 +1,14 @@
 # 015 · Ready for ads
 
-P1 · Planned · Unassigned · 1 January 2027
+P1 · Local release candidate · Codex · 1 January 2027
 
 ## Resume here
 
-Nothing is built. The owner asked for everything needed before ads and pre-approved the team that `/dev-team` suggests (1 January 2027). Start with S1–S3, which do not touch `index.astro`. Plan 013 is editing that file, so S4 and S5 wait for its card work.
+The local v0.8.0 candidate is on `dev-team/ads-readiness-7e2a`. It includes the released photos and OpenStreetMap catalogues from v0.7.0. Ads and the Cloudflare deployment job default to off.
 
-**Not authorised:** pushing, tagging, deploying, opening accounts, moving the site, spending money or turning ads on. Baseline: v0.5.0 at `e8fcb22`.
+See the [licence audit](../workstreams/ads-readiness/audit.md), the [owner guide](../workstreams/ads-readiness/owner-guide.md) and the [screenshots](../workstreams/ads-readiness/screenshots/). The independent review flagged photo evidence, the murmurhash-js notice and ad layout shifts. The photo register now links to the prior full-resolution checks, the MIT notice is included, and an empty slot in the viewport closes once it leaves view.
+
+The owner reviews the privacy page, decides whether to retain the 18 Cascais observations in an ads-off release, and approves any release. A separate decision covers account setup, hosting, consent and ads. With ads enabled, the build filters out all 35 uncleared observations.
 
 ## Goal
 
@@ -93,12 +95,12 @@ S1, S2 and S3 can run in parallel. `index.astro` has one writer at a time: 013 f
 ## Acceptance
 
 - [ ] Every source in the app allows commercial use, or its use is removed. The audit shows the evidence.
-- [ ] Credits name the source, licence and changes in PT and EN.
+- [x] Credits name the source, licence and changes in PT and EN.
 - [ ] The privacy page matches what the built site does. The owner has read it.
-- [ ] With default settings there is no ad code and no change to the address.
+- [x] With default settings there is no ad code and no change to the address.
 - [ ] Build and the full Playwright suite pass. Independent findings are resolved or recorded.
-- [ ] `docs/sources.md`, `architecture.md`, `runbook.md`, `budget.md`, `public/data/LICENCE.md`, `README.md`, `AGENTS.md` (rules 3 and 4, and known gaps) and the index are updated.
-- [ ] The owner approved the release. Use the next free minor version after 013.
+- [x] `docs/sources.md`, `architecture.md`, `runbook.md`, `budget.md`, `public/data/LICENCE.md`, `README.md`, `AGENTS.md` (rules 3 and 4, and known gaps) and the index are updated.
+- [ ] The owner approved the release. The candidate version is v0.8.0, after v0.7.0.
 
 ## Owner steps after the code is ready
 

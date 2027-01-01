@@ -270,8 +270,8 @@ test('Minor 5: odbl-extract.json is a pipeline file listed in the manifest and c
   const r = await run(empty, { lisbonPlay: feed([good(1, 'lisbonPlay')]) }, withCat());
   expect(Object.keys(r.files)).toEqual(['places.json', 'events.json', 'coverage.json', 'odbl-extract.json', 'release.json']); // manifest last
   const ex = JSON.parse(r.files['odbl-extract.json']);
-  expect(ex).toMatchObject({ licence: 'ODbL-1.0', attribution: '© OpenStreetMap contributors', snapshot: null });
-  expect(Object.keys(ex)).toEqual(['licence', 'licenceUrl', 'attribution', 'attributionUrl', 'snapshot', 'method', 'rows']);
+  expect(ex).toMatchObject({ licence: 'ODbL-1.0', attribution: '© OpenStreetMap contributors', snapshots: { zzOsm: null } });
+  expect(Object.keys(ex)).toEqual(['licence', 'licenceUrl', 'attribution', 'attributionUrl', 'snapshots', 'method', 'rows']);
   expect(ex.rows.map((p) => p.id)).toEqual(['zz-pi-1', 'zz-pi-2', 'zz-jd-1']);
   expect(r.release.files['odbl-extract.json']).toMatchObject({ bytes: Buffer.byteLength(r.files['odbl-extract.json']), count: 3 });
   expect(REQUIRED_FILES).toEqual(['places.json', 'events.json', 'coverage.json']);

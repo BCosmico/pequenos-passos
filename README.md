@@ -1,10 +1,12 @@
 # Pequenos Passos — family outings in Portugal
 
-[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.6.0 · 1 January 2027 (reviewed place photos)
+[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.7.0 live · v0.8.0 local candidate · 1 January 2027
 
 [Parallel work plans](plans/README.md) · [Agent coordination](docs/agents.md) · [Publication audit](docs/audit.md) · [Amenities](docs/amenities.md) · [Moderation](docs/moderation.md)
 
 ## Status
+
+[Plan 014](plans/014-osm-places.md#resume-here) adds 19 playgrounds in Oeiras, 16 in Lisbon and five in Amadora. The 551-place release snapshot includes 60 reviewed OpenStreetMap rows, available with their attribution and licence in the [data extract](public/data/odbl-extract.json). Oeiras and Amadora have playground coverage only, with no events or local forecast.
 
 [Plan 013](plans/013-real-photos.md#resume-here) adds 28 local photos and visible credits to 37 Lisbon cards. Playground cards label views of the surrounding park. The default list puts photos first until a search, location or filter is active. The [contact sheet](workstreams/place-photos/contact-sheet.html) shows the approved images.
 
@@ -12,17 +14,17 @@ GitHub Pages remains the host. [009 · Amadora expansion](plans/009-municipality
 
 [012 · Filter summary and events strip](plans/012-filter-summary.md#resume-here) replaces the Locais and Eventos tabs with one page after user feedback: a filter sentence that opens a panel, a strip with this week's events, then places. Released as v0.5.0 on 1 January 2027.
 
-[013 · Real photos on cards](plans/013-real-photos.md#resume-here) is in progress on a branch. [014 · OpenStreetMap beside council data](plans/014-osm-places.md#resume-here) is planned and needs owner decisions. [015 · Ready for ads](plans/015-ads-readiness.md#resume-here) prepares licences, privacy and hosting with ads switched off. None of these is live.
+[Plan 015](plans/015-ads-readiness.md#resume-here) prepares DWD weather, OpenFreeMap, bilingual privacy and credits pages, and portable hosting for v0.8.0. Ads are off. Release approval is pending.
 
 [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) supersedes 001. Live intake remains unconfirmed. Plans 002–007 are complete.
 
 Deployed 16 December 2026 at [21c501c](https://github.com/BCosmico/pequenos-passos/actions/runs/49801535351). The [indoor evidence review](workstreams/indoor/recheck.md) distinguishes individual activities from mixed venues. Cascais event searches link to the municipal children’s agenda while [reuse requests](workstreams/cascais-events/permission-request.md) remain unsent.
 
-The mobile site runs on GitHub Pages in Portuguese and English. The release snapshot contains 491 of 699 municipal records and nine family events before date filtering. The audit withheld 208 candidates including the APEDV entry. On 16 December 2026 two Lisbon parks were restored through an explicit ID allow-list, four duplicate IDs were merged with a favourites alias map, and Ribeira dos Mochos now shows an "entrance confirmed, route not confirmed" label (plans 002 and 003; see `docs/audit.md` and `docs/amenities.md`). The 15 published BLX venues have evidence of a family space. Specific sessions and ages need separate confirmation. Plan 007 mobile findings are fixed in the app (independent data loading, drafts kept across list updates, AA brand contrast, named favourite buttons, a clear-filters action, a map-tile notice); remaining items are listed in `workstreams/mobile-quality/findings.md`.
+The mobile site runs on GitHub Pages in Portuguese and English. The council feeds account for 491 of the 551 places in the release snapshot. The audit withheld 208 candidates including the APEDV entry. On 16 December 2026 two Lisbon parks were restored through an explicit ID allow-list, four duplicate IDs were merged with a favourites alias map, and Ribeira dos Mochos now shows an "entrance confirmed, route not confirmed" label (plans 002 and 003; see `docs/audit.md` and `docs/amenities.md`). The 15 published BLX venues have evidence of a family space. Specific sessions and ages need separate confirmation. Plan 007 mobile findings are fixed in the app (independent data loading, drafts kept across list updates, AA brand contrast, named favourite buttons, a clear-filters action, a map-tile notice); remaining items are listed in `workstreams/mobile-quality/findings.md`.
 
 Age chips use a lenient overlap rule (owner decision, plan 005): a place appears if its documented age range overlaps the chip at all, and the card shows the provider's own wording ("Idades (segundo a Câmara de Cascais): zona até 3 anos · zona até 12 anos"). Only Cascais has age data (58 of 142 playgrounds); Lisbon places stay unknown and are hidden and counted when an age is chosen. See `docs/architecture.md`.
 
-Four filters use dated evidence for parking, shade, pushchair entrances and cafés or kiosks. The initial 70 observations cover 53 listings. Playgrounds appear first by default. IPMA forecasts can suggest indoor venues or shade. Saved ages, favourites, theme and language stay on the device.
+Four filters use dated evidence for parking, shade, pushchair entrances and cafés or kiosks. The initial 70 observations cover 53 listings. Playgrounds appear first by default. DWD forecasts can suggest indoor venues or shade. Saved ages, favourites, theme and language stay on the device.
 
 Visitors can write, copy and share notes. A public contact address enables draft emails. Only approved comments from the reviewed file appear on cards. No mailbox or AI moderation service is provisioned by this build.
 
@@ -78,4 +80,4 @@ Provisional 4–6 week pilot target assuming existing agent access, timely sourc
 
 ## Open questions
 
-Brand and domain availability, additional indoor play venues, classes, age evidence outside Cascais, accessible routes, events outside Lisbon and the long-term tile provider remain open. See [next work packages](docs/agents.md).
+Brand and domain availability, additional indoor play venues, classes, age evidence outside Cascais, accessible routes, events outside Lisbon remain open. See [next work packages](docs/agents.md).

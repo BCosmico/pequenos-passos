@@ -1,0 +1,170 @@
+{
+ "decisions": [
+  {
+   "osm": "node/6402373837",
+   "verdict": "published",
+   "reason": "Already published as am-pi-9 (Parque do Neudel): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "node/11229148002",
+   "verdict": "hold",
+   "reason": "Its source tag points to the council website, whose terms are non-profit only (rule 6). It also has no access tag, operator or containing named park."
+  },
+  {
+   "osm": "way/475062442",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Parque da Atalaia\" with no restrictive tag; large playground clearly visible on the DGT 2025 photo. 353 m from am-pi-15, a different park.",
+   "nameFrom": "way/550682759"
+  },
+  {
+   "osm": "way/626853993",
+   "verdict": "published",
+   "reason": "Already published as am-pi-19 (Parque Infantil Luís de Camões): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/626853996",
+   "verdict": "published",
+   "reason": "Already published as am-pi-20 (Parque Infantil João Villaret): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/629903936",
+   "verdict": "published",
+   "reason": "Already published as am-pi-2 (Parque das Artes e do Desporto): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/631906625",
+   "verdict": "published",
+   "reason": "Already published as am-pi-1 (Parque da Ribeira de Alfragide): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/710382276",
+   "verdict": "hold",
+   "reason": "Named, fenced standalone playground, but with no access tag, operator or opening hours and no containing named park (rule 2)."
+  },
+  {
+   "osm": "way/771619052",
+   "verdict": "published",
+   "reason": "Already published as am-pi-16 (Jardim Rua da Liberdade): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/776509633",
+   "verdict": "published",
+   "reason": "Already published as am-pi-17 (Parque do Rio da Costa): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/776514361",
+   "verdict": "hold",
+   "reason": "Standalone playground with no access tag, operator or opening hours and no containing named park (rule 2); 67 m from the municipal border."
+  },
+  {
+   "osm": "way/815877859",
+   "verdict": "published",
+   "reason": "Already published as am-pi-11 (Parque da Fantasia): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/1002721381",
+   "verdict": "published",
+   "reason": "Already published as am-pi-18 (Parque Revolução 25 de Abril): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/1053671840",
+   "verdict": "hold",
+   "reason": "Standalone playground with no access tag, operator or opening hours; the park area around it is unnamed, so rule 2 is not met."
+  },
+  {
+   "osm": "node/4358700291",
+   "verdict": "published",
+   "reason": "Already published as am-pi-3 (Parque Central da Amadora): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "node/7600379645",
+   "verdict": "hold",
+   "reason": "The playground node has a source tag pointing to a council website page, whose terms are non-profit only (rule 6)."
+  },
+  {
+   "osm": "node/12998237417",
+   "verdict": "published",
+   "reason": "Already published as am-pi-10 (Jardim dos Aromas): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "node/13742928458",
+   "verdict": "published",
+   "reason": "Already published as am-pi-8 (Parque da Liberdade): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/470077931",
+   "verdict": "hold",
+   "reason": "Inside the named leisure=park \"Parque Infantil de Vila Chã\", but the 2025 aerial photo shows dark rubber surfaces in open view with only a few small specks and no recognisable equipment, as in Parque Daniel Filipe. Needs a visit. Changed from accept after the independent review."
+  },
+  {
+   "osm": "way/813435234",
+   "verdict": "published",
+   "reason": "Already published as am-pi-12 (Parque da BD – Turma da Mônica / Maurício de Sousa): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/815444964",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Parque Cristovão da Gama\" with no restrictive tag; small play surface visible in the middle of the square on the DGT 2025 photo. Inside Amadora (140 m from the border) and 176 m from the nearest Lisbon row, a differently named playground.",
+   "nameFrom": "way/815444963"
+  },
+  {
+   "osm": "way/860715536",
+   "verdict": "hold",
+   "reason": "Inside the named leisure=park \"Parque Daniel Filipe\", but the DGT 2025 photo shows two bare rubber surfaces between apartment blocks with no discernible equipment in open view, so a usable playground is not confirmed; it is also 100 m from am-pi-14. The photo changed the verdict."
+  },
+  {
+   "osm": "way/860715545",
+   "verdict": "published",
+   "reason": "Already published as am-pi-14 (Jardim Doutor António Macedo): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/860753730",
+   "verdict": "published",
+   "reason": "Already published as am-pi-13 (Jardim Central de São Brás): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/1056220346",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Parque dos Eucaliptos\" with no restrictive tag; surface with equipment visible on the DGT 2025 photo.",
+   "nameFrom": "relation/13831539",
+   "pinWhy": "the largest"
+  },
+  {
+   "osm": "way/1060236254",
+   "verdict": "published",
+   "reason": "Already published as am-pi-4 (Parque do Vento): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/1078275175",
+   "verdict": "accept",
+   "reason": "access=yes, inside the named leisure=park \"Largo da Igreja\"; small playground visible on the DGT 2025 photo.",
+   "nameFrom": "way/710557342"
+  },
+  {
+   "osm": "way/1092674273",
+   "verdict": "published",
+   "reason": "Already published as am-pi-5 (Parque 25 de Abril): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/1105415054",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Parque Terra da Eira de Alfragide\" with no restrictive tag; fenced playground clearly visible on the DGT 2025 photo.",
+   "nameFrom": "way/182612817"
+  },
+  {
+   "osm": "way/1116210585",
+   "verdict": "published",
+   "reason": "Already published as am-pi-6 (Parque dos Capitães de Abril): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/1305660385",
+   "verdict": "published",
+   "reason": "Already published as am-pi-7 (Parque Pinheiro Borges): the same OSM playground object supplies that row's pin."
+  },
+  {
+   "osm": "way/1558593672",
+   "verdict": "published",
+   "reason": "Already published as am-pi-15 (Parque Urbano Dr. Armando Romão): the same OSM playground object supplies that row's pin."
+  }
+ ]
+}
