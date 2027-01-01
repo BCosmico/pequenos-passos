@@ -1,0 +1,443 @@
+{
+  "schema": 1,
+  "photos": {
+    "jardim-da-praca-do-imperio": {
+      "file": "🇵🇹 🇪🇺 Monasterio de los Jerónimos (Lisboa, Portugal, 2-7-2023) ⭐⭐ (53469835379).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%F0%9F%87%B5%F0%9F%87%B9_%F0%9F%87%AA%F0%9F%87%BA_Monasterio_de_los_Jer%C3%B3nimos_(Lisboa,_Portugal,_2-7-2023)_%E2%AD%90%E2%AD%90_(53469835379).jpg",
+      "author": "Juanje Orío",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taken": "2023",
+      "focus": [
+        0,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-vasco-da-gama": {
+      "file": "Jardim Vasco da Gama Santa Maria de Belém 01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jardim_Vasco_da_Gama_Santa_Maria_de_Bel%C3%A9m_01.jpg",
+      "author": "GualdimG",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taken": "2022",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-botanico-tropical": {
+      "file": "Lisboa Jardim Botânico Tropical Washingtonia filifera 19-10-2010 14-58-21.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Lisboa_Jardim_Bot%C3%A2nico_Tropical_Washingtonia_filifera_19-10-2010_14-58-21.JPG",
+      "author": "Paul Hermans",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "taken": "2010",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-ducla-soares": {
+      "file": "Av. Torre de Belém, Lisboa.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Av._Torre_de_Bel%C3%A9m,_Lisboa.jpg",
+      "author": "Joehawkins",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taken": "2017",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-da-rocha-do-conde-de-obidos": {
+      "file": "Jardim 9 de Abril Lisboa 4.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jardim_9_de_Abril_Lisboa_4.jpg",
+      "author": "GualdimG",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taken": "2019",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-avelar-brotero": {
+      "file": "20210630 144846 Jardim Avelar Brotero.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:20210630_144846_Jardim_Avelar_Brotero.jpg",
+      "author": "GualdimG",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taken": "2021",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "parque-recreativo-dos-moinhos-de-santana": {
+      "file": "Parque dos Moinhos - Lisboa - Portugal (403954145).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Parque_dos_Moinhos_-_Lisboa_-_Portugal_(403954145).jpg",
+      "author": "Vitor Oliveira",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "taken": "2007",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-cinco-de-outubro": {
+      "file": "Jardim 5 de Outubro (Lisboa) 02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jardim_5_de_Outubro_(Lisboa)_02.jpg",
+      "author": "GualdimG",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taken": "2019",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-fialho-de-almeida": {
+      "file": "Jardim Fialho de Almeida, Lisboa 02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jardim_Fialho_de_Almeida,_Lisboa_02.jpg",
+      "author": "GualdimG",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taken": "2022",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-de-sao-pedro-de-alcantara": {
+      "file": "JardimSPedroAlcantara.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:JardimSPedroAlcantara.JPG",
+      "author": "CorreiaPM",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "taken": "2008",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-augusto-gil": {
+      "file": "Lisboa 024 (25248263525).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lisboa_024_(25248263525).jpg",
+      "author": "Sandra Vallaure",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "taken": "2012",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-do-principe-real": {
+      "file": "Patriarcal Reservoir 01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Patriarcal_Reservoir_01.jpg",
+      "author": "Nicola",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "taken": "2013",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-alfredo-keil": {
+      "file": "JardimPracaAlegria.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:JardimPracaAlegria.JPG",
+      "author": "CorreiaPM",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "taken": "2008",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "parque-eduardo-vii-de-inglaterra": {
+      "file": "Parque Eduardo Setimo.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Parque_Eduardo_Setimo.JPG",
+      "author": "Osvaldo Gago",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "taken": "2005",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-constantino": {
+      "file": "Jardim Constantino (Lisboa) 01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jardim_Constantino_(Lisboa)_01.jpg",
+      "author": "GualdimG",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taken": "2024",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-praca-joao-do-rio": {
+      "file": "Jardim da Praça João do Rio 8912.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jardim_da_Pra%C3%A7a_Jo%C3%A3o_do_Rio_8912.jpg",
+      "author": "João Carvalho",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "taken": "2011",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-irma-lucia": {
+      "file": "Jardim Irmã Lúcia - Lado Sul.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jardim_Irm%C3%A3_L%C3%BAcia_-_Lado_Sul.jpg",
+      "author": "GualdimG",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taken": "2019",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-fernando-pessa": {
+      "file": "Jardim Fernando Pessa 9068.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jardim_Fernando_Pessa_9068.jpg",
+      "author": "João Carvalho",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "taken": "2011",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "parque-do-vale-fundao": {
+      "file": "Parque Vale do Fundão.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Parque_Vale_do_Fund%C3%A3o.jpg",
+      "author": "Hipersyl",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taken": "2017",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "palacio-pimenta": {
+      "file": "Exterior of Palácio Pimenta 78.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Exterior_of_Pal%C3%A1cio_Pimenta_78.jpg",
+      "author": "Kent Wang",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taken": "2026",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardins-da-agua": {
+      "file": "Jardins da Água-01.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Jardins_da_%C3%81gua-01.png",
+      "author": "Morgaine",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "taken": "2009",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "parque-da-quinta-das-conchas-e-dos-lilases": {
+      "file": "Quinta das Conchas.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Quinta_das_Conchas.jpg",
+      "author": "Vitor Oliveira",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "taken": "2005",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "biblioteca-de-belem": {
+      "file": "Biblioteca Municipal de Belém, Lisboa 01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Biblioteca_Municipal_de_Bel%C3%A9m,_Lisboa_01.jpg",
+      "author": "GualdimG",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taken": "2023",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-lisboa-antiga": {
+      "file": "Jardim das Francesinhas, Lisboa 01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jardim_das_Francesinhas,_Lisboa_01.jpg",
+      "author": "GualdimG",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taken": "2022",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    },
+    "jardim-da-alameda-dom-afonso-henriques": {
+      "file": "Parque Municipal da Alameda - Lisbon (52743147248).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Parque_Municipal_da_Alameda_-_Lisbon_(52743147248).jpg",
+      "author": "Haydn Blackey",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "taken": "2023",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "reviewed": "2027-01-01"
+    }
+  },
+  "places": {
+    "lx-jd-4109": {
+      "photo": "jardim-da-praca-do-imperio"
+    },
+    "lx-jd-4110": {
+      "photo": "jardim-vasco-da-gama"
+    },
+    "lx-jd-4113": {
+      "photo": "jardim-botanico-tropical"
+    },
+    "lx-jd-4114": {
+      "photo": "jardim-ducla-soares"
+    },
+    "lx-jd-4116": {
+      "photo": "jardim-da-rocha-do-conde-de-obidos"
+    },
+    "lx-jd-4117": {
+      "photo": "jardim-avelar-brotero"
+    },
+    "lx-jd-4129": {
+      "photo": "parque-recreativo-dos-moinhos-de-santana"
+    },
+    "lx-jd-4134": {
+      "photo": "jardim-cinco-de-outubro"
+    },
+    "lx-jd-4139": {
+      "photo": "jardim-fialho-de-almeida"
+    },
+    "lx-jd-4140": {
+      "photo": "jardim-de-sao-pedro-de-alcantara"
+    },
+    "lx-jd-4143": {
+      "photo": "jardim-augusto-gil"
+    },
+    "lx-jd-4145": {
+      "photo": "jardim-do-principe-real"
+    },
+    "lx-jd-4147": {
+      "photo": "jardim-alfredo-keil"
+    },
+    "lx-jd-4169": {
+      "photo": "parque-eduardo-vii-de-inglaterra"
+    },
+    "lx-jd-4172": {
+      "photo": "jardim-constantino"
+    },
+    "lx-jd-4189": {
+      "photo": "jardim-praca-joao-do-rio"
+    },
+    "lx-jd-4194": {
+      "photo": "jardim-irma-lucia"
+    },
+    "lx-jd-4197": {
+      "photo": "jardim-fernando-pessa"
+    },
+    "lx-jd-4207": {
+      "photo": "parque-do-vale-fundao"
+    },
+    "lx-jd-4221": {
+      "photo": "palacio-pimenta"
+    },
+    "lx-jd-4227": {
+      "photo": "jardins-da-agua"
+    },
+    "lx-jd-4242": {
+      "photo": "parque-da-quinta-das-conchas-e-dos-lilases"
+    },
+    "lx-bib-170": {
+      "photo": "biblioteca-de-belem"
+    },
+    "lx-jd-4131": {
+      "photo": "jardim-lisboa-antiga"
+    },
+    "lx-jd-4182": {
+      "photo": "jardim-da-alameda-dom-afonso-henriques"
+    },
+    "lx-pi-93": {
+      "photo": "jardim-do-principe-real",
+      "of": "lx-jd-4145"
+    },
+    "lx-pi-99": {
+      "photo": "jardim-constantino",
+      "of": "lx-jd-4172"
+    },
+    "lx-pi-154": {
+      "photo": "jardim-avelar-brotero",
+      "of": "lx-jd-4117"
+    },
+    "lx-pi-15": {
+      "photo": "parque-recreativo-dos-moinhos-de-santana",
+      "of": "lx-jd-4129"
+    },
+    "lx-pi-108": {
+      "photo": "parque-eduardo-vii-de-inglaterra",
+      "of": "lx-jd-4169"
+    },
+    "lx-pi-141": {
+      "photo": "jardim-praca-joao-do-rio",
+      "of": "lx-jd-4189"
+    },
+    "lx-pi-79": {
+      "photo": "jardim-praca-joao-do-rio",
+      "of": "lx-jd-4189"
+    },
+    "lx-pi-64": {
+      "photo": "parque-da-quinta-das-conchas-e-dos-lilases",
+      "of": "lx-jd-4242"
+    },
+    "lx-pi-117": {
+      "photo": "jardim-fernando-pessa",
+      "of": "lx-jd-4197"
+    }
+  }
+}

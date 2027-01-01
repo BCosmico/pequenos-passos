@@ -4,6 +4,7 @@ import '@fontsource-variable/nunito-sans';
 import 'leaflet/dist/leaflet.css';
 import { version } from '../../package.json';
 import community from '../../scripts/community.mjs';
+import '../photos.mjs'; // validates data/photos.json, so bad photo data fails the build
 ---
 <!doctype html>
 <html lang="pt-PT">
@@ -101,6 +102,7 @@ import community from '../../scripts/community.mjs';
     <script>
       import L from 'leaflet';
       import { thumbnail } from '../thumbnails.mjs';
+      import { photoFor } from '../photos.mjs';
       import { mountCommunity, communityStrings } from '../community';
       import { resolveIds } from '../aliases.mjs';
 
@@ -137,6 +139,7 @@ import community from '../../scripts/community.mjs';
           paid: 'Pago', available: 'Disponível', noneAvailable: 'Não há', abundant: 'Abundante', partial: 'Parcial', easy: 'Fácil', difficult: 'Difícil', accessible: 'Acessível', no: 'Não', onsite: 'No local', nearby: 'Perto', view: 'Com vista para a zona de brincar',
           visit: 'Planear a visita', evidence: 'Fonte consultada em', heat: 'Hoje em Lisboa, máxima de {t} °C.', heatBtn: 'Ver locais com sombra', loadError: 'Erro ao carregar dados.',
           playground: 'Parque infantil', park: 'Jardim / parque', library: 'Biblioteca', indoorT: 'Interior', outdoorT: 'Exterior', unknown: 'desconhecido',
+          photoLabel: 'Fotografia', parkPhoto: 'Foto do parque', photoAlt: 'Fotografia de {name}', parkAlt: 'Foto do parque {name}', unknownAuthor: 'autor desconhecido', cropped: 'recortada',
           illustration: 'Ilustração', mapsSearch: 'Pesquisar no Google Maps', mapsPrivacy: 'Ao abrir a pesquisa de fotos no Google Maps, envia o nome, a morada disponível e o município do local à Google.',
           agesConfirmed: 'Indicado para', agesPerCascais: 'Idades (segundo a Câmara de Cascais)', zoneUpto3: 'zona até 3 anos', zoneUpto12: 'zona até 12 anos', agesUnknown: 'Idades: desconhecido', famUnknown: 'Atividades para crianças: não confirmado', directions: 'Direções', site: 'Site', details: 'Mais informação', report: 'Reportar erro',
           results: 'resultados', hiddenAges: 'ocultos por falta de idade confirmada', none: 'Nenhum resultado com estes filtros. Isto não significa que não existam atividades; a nossa cobertura é parcial.',
@@ -157,6 +160,7 @@ import community from '../../scripts/community.mjs';
           paid: 'Paid', available: 'Available', noneAvailable: 'None', abundant: 'Plenty', partial: 'Partial', easy: 'Easy', difficult: 'Difficult', accessible: 'Accessible', no: 'No', onsite: 'On site', nearby: 'Nearby', view: 'Overlooks play area',
           visit: 'Plan your visit', evidence: 'Source checked on', heat: 'High of {t} °C in Lisbon today.', heatBtn: 'Show places with shade', loadError: 'Failed to load data.',
           playground: 'Playground', park: 'Garden / park', library: 'Library', indoorT: 'Indoor', outdoorT: 'Outdoor', unknown: 'unknown',
+          photoLabel: 'Photo', parkPhoto: 'Photo of the park', photoAlt: 'Photo of {name}', parkAlt: 'Photo of the park {name}', unknownAuthor: 'unknown author', cropped: 'cropped',
           illustration: 'Illustration', mapsSearch: 'Search on Google Maps', mapsPrivacy: 'Opening the Google Maps photo search sends the place name, available address and municipality to Google.',
           agesConfirmed: 'Suitable for', agesPerCascais: 'Ages (per Cascais Municipality)', zoneUpto3: 'area up to 3', zoneUpto12: 'area up to 12', agesUnknown: 'Ages: unknown', famUnknown: 'Children’s activities: not confirmed', directions: 'Directions', site: 'Website', details: 'More info', report: 'Report a problem',
           results: 'results', hiddenAges: 'hidden: age not confirmed', none: 'No results with these filters. That does not mean nothing exists; our coverage is partial.',
@@ -209,6 +213,14 @@ import community from '../../scripts/community.mjs';
       // Strict age rule: a selected age needs positive evidence. Unknown never matches.
       const ageOk = (ages: string[]) => [...state.ages].every((a) => ages.includes(a));
 
+      // A park photo is only shown when its park is loaded, so it can always be named.
+      function listedPhoto(id: string) {
+        const photo = photoFor(id);
+        if (!photo) return null;
+        const park = photo.of ? places.find((p) => p.id === photo.of) : null;
+        return park === undefined ? null : { ...photo, parkName: park?.name };
+      }
+
       function filtered() {
         let hiddenAges = 0;
         const q = norm(state.q);
@@ -226,7 +238,10 @@ import community from '../../scripts/community.mjs';
         // Prefer the most complete places within each category.
         const rank = (p: Place) => (p.kind === 'playground' ? 0 : p.kind === 'park' ? 5 : 10)
           - Object.keys(amenities[p.id] ?? {}).length;
-        rows.sort((a, b) => state.pos ? (a.d ?? 0) - (b.d ?? 0) : rank(a) - rank(b) || a.name.localeCompare(b.name, 'pt'));
+        // Only the untouched list leads with photos. A failed download does not move its card.
+        const browsing = !(state.pos || q.trim() || state.kind || state.muni || state.setting || state.amenities.size || state.ages.size || state.favsOnly);
+        const lead = (p: Place) => browsing && listedPhoto(p.id) ? 1 : 0;
+        rows.sort((a, b) => state.pos ? (a.d ?? 0) - (b.d ?? 0) : lead(b) - lead(a) || rank(a) - rank(b) || a.name.localeCompare(b.name, 'pt'));
         return { rows, hiddenAges };
       }
 
@@ -386,6 +401,21 @@ import community from '../../scripts/community.mjs';
         $('#filters-toggle').setAttribute('aria-label', t('filters') + (count ? ` (${count})` : ''));
       }
 
+      const brokenPhotos = new Set<string>(); // files that failed to load, for this visit
+      const illustration = (r: Place) => `<figure class="thumb"><img src="img/thumbs/${thumbnail(r)}.webp" width="640" height="394" loading="lazy" alt=""><figcaption>${t('illustration')}</figcaption></figure>`;
+      const outLink = (url: string, text: string) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+      function photoFigure(r: Place, photo: NonNullable<ReturnType<typeof listedPhoto>>) {
+        const alt = t(photo.of ? 'parkAlt' : 'photoAlt').replace('{name}', () => photo.of ? photo.parkName! : r.name);
+        return `<figure class="thumb" data-photo="${photo.of ? 'park' : 'place'}"><img src="${esc(photo.src)}" width="640" height="394" loading="lazy" alt="${esc(alt)}"><figcaption>${t(photo.of ? 'parkPhoto' : 'photoLabel')}</figcaption></figure>`;
+      }
+      // CC BY and CC BY-SA require the author, licence, source and a note of the crop.
+      function photoCredit(photo: NonNullable<ReturnType<typeof listedPhoto>>) {
+        // The validated Commons file name supplies the work title for older CC licences.
+        const title = decodeURIComponent(photo.source.split('/wiki/File:')[1]).replaceAll('_', ' ').replace(/\.[^.]+$/, '');
+        const year = photo.taken ? ` · ${esc(photo.taken.slice(0, 4))}` : '';
+        return `<p class="src photo-credit">${t('photoLabel')}: ${esc(photo.author ?? t('unknownAuthor'))}${year} · ${outLink(photo.licenceUrl, photo.licence)} · ${outLink(photo.source, title + ' · Wikimedia Commons')} · ${t('cropped')}</p>`;
+      }
+
       function card(r: any) {
         const heart = heartHtml(r.id, r.name);
         const ages = r.ages.length ? `<span class="badge ok">${t('agesConfirmed')}: ${r.ages.map((a: string) => t(a)).join(', ')}</span>` : `<span class="badge">${t('agesUnknown')}</span>`;
@@ -393,17 +423,18 @@ import community from '../../scripts/community.mjs';
         const fam = r.kind === 'library' ? `<span class="badge warn">${t('famUnknown')}</span>` : '';
         const d = r.d !== undefined ? ` · ${r.d.toFixed(1)} ${t('km')}` : '';
         const query = encodeURIComponent([r.name, r.address, r.municipality].filter(Boolean).join(', '));
-        const image = thumbnail(r);
+        const listed = listedPhoto(r.id);
+        const photo = listed && !brokenPhotos.has(listed.src) ? listed : null;
         const dir = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
         return `<li class="card">${heart}<h3>${esc(r.name)}</h3>
-          <figure class="thumb"><img src="img/thumbs/${image}.webp" width="640" height="394" loading="lazy" alt=""><figcaption>${t('illustration')}</figcaption></figure>
+          ${photo ? photoFigure(r, photo) : illustration(r)}
           <p class="meta">${kindName(r.kind)} · ${esc(r.municipality)}${d}</p>${r.address ? `<p class="meta">${esc(r.address)}</p>` : ''}
           <p>${settingBadge(r.setting)} ${ages} ${fam}</p>
           ${ageWords}
           ${r.equipment?.length ? `<p class="meta">${t('eqp')}: ${esc(r.equipment.join(', '))}</p>` : ''}
           ${visitInfo(r.id)}
           <p class="links"><a href="${dir}" target="_blank" rel="noopener">${t('directions')}</a> · <a class="photo-search" href="https://www.google.com/maps/search/?api=1&amp;query=${query}" target="_blank" rel="noopener noreferrer">${t('mapsSearch')}</a>${r.website ? ` · <a href="${esc(r.website)}" target="_blank" rel="noopener">${t(r.kind === 'library' ? 'familyArea' : 'site')}</a>` : ''}</p>
-          <p class="src">${esc(r.credit)}</p>
+          <p class="src">${esc(r.credit)}</p>${photo ? photoCredit(photo) : ''}
           <div data-community="${esc(r.id)}"></div></li>`;
       }
 
@@ -655,6 +686,19 @@ import community from '../../scripts/community.mjs';
         })
         .catch(() => {});
 
+      // A photo that cannot load gives way to the illustration. Error events do not bubble, so capture them.
+      // Only this card's picture and credit change, so open notes and focus elsewhere are left alone.
+      $('#list').addEventListener('error', (e) => {
+        const img = e.target as HTMLImageElement;
+        const figure = img.closest('figure[data-photo]');
+        if (!figure) return;
+        brokenPhotos.add(img.getAttribute('src')!);
+        const item = figure.closest('.card')!;
+        const id = item.querySelector<HTMLElement>('.heart')!.dataset.fav;
+        item.querySelector('.photo-credit')!.remove();
+        figure.outerHTML = illustration(places.find((p) => p.id === id)!);
+      }, true);
+
       syncPressed();
       // Each dataset loads on its own: one failing file must not take the other offline.
       const loaded = { places: false, events: false };
@@ -745,6 +789,7 @@ import community from '../../scripts/community.mjs';
       .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; overflow-wrap: anywhere; min-width: 0; }
       .thumb { position: relative; margin: 12px 0 8px; }
       .thumb img { display: block; width: 100%; height: auto; border-radius: 12px; }
+      .thumb[data-photo] figcaption { top: 6px; bottom: auto; }
       .thumb figcaption { position: absolute; bottom: 6px; left: 6px; padding: 2px 8px; border-radius: 12px; font-size: .75rem; background: var(--card); }
       .card h3 { padding-right: 36px; }
       .visit { margin: 8px 0; border-block: 1px solid var(--line); font-size: .92rem; }
@@ -760,7 +805,7 @@ import community from '../../scripts/community.mjs';
       .empty { padding: 18px; text-align: center; color: var(--muted); }
       footer { color: var(--muted); font-size: .82rem; } footer a { color: inherit; }
       #more { width: 100%; }
-      .card .links a, footer a { display: inline-block; padding-block: 6px; }
+      .card .links a, .photo-credit a, footer a { display: inline-block; padding-block: 6px; }
       .map-note { position: absolute; left: 8px; right: 8px; bottom: 28px; z-index: 1000; background: var(--warn); color: var(--ink); border-radius: 10px; padding: 6px 10px; font-size: .88rem; pointer-events: none; }
       .map-note[hidden] { display: none; }
       .empty .chip { margin-top: 10px; }

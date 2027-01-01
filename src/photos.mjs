@@ -11,8 +11,6 @@ const PHOTO_KEYS = ['file', 'source', 'author', 'licence', 'licenceUrl', 'taken'
 const ID = /^[a-z0-9-]+$/;
 const COMMONS = 'https://commons.wikimedia.org/wiki/File:';
 const CC = /^CC (BY|BY-SA) (1\.0|2\.0|2\.5|3\.0|4\.0)(?: ([a-z]{2}))?$/;
-// Only these may omit the author (or give null), because no person is owed credit.
-const ANONYMOUS_OK = new Set(['Public domain', 'CC0 1.0']);
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v) &&
   (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null);
@@ -89,7 +87,7 @@ function checkPhoto(id, p) {
   for (const k of Object.keys(p)) {
     if (!PHOTO_KEYS.includes(k)) throw new Error(`${where}: unknown key "${k}"`);
   }
-  const anonymousOk = ANONYMOUS_OK.has(p.licence);
+  const anonymousOk = p.licence === 'Public domain';
   for (const k of PHOTO_KEYS) {
     if (!Object.hasOwn(p, k) && !(k === 'author' && anonymousOk)) throw new Error(`${where}: missing key "${k}"`);
   }

@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { idAliases } from '../src/aliases.mjs';
 import { licenceUrlFor, photoFor, validatePhotos } from '../src/photos.mjs';
+import { thumbnail } from '../src/thumbnails.mjs';
+import { openAmenities, openPanel, openSearch } from './fixtures/plan012.mjs';
 
-// Read at run time: the sample entries will be replaced by reviewed data.
 const real = JSON.parse(readFileSync('data/photos.json', 'utf8'));
 
 // Small valid document: one CC BY photo with a park and a playground, one public-domain photo without an author.
@@ -27,12 +29,14 @@ test('emptying places is a valid rollback', () => {
   expect(() => validatePhotos({ ...fixture(), places: {} })).not.toThrow();
 });
 
-test('authorless public domain and CC0 photos are accepted', () => {
+test('public domain may omit the author, CC0 must name one', () => {
   const d = fixture();
   d.photos.z = { ...d.photos.q, file: 'Z.jpg', source: 'https://commons.wikimedia.org/wiki/File:Z.jpg', licence: 'CC0 1.0', licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' };
   d.photos.n = { ...d.photos.q, file: 'N.jpg', source: 'https://commons.wikimedia.org/wiki/File:N.jpg', author: null };
   d.places.z = { photo: 'z' };
   d.places.n = { photo: 'n' };
+  expect(() => validatePhotos(d)).toThrow(/author/);
+  d.photos.z.author = 'Ana';
   expect(() => validatePhotos(d)).not.toThrow();
 });
 
@@ -145,3 +149,237 @@ for (const [name, mutate, message] of broken) {
     expect(() => validatePhotos(d)).toThrow(message);
   });
 }
+
+const published = JSON.parse(readFileSync('public/data/places.json', 'utf8'));
+const publishedById = new Map(published.map(place => [place.id, place]));
+const photoFolder = 'public/img/photos';
+
+test('photo mappings refer to known places and identify the pictured park', () => {
+  for (const [id, entry] of Object.entries(real.places)) {
+    expect(publishedById.has(id) || Object.hasOwn(idAliases, id), id).toBe(true);
+    if (!entry.of) continue;
+    const park = publishedById.get(idAliases[entry.of] ?? entry.of);
+    expect(park?.kind, entry.of).toBe('park');
+    expect(real.places[entry.of]?.photo, id).toBe(entry.photo);
+  }
+});
+
+function webpDimensions(bytes) {
+  const format = bytes.toString('ascii', 12, 16);
+  switch (format) {
+    case 'VP8 ': // Lossy frame header
+      return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+    case 'VP8L': { // Lossless frame header
+      const dimensions = bytes.readUInt32LE(21);
+      return [(dimensions & 0x3fff) + 1, ((dimensions >>> 14) & 0x3fff) + 1];
+    }
+    case 'VP8X': // Extended canvas header
+      return [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1];
+    default:
+      throw new Error(`Unexpected WebP format: ${format}`);
+  }
+}
+
+test('the local WebP files match the photo manifest and fit the asset budget', () => {
+  const photoIds = Object.keys(real.photos);
+  const files = photoIds.map(id => `${id}.webp`).sort();
+  const used = [...new Set(Object.values(real.places).map(entry => entry.photo))].sort();
+  if (Object.keys(real.places).length) expect(used).toEqual([...photoIds].sort());
+  expect(readdirSync(photoFolder).sort()).toEqual([...files, 'LICENCE.md'].sort());
+
+  const licences = readFileSync(`${photoFolder}/LICENCE.md`, 'utf8');
+  const credited = [...licences.matchAll(/^\| ([a-z0-9-]+\.webp) \|/gm)].map(match => match[1]).sort();
+  expect(credited).toEqual(files);
+
+  let total = 0;
+  for (const file of files) {
+    const bytes = readFileSync(`${photoFolder}/${file}`);
+    expect(bytes.length, file).toBeLessThanOrEqual(60_000);
+    expect(bytes.toString('ascii', 0, 4), file).toBe('RIFF');
+    expect(bytes.toString('ascii', 8, 12), file).toBe('WEBP');
+    expect(webpDimensions(bytes), file).toEqual([640, 394]);
+    total += bytes.length;
+  }
+  expect(total).toBeLessThanOrEqual(4_000_000);
+});
+
+const directPhotos = published.filter(place => Object.hasOwn(real.places, place.id) && !real.places[place.id].of);
+const parkPhoto = published.find(place => {
+  const parent = real.places[place.id]?.of;
+  return place.kind === 'playground' && parent && publishedById.has(parent);
+});
+const cardFor = (page, place) => page.locator('#list .card').filter({
+  has: page.locator(`[data-fav="${place.id}"]`),
+});
+const decodedSize = image => image.evaluate(async img => {
+  await img.decode();
+  return [img.naturalWidth, img.naturalHeight];
+});
+
+for (const width of [320, 360, 412]) {
+  test(`reviewed photos and credits fit at ${width} px in both languages and themes`, async ({ page, context, baseURL }) => {
+    const examples = [directPhotos[0], parkPhoto].filter(Boolean);
+    test.skip(!examples.length, 'the manifest has no published photo examples');
+    const sample = new Map(examples.map(place => [place.id, place]));
+    if (parkPhoto) {
+      const parent = real.places[parkPhoto.id].of;
+      sample.set(parent, publishedById.get(parent));
+    }
+    const external = [];
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin === new URL(baseURL).origin) return route.continue();
+      external.push(url.href);
+      return route.fulfill({ body: 'External destination' });
+    });
+    await page.route('**/data/places.json', route => route.fulfill({ json: [...sample.values()] }));
+    await page.setViewportSize({ width, height: 839 });
+    await page.goto('./');
+
+    for (const english of [false, true]) {
+      if (english) await page.locator('#lang').click();
+      for (const theme of ['light', 'dark']) {
+        await page.evaluate(mode => document.documentElement.dataset.theme = mode, theme);
+        for (const place of examples) {
+          const { of, photo: id } = real.places[place.id];
+          const photo = real.photos[id];
+          const card = cardFor(page, place);
+          const figure = card.locator('.thumb');
+          const image = figure.locator('img');
+          const name = of ? publishedById.get(of).name : place.name;
+          const label = of ? (english ? 'Photo of the park' : 'Foto do parque') : (english ? 'Photo' : 'Fotografia');
+          const altPrefix = of ? label : (english ? 'Photo of' : 'Fotografia de');
+
+          await expect(figure).toHaveAttribute('data-photo', of ? 'park' : 'place');
+          await expect(figure.locator('figcaption')).toHaveText(label);
+          await expect(image).toHaveAttribute('alt', `${altPrefix} ${name}`);
+          await expect(image).toHaveAttribute('src', `img/photos/${id}.webp`);
+          await expect(image).toHaveAttribute('loading', 'lazy');
+          await image.scrollIntoViewIfNeeded();
+          expect(await decodedSize(image)).toEqual([640, 394]);
+
+          const credit = card.locator('.photo-credit');
+          await expect(credit).toBeVisible();
+          await expect(credit).toContainText(photo.file.replace(/\.[^.]+$/, ''));
+          await expect(credit).toContainText(photo.author ?? (english ? 'unknown author' : 'autor desconhecido'));
+          await expect(credit).toContainText(english ? 'cropped' : 'recortada');
+          await expect(credit.getByRole('link', { name: photo.licence })).toHaveAttribute('href', photo.licenceUrl);
+          await expect(credit.getByRole('link', { name: 'Wikimedia Commons' })).toHaveAttribute('href', photo.source);
+          expect(await image.evaluate(img => img.width <= img.closest('.card').clientWidth)).toBe(true);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      }
+    }
+    expect(external).toEqual([]);
+
+    if (width === 360) {
+      const { photo: id } = real.places[examples[0].id];
+      const photo = real.photos[id];
+      const credit = cardFor(page, examples[0]).locator('.photo-credit');
+      for (const [name, url] of [[photo.licence, photo.licenceUrl], ['Wikimedia Commons', photo.source]]) {
+        const link = credit.getByRole('link', { name });
+        await expect(link).toHaveAttribute('target', '_blank');
+        await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+        const popup = page.waitForEvent('popup');
+        await link.click();
+        const opened = await popup;
+        await expect(opened).toHaveURL(url);
+        await opened.close();
+      }
+    }
+  });
+}
+
+test('a playground keeps its illustration when the parent park is missing', async ({ page }) => {
+  test.skip(!parkPhoto, 'no playground using a park photo');
+  await page.route('**/data/places.json', route => route.fulfill({ json: [parkPhoto] }));
+  await page.goto('./');
+  const card = cardFor(page, parkPhoto);
+  await expect(card.locator('.thumb img')).toHaveAttribute('src', `img/thumbs/${thumbnail(parkPhoto)}.webp`);
+  await expect(card.locator('figcaption')).toHaveText('Ilustração');
+  await expect(card.locator('.photo-credit')).toHaveCount(0);
+});
+
+test('a failed photo becomes a local illustration and loses its credit', async ({ page }) => {
+  const place = directPhotos[0];
+  test.skip(!place, 'the manifest has no published direct photo');
+  const { photo } = real.places[place.id];
+  await page.route('**/data/places.json', route => route.fulfill({ json: [place] }));
+  await page.route(`**/img/photos/${photo}.webp`, route => route.fulfill({ status: 404 }));
+  await page.goto('./');
+
+  const card = cardFor(page, place);
+  const figure = card.locator('.thumb');
+  await card.scrollIntoViewIfNeeded();
+  await expect(figure.locator('img')).toHaveAttribute('src', `img/thumbs/${thumbnail(place)}.webp`);
+  await expect(figure).not.toHaveAttribute('data-photo');
+  await expect(figure.locator('img')).toHaveAttribute('alt', '');
+  expect(await decodedSize(figure.locator('img'))).toEqual([640, 394]);
+  await expect(card.locator('.photo-credit')).toHaveCount(0);
+  await expect(figure.locator('figcaption')).toHaveText('Ilustração');
+  await page.locator('#lang').click();
+  await expect(figure.locator('figcaption')).toHaveText('Illustration');
+  await expect(card.locator('.photo-credit')).toHaveCount(0);
+});
+
+test('photo priority applies only to the default list and keeps order within each group', async ({ page, context }) => {
+  const [first, second] = directPhotos;
+  test.skip(!first, 'the manifest has no published direct photo');
+  const fixture = (id, name, lat) => ({
+    ...first, id, name: `Teste ${name}`, kind: 'park', setting: 'indoor', ages: ['toddler'],
+    municipality: 'Lisboa', lat, lon: -9.15,
+  });
+  const a = fixture('photo-test-a', 'Alfa', 38.70);
+  const b = fixture(first.id, 'Bravo', 38.73);
+  const c = fixture('photo-test-c', 'Charlie', 38.72);
+  const d = second ? fixture(second.id, 'Delta', 38.71) : null;
+  const normal = [a, b, c, d].filter(Boolean);
+  const withPhotosFirst = [b, d, a, c].filter(Boolean);
+  const nearest = [a, d, c, b].filter(Boolean);
+  const amenities = Object.fromEntries(normal.map(({ id }) => [id, {
+    shade: { value: 'partial', checked: '2026-12-15', url: 'https://example.org/a' },
+  }]));
+
+  // Deliberately reverse input order and give each card the same kind and amenities.
+  await page.route('**/data/places.json', route => route.fulfill({ json: [...normal].reverse() }));
+  await page.route('**/data/events.json', route => route.fulfill({ json: [] }));
+  await page.route('**/pequenos-passos/', async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/(<script[^>]+id="community"[^>]*>).*?<\/script>/s,
+      `$1${JSON.stringify({ amenities, comments: {} })}</script>`);
+    await route.fulfill({ response, body });
+  });
+  await page.addInitScript(ids => localStorage.setItem('favs', JSON.stringify(ids)), normal.map(place => place.id));
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: a.lat, longitude: a.lon });
+  await page.goto('./');
+
+  const headings = page.locator('#list .card h3');
+  const expectOrder = places => expect(headings).toHaveText(places.map(place => place.name));
+  await expectOrder(withPhotosFirst);
+
+  await openSearch(page);
+  await page.locator('#q').fill('Teste');
+  await expectOrder(normal);
+  await page.locator('#q').fill('');
+  await expectOrder(withPhotosFirst);
+
+  await openPanel(page);
+  for (const [selector, value] of [['#kind', 'park'], ['#muni', 'Lisboa']]) {
+    await page.locator(selector).selectOption(value);
+    await expectOrder(normal);
+    await page.locator(selector).selectOption('');
+    await expectOrder(withPhotosFirst);
+  }
+  await openAmenities(page);
+  for (const selector of ['#indoor', '[data-age=toddler]', '[data-amenity=shade]', '#favs']) {
+    await page.locator(selector).click();
+    await expectOrder(normal);
+    await page.locator(selector).click();
+    await expectOrder(withPhotosFirst);
+  }
+
+  await page.locator('#near').click();
+  await expect(page.locator('#near')).toHaveAttribute('aria-pressed', 'true');
+  await expectOrder(nearest);
+});
