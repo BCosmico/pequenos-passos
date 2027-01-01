@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { auditPlaces } from '../scripts/audit.mjs';
 import { idAliases, checkAliases, resolveIds } from '../src/aliases.mjs';
 import { prepareCommunity } from '../scripts/community.mjs';
+import { openSearch, openAmenities } from './fixtures/plan012.mjs';
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const places = read('../public/data/places.json');
@@ -88,7 +89,7 @@ test('plan 002: a stored favourite under an old ID migrates to the canonical ID,
   await expect(page.locator('.card').first()).toBeVisible();
   expect(JSON.parse(await page.evaluate(() => localStorage.getItem('favs')))).toEqual(['lx-jd-4157', 'lx-jd-4238', 'cs-pi-66']);
   await page.click('#favs');
-  await expect(page.locator('.heart[aria-pressed=true]')).toHaveCount(3);
+  await expect(page.locator('#list .heart[aria-pressed=true]')).toHaveCount(3);
 });
 
 test('plan 002: broken or private storage does not break the app', async ({ page }) => {
@@ -101,8 +102,9 @@ test('plan 002: broken or private storage does not break the app', async ({ page
 test('plan 003: Ribeira dos Mochos shows the entrance-only label in PT and EN and still passes the filter', async ({ page }) => {
   await page.route('**/forecast.json', r => r.fulfill({ json: { data: [{ forecastDate: today(), precipitaProb: '0' }] } }));
   await page.goto('./');
-  await page.click('#amenities summary');
+  await openAmenities(page);
   await page.click('[data-amenity=stroller]');
+  await openSearch(page);
   await page.fill('#q', 'Ribeira dos Mochos');
   const card = page.locator('.card', { hasText: 'Ribeira dos Mochos' });
   await expect(card).toHaveCount(1);
@@ -134,7 +136,7 @@ test('plan 003: generic ramp or icon evidence never qualifies for the pushchair 
   });
   await page.goto('./');
   await expect(page.locator('.card')).toHaveCount(3);
-  await page.click('#amenities summary');
+  await openAmenities(page);
   await page.click('[data-amenity=stroller]');
   await expect(page.locator('.card h3')).toHaveText(['entrance']);
   await expect(page.locator('[data-route=entrance_only]')).toHaveText('Entrada com carrinho confirmada; percurso até ao parque infantil por confirmar');

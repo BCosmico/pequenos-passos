@@ -2,6 +2,7 @@
 // Uses a synthetic fixture injected with page.route, so these tests do not depend on committed data or the network.
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { openPanel, openSearch } from './fixtures/plan012.mjs';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/ui/places-amadora.json', import.meta.url), 'utf8'));
 const committed = JSON.parse(readFileSync(new URL('../public/data/places.json', import.meta.url), 'utf8'));
@@ -41,6 +42,7 @@ async function open(page, { lang, places = fixture, events = [event], rain = tru
   }, { lang, favs });
   await page.goto('./');
   await expect(page.locator('.card').first()).toBeVisible();
+  await openPanel(page);
 }
 const count = async (page) => Number((await page.locator('#status').innerText()).match(/^(\d+)/)[1]);
 const names = (page) => page.locator('.card h3').allInnerTexts();
@@ -74,6 +76,7 @@ for (const lang of ['pt', 'en']) {
       await expect(page.locator('.card')).toHaveCount(1);
       await expect(pins).toHaveCount(1);
       await page.selectOption('#kind', '');
+      await openSearch(page);
       await page.fill('#q', 'Sul');
       await expect(page.locator('.card')).toHaveCount(1);
       await expect(pins).toHaveCount(1);
@@ -88,11 +91,13 @@ for (const lang of ['pt', 'en']) {
       await page.selectOption('#muni', 'Amadora');
       await page.selectOption('#kind', 'playground');
       expect(await count(page)).toBe(AMADORA.filter((p) => p.kind === 'playground').length);
+      await openSearch(page);
       await page.fill('#q', 'Fantasia');
       expect(await count(page)).toBe(1);
       await page.selectOption('#kind', 'park');
       expect(await count(page)).toBe(0);
       await expect(page.locator('.empty')).toContainText(S[lang].none);
+      await openPanel(page);
       await page.click('#indoor');
       await page.click('#clear');
       expect(await count(page)).toBe(fixture.length);
@@ -142,16 +147,16 @@ for (const lang of ['pt', 'en']) {
 
     test('events: Amadora explains the gap without an agenda link; Cascais keeps its own message', async ({ page }) => {
       await open(page, { lang });
-      await page.click('[data-tab=events]');
-      expect(await count(page)).toBe(1);
+      const section = page.locator('#events');
+      await expect(page.locator('#events-strip li.event')).toHaveCount(1);
       await page.selectOption('#muni', 'Amadora');
-      expect(await count(page)).toBe(0);
-      await expect(page.locator('.empty')).toContainText(S[lang].noEvents);
-      await expect(page.locator('.empty a')).toHaveCount(0);
+      await expect(section.locator('li.event')).toHaveCount(0);
+      await expect(section).toContainText(S[lang].noEvents);
+      await expect(section.locator('a')).toHaveCount(0);
       await expect(page.locator('#partial')).toHaveText(S[lang].partial);
       await page.selectOption('#muni', 'Cascais');
-      await expect(page.locator('.empty')).toContainText(S[lang].cascaisNoEvents);
-      await expect(page.locator('.empty a')).toHaveAttribute('href', /^https:\/\/360\.cascais\.pt\//);
+      await expect(section).toContainText(S[lang].cascaisNoEvents);
+      await expect(section.locator('a')).toHaveAttribute('href', /^https:\/\/360\.cascais\.pt\//);
     });
 
     test('credits: OpenStreetMap and ODbL notices, relative licence link, map attribution', async ({ page }) => {

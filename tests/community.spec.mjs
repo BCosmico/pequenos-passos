@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import community, { prepareCommunity } from '../scripts/community.mjs';
+import { openSearch } from './fixtures/plan012.mjs';
 
 test('approved comments have only public fields and missing places stay hidden', () => {
   const review = {date:'2026-12-14', text:' Test ', email:'private@example.org'};
@@ -45,6 +46,7 @@ test('approved text is rendered literally and has a removal channel', async ({pa
     await route.fulfill({response,body});
   });
   await page.goto('./');
+  await openSearch(page);
   await page.locator('#q').fill('Ribeira dos Mochos');
   const panel = page.locator('[data-community="cs-pi-66"]');
   await panel.locator('summary').click();

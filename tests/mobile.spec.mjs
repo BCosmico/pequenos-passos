@@ -1,6 +1,11 @@
 // Plan 007 fixes, promoted from workstreams/mobile-quality. Uses its synthetic fixtures and route mocks,
 // so nothing leaves localhost. Runs against the root config's baseURL.
 import { test, expect, open, count, events } from '../workstreams/mobile-quality/fixtures.mjs';
+import { openPanel, openSearch, openAmenities, lisbonToday } from './fixtures/plan012.mjs';
+
+// The app reads forecast.json (the shared fixtures only mock IPMA), so pin it: no banner unless a test asks.
+const forecast = (page, extra = {}) => page.route('**/forecast.json', (r) => r.fulfill({ json: { data: [{ forecastDate: lisbonToday(), ...extra }] } }));
+test.beforeEach(async ({ page }) => { await forecast(page); });
 
 const LANGS = [['pt', 'pt-PT'], ['en', 'en-GB']];
 const T = {
@@ -19,7 +24,7 @@ const measure = () => {
     for (const c of stack.reverse()) base = { r: c.r * c.a + base.r * (1 - c.a), g: c.g * c.a + base.g * (1 - c.a), b: c.b * c.a + base.b * (1 - c.a) };
     return base;
   };
-  const samples = { 'header button': '.top #lang', 'theme button': '.top #theme', 'selected chip': '.chip[aria-pressed=true]', 'card link': '.card .links a', version: '.brand small', meta: '.card .meta', status: '#status', footer: 'footer p' };
+  const samples = { 'header button': '.top #lang', 'theme button': '.top #theme', 'selected chip': '.chip[aria-pressed=true]', 'card link': '.card .links a', version: 'footer .version', meta: '.card .meta', status: '#status', footer: 'footer p' };
   const out = {};
   for (const [label, sel] of Object.entries(samples)) {
     const el = document.querySelector(sel); if (!el) continue;
@@ -32,6 +37,7 @@ for (const [lang, locale] of LANGS) for (const scheme of ['light', 'dark']) {
   test(`[C-01] text and brand colours reach 4.5:1 (${lang}, ${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await open(page, { lang });
+    await openPanel(page);
     await page.click('[data-age=baby]');
     await page.click('#indoor');
     const brand = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--brand').trim());
@@ -48,19 +54,17 @@ for (const [lang] of LANGS) {
     await open(page, { eventsStatus: 500, lang });
     await expect(page.locator('.card').first()).toBeVisible();
     await expect(page.locator('#status')).not.toContainText(T[lang].err);
-    await page.click('[data-tab=events]');
-    await expect(page.locator('#status')).toContainText(T[lang].err);
-    await expect(page.locator('.empty button#retry')).toContainText(T[lang].retry);
-    await page.click('[data-tab=places]');
+    await expect(page.locator('#events')).toContainText(T[lang].err);
+    await expect(page.locator('#events button#retry')).toContainText(T[lang].retry);
+    await expect(page.locator('#retry')).toHaveCount(1);
     await expect(page.locator('.card').first()).toBeVisible();
   });
 
   test(`[D-01] places.json failing keeps events online (${lang})`, async ({ page }) => {
     await open(page, { placesStatus: 500, lang }).catch(() => {});
     await expect(page.locator('#status')).toContainText(T[lang].err);
-    await page.click('[data-tab=events]');
-    await expect(page.locator('.card').first()).toBeVisible();
-    await expect(page.locator('#status')).not.toContainText(T[lang].err);
+    await expect(page.locator('#events-strip li.event').first()).toBeVisible();
+    await expect(page.locator('#events')).not.toContainText(T[lang].err);
   });
 
   test(`[D-02] retry reloads a failed dataset (${lang})`, async ({ page }) => {
@@ -105,6 +109,7 @@ for (const [lang] of LANGS) {
     const card = await openDraft(page);
     const name = await card.locator('h3').innerText();
     await card.locator('textarea').fill('Texto longo escrito aqui');
+    await openSearch(page);
     await page.fill('#q', name.slice(0, 12));
     await expect(page.locator('.card', { hasText: name }).locator('textarea')).toHaveValue('Texto longo escrito aqui');
   });
@@ -137,10 +142,10 @@ test('[H-01] focused element is never hidden under the sticky header', async ({ 
 });
 test('[K-01] unsaving in the Saved view keeps keyboard focus in the page', async ({ page }) => {
   await open(page);
-  await page.locator('.heart').nth(1).click();
+  await page.locator('#list .heart').nth(1).click();
   await page.click('#favs');
   await expect(page.locator('.card')).toHaveCount(1);
-  await page.locator('.heart').first().focus();
+  await page.locator('#list .heart').first().focus();
   await page.keyboard.press('Enter');
   expect(await page.evaluate(() => document.activeElement.tagName)).not.toBe('BODY');
 });
@@ -149,7 +154,7 @@ test('[K-01] unsaving in the Saved view keeps keyboard focus in the page', async
 for (const [lang] of LANGS) {
   test(`[A-01] each favourite button is named after its place (${lang})`, async ({ page }) => {
     await open(page, { lang });
-    const names = await page.locator('.heart').evaluateAll((els) => els.slice(0, 6).map((e) => e.getAttribute('aria-label')));
+    const names = await page.locator('#list .heart').evaluateAll((els) => els.slice(0, 6).map((e) => e.getAttribute('aria-label')));
     expect(new Set(names).size).toBe(names.length);
     expect(names[0]).toMatch(new RegExp(`^${T[lang].save} Fixture`));
     const card = page.locator('.card').first();
@@ -160,12 +165,13 @@ for (const [lang] of LANGS) {
   });
   test(`[A-01] event favourites are named after the event (${lang})`, async ({ page }) => {
     await open(page, { lang });
-    await page.click('[data-tab=events]');
-    await expect(page.locator('.heart').first()).toHaveAttribute('aria-label', `${T[lang].save} ${events[0].title}`);
+    await expect(page.locator('#events-strip .heart').first()).toHaveAttribute('aria-label', `${T[lang].save} ${events[0].title}`);
   });
 }
 test('[A-02] language button name contains its visible text; [A-03] weather banner is a live region', async ({ page }) => {
-  await open(page, { weather: 'rain' });
+  await forecast(page, { precipitaProb: '80' });
+  await open(page);
+  await expect(page.locator('#rain')).toBeVisible();
   expect((await page.locator('#lang').getAttribute('aria-label')).toLowerCase()).toContain((await page.locator('#lang').innerText()).toLowerCase());
   await page.click('#lang');
   expect((await page.locator('#lang').getAttribute('aria-label')).toLowerCase()).toContain((await page.locator('#lang').innerText()).toLowerCase());
@@ -176,12 +182,13 @@ test('[A-02] language button name contains its visible text; [A-03] weather bann
 for (const [lang] of LANGS) {
   test(`[F-01] zero results offers "Clear filters" that resets filters but not favourites (${lang})`, async ({ page }) => {
     await open(page, { lang });
-    await page.locator('.heart').first().click();
+    await page.locator('#list .heart').first().click();
+    await openAmenities(page);
     await page.click('#indoor');
     await page.click('[data-age=baby]');
-    await page.locator('#amenities summary').click();
     await page.click('[data-amenity=parking]');
     await page.selectOption('#muni', 'Cascais');
+    await openSearch(page);
     await page.fill('#q', 'zzzzzz');
     expect(await count(page)).toBe(0);
     await page.locator('#clear').click();
@@ -189,41 +196,46 @@ for (const [lang] of LANGS) {
     for (const sel of ['#indoor', '[data-age=baby]', '[data-amenity=parking]']) await expect(page.locator(sel)).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#q')).toHaveValue('');
     await expect(page.locator('#muni')).toHaveValue('');
-    await expect(page.locator('#active-count')).toHaveText('');
+    await expect(page.locator('#active-count')).toHaveText(/^(0|\(0\))?$/);
     expect(await count(page)).toBe(52);
-    await expect(page.locator('.heart[aria-pressed=true]')).toHaveCount(1);
+    await expect(page.locator('#list .heart[aria-pressed=true]')).toHaveCount(1);
     // the stored age filter is reset too
     await page.reload();
     await expect(page.locator('[data-age=baby]')).toHaveAttribute('aria-pressed', 'false');
   });
   test(`[F-01] clear button label (${lang})`, async ({ page }) => {
     await open(page, { lang });
+    await openSearch(page);
     await page.fill('#q', 'zzzzzz');
     await expect(page.locator('#clear')).toHaveText(T[lang].clear);
   });
   test(`[F-05] zero events for a municipality is explained (${lang})`, async ({ page }) => {
     await open(page, { lang });
-    await page.click('[data-tab=events]');
+    await openPanel(page);
     await page.selectOption('#muni', 'Cascais');
-    expect(await count(page)).toBe(0);
-    await expect(page.locator('.empty')).toContainText('Cascais');
-    await expect(page.locator('.empty')).toContainText(lang === 'pt' ? 'Ainda não temos eventos' : 'We don’t have events');
-    const agenda = page.locator('.empty a');
+    const section = page.locator('#events');
+    await expect(section.locator('li.event')).toHaveCount(0);
+    await expect(section).toContainText('Cascais');
+    await expect(section).toContainText(lang === 'pt' ? 'Ainda não temos eventos' : 'We don’t have events');
+    const agenda = section.locator('a');
     await expect(agenda).toHaveText(lang === 'pt' ? 'Ver a agenda infantil oficial' : 'See the official children’s agenda');
     await expect(agenda).toHaveAttribute('href', /^https:\/\/360\.cascais\.pt\//);
     await expect(agenda).toHaveAttribute('rel', 'noopener');
-    await page.locator('#clear').click();
-    expect(await count(page)).toBe(2);
+    await openPanel(page);
+    await page.click('#filters-reset');
+    await expect(page.locator('#events-all')).toContainText('(2)');
   });
   test(`[F-02/F-03] singular result count (${lang})`, async ({ page }) => {
     await open(page, { lang });
+    await openSearch(page);
     await page.fill('#q', 'Extraordinariamente');
     await expect(page.locator('#status')).toHaveText(T[lang].one);
   });
   test(`[R-03] empty Saved view explains itself (${lang})`, async ({ page }) => {
     await open(page, { lang });
     await page.click('#favs');
-    await expect(page.locator('.empty')).toContainText(T[lang].none);
+    await expect(page.locator('#list .empty')).toContainText(T[lang].none);
+    await expect(page.locator('#events')).toBeHidden();
   });
 }
 
@@ -231,6 +243,7 @@ for (const [lang] of LANGS) {
 for (const [lang] of LANGS) {
   test(`[L-01] denied location keeps the results count (${lang})`, async ({ page }) => {
     await open(page, { geo: 'denied', lang });
+    await openPanel(page);
     await page.click('#near');
     await expect(page.locator('#status')).toContainText(/^\d+ (resultados|results)/);
     await expect(page.locator('#status')).toContainText(T[lang].denied);
@@ -238,6 +251,7 @@ for (const [lang] of LANGS) {
 }
 test('[L-02] Near me exposes its state and switches off', async ({ page }) => {
   await open(page, { geo: 'ok' });
+  await openPanel(page);
   await expect(page.locator('#near')).toHaveAttribute('aria-pressed', 'false');
   await page.click('#near');
   await expect(page.locator('#near')).toHaveAttribute('aria-pressed', 'true');

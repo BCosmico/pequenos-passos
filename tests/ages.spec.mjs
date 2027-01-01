@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { bandsFor, cascaisAges } from '../src/ages.mjs';
+import { openPanel, openSearch } from './fixtures/plan012.mjs';
 
 const places = JSON.parse(readFileSync(new URL('../public/data/places.json', import.meta.url), 'utf8'));
 const cascais = places.filter((p) => p.source === 'cascaisPlay');
@@ -72,6 +73,7 @@ test.describe('UI', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('./');
     await expect(page.locator('.card').first()).toBeVisible();
+    await openPanel(page);
     await page.selectOption('#muni', 'Cascais');
   });
 
@@ -85,6 +87,7 @@ test.describe('UI', () => {
 
   test('provider wording shows in Portuguese and English', async ({ page }) => {
     const both = cascais.find((p) => p.ageNote?.zones.length === 2);
+    await openSearch(page);
     await page.fill('#q', both.name);
     const card = page.locator('.card', { hasText: both.name }).first();
     await expect(card).toContainText('Idades (segundo a Câmara de Cascais): zona até 3 anos · zona até 12 anos');

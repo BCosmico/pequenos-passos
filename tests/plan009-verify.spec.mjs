@@ -14,6 +14,7 @@ import {
 import { runPipeline } from '../scripts/pipeline.mjs';
 import { RecoveryError, decideSource, resolvePrevious, verifyRelease } from '../scripts/recovery.mjs';
 import { catalogue as buildCat, register as buildReg } from './fixtures/verify/build.mjs';
+import { openPanel, openSearch } from './fixtures/plan012.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const rd = (p) => readFileSync(join(ROOT, p));
@@ -499,6 +500,7 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
     }, { lang, favs });
     await page.goto('./');
     await expect(page.locator('.card').first()).toBeVisible();
+    await openPanel(page);
   }
   const count = async (page) => Number((await page.locator('#status').innerText()).match(/^(\d+)/)[1]);
 
@@ -536,6 +538,7 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
         await expect(page.locator('.card')).toHaveCount(AM.filter((p) => p.kind === 'playground').length);
         await expect(pins).toHaveCount(AM.filter((p) => p.kind === 'playground').length);
         const target = AM[0].name;
+        await openSearch(page);
         await page.fill('#q', target);
         const expected = AM.filter((p) => p.name.toLowerCase().includes(target.toLowerCase())).length;
         await expect(page.locator('.card')).toHaveCount(expected);
@@ -544,6 +547,7 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
         await expect(page.locator('.card')).toHaveCount(0);
         await expect(pins).toHaveCount(0);
         await expect(page.locator('.empty')).toContainText(T[lang].none);
+        await openPanel(page);
         await page.click('#indoor');
         await page.click('#clear');
         expect(await count(page)).toBe(current.length);

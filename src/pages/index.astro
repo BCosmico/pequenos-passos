@@ -19,53 +19,73 @@ import community from '../../scripts/community.mjs';
   </head>
   <body>
     <header class="top">
-      <div class="brand"><img src="icon.svg" alt="" width="36" height="36" /><div><h1>Pequenos Passos</h1><small>v{version}</small></div></div>
-      <div class="tools"><button id="theme" class="ghost" data-label="theme">◐</button><button id="lang" class="ghost" data-label="langName">EN</button></div>
+      <div class="brand"><img src="icon.svg" alt="" width="36" height="36" /><h1>Pequenos Passos</h1></div>
+      <div class="tools">
+        <button id="search-toggle" class="ghost" aria-expanded="false" aria-controls="search-row" data-label="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+        <button id="favs" class="ghost" aria-pressed="false" data-label="saved">♥</button>
+        <button id="theme" class="ghost" data-label="theme">◐</button>
+        <button id="lang" class="ghost" data-label="langName">EN</button>
+      </div>
+      <div id="search-row" hidden><input id="q" type="search" placeholder="Pesquisar…" data-label="search" /></div>
     </header>
 
     <main>
+      <section class="summary" aria-labelledby="f-title">
+        <h2 id="f-title" class="sr" data-i18n="filters">Filtros</h2>
+        <div class="sentence">
+          <p id="summary"></p>
+          <button id="filters-toggle" aria-expanded="false" aria-controls="filters-panel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><strong id="active-count"></strong></button>
+        </div>
+        <div id="filters-panel" hidden>
+          <h3 id="g-setting" data-i18n="setting">Ambiente</h3>
+          <div class="options" role="group" aria-labelledby="g-setting">
+            <button id="indoor" class="chip" aria-pressed="false">🏠 <span data-i18n="indoor">Interior</span></button>
+            <button id="outdoor" class="chip" aria-pressed="false">🌳 <span data-i18n="outdoor">Exterior</span></button>
+          </div>
+          <h3 id="g-age" data-i18n="ages">Idades</h3>
+          <div class="options" role="group" aria-labelledby="g-age" id="ages">
+            <button class="chip" data-age="baby" aria-pressed="false" data-i18n="baby">Bebé (0–1)</button>
+            <button class="chip" data-age="toddler" aria-pressed="false" data-i18n="toddler">1–3 anos</button>
+            <button class="chip" data-age="preschool" aria-pressed="false" data-i18n="preschool">3–6 anos</button>
+            <button class="chip" data-age="school" aria-pressed="false" data-i18n="school">6–12 anos</button>
+          </div>
+          <h3 data-i18n="area">Zona</h3>
+          <div class="row"><select id="muni" data-label="allMuni"></select></div>
+          <h3 data-i18n="type">Tipo</h3>
+          <div class="row"><select id="kind" data-label="all"></select></div>
+          <div class="row near"><button id="near" class="chip" aria-pressed="false" data-i18n="near">📍 Perto de mim</button></div>
+          <details id="amenities">
+            <summary><span data-i18n="amenities"></span></summary>
+            <div class="options">
+              <button class="chip" data-amenity="parking" aria-pressed="false">🅿️ <span data-i18n="parking"></span></button>
+              <button class="chip" data-amenity="shade" aria-pressed="false">🌳 <span data-i18n="shade"></span></button>
+              <button class="chip" data-amenity="stroller" aria-pressed="false">👶 <span data-i18n="stroller"></span></button>
+              <button class="chip" data-amenity="cafe" aria-pressed="false">☕ <span data-i18n="cafe"></span></button>
+            </div>
+            <p class="meta" data-i18n="confirmedOnly"></p>
+          </details>
+          <div class="panel-foot"><button id="filters-reset" class="ghost" data-i18n="reset">Limpar</button><button id="filters-done" class="chip"></button></div>
+        </div>
+      </section>
+
       <p id="rain" class="banner" role="status" hidden></p>
       <p id="partial" class="banner" role="status" hidden></p>
 
-      <section class="panel" aria-labelledby="f-title">
-        <h2 id="f-title" class="sr" data-i18n="filters">Filtros</h2>
-        <div class="row tabs" role="group" data-label="type">
-          <button class="chip" data-tab="places" aria-pressed="true" data-i18n="places">Locais</button>
-          <button class="chip" data-tab="events" aria-pressed="false" data-i18n="events">Eventos</button>
-          <button id="indoor" class="chip" aria-pressed="false">🏠 <span data-i18n="indoor">Interior</span></button>
-        </div>
-        <div class="row" role="group" data-label="ages" id="ages">
-          <button class="chip" data-age="baby" aria-pressed="false" data-i18n="baby">Bebé (0–1)</button>
-          <button class="chip" data-age="toddler" aria-pressed="false" data-i18n="toddler">1–3 anos</button>
-          <button class="chip" data-age="preschool" aria-pressed="false" data-i18n="preschool">3–6 anos</button>
-          <button class="chip" data-age="school" aria-pressed="false" data-i18n="school">6–12 anos</button>
-        </div>
-        <div class="row">
-          <select id="kind" data-label="all"></select>
-          <select id="muni" data-label="allMuni"></select>
-          <select id="when" data-label="anyDate" hidden></select>
-        </div>
-        <div class="row">
-          <input id="q" type="search" placeholder="Pesquisar…" data-label="search" />
-          <button id="near" class="chip" aria-pressed="false" data-i18n="near">📍 Perto de mim</button>
-        </div>
-        <details id="amenities">
-          <summary><span data-i18n="amenities"></span> <strong id="active-count"></strong></summary>
-          <div class="options">
-            <button class="chip" data-amenity="parking" aria-pressed="false">🅿️ <span data-i18n="parking"></span></button>
-            <button class="chip" data-amenity="shade" aria-pressed="false">🌳 <span data-i18n="shade"></span></button>
-            <button class="chip" data-amenity="stroller" aria-pressed="false">👶 <span data-i18n="stroller"></span></button>
-            <button class="chip" data-amenity="cafe" aria-pressed="false">☕ <span data-i18n="cafe"></span></button>
-          </div>
-          <p class="meta" data-i18n="confirmedOnly"></p>
-        </details>
+      <section id="events" aria-labelledby="events-title" hidden>
+        <div class="sec"><h2 id="events-title" tabindex="-1"></h2><button id="events-all" class="link" aria-expanded="false" aria-controls="events-list"></button></div>
+        <p id="events-note" class="note" hidden></p>
+        <p id="events-unconfirmed" class="note" hidden><span></span> <button id="show-unconfirmed" class="link" aria-expanded="false"></button></p>
+        <ul id="events-strip" tabindex="0" data-label="events"></ul>
+        <div id="events-list" hidden><div class="row"><select id="when" data-label="anyDate"></select></div><p class="note" data-i18n="noDate" hidden></p><ul></ul></div>
       </section>
 
-      <p id="status" role="status" aria-live="polite" tabindex="-1"></p>
-      <div class="row"><button id="toggle-map" class="ghost" data-i18n="showMap">Mostrar mapa</button><button id="favs" class="ghost" aria-pressed="false">♥ <span data-i18n="saved">Guardados</span></button></div>
-      <div id="map" hidden></div>
-      <ul id="list" class="cards"></ul>
-      <button id="more" class="ghost" hidden data-i18n="more">Mostrar mais</button>
+      <section aria-labelledby="places-title">
+        <div class="sec"><h2 id="places-title" data-i18n="places">Sítios</h2><button id="toggle-map" class="ghost" data-i18n="showMap">Mostrar mapa</button></div>
+        <p id="status" role="status" aria-live="polite" tabindex="-1"></p>
+        <div id="map" hidden></div>
+        <ul id="list" class="cards"></ul>
+        <button id="more" class="ghost" hidden data-i18n="more">Mostrar mais</button>
+      </section>
     </main>
 
     <footer>
@@ -74,6 +94,7 @@ import community from '../../scripts/community.mjs';
       <p id="osm-credit" hidden></p>
       <p data-i18n="foot2">Informação não confirmada aparece como “desconhecido”. Confirme sempre junto do local antes de sair.</p>
       <p><a id="cov" href="data/coverage.json" data-i18n="coverage">Estado dos dados</a></p>
+      <p class="version">v{version}</p>
     </footer>
 
     <script type="application/json" id="community" set:html={JSON.stringify(community).replace(/</g,'\\u003c')} />
@@ -100,7 +121,10 @@ import community from '../../scripts/community.mjs';
       type Ev = { id: string; title: string; url: string; venue: string | null; dates: string[]; start: string; end: string; price: string | null; ages: string[]; setting: string; municipality: string; credit: string };
 
       const T: Record<string, Record<string, string>> = {
-        pt: { filters: 'Filtros', places: 'Locais', events: 'Eventos', indoor: 'Interior', baby: 'Bebé (0–1)', toddler: '1–3 anos', preschool: '3–6 anos', school: '6–12 anos', near: '📍 Perto de mim', showMap: 'Mostrar mapa', hideMap: 'Esconder mapa', saved: 'Guardados', more: 'Mostrar mais', coverage: 'Estado dos dados',
+        pt: { filters: 'Filtros', places: 'Sítios', events: 'Eventos', indoor: 'Interior', outdoor: 'Exterior', setting: 'Ambiente', area: 'Zona', reset: 'Limpar',
+          sayFor: 'Para', sayAllAges: 'todas as idades', sayBaby: 'bebés (0–1)', sayToddler: '1–3 anos', sayPreschool: '3–6 anos', saySchool: '6–12 anos', sayAnywhere: 'qualquer zona', sayBoth: 'interior ou exterior', sayIndoor: 'só interior', sayOutdoor: 'só exterior', sayPlayground: 'só parques infantis', sayPark: 'só jardins e parques', sayLibrary: 'só bibliotecas', sayNear: 'perto de mim', sayWith: 'com', sayParking: 'estacionamento', sayShade: 'sombra no recinto', sayStroller: 'entrada com carrinho', sayCafe: 'café ou quiosque',
+          showPlaces1: 'Ver 1 sítio', showPlaces: 'Ver {n} sítios', weekTitle: 'Esta semana', nextTitle: 'Próximos eventos', seeAll: 'Ver todos ({n})', event1: '1 evento', eventsN: '{n} eventos', thisWeek: ' esta semana', unAge: 'sem idade confirmada', unSetting: 'sem ambiente confirmado', unBoth: 'sem idade ou ambiente confirmado', tagAge: 'Idade por confirmar', tagSetting: 'Ambiente por confirmar', show: 'Ver', hide: 'Esconder', noDate: 'Sem eventos nesta data.',
+          hiddenAge1: 'oculto por falta de idade confirmada', hiddenPlace1: '1 sítio oculto por falta de idade confirmada', hiddenPlaces: '{n} sítios ocultos por falta de idade confirmada', anyAge: 'Ver todas as idades', baby: 'Bebé (0–1)', toddler: '1–3 anos', preschool: '3–6 anos', school: '6–12 anos', near: '📍 Perto de mim', showMap: 'Mostrar mapa', hideMap: 'Esconder mapa', saved: 'Guardados', more: 'Mostrar mais', coverage: 'Estado dos dados',
           foot1: 'Dados abertos: Câmara Municipal de Lisboa (CC0), Câmara Municipal de Cascais (CC BY), Agenda Cultural de Lisboa (CC BY). Mapa © OpenStreetMap. Meteorologia: IPMA.',
           foot2: 'Informação não confirmada aparece como “desconhecido”. Confirme sempre junto do local antes de sair.',
           all: 'Categorias', allMuni: 'Municípios', anyDate: 'Qualquer data', today: 'Hoje', tomorrow: 'Amanhã', weekend: 'Fim de semana',
@@ -115,9 +139,12 @@ import community from '../../scripts/community.mjs';
           playground: 'Parque infantil', park: 'Jardim / parque', library: 'Biblioteca', indoorT: 'Interior', outdoorT: 'Exterior', unknown: 'desconhecido',
           illustration: 'Ilustração', mapsSearch: 'Pesquisar no Google Maps', mapsPrivacy: 'Ao abrir a pesquisa de fotos no Google Maps, envia o nome, a morada disponível e o município do local à Google.',
           agesConfirmed: 'Indicado para', agesPerCascais: 'Idades (segundo a Câmara de Cascais)', zoneUpto3: 'zona até 3 anos', zoneUpto12: 'zona até 12 anos', agesUnknown: 'Idades: desconhecido', famUnknown: 'Atividades para crianças: não confirmado', directions: 'Direções', site: 'Site', details: 'Mais informação', report: 'Reportar erro',
-          results: 'resultados', hiddenAges: 'ocultos por falta de idade confirmada', hiddenIndoor: 'eventos sem local interior confirmado ocultos', none: 'Nenhum resultado com estes filtros. Isto não significa que não existam atividades; a nossa cobertura é parcial.',
+          results: 'resultados', hiddenAges: 'ocultos por falta de idade confirmada', none: 'Nenhum resultado com estes filtros. Isto não significa que não existam atividades; a nossa cobertura é parcial.',
           rain: 'Prevê-se chuva em Lisboa hoje ({p}%). Ver só atividades de interior?', rainBtn: 'Mostrar interior', locDenied: 'Sem localização. Pode escolher o município.', km: 'km', free: 'Grátis', search: 'Pesquisar…', eqp: 'Equipamento' },
-        en: { filters: 'Filters', places: 'Places', events: 'Events', indoor: 'Indoor', baby: 'Baby (0–1)', toddler: '1–3 yrs', preschool: '3–6 yrs', school: '6–12 yrs', near: '📍 Near me', showMap: 'Show map', hideMap: 'Hide map', saved: 'Saved', more: 'Show more', coverage: 'Data status',
+        en: { filters: 'Filters', places: 'Places', events: 'Events', indoor: 'Indoor', outdoor: 'Outdoor', setting: 'Setting', area: 'Area', reset: 'Clear',
+          sayFor: 'For', sayAllAges: 'all ages', sayBaby: 'babies (0–1)', sayToddler: '1–3 yrs', sayPreschool: '3–6 yrs', saySchool: '6–12 yrs', sayAnywhere: 'anywhere', sayBoth: 'indoor or outdoor', sayIndoor: 'indoor only', sayOutdoor: 'outdoor only', sayPlayground: 'playgrounds only', sayPark: 'gardens and parks only', sayLibrary: 'libraries only', sayNear: 'near me', sayWith: 'with', sayParking: 'parking', sayShade: 'shade on site', sayStroller: 'a pushchair entrance', sayCafe: 'a café or kiosk',
+          showPlaces1: 'Show 1 place', showPlaces: 'Show {n} places', weekTitle: 'This week', nextTitle: 'Upcoming events', seeAll: 'See all ({n})', event1: '1 event', eventsN: '{n} events', thisWeek: ' this week', unAge: 'without confirmed age', unSetting: 'without confirmed setting', unBoth: 'without confirmed age or setting', tagAge: 'Age not confirmed', tagSetting: 'Setting not confirmed', show: 'Show', hide: 'Hide', noDate: 'No events on this date.',
+          hiddenAge1: 'hidden: age not confirmed', hiddenPlace1: '1 place hidden: age not confirmed', hiddenPlaces: '{n} places hidden: age not confirmed', anyAge: 'Show all ages', baby: 'Baby (0–1)', toddler: '1–3 yrs', preschool: '3–6 yrs', school: '6–12 yrs', near: '📍 Near me', showMap: 'Show map', hideMap: 'Hide map', saved: 'Saved', more: 'Show more', coverage: 'Data status',
           foot1: 'Open data: Lisbon City Council (CC0), Cascais Municipality (CC BY), Agenda Cultural de Lisboa (CC BY). Map © OpenStreetMap. Weather: IPMA.',
           foot2: 'Unconfirmed information is shown as “unknown”. Always check with the venue before you go.',
           all: 'Categories', allMuni: 'Municipalities', anyDate: 'Any date', today: 'Today', tomorrow: 'Tomorrow', weekend: 'Weekend',
@@ -132,7 +159,7 @@ import community from '../../scripts/community.mjs';
           playground: 'Playground', park: 'Garden / park', library: 'Library', indoorT: 'Indoor', outdoorT: 'Outdoor', unknown: 'unknown',
           illustration: 'Illustration', mapsSearch: 'Search on Google Maps', mapsPrivacy: 'Opening the Google Maps photo search sends the place name, available address and municipality to Google.',
           agesConfirmed: 'Suitable for', agesPerCascais: 'Ages (per Cascais Municipality)', zoneUpto3: 'area up to 3', zoneUpto12: 'area up to 12', agesUnknown: 'Ages: unknown', famUnknown: 'Children’s activities: not confirmed', directions: 'Directions', site: 'Website', details: 'More info', report: 'Report a problem',
-          results: 'results', hiddenAges: 'hidden: age not confirmed', hiddenIndoor: 'events without confirmed indoor venue hidden', none: 'No results with these filters. That does not mean nothing exists; our coverage is partial.',
+          results: 'results', hiddenAges: 'hidden: age not confirmed', none: 'No results with these filters. That does not mean nothing exists; our coverage is partial.',
           rain: 'Rain is forecast in Lisbon today ({p}%). Show indoor only?', rainBtn: 'Show indoor', locDenied: 'Location unavailable. You can pick a municipality.', km: 'km', free: 'Free', search: 'Search…', eqp: 'Equipment' },
       };
 
@@ -146,7 +173,7 @@ import community from '../../scripts/community.mjs';
       const state = {
         amenities: new Set<Amenity>(),
         lang: store.get('lang', navigator.language.startsWith('pt') ? 'pt' : 'en'),
-        tab: 'places', indoor: false, ages: new Set<string>(store.get<string[]>('ages', [])),
+        setting: '', eventsOpen: false, showUnconfirmed: false, ages: new Set<string>(store.get<string[]>('ages', [])),
         kind: '', muni: '', when: '', q: '', favsOnly: false, favs: new Set<string>(),
         pos: null as null | { lat: number; lon: number }, shown: 40, mapOn: false, locMsg: false,
       };
@@ -178,44 +205,60 @@ import community from '../../scripts/community.mjs';
       const ageOk = (ages: string[]) => [...state.ages].every((a) => ages.includes(a));
 
       function filtered() {
-        let hiddenAges = 0, hiddenIndoor = 0;
+        let hiddenAges = 0;
         const q = norm(state.q);
-        const today = dayOffset(0);
-        let rows: Array<(Place | Ev) & { d?: number; _kind: 'p' | 'e' }> = [];
-        if (state.tab === 'places') {
-          for (const p of places) {
-            if (state.kind && p.kind !== state.kind) continue;
-            if (state.muni && p.municipality !== state.muni) continue;
-            if (state.indoor && p.setting !== 'indoor') continue;
-            if ([...state.amenities].some((key) => !matches(p.id, key))) continue;
-            if (state.favsOnly && !state.favs.has(p.id)) continue;
-            if (q && !norm(`${p.name} ${p.address ?? ''}`).includes(q)) continue;
-            if (state.ages.size && !ageOk(p.ages)) { if (!p.ages.length) hiddenAges++; continue; }
-            rows.push({ ...p, _kind: 'p', d: state.pos ? dist(state.pos, p) : undefined });
-          }
-        } else {
-          const wanted = state.when === 'today' ? [dayOffset(0)] : state.when === 'tomorrow' ? [dayOffset(1)] : state.when === 'weekend' ? upcomingWeekend() : null;
-          for (const e of events) {
-            if (state.muni && e.municipality !== state.muni) continue;
-            if (state.indoor) { hiddenIndoor++; continue; }
-            if (state.favsOnly && !state.favs.has(e.id)) continue;
-            if (q && !norm(`${e.title} ${e.venue ?? ''}`).includes(q)) continue;
-            if (state.ages.size && !ageOk(e.ages)) { if (!e.ages.length) hiddenAges++; continue; }
-            const dates = e.dates.length ? e.dates : [e.start];
-            const future = dates.filter((d) => d >= today);
-            if (!future.length) continue;
-            if (wanted && !future.some((d) => wanted.includes(d))) continue;
-            rows.push({ ...e, _kind: 'e' });
-          }
+        const rows: Array<Place & { d?: number }> = [];
+        for (const p of places) {
+          if (state.kind && p.kind !== state.kind) continue;
+          if (state.muni && p.municipality !== state.muni) continue;
+          if (state.setting && p.setting !== state.setting) continue;
+          if ([...state.amenities].some((key) => !matches(p.id, key))) continue;
+          if (state.favsOnly && !state.favs.has(p.id)) continue;
+          if (q && !norm(`${p.name} ${p.address ?? ''}`).includes(q)) continue;
+          if (state.ages.size && !ageOk(p.ages)) { if (!p.ages.length) hiddenAges++; continue; }
+          rows.push({ ...p, d: state.pos ? dist(state.pos, p) : undefined });
         }
-        if (state.tab === 'places') {
-          // Prefer the most complete places within each category.
-          const rank = (p: Place) => (p.kind === 'playground' ? 0 : p.kind === 'park' ? 5 : 10)
-            - Object.keys(amenities[p.id] ?? {}).length;
-          rows.sort((a, b) => state.pos ? (a.d ?? 0) - (b.d ?? 0)
-            : rank(a as Place) - rank(b as Place) || (a as Place).name.localeCompare((b as Place).name, 'pt'));
+        // Prefer the most complete places within each category.
+        const rank = (p: Place) => (p.kind === 'playground' ? 0 : p.kind === 'park' ? 5 : 10)
+          - Object.keys(amenities[p.id] ?? {}).length;
+        rows.sort((a, b) => state.pos ? (a.d ?? 0) - (b.d ?? 0) : rank(a) - rank(b) || a.name.localeCompare(b.name, 'pt'));
+        return { rows, hiddenAges };
+      }
+
+      // Events follow search, area, saved, age and setting. A missing fact is "unconfirmed"; a documented mismatch is dropped.
+      type EvRow = Ev & { future: string[]; missing: string[] };
+      function eventRows() {
+        const q = norm(state.q), today = dayOffset(0);
+        const confirmed: EvRow[] = [], unconfirmed: EvRow[] = [];
+        for (const e of events) {
+          if (state.muni && e.municipality !== state.muni) continue;
+          if (state.favsOnly && !state.favs.has(e.id)) continue;
+          if (q && !norm(`${e.title} ${e.venue ?? ''}`).includes(q)) continue;
+          const future = (e.dates.length ? e.dates : [e.start]).filter((d) => d >= today).sort();
+          if (!future.length) continue;
+          const missing: string[] = [];
+          if (state.ages.size) {
+            if (!e.ages.length) missing.push('age');
+            else if (!ageOk(e.ages)) continue;
+          }
+          if (state.setting) {
+            if (e.setting !== 'indoor' && e.setting !== 'outdoor') missing.push('setting');
+            else if (e.setting !== state.setting) continue;
+          }
+          (missing.length ? unconfirmed : confirmed).push({ ...e, future, missing });
         }
-        return { rows, hiddenAges, hiddenIndoor };
+        const byDate = (a: EvRow, b: EvRow) => a.future[0].localeCompare(b.future[0]);
+        return { confirmed: confirmed.sort(byDate), unconfirmed: unconfirmed.sort(byDate) };
+      }
+
+      // "sáb., 2 jan." / "Sat 2 Jan", with the year only when it is not the current one.
+      const dayNames: Record<string, string[]> = { pt: ['dom.', 'seg.', 'ter.', 'qua.', 'qui.', 'sex.', 'sáb.'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
+      const monthNames: Record<string, string[]> = { pt: ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
+      function showDate(iso: string) {
+        const d = new Date(iso + 'T12:00:00Z');
+        if (Number.isNaN(d.getTime())) return iso;
+        const year = iso.slice(0, 4) === dayOffset(0).slice(0, 4) ? '' : ' ' + iso.slice(0, 4);
+        return `${dayNames[state.lang][d.getUTCDay()]}${state.lang === 'pt' ? ',' : ''} ${d.getUTCDate()} ${monthNames[state.lang][d.getUTCMonth()]}${year}`;
       }
 
       const kindName = (k: string) => t(k);
@@ -240,25 +283,106 @@ import community from '../../scripts/community.mjs';
       // Municipalities with a deliberately partial catalogue (no events, indoor places or local forecast). Data-driven note.
       const partialMunis = ['Amadora']; // hand-maintained: add a municipality here while its coverage is partial
       const isPartial = (m: string) => partialMunis.includes(m);
-      function emptyHtml() {
-        if (failed[state.tab === 'places' ? 'places' : 'events']) return `<li class="empty">${t('loadError')} <button id="retry" class="chip">${t('retry')}</button></li>`;
-        if (state.favsOnly && !state.favs.size) return `<li class="empty">${t('noSaved')}</li>`;
-        const noMuni = state.tab === 'events' && state.muni && !events.some((e) => e.municipality === state.muni);
+      function emptyHtml(hiddenAges: number) {
+        if (failed.places) return `<li class="empty">${t('loadError')} <button id="retry" class="chip">${t('retry')}</button></li>`;
+        const clear = `<button id="clear" class="chip">${t('clear')}</button>`;
+        if (state.favsOnly && !state.favs.size) return `<li class="empty">${t('noSaved')}<br>${clear}</li>`;
+        const ages = state.ages.size
+          ? `<br>${hiddenAges ? t(hiddenAges === 1 ? 'hiddenPlace1' : 'hiddenPlaces').replace('{n}', String(hiddenAges)) + '<br>' : ''}<button id="any-age" class="chip">${t('anyAge')}</button> `
+          : '<br>';
+        return `<li class="empty">${t('none')}${ages}${clear}</li>`;
+      }
+
+      const heartHtml = (id: string, name: string) => {
+        const fav = state.favs.has(id);
+        return `<button class="heart" data-fav="${esc(id)}" aria-pressed="${fav}" aria-label="${esc(t('save') + ' ' + name)}">${fav ? '♥' : '♡'}</button>`;
+      };
+
+      function eventHtml(e: EvRow, date: string) {
+        const title = /^https?:\/\//i.test(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title);
+        const detail = [e.venue, e.price].filter(Boolean).map((v) => esc(v!)).join(' · ');
+        const ages = e.ages.length ? `<span class="badge ok">${t('agesConfirmed')}: ${e.ages.map((a) => esc(t(a))).join(', ')}</span>` : `<span class="badge">${t('agesUnknown')}</span>`;
+        const tags = e.missing.map((m) => `<span class="badge warn">${t(m === 'age' ? 'tagAge' : 'tagSetting')}</span>`).join(' ');
+        return `<li class="event" data-event="${esc(e.id)}"${e.missing.length ? ` data-unconfirmed="${e.missing.join(' ')}"` : ''}>${heartHtml(e.id, e.title)}
+          <p class="date">${esc(showDate(date))}</p><h3>${title}</h3>${detail ? `<p class="meta">${detail}</p>` : ''}
+          <p>${settingBadge(e.setting)} ${ages} ${tags}</p></li>`;
+      }
+
+      // Only touch the DOM when the markup changes, so a late re-render (forecast, location) keeps focus.
+      const rendered = new WeakMap<Element, string>();
+      function setHtml(el: Element, html: string) {
+        if (rendered.get(el) !== html) { el.innerHTML = html; rendered.set(el, html); }
+      }
+
+      function renderEvents() {
+        const { confirmed, unconfirmed } = eventRows();
+        const q = state.q.trim();
+        const week = new Set([0, 1, 2, 3, 4, 5, 6].map(dayOffset));
+        const inWeek = (e: EvRow) => e.future.some((d) => week.has(d));
+        const hasWeek = confirmed.some(inWeek) || unconfirmed.some(inWeek);
+        const any = confirmed.length + unconfirmed.length > 0;
+        const noArea = !failed.events && !q && state.muni && !events.some((e) => e.municipality === state.muni);
+        $('#events').hidden = !(failed.events || noArea || any);
+        $('#events-title').textContent = t(any && (!hasWeek || state.eventsOpen) ? 'nextTitle' : 'weekTitle');
+
         // Plain link-out to the municipality's own agenda: its terms forbid automated extraction, not linking (plan 006).
-        const agenda = noMuni && officialAgenda[state.muni] ? ` <a href="${officialAgenda[state.muni]}" target="_blank" rel="noopener">${t('muniAgenda')}</a>` : '';
-        const noEvents = isPartial(state.muni) ? 'noEventsPartial' : 'noEventsMuni';
-        return `<li class="empty">${noMuni ? esc(t(noEvents).replace('{m}', state.muni)) + agenda : t('none')}<br><button id="clear" class="chip">${t('clear')}</button></li>`;
+        const agenda = officialAgenda[state.muni] ? ` <a href="${officialAgenda[state.muni]}" target="_blank" rel="noopener">${t('muniAgenda')}</a>` : '';
+        const note = $('#events-note');
+        note.hidden = !(failed.events || noArea);
+        setHtml(note, failed.events ? t('loadError') + (failed.places ? '' : ` <button id="retry" class="chip">${t('retry')}</button>`)
+          : noArea ? esc(t(isPartial(state.muni) ? 'noEventsPartial' : 'noEventsMuni').replace('{m}', state.muni)) + agenda : '');
+
+        const open = state.eventsOpen;
+        const wanted = state.when === 'today' ? [dayOffset(0)] : state.when === 'tomorrow' ? [dayOffset(1)] : state.when === 'weekend' ? upcomingWeekend() : null;
+        const inView = (e: EvRow) => open ? !wanted || e.future.some((d) => wanted.includes(d)) : !hasWeek || inWeek(e);
+        const known = confirmed.filter(inView), unknown = unconfirmed.filter(inView);
+        const shown = state.showUnconfirmed ? [...known, ...unknown] : known;
+        const html = failed.events ? '' : shown.map((e) => eventHtml(e, (open && wanted && e.future.find((d) => wanted.includes(d))) || e.future[0])).join('');
+
+        const all = $('#events-all');
+        all.hidden = failed.events || !(confirmed.length || (any && (open || unconfirmed.some((e) => hasWeek && !inWeek(e)))));
+        all.textContent = t('seeAll').replace('{n}', String(confirmed.length));
+        all.setAttribute('aria-expanded', String(open));
+
+        const line = $('#events-unconfirmed'), n = unknown.length;
+        line.hidden = failed.events || !n;
+        line.querySelector('span')!.textContent = '';
+        if (n) {
+          const age = unknown.some((e) => e.missing.includes('age')), setting = unknown.some((e) => e.missing.includes('setting'));
+          line.querySelector('span')!.textContent = `${t(n === 1 ? 'event1' : 'eventsN').replace('{n}', String(n))}${!open && hasWeek ? t('thisWeek') : ''} ${t(age && setting ? 'unBoth' : age ? 'unAge' : 'unSetting')}`;
+        }
+        const reveal = $('#show-unconfirmed');
+        reveal.textContent = t(state.showUnconfirmed ? 'hide' : 'show');
+        reveal.setAttribute('aria-expanded', String(state.showUnconfirmed));
+
+        const strip = $('#events-strip'), list = $('#events-list');
+        setHtml(strip, open ? '' : html);
+        strip.hidden = open || !html;
+        list.hidden = !open || failed.events;
+        setHtml(list.querySelector('ul')!, open ? html : '');
+        list.querySelector<HTMLElement>('p')!.hidden = !open || known.length + unknown.length > 0;
+      }
+
+      // The filter sentence. Age, area and setting open the panel at their group.
+      function renderSummary() {
+        const join = (words: string[]) => new Intl.ListFormat(state.lang === 'pt' ? 'pt-PT' : 'en-GB', { type: 'conjunction' }).format(words);
+        const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
+        const part = (group: string, text: string, on: unknown) => `<button data-open-filter="${group}" class="${on ? 'on' : ''}">${esc(text)}</button>`;
+        const ages = ['baby', 'toddler', 'preschool', 'school'].filter((a) => state.ages.has(a));
+        const prep = state.lang === 'pt' ? (state.muni === 'Amadora' ? 'na ' : 'em ') : state.muni ? 'in ' : '';
+        const extras = [
+          state.kind && t('say' + cap(state.kind)),
+          state.pos && t('sayNear'),
+          state.amenities.size && `${t('sayWith')} ${join(keys.filter((k) => state.amenities.has(k)).map((k) => t('say' + cap(k))))}`,
+        ].filter(Boolean).map((x) => ', ' + esc(x as string)).join('');
+        setHtml($('#summary'), `${t('sayFor')} ${part('age', ages.length ? join(ages.map((a) => t('say' + cap(a)))) : t('sayAllAges'), ages.length)}${state.lang === 'pt' ? '' : ','} ${prep}${part('muni', state.muni || t('sayAnywhere'), state.muni)}, ${part('setting', t(state.setting ? 'say' + cap(state.setting) : 'sayBoth'), state.setting)}${extras}`);
+        const count = state.ages.size + state.amenities.size + [state.setting, state.muni, state.kind, state.pos].filter(Boolean).length;
+        $('#active-count').textContent = count ? `(${count})` : '';
+        $('#filters-toggle').setAttribute('aria-label', t('filters') + (count ? ` (${count})` : ''));
       }
 
       function card(r: any) {
-        const fav = state.favs.has(r.id);
-        const heart = `<button class="heart" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="${esc(t('save') + ' ' + (r.name ?? r.title))}">${fav ? '♥' : '♡'}</button>`;
-        if (r._kind === 'e') {
-          const next = (r.dates.length ? r.dates : [r.start]).filter((d: string) => d >= dayOffset(0))[0];
-          return `<li class="card">${heart}<h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
-            <p class="meta">📅 ${esc(next)}${r.venue ? ' · ' + esc(r.venue) : ''}${r.price ? ' · ' + esc(r.price) : ''}</p>
-            <p>${settingBadge(r.setting)} <span class="badge">${t('agesUnknown')}</span></p></li>`;
-        }
+        const heart = heartHtml(r.id, r.name);
         const ages = r.ages.length ? `<span class="badge ok">${t('agesConfirmed')}: ${r.ages.map((a: string) => t(a)).join(', ')}</span>` : `<span class="badge">${t('agesUnknown')}</span>`;
         const ageWords = r.ageNote?.source === 'cascais' ? `<p class="meta" data-age-note>${t('agesPerCascais')}: ${r.ageNote.zones.map((z: string) => t('zone' + z.replace(/^./, (c) => c.toUpperCase()))).join(' · ')}</p>` : '';
         const fam = r.kind === 'library' ? `<span class="badge warn">${t('famUnknown')}</span>` : '';
@@ -297,7 +421,6 @@ import community from '../../scripts/community.mjs';
         layer!.clearLayers();
         const pts: L.LatLngTuple[] = [];
         for (const r of rows) {
-          if (r._kind !== 'p') continue;
           const m = L.circleMarker([r.lat, r.lon], { radius: 7, color: '#fff', weight: 2, fillColor: r.setting === 'indoor' ? '#e07a3f' : '#23786d', fillOpacity: 0.95 });
           m.bindPopup(`<strong>${esc(r.name)}</strong><br>${kindName(r.kind)}`);
           m.addTo(layer!);
@@ -308,21 +431,20 @@ import community from '../../scripts/community.mjs';
       }
 
       function render() {
-        const { rows, hiddenAges, hiddenIndoor } = filtered();
+        const { rows, hiddenAges } = filtered();
         const list = $('#list');
-        list.innerHTML = rows.slice(0, state.shown).map(card).join('') || emptyHtml();
+        list.innerHTML = rows.slice(0, state.shown).map(card).join('') || emptyHtml(hiddenAges);
         mountCommunity(document, community.comments, state.lang);
-        $('#amenities').hidden = state.tab !== 'places';
-        $('#active-count').textContent = state.amenities.size ? `(${state.amenities.size})` : '';
+        renderSummary();
+        renderEvents();
         showWeather();
         showPartial();
         showCredit();
         $('#more').hidden = rows.length <= state.shown;
-        const extra = [hiddenAges && `${hiddenAges} ${t('hiddenAges')}`, hiddenIndoor && `${hiddenIndoor} ${t('hiddenIndoor')}`].filter(Boolean).join(' · ');
-        const loadFailed = failed[state.tab === 'places' ? 'places' : 'events'];
-        $('#status').textContent = loadFailed ? t('loadError')
-          : `${rows.length} ${rows.length === 1 ? t('result') : t('results')}${extra ? ' · ' + extra : ''}${state.locMsg ? ' · ' + t('locDenied') : ''}`;
-        $('#when').hidden = state.tab !== 'events';
+        const extra = hiddenAges ? ` · ${hiddenAges} ${t(hiddenAges === 1 ? 'hiddenAge1' : 'hiddenAges')}` : '';
+        $('#status').textContent = failed.places ? t('loadError')
+          : `${rows.length} ${rows.length === 1 ? t('result') : t('results')}${extra}${state.locMsg ? ' · ' + t('locDenied') : ''}`;
+        $('#filters-done').textContent = t(rows.length === 1 ? 'showPlaces1' : 'showPlaces').replace('{n}', String(rows.length));
         drawMap(rows);
       }
 
@@ -344,7 +466,6 @@ import community from '../../scripts/community.mjs';
         const kinds = ['playground', 'park', 'library'];
         $<HTMLSelectElement>('#kind').innerHTML = `<option value="">${t('all')}</option>` + kinds.map((k) => `<option value="${k}">${t(k)}</option>`).join('');
         $<HTMLSelectElement>('#kind').value = state.kind;
-        $<HTMLSelectElement>('#kind').hidden = state.tab !== 'places';
         const munis = [...new Set([...places, ...events].map((p) => p.municipality))].sort();
         $<HTMLSelectElement>('#muni').innerHTML = `<option value="">${t('allMuni')}</option>` + munis.map((m) => `<option>${m}</option>`).join('');
         $<HTMLSelectElement>('#muni').value = state.muni;
@@ -352,13 +473,44 @@ import community from '../../scripts/community.mjs';
         $<HTMLSelectElement>('#when').value = state.when;
       }
 
+      // Focus an element and keep it clear of the sticky header.
+      function focusOn(el: HTMLElement) {
+        el.focus();
+        const gap = el.getBoundingClientRect().top - $('.top').offsetHeight;
+        if (gap < 8) window.scrollBy(0, gap - 12);
+      }
+      new ResizeObserver(() => { document.documentElement.style.scrollPaddingTop = Math.max(88, $('.top').offsetHeight + 16) + 'px'; }).observe($('.top'));
+
+      function syncPressed() {
+        pressed($('#indoor'), state.setting === 'indoor');
+        pressed($('#outdoor'), state.setting === 'outdoor');
+        pressed($('#near'), !!state.pos);
+        pressed($('#favs'), state.favsOnly);
+        document.querySelectorAll<HTMLElement>('[data-age]').forEach((b) => pressed(b, state.ages.has(b.dataset.age!)));
+        document.querySelectorAll<HTMLElement>('[data-amenity]').forEach((b) => pressed(b, state.amenities.has(b.dataset.amenity as Amenity)));
+      }
+
+      function update() { state.shown = 40; syncPressed(); render(); }
+
+      function setPanel(open: boolean) {
+        $('#filters-panel').hidden = !open;
+        $('#filters-toggle').setAttribute('aria-expanded', String(open));
+      }
+
+      function setSearch(open: boolean) {
+        $('#search-row').hidden = !open;
+        $('#search-toggle').setAttribute('aria-expanded', String(open));
+        if (open) return $('#q').focus();
+        state.q = ''; $<HTMLInputElement>('#q').value = '';
+        update();
+        $('#search-toggle').focus();
+      }
+
       function clearFilters() {
-        Object.assign(state, { indoor: false, kind: '', muni: '', when: '', q: '', shown: 40 });
+        Object.assign(state, { setting: '', kind: '', muni: '', when: '', q: '', pos: null, locMsg: false, favsOnly: false, showUnconfirmed: false });
         state.ages.clear(); state.amenities.clear(); store.set('ages', []);
-        document.querySelectorAll('#indoor, [data-age], [data-amenity]').forEach((b) => pressed(b, false));
         $<HTMLInputElement>('#q').value = '';
-        fillSelects(); render();
-        $('#status').focus();
+        fillSelects(); update();
       }
 
       function applyLang() {
@@ -377,63 +529,86 @@ import community from '../../scripts/community.mjs';
       document.addEventListener('click', (e) => {
         const el = (e.target as HTMLElement).closest('button') as HTMLButtonElement | null;
         if (!el) return;
-        if (el.dataset.tab) { state.tab = el.dataset.tab; document.querySelectorAll('[data-tab]').forEach((b) => pressed(b, b === el)); state.shown = 40; fillSelects(); render(); }
-        else if (el.dataset.age) { const a = el.dataset.age; state.ages.has(a) ? state.ages.delete(a) : state.ages.add(a); pressed(el, state.ages.has(a)); store.set('ages', [...state.ages]); state.shown = 40; render(); }
-        else if (el.id === 'indoor' || el.id === 'rain-btn') { state.indoor = el.id === 'rain-btn' ? true : !state.indoor; pressed($('#indoor'), state.indoor); state.shown = 40; render(); }
-        else if (el.dataset.amenity || el.id === 'heat-btn') {
-          const key = (el.dataset.amenity ?? 'shade') as Amenity;
-          if (el.id === 'heat-btn') $<HTMLDetailsElement>('#amenities').open = true;
-          if (el.id !== 'heat-btn' && state.amenities.has(key)) state.amenities.delete(key);
-          else state.amenities.add(key);
-          pressed($(`[data-amenity="${key}"]`), state.amenities.has(key));
-          state.shown = 40;
-          render();
+        if (el.dataset.age) { const a = el.dataset.age; state.ages.has(a) ? state.ages.delete(a) : state.ages.add(a); store.set('ages', [...state.ages]); update(); }
+        else if (el.id === 'indoor' || el.id === 'outdoor') { state.setting = state.setting === el.id ? '' : el.id; update(); }
+        else if (el.id === 'rain-btn') { state.setting = 'indoor'; update(); focusOn($('#status')); }
+        else if (el.id === 'heat-btn') { state.amenities.add('shade'); $<HTMLDetailsElement>('#amenities').open = true; update(); focusOn($('#status')); }
+        else if (el.dataset.amenity) {
+          const key = el.dataset.amenity as Amenity;
+          state.amenities.has(key) ? state.amenities.delete(key) : state.amenities.add(key);
+          update();
         }
+        else if (el.id === 'filters-toggle') { setPanel($('#filters-panel').hidden); el.focus(); }
+        else if (el.dataset.openFilter) {
+          setPanel(true);
+          focusOn($(({ age: '[data-age]', muni: '#muni', setting: '#indoor' } as Record<string, string>)[el.dataset.openFilter]));
+        }
+        else if (el.id === 'filters-done') { setPanel(false); focusOn($('#status')); }
+        else if (el.id === 'filters-reset') clearFilters();
+        else if (el.id === 'search-toggle') setSearch($('#search-row').hidden);
+        else if (el.id === 'events-all') { state.eventsOpen = !state.eventsOpen; renderEvents(); el.hidden ? focusOn($('#events-title')) : el.focus(); }
+        else if (el.id === 'show-unconfirmed') { state.showUnconfirmed = !state.showUnconfirmed; renderEvents(); el.focus(); }
+        else if (el.id === 'any-age') { state.ages.clear(); store.set('ages', []); update(); focusOn($('#status')); }
         else if (el.id === 'theme') { const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; const n = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('pp:theme', JSON.stringify(n)); } catch {} }
         else if (el.id === 'lang') { state.lang = state.lang === 'pt' ? 'en' : 'pt'; store.set('lang', state.lang); applyLang(); }
-        else if (el.id === 'more') { state.shown += 40; render(); }
+        else if (el.id === 'more') {
+          const first = state.shown;
+          state.shown += 40; render();
+          if ($('#more').hidden) $('#list').children[first]?.querySelector<HTMLElement>('.heart')?.focus();
+        }
         else if (el.id === 'toggle-map') { state.mapOn = !state.mapOn; $('#map').hidden = !state.mapOn; $('#toggle-map').textContent = state.mapOn ? t('hideMap') : t('showMap'); render(); }
-        else if (el.id === 'favs') { state.favsOnly = !state.favsOnly; pressed(el, state.favsOnly); render(); }
+        else if (el.id === 'favs') { state.favsOnly = !state.favsOnly; update(); el.focus(); }
         else if (el.dataset.fav) {
           const id = el.dataset.fav;
           state.favs.has(id) ? state.favs.delete(id) : state.favs.add(id);
           store.set('favs', [...state.favs]);
           // Leave open notes and the keyboard intact when saving a place.
           if (state.favsOnly) {
-            const i = [...document.querySelectorAll('#list .heart')].indexOf(el);
+            const box = el.closest('#list, #events-strip, #events-list')!.id;
+            const hearts = () => [...document.querySelectorAll<HTMLElement>(`#${box} .heart`)];
+            const i = hearts().indexOf(el);
             render();
-            const hs = document.querySelectorAll<HTMLElement>('#list .heart');
-            (hs[Math.min(i, hs.length - 1)] ?? $('#favs')).focus();
+            const left = hearts();
+            focusOn(left[Math.min(i, left.length - 1)] ?? $('#favs'));
           } else {
-            pressed(el, state.favs.has(id));
-            el.textContent = state.favs.has(id) ? '♥' : '♡';
+            document.querySelectorAll<HTMLElement>('.heart').forEach((h) => {
+              if (h.dataset.fav !== id) return;
+              pressed(h, state.favs.has(id));
+              h.textContent = state.favs.has(id) ? '♥' : '♡';
+            });
           }
         }
-        else if (el.id === 'clear') clearFilters();
-        else if (el.id === 'retry') load();
+        else if (el.id === 'clear') { clearFilters(); focusOn($('#status')); }
+        else if (el.id === 'retry') {
+          const inEvents = !!el.closest('#events');
+          load().then(() => focusOn(document.getElementById('retry') ?? (inEvents && !$('#events').hidden ? $('#events-title') : $('#status'))));
+        }
         else if (el.id === 'near') {
-          if (state.pos) { state.pos = null; pressed(el, false); render(); return; }
+          if (state.pos) { state.pos = null; update(); return; }
           const fail = () => { state.locMsg = true; render(); };
           if (!navigator.geolocation) return fail();
           navigator.geolocation.getCurrentPosition(
-            (p) => { state.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; state.locMsg = false; pressed(el, true); render(); },
+            (p) => { state.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; state.locMsg = false; update(); },
             fail, { timeout: 8000 });
         }
       });
       $<HTMLSelectElement>('#kind').addEventListener('change', (e) => { state.kind = (e.target as HTMLSelectElement).value; state.shown = 40; render(); });
       $<HTMLSelectElement>('#muni').addEventListener('change', (e) => { state.muni = (e.target as HTMLSelectElement).value; state.shown = 40; render(); });
-      $<HTMLSelectElement>('#when').addEventListener('change', (e) => { state.when = (e.target as HTMLSelectElement).value; render(); });
+      $<HTMLSelectElement>('#when').addEventListener('change', (e) => { state.when = (e.target as HTMLSelectElement).value; renderEvents(); });
       $<HTMLInputElement>('#q').addEventListener('input', (e) => { state.q = (e.target as HTMLInputElement).value; state.shown = 40; render(); });
+
+      $<HTMLInputElement>('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); setSearch(false); } });
 
       // weather (IPMA open data, Lisbon). Fails silently.
       let rainP = 0, high = 0;
       function showWeather() {
         const b = $('#rain');
-        b.hidden = state.tab !== 'places';
-        if (rainP >= 50) b.innerHTML = `${esc(t('rain').replace('{p}', String(rainP)))} <button id="rain-btn" class="chip">${t('rainBtn')}</button>`;
-        else if (high >= 28 && places.some((p) => matches(p.id, 'shade'))) {
-          b.innerHTML = `${esc(t('heat').replace('{t}', String(high)))} <button id="heat-btn" class="chip">${t('heatBtn')}</button>`;
-        } else b.hidden = true;
+        // A banner goes once its filter is active.
+        const html = rainP >= 50 && state.setting !== 'indoor' ? `${esc(t('rain').replace('{p}', String(rainP)))} <button id="rain-btn" class="chip">${t('rainBtn')}</button>`
+          : high >= 28 && !state.amenities.has('shade') && places.some((p) => matches(p.id, 'shade')) ? `${esc(t('heat').replace('{t}', String(high)))} <button id="heat-btn" class="chip">${t('heatBtn')}</button>`
+          : '';
+        b.hidden = !html;
+        setHtml(b, html);
       }
       fetch('forecast.json')
         .then((r) => r.json())
@@ -445,7 +620,7 @@ import community from '../../scripts/community.mjs';
         })
         .catch(() => {});
 
-      document.querySelectorAll('[data-age]').forEach((b) => pressed(b, state.ages.has((b as HTMLElement).dataset.age!)));
+      syncPressed();
       // Each dataset loads on its own: one failing file must not take the other offline.
       async function load() {
         const get = (u: string) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
@@ -460,37 +635,64 @@ import community from '../../scripts/community.mjs';
     </script>
 
     <style is:global>
-      :root { --bg: #fff8ef; --ink: #2b2a33; --muted: #6b6a75; --brand: #23786d; --brand-edge: #23786d; --brand-ink: #fff; --card: #fff; --line: #eadfce; --accent: #e07a3f; --warn: #fdebd0; }
-      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --warn: #4a3a22; --brand-edge: #6fd0c3; } }
-      :root[data-theme="dark"] { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --warn: #4a3a22; --brand-edge: #6fd0c3; }
+      :root { --bg: #fff8ef; --ink: #2b2a33; --muted: #6b6a75; --brand: #23786d; --brand-edge: #23786d; --brand-ink: #fff; --card: #fff; --line: #eadfce; --accent: #e07a3f; --warn: #fdebd0; --link: #1f6d63; --date: #9c4616; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --warn: #4a3a22; --brand-edge: #6fd0c3; --link: #6fd0c3; --date: #f3a76f; } }
+      :root[data-theme="dark"] { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --warn: #4a3a22; --brand-edge: #6fd0c3; --link: #6fd0c3; --date: #f3a76f; }
       html { scroll-padding-top: 88px; }
-      .tools { display: flex; gap: 8px; } .tools .ghost { min-width: 44px; }
+      .tools { display: flex; gap: 2px; } .tools .ghost { width: 44px; padding: 0; display: inline-grid; place-items: center; }
+      [hidden] { display: none !important; }
       * { box-sizing: border-box; }
       body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 'Nunito Sans Variable', system-ui, sans-serif; }
       h1, h2, h3 { font-family: 'Fredoka Variable', system-ui, sans-serif; margin: 0; }
       .sr { position: absolute; left: -9999px; }
-      .top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--brand); color: #fff; position: sticky; top: 0; z-index: 1000; }
-      .brand { display: flex; align-items: center; gap: 10px; line-height: 1.1; } .brand h1 { font-size: clamp(1rem, 5vw, 1.35rem); }
-      .brand small { font-size: .73rem; font-weight: 700; letter-spacing: .06em; }
-      main, footer { max-width: 720px; margin: 0 auto; padding: 12px 16px; }
-      .panel { display: grid; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+      .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; background: var(--brand); color: #fff; position: sticky; top: 0; z-index: 1000; }
+      .brand { display: flex; flex: 1; min-width: 0; align-items: center; gap: 6px; line-height: 1.1; } .brand h1 { min-width: 0; font-size: clamp(1rem, 4vw, 1.25rem); } .brand img { width: 30px; height: 30px; }
+      #search-row { flex-basis: 100%; display: flex; }
+      main, footer { max-width: 720px; margin: 0 auto; padding: 8px 16px; }
+      .summary { background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 8px; }
       .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      button { touch-action: manipulation; }
       .chip, .ghost, select, input { font: inherit; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 0 14px; }
       input, select { border-radius: 12px; flex: 1 1 42%; min-width: 0; }
       .chip[aria-pressed='true'], .ghost[aria-pressed='true'] { background: var(--brand); border-color: var(--brand-edge); color: var(--brand-ink); }
-      .tabs .chip { flex: 1; padding-inline: 5px; font-weight: 700; }
-      #ages .chip { padding-inline: 7px; font-size: .88rem; flex: 1 1 auto; }
-      #amenities { border-top: 1px solid var(--line); }
+      .sentence { display: flex; align-items: center; gap: 4px; padding: 2px 4px 2px 12px; }
+      #summary { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+      #summary button, #filters-toggle, .link { font: inherit; min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--ink); padding: 0; }
+      #summary button { padding-block: 10px; line-height: 1.4; font-weight: 800; text-decoration: underline 2px var(--brand-edge); text-underline-offset: 5px; }
+      #summary button.on, .link { color: var(--link); }
+      .link { font-weight: 700; }
+      #filters-toggle { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px; font-size: .82rem; }
+      #filters-toggle svg { transition: transform .2s; } #filters-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+      @media (prefers-reduced-motion: reduce) { #filters-toggle svg { transition: none; } }
+      #filters-panel { border-top: 1px solid var(--line); padding: 0 12px 12px; }
+      #filters-panel h3 { font-size: .95rem; margin: 12px 0 6px; }
+      #filters-panel select { flex-basis: 100%; }
+      .near { margin-top: 12px; } .near .chip { flex: 1; }
+      #amenities { border-top: 1px solid var(--line); margin-top: 12px; }
       summary { cursor: pointer; line-height: 1.3; font-weight: 700; padding-block: 12px; }
-      #amenities summary { margin-bottom: -6px; }
-      .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+      .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .options .chip { font-size: .92rem; padding-inline: 4px; }
       #amenities p { margin: 8px 0 0; }
-      @media (max-width: 415px) { #ages .chip { flex-basis: 42%; } }
+      .panel-foot { display: flex; gap: 8px; margin-top: 12px; } .panel-foot .chip { flex: 1; background: var(--brand); border-color: var(--brand-edge); color: var(--brand-ink); font-weight: 700; }
+      .sec { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; min-height: 44px; } .sec h2 { font-size: 1.15rem; }
+      .note { margin: 0 0 8px; border: 1px dashed var(--line); border-radius: 12px; padding: 6px 12px; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+      #events-unconfirmed { display: flex; align-items: center; gap: 8px; padding-block: 2px; } #events-unconfirmed span { flex: 1; }
+      .note a { color: var(--link); font-weight: 700; display: inline-block; padding-block: 6px; }
+      .note .chip { color: var(--ink); }
+      #events-strip { list-style: none; display: flex; gap: 10px; overflow-x: auto; margin: 0 0 8px; padding: 4px; scroll-snap-type: x proximity; scroll-padding: 4px; }
+      #events-list ul { list-style: none; display: grid; gap: 10px; margin: 8px 0; padding: 0; }
+      .event { position: relative; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; overflow-wrap: anywhere; }
+      #events-strip .event { flex: 0 0 min(230px, 80%); scroll-snap-align: start; }
+      .event p { margin: 4px 0; } .event h3 { font-size: 1rem; line-height: 1.25; }
+      .event .date { margin: 0; min-height: 30px; padding-right: 36px; color: var(--date); font-weight: 800; font-size: .88rem; }
+      .event h3 a { display: inline-block; padding-block: 4px; color: var(--link); }
       .top .ghost { background: transparent; color: #fff; border-color: #ffffff88; }
+      .top .ghost[aria-pressed='true'], .top .ghost[aria-expanded='true'] { background: #fff; border-color: #fff; color: #1d5f56; }
+      .top button:focus-visible, .top input:focus-visible { outline-color: #ffd9bf; }
+      #q { flex: 1; }
       button { cursor: pointer; } button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
       .banner { background: var(--warn); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; }
-      #status { color: var(--muted); margin: 10px 2px; }
+      #status { color: var(--muted); margin: 4px 2px; }
       #map { position: relative; z-index: 0; isolation: isolate; height: 320px; border-radius: 16px; margin: 10px 0; border: 1px solid var(--line); }
       .cards { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 10px; }
       .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; overflow-wrap: anywhere; min-width: 0; }
