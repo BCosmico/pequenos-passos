@@ -9,7 +9,6 @@ const committed = JSON.parse(readFileSync(new URL('../public/data/places.json', 
 const AMADORA = fixture.filter((p) => p.municipality === 'Amadora');
 const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon' });
 const day = (n) => fmt.format(new Date(Date.now() + n * 864e5));
-const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 const event = { id: 'zz-ev-1', title: 'Evento Exemplo', url: 'https://example.org/ev', venue: null, dates: [day(1)], start: day(1), end: day(1), price: null, ages: [], setting: 'unknown', municipality: 'Lisboa', credit: 'Fixture' };
 
 const S = {
@@ -33,7 +32,7 @@ async function open(page, { lang, places = fixture, events = [event], rain = tru
   await page.route('**/data/places.json', (r) => r.fulfill({ json: places }));
   await page.route('**/data/events.json', (r) => r.fulfill({ json: events }));
   await page.route('**/forecast.json', (r) => r.fulfill({ json: { data: [{ forecastDate: day(0), precipitaProb: rain ? '80' : '0', tMax: '20' }] } }));
-  await page.route('**/tile.openstreetmap.org/**', (r) => r.fulfill({ contentType: 'image/png', body: PNG }));
+  await page.route('**/tiles.openfreemap.org/**', (r) => r.abort());
   await page.addInitScript(({ lang, favs }) => {
     try {
       if (!localStorage.getItem('lang')) localStorage.setItem('lang', JSON.stringify(lang));

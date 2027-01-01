@@ -483,7 +483,6 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
   const current = rdJson('public/data/places.json');
   const by = (rows, m) => rows.filter((p) => p.municipality === m);
   const AM = by(current, 'Amadora');
-  const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
   const T = {
     pt: { hidden: 'ocultos por falta de idade confirmada', none: 'Nenhum resultado com estes filtros', partial: 'Cobertura parcial' },
     en: { hidden: 'hidden: age not confirmed', none: 'No results with these filters', partial: 'Partial coverage' },
@@ -491,7 +490,7 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
 
   async function open(page, lang, favs) {
     await page.route('**/forecast.json', (r) => r.fulfill({ json: { data: [] } }));
-    await page.route('**/tile.openstreetmap.org/**', (r) => r.fulfill({ contentType: 'image/png', body: PNG }));
+    await page.route('**/tiles.openfreemap.org/**', (r) => r.abort());
     await page.addInitScript(({ lang, favs }) => {
       try {
         if (!localStorage.getItem('lang')) localStorage.setItem('lang', JSON.stringify(lang));

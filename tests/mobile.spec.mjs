@@ -3,7 +3,9 @@
 import { test, expect, open, count, events } from '../workstreams/mobile-quality/fixtures.mjs';
 import { openPanel, openSearch, openAmenities, lisbonToday } from './fixtures/plan012.mjs';
 
-// The app reads forecast.json (the shared fixtures only mock IPMA), so pin it: no banner unless a test asks.
+test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
+
+// Pin the forecast so the banner appears only when a test asks for it.
 const forecast = (page, extra = {}) => page.route('**/forecast.json', (r) => r.fulfill({ json: { data: [{ forecastDate: lisbonToday(), ...extra }] } }));
 test.beforeEach(async ({ page }) => { await forecast(page); });
 
@@ -266,6 +268,7 @@ for (const [lang] of LANGS) {
   test(`[M-01] failed map tiles show a notice; list and directions stay (${lang})`, async ({ page }) => {
     await open(page, { tiles: 'abort', lang });
     await page.click('#toggle-map');
+    await expect(page.locator('#map .map-note')).toBeVisible();
     await expect(page.locator('#map .map-note')).toContainText(T[lang].tiles);
     await expect(page.locator('.card').first()).toBeVisible();
     await expect(page.locator('.card .links a').first()).toHaveAttribute('href', /google\.com\/maps\/dir/);
@@ -273,7 +276,9 @@ for (const [lang] of LANGS) {
 }
 test('[M-01] no notice when tiles load', async ({ page }) => {
   await open(page);
+  const tile = page.waitForResponse('https://tiles.openfreemap.org/mock/**');
   await page.click('#toggle-map');
+  await tile;
   await expect(page.locator('#map.leaflet-container')).toBeVisible();
   await expect(page.locator('#map .map-note')).toBeHidden();
 });

@@ -1,6 +1,7 @@
 ---
 // Credits and licences. Sources come only from src/sources.mjs.
 import Info from '../../layouts/Info.astro';
+import photoRegister from '../../../data/photos.json';
 import { sources } from '../../sources.mjs';
 
 const groups = [
@@ -23,6 +24,7 @@ const text = {
     osm: 'Nota sobre o extrato do OpenStreetMap e os restantes dados (em inglês)',
     facts: 'Os detalhes nos cartões (estacionamento, sombra, café, entrada com carrinho) têm cada um uma ligação para a página de onde vieram.',
     art: 'Ilustrações', artText: 'Feitas por nós com uma ferramenta de imagem com inteligência artificial. Não são fotografias dos locais.',
+    photos: 'Fotografias', cropped: 'Recortada para o cartão', unknownAuthor: 'Autor desconhecido',
     fonts: 'Tipos de letra', software: 'Software', licences: 'Textos das licenças (em inglês)', privacy: 'Política de privacidade',
   },
   en: {
@@ -32,6 +34,7 @@ const text = {
     osm: 'Notice about the OpenStreetMap extract and the other data',
     facts: 'The details on cards (parking, shade, café, pushchair entrance) each link to the page they came from.',
     art: 'Illustrations', artText: 'Made by us with an AI image tool. They are not photos of the places.',
+    photos: 'Photographs', cropped: 'Cropped for the card', unknownAuthor: 'Unknown author',
     fonts: 'Fonts', software: 'Software', licences: 'Licence texts', privacy: 'Privacy policy',
   },
 };
@@ -50,7 +53,7 @@ const byId = Object.fromEntries(sources.map((s) => [s.id, s]));
             {group.ids.map((id) => {
               const s = byId[id];
               return (
-                <div class="box" data-source={id}>
+                <div class="box" data-source={id} id={lang === 'pt' ? id : 'en-' + id}>
                   {id === 'map' ? (
                     <Fragment>
                       <h3><a href="https://openfreemap.org">OpenFreeMap</a> <a href="https://www.openmaptiles.org/">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></h3>
@@ -77,7 +80,12 @@ const byId = Object.fromEntries(sources.map((s) => [s.id, s]));
         <h2>{t.art}</h2>
         <p>{t.artText}</p>
 
-        {/* PHOTO CREDITS (plan 013): add the per-photo section here, from data/photos.json, after that branch is merged. */}
+        <h2>{t.photos}</h2>
+        <ul>
+          {Object.values(photoRegister.photos).map((photo) => (
+            <li><a href={photo.source}>{photo.file}</a> · {photo.author ?? t.unknownAuthor} {photo.taken && (' · ' + photo.taken.slice(0, 4))} · <a href={photo.licenceUrl}>{photo.licence}</a> · {t.cropped}</li>
+          ))}
+        </ul>
 
         <h2>{t.fonts}</h2>
         <ul><li>Fredoka: SIL Open Font License 1.1</li><li>Nunito Sans: SIL Open Font License 1.1</li></ul>

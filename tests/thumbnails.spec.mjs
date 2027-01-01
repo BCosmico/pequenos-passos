@@ -3,6 +3,8 @@ import { readFileSync, statSync } from 'node:fs';
 import { thumbnail } from '../src/thumbnails.mjs';
 
 const places = JSON.parse(readFileSync('public/data/places.json'));
+const reviewedPhotos = JSON.parse(readFileSync('data/photos.json', 'utf8')).places;
+const illustrated = places.filter(place => !Object.hasOwn(reviewedPhotos, place.id));
 test('place illustrations use documented equipment and local assets', () => {
   const base = { kind: 'playground', source: 'cascaisPlay' };
   for (const [equipment, expected] of [
@@ -27,9 +29,9 @@ for (const desktop of [false, true]) test('local thumbnails and external Maps se
     external.push(url.href);
     return route.fulfill({ body: 'External destination' });
   });
-  const sample = Object.values(Object.groupBy(places, p => p.source)).flatMap(group => group.slice(0, 4));
-  for (const id of new Set(places.map(p => p.thumb))) {
-    if (!sample.some(p => p.thumb === id)) sample.push(places.find(p => p.thumb === id));
+  const sample = Object.values(Object.groupBy(illustrated, p => p.source)).flatMap(group => group.slice(0, 4));
+  for (const id of new Set(illustrated.map(p => p.thumb))) {
+    if (!sample.some(p => p.thumb === id)) sample.push(illustrated.find(p => p.thumb === id));
   }
   await page.route('**/data/places.json', route => route.fulfill({ json: sample }));
   await page.goto('./');

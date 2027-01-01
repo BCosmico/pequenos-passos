@@ -30,7 +30,6 @@ export const amenities = {
   'fx-play': { parking: fact('paid'), shade: fact('none') },
 };
 
-const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 
 /** Test with automatic external-request guard: nothing leaves localhost. */
 export const test = base.extend({
@@ -54,7 +53,7 @@ export async function open(page, opts = {}) {
   const { weather = 'none', tiles = 'ok', placesStatus = 200, eventsStatus = 200, geo, storage, clipboard = 'ok', share = false, lang } = opts;
   await page.route('**/data/places.json', (r) => placesStatus === 200 ? r.fulfill({ json: opts.places ?? places }) : r.fulfill({ status: placesStatus, body: 'x' }));
   await page.route('**/data/events.json', (r) => eventsStatus === 200 ? r.fulfill({ json: opts.events ?? events }) : r.fulfill({ status: eventsStatus, body: 'x' }));
-  await page.route('**/api.ipma.pt/**', (r) => {
+  await page.route('**/forecast.json', (r) => {
     const day = (extra) => ({ data: [{ forecastDate: dayOffset(0), ...extra }] });
     if (weather === 'rain') return r.fulfill({ json: day({ precipitaProb: '80' }) });
     if (weather === 'hot') return r.fulfill({ json: day({ tMax: '31' }) });
@@ -64,7 +63,17 @@ export async function open(page, opts = {}) {
     if (weather === 'null') return r.fulfill({ json: null });
     return r.fulfill({ json: day({}) });
   });
-  await page.route('**/tile.openstreetmap.org/**', (r) => tiles === 'abort' ? r.abort('failed') : r.fulfill({ contentType: 'image/png', body: PNG }));
+  await page.route('https://tiles.openfreemap.org/**', (route) => {
+    if (tiles === 'abort') return route.abort();
+    if (route.request().url().endsWith('/styles/positron')) {
+      return route.fulfill({ json: {
+        version: 8,
+        sources: { openmaptiles: { type: 'vector', tiles: ['https://tiles.openfreemap.org/mock/{z}/{x}/{y}.pbf'] } },
+        layers: [{ id: 'roads', type: 'line', source: 'openmaptiles', 'source-layer': 'transportation' }],
+      } });
+    }
+    return route.fulfill({ contentType: 'application/x-protobuf', body: Buffer.alloc(0) });
+  });
   await page.route('**/pequenos-passos/', async (route) => {
     const response = await route.fetch();
     const body = (await response.text()).replace(/(<script[^>]+id="community"[^>]*>).*?<\/script>/s,

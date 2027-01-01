@@ -73,3 +73,10 @@ Playwright needs `npx playwright install chromium` once. If something else uses 
 Use the [pinned models](sources.md#place-illustration-models) and ComfyUI 0.45.6. For a new render, load the corresponding API graph from assets/thumbnails/src in ComfyUI, queue it and review the result for unsupported details, people and branding. Save the selected PNG beside the graph as NAME_00001_.png, replacing NAME with the graph stem. Keep prompts and seeds in the graph.
 
 From the project root run `python scripts/export-thumbnails.py` with Pillow installed to rebuild all WebPs from approved PNGs. Run `npx playwright test` and inspect the cards in both themes. Recheck Maps matches after changing search fields.
+
+## Reviewed photos
+
+1. Follow the [review rules](../plans/013-real-photos.md#photo-review-rules) and update the [log](../workstreams/place-photos/review.md) and [register](../data/photos.json). Keep originals outside the checkout. Check each crop, including signatures, and review the contact sheet with the owner before release.
+2. With Python and Pillow, run `python scripts/import-photos.py --cache <external-cache-directory>`. Reuse the same directory with `--offline` to reproduce from cached sources. A fresh download may reflect a changed Commons file. Compare it with the reviewed version before accepting changes. Respect Retry-After.
+3. Check the generated credits and 640 × 394 WebPs (60,000 bytes each, 4,000,000 bytes total). Refresh the [contact sheet](../workstreams/place-photos/contact-sheet.html) with the final images and credits. Run the build and full Playwright suite.
+4. For a takedown, remove every mapping using the photo and its register entry, rerun the importer to prune the image and regenerate credits, update the sheet and prepare a patch release. Git history retains earlier copies. For immediate display rollback, empty the register’s `places` object and rebuild. This hides cards’ photos while keeping files publicly accessible until removed.

@@ -4,7 +4,6 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { day, openPanel, openSearch, openAmenities } from './fixtures/plan012.mjs';
 
-const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 
 const place = (id, name, municipality, kind, setting, ages) =>
   ({ id, name, municipality, kind, setting, ages, address: null, lat: 38.7, lon: -9.15, credit: 'Fixture' });
@@ -45,7 +44,7 @@ async function open(page, opts = {}) {
   await page.route('**/data/places.json', (r) => fail.places ? r.fulfill({ status: 500, body: 'x' }) : r.fulfill({ json: places }));
   await page.route('**/data/events.json', (r) => fail.events ? r.fulfill({ status: 500, body: 'x' }) : r.fulfill({ json: events }));
   await page.route('**/forecast.json', (r) => r.fulfill({ json: { data: [{ forecastDate: day(0), ...forecast }] } }));
-  await page.route('**/tile.openstreetmap.org/**', (r) => r.fulfill({ contentType: 'image/png', body: PNG }));
+  await page.route('**/tiles.openfreemap.org/**', (r) => r.abort());
   await page.route('**/pequenos-passos/', async (route) => {
     const response = await route.fetch();
     const body = (await response.text()).replace(/(<script[^>]+id="community"[^>]*>).*?<\/script>/s,

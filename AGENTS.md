@@ -57,7 +57,7 @@ Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming 
 2. Only Cascais has age data; Lisbon sources have none.
 3. Events cover Lisbon only (Agenda LX); weather is Lisbon only (IPMA id 1110600).
 4. Only one pushchair entrance has documented evidence. Increase coverage without assuming routes are accessible.
-5. Verify Maps search matches and Android handoff for 011. Brand name and domain are unchecked (trademark and availability).
+5. Only 37 cards have approved photos. Check [held candidates](workstreams/place-photos/review.md) at full resolution before extending coverage. Verify Maps search matches and Android handoff for 011. Brand name and domain are unchecked (trademark and availability).
 6. GitHub Pages remains the host. Review hosting, consent and local favourites before any future migration or monetisation (010).
 7. Amadora portal and IPMA free terms restrict commercial reuse. Amadora places come from OSM (ODbL, owner-approved) instead. See [ads review](docs/sources.md#advertising-review).
 8. Amadora has 20 OSM playgrounds without on-site checks; no events, ages or local forecast. Next municipality: see the [checklist](workstreams/amadora/checklist.md).

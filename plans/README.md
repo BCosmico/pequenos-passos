@@ -1,15 +1,14 @@
 # Work plans
 
-**6 open · 9 closed** · 1 January 2027
+**5 open · 10 closed** · 1 January 2027
 
 - **[008 · Cloud moderation](008-cloud-moderation.md#resume-here)** — P0, planned and unassigned. Start at “Resume here”. No live activation authorised.
 - **[011 · Place thumbnails and photo links](011-place-images.md#resume-here)** — P1, Codex. v0.4.0 passed 216 tests. Verify live Maps search results and Android handoff.
-- **[013 · Real photos on cards](013-real-photos.md#resume-here)** — P1, in progress since 1 January 2027 on branch `dev-team/real-photos-5c13` (team approved by the owner). About 80 cards get reviewed Wikimedia Commons photos. Release needs separate approval.
 - **[015 · Ready for ads](015-ads-readiness.md#resume-here)** — P1, team pre-approved by the owner. Replaces IPMA and the map tiles, completes credits and privacy, and prepares ads switched off. Page edits wait for 013. Release, accounts, hosting and ads need separate approval.
 - **[014 · OpenStreetMap beside council data](014-osm-places.md#resume-here)** — P2, planned and unassigned. Measured: OSM should add places, not replace the councils. Next: owner confirms the direction and ODbL rows in Oeiras and Lisbon.
 - **[010 · Cloudflare hosting and D1](010-cloudflare.md#resume-here)** — P2, deferred and unassigned. Keep GitHub Pages. Reassess only when the owner reopens the hosting or database decision.
 - **001 closed** — superseded by 008. Skip local deployment.
-- **002–007, 009 and 012 completed** — original assignments delivered. Remaining gaps are recorded below.
+- **002–007, 009, 012 and 013 completed** — original assignments delivered. Remaining gaps are recorded below.
 
 ## Handoff checklist
 
@@ -33,6 +32,7 @@ This index is the source of truth for pending plans. Before finishing or pausing
 | [009 · Municipality expansion](009-municipality-expansion.md) | Completed · v0.3.0 | [Checklist](../workstreams/amadora/checklist.md) · 20 Amadora playgrounds from OSM (ODbL) live. Recovery verified in Actions; legacy flag removed. Next municipality and pin ground-checks open. |
 | [007 · Mobile audit](007-mobile-quality.md) | Completed | [Handoff](../workstreams/mobile-quality/HANDOFF.md) · Audit and main fixes shipped. [Deferred items](../workstreams/mobile-quality/findings.md) include text zoom, category state, location feedback and theme announcement. |
 | [012 · Filter summary and events strip](012-filter-summary.md) | Completed · v0.5.0 | [Result](012-filter-summary.md#result) · One page with a filter sentence, events strip and places. Real-phone and screen reader checks remain open. |
+| [013 · Real photos](013-real-photos.md) | Completed · v0.6.0 | [28 photos](../workstreams/place-photos/contact-sheet.html) on 37 Lisbon cards. [Review log](../workstreams/place-photos/review.md) records exclusions. |
 
 ## How to start
 

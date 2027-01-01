@@ -78,3 +78,9 @@ Checked 20 December 2026 for local ComfyUI 0.45.6. The [Comfy-Org distribution](
 No LoRA is used. These terms permit commercial use and impose no non-commercial restriction on generated illustrations. Review each output for logos, identifiable people and misleading place details before publication. The app ships no weights.
 
 The app uses local category illustrations and links to Google Maps searches. It stores no Google results or photos. The forecast is fetched at build time, so visitors never contact the weather service.
+
+## Wikimedia Commons photographs
+
+The reviewed [register](../data/photos.json) records the source file page, credited author, year, licence and deed, review date and crop focus. Each [local derivative](../public/img/photos/LICENCE.md) retains its own licence, including the same ShareAlike terms where applicable. Credits on the card identify the title, author, source, licence and crop. See the [CC BY-SA 2.0 attribution terms](https://creativecommons.org/licenses/by-sa/2.0/legalcode.en).
+
+Use the [review rules](../plans/013-real-photos.md#photo-review-rules) for every new candidate. Check the Commons file page, full original and final crop. Accept CC BY, CC BY-SA, CC0 or documented public domain. Require a named author except for public domain. Reject unclear rights, warnings, identifiable children, readable plates, adult subjects, prominent modern works and uncertain matches. Record decisions in the [review log](../workstreams/place-photos/review.md). Check a playground’s name and address against the park before sharing an image. Distance alone is insufficient.
