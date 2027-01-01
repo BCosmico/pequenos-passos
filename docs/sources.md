@@ -37,14 +37,14 @@ A [verificação de espaços interiores](../workstreams/indoor/recheck.md) separ
 
 ## Amadora · OpenStreetMap catalogue (plan 009)
 
-Reviewed 17 December 2026. Only active for Amadora's playgrounds and the parks that contain them. Events, indoor places and local weather are not covered.
+Reviewed 17 December 2026, extended 1 January 2027 by [plan 014](#oeiras-and-lisbon--openstreetmap-beside-council-data-plan-014). Covers Amadora's playgrounds and the parks that contain them. Events, indoor places and local weather are not covered.
 
 | Item | Detail |
 | --- | --- |
 | Source key | `amadoraOsm` in the [register](../data/catalogue/sources.json) |
 | Publisher and credit | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), shown as "OpenStreetMap contributors (ODbL)" |
 | Licence | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Commercial reuse is allowed with attribution and share-alike |
-| Snapshot | Geofabrik Portugal extract, data timestamp 2026-12-16T21:21:18Z (register: `snapshot.date` 2026-12-16, `filterId` `amadora-play-v1`). Boundary: OSM relation 5400888 (`ref:ine` 1115, DGT CAOP 2022) |
+| Snapshot | Geofabrik Portugal extract, data timestamp 2026-12-16T21:21:18Z for `am-pi-1` to `am-pi-20`. All their objects were fetched live again on 2027-01-01 and none had changed, so the register says `snapshot.date` 2027-01-01. Each evidence record keeps its own date. Boundary: OSM relation 5400888 (`ref:ine` 1115, DGT CAOP 2022) |
 | Filter and screening | [workstreams/amadora/osm](../workstreams/amadora/osm/README.md) (reproducible scripts, candidates, shortlist) and the [review log](../workstreams/amadora/osm/review.md) |
 | Published rows | `data/catalogue/amadora.json`, IDs `am-pi-<n>`. One row per shortlisted destination, each checked by hand against openstreetmap.org. Name copied unchanged from OSM, pin = centroid of the mapped playground (not an entrance). Ages, equipment, shade, toilets and opening hours are unknown |
 | Refresh | A reviewed snapshot, not a live feed. The importer never fetches OSM. A change needs a new extract, a new review and a pull request touching `data/catalogue/` (volume rule: a deliberate drop of over 50% needs `rebaseline` in the register) |
@@ -54,6 +54,26 @@ Reviewed 17 December 2026. Only active for Amadora's playgrounds and the parks t
 **Attribution in the app.** Footer: "Places in Amadora: © OpenStreetMap contributors (ODbL)" with links to the copyright page, the ODbL text and `data/LICENCE.md`. It appears only while a published row carries `ODbL-1.0`. The map attribution reads "© OpenStreetMap contributors" and links to the copyright page. Tiles are covered by the [tile policy](https://operations.osmfoundation.org/policies/tiles/), separately from the data.
 
 **Council pages are leads only.** The [Amadora directory](../workstreams/amadora/README.md) allows non-profit reuse only (see the advertising review below). The register lists it as `amadoraCouncil`, `quarantined`. Its URLs and text never enter `data/catalogue/` or `tests/fixtures/`; a test greps for the hosts.
+
+## Oeiras and Lisbon · OpenStreetMap beside council data (plan 014)
+
+Reviewed 1 January 2027. OpenStreetMap (OSM) adds playgrounds that the councils do not publish. It does not replace or correct a council value. [Measurements](../workstreams/osm-source/README.md) show why: Lisbon's OSM playgrounds partly come from the council's own data, and OSM would lose 59 of 142 Cascais playgrounds and every age.
+
+| | Oeiras | Lisbon |
+| --- | --- | --- |
+| Source key | `oeirasOsm` | `lisboaOsm` |
+| Catalogue and IDs | `data/catalogue/oeiras.json`, `oe-pi-<n>` | `data/catalogue/lisboa-osm.json`, `lo-pi-<n>` |
+| Verdict for every lead | [review-oeiras.md](../workstreams/osm-source/review-oeiras.md) | [review-lisboa.md](../workstreams/osm-source/review-lisboa.md) |
+| Boundary | OSM relation 5400892 | OSM relation 5400890 |
+| Council base | none | `lisbonPlay`, `lisbonParks`, `lisbonLibs` (CC0) |
+
+- **Licence:** ODbL 1.0. The owner approved ODbL rows in Oeiras and Lisbon on 1 January 2027, on the same terms as Amadora. Ads are allowed, with credit and share-alike for those rows.
+- **Snapshot:** live Overpass data of 2027-01-01T16:34:38Z. The importer never calls OSM.
+- **Rules:** [review-rules.md](../workstreams/osm-source/review-rules.md). A place needs a name or a named park, evidence of public access, and no duplicate. Anything unclear is held, not published.
+- **Parks in both sources:** a council park row and an OSM playground inside it are separate rows. The pair is recorded as `distinct` in `mappings`.
+- **Ages:** one Lisbon playground (`way/575285984`) has an OSM age tag of 3 to 6. It is not shown, because the card can't yet show OSM age wording.
+- **Council websites** were not used. Nobody has checked the places on the ground.
+- **Council pins:** four doubtful Lisbon pins were [rechecked](../workstreams/osm-source/council-pins.md). None is proposed for hiding. Three need a visit.
 
 ## Advertising review
 

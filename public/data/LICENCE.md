@@ -4,21 +4,21 @@ The files in this folder are a combined dataset. Each place row says where it co
 
 | Rows | Source | Licence |
 | --- | --- | --- |
-| `source: "lisbonPlay"` and other Lisbon rows | Câmara Municipal de Lisboa | CC0 |
+| `source: "lisbonPlay"`, `"lisbonParks"` and `"lisbonLibs"` | Câmara Municipal de Lisboa | CC0 |
 | Cascais rows | Câmara Municipal de Cascais | CC BY |
 | Events | Agenda Cultural de Lisboa | CC BY |
-| Rows with `licences` containing `ODbL-1.0` (`source: "amadoraOsm"`, municipality Amadora) | © OpenStreetMap contributors | Open Database Licence (ODbL) 1.0 |
+| Rows with `licences` containing `ODbL-1.0` (`source: "amadoraOsm"`, `"oeirasOsm"` and `"lisboaOsm"`: all places in Amadora and Oeiras, and some in Lisbon) | © OpenStreetMap contributors | Open Database Licence (ODbL) 1.0 |
 
 ## OpenStreetMap rows (ODbL)
 
-Rows whose `licences` contain `ODbL-1.0` contain data derived from OpenStreetMap, extracted from the Geofabrik Portugal extract (snapshot recorded in `data/catalogue/sources.json`), filtered, reviewed by hand and with a centroid computed for each pin. They are a derivative database under the [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+Rows whose `licences` contain `ODbL-1.0` contain data derived from OpenStreetMap, taken from the Geofabrik Portugal extract or the Overpass API (snapshot dates in `data/catalogue/`), filtered, reviewed by hand and with a centroid computed for each pin. They are a derivative database under the [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 - You may copy, distribute and adapt these rows, including commercially, if you credit OpenStreetMap contributors, keep this notice, and share any adapted database under ODbL.
-- `odbl-extract.json` (when present in this folder) contains only the ODbL rows, with the licence, attribution, snapshot and method in its header. It is generated on each data refresh.
+- `odbl-extract.json` (when present in this folder) contains only the ODbL rows, with the licence, attribution, a snapshot date per source and the method in its header. It is generated on each data refresh.
 - Method and filter: the reviewed catalogue lives in the public repository under `data/catalogue/` (one evidence record per OpenStreetMap object, with its URL and the changes made) and the importer logic in `scripts/catalogue.mjs`.
 - No value from a CC0 or CC BY source is copied into an ODbL row, and no OpenStreetMap value is copied into the other rows.
 - A pin is the centroid of a mapped playground, not an entrance. Ages, equipment, shade, toilets and opening hours are unknown unless a row says otherwise.
 
 ## Other rows
 
-Lisbon and Cascais rows and events keep the licences above. Their credit is shown on each card. Weather comes from IPMA and is not part of these files.
+Council rows for Lisbon and Cascais, and events, keep the licences above. Their credit is shown on each card. Weather comes from IPMA and is not part of these files.
