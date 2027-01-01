@@ -1,0 +1,115 @@
+---
+// Shared layout of the text pages (privacy, credits). Both languages are in the HTML; only one is shown.
+// Pages live one folder below the site root, so every hand-written link starts with "../".
+// Language and theme use the same localStorage keys and format as index.astro: `lang` and `pp:theme`, both JSON.
+// The colours below repeat the ones in index.astro; change them together.
+import '@fontsource-variable/fredoka';
+import '@fontsource-variable/nunito-sans';
+
+interface Props { title: { pt: string; en: string } }
+const { title } = Astro.props;
+const full = { pt: `${title.pt} · Pequenos Passos`, en: `${title.en} · Pequenos Passos` };
+---
+<!doctype html>
+<html lang="pt-PT" data-title-pt={full.pt} data-title-en={full.en}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#23786d" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <title>{full.pt}</title>
+    <script is:inline>
+      // Runs before the first paint, so neither the language nor the theme flashes.
+      (function () {
+        var root = document.documentElement;
+        var read = function (key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } };
+        window.ppApply = function (lang, theme) {
+          root.lang = lang === 'pt' ? 'pt-PT' : 'en';
+          document.title = root.getAttribute('data-title-' + lang);
+          if (theme) root.dataset.theme = theme;
+        };
+        window.ppSync = function () {
+          var lang = read('lang');
+          if (lang !== 'pt' && lang !== 'en') lang = navigator.language.startsWith('pt') ? 'pt' : 'en';
+          window.ppApply(lang, read('pp:theme'));
+        };
+        window.ppSync();
+      })();
+    </script>
+    <noscript><style>.tools { display: none !important; }</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#content"><span data-lang="pt">Saltar para o conteúdo</span><span data-lang="en">Skip to content</span></a>
+    <header class="top">
+      <a class="back" href="../">
+        <img src="../icon.svg" alt="" width="30" height="30" />
+        <span><strong>Pequenos Passos</strong>
+          <span data-lang="pt" lang="pt-PT">← Voltar ao site</span><span data-lang="en" lang="en">← Back to the site</span></span>
+      </a>
+      <div class="tools">
+        <button id="theme" type="button">◐</button>
+        <button id="lang" type="button">EN</button>
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var theme = document.getElementById('theme'), lang = document.getElementById('lang');
+        var isPt = function () { return root.lang !== 'en'; };
+        var label = function () {
+          theme.setAttribute('aria-label', isPt() ? 'Tema' : 'Theme');
+          lang.textContent = isPt() ? 'EN' : 'PT';
+          lang.setAttribute('aria-label', isPt() ? 'English (EN)' : 'Português (PT)');
+        };
+        var save = function (key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ } };
+        theme.addEventListener('click', function () {
+          var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          root.dataset.theme = dark ? 'light' : 'dark';
+          save('pp:theme', root.dataset.theme);
+        });
+        lang.addEventListener('click', function () {
+          var next = isPt() ? 'en' : 'pt';
+          window.ppApply(next);
+          save('lang', next);
+          label();
+        });
+        // A page restored by the Back button must pick up a choice made elsewhere.
+        window.addEventListener('pageshow', function (event) { if (event.persisted) { window.ppSync(); label(); } });
+        label();
+      })();
+    </script>
+
+    <style is:global>
+      :root { --bg: #fff8ef; --ink: #2b2a33; --muted: #6b6a75; --brand: #23786d; --card: #fff; --line: #eadfce; --accent: #e07a3f; --link: #1f6d63; color-scheme: light; }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --link: #6fd0c3; color-scheme: dark; } }
+      :root[data-theme="dark"] { --bg: #1d1f24; --ink: #f3efe8; --muted: #b3b0bb; --card: #272a31; --line: #3a3e47; --link: #6fd0c3; color-scheme: dark; }
+      html { scroll-padding-top: 72px; }
+      html:not([lang="en"]) [data-lang="en"], html[lang="en"] [data-lang="pt"] { display: none; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 'Nunito Sans Variable', system-ui, sans-serif; overflow-wrap: anywhere; }
+      h1, h2, h3 { font-family: 'Fredoka Variable', system-ui, sans-serif; line-height: 1.25; }
+      h1 { font-size: 1.5rem; margin: 12px 0; } h2 { font-size: 1.15rem; margin: 24px 0 8px; } h3 { font-size: 1rem; margin: 0 0 4px; }
+      p, ul { margin: 8px 0; } ul { padding-left: 20px; } li { margin: 4px 0; }
+      a { color: var(--link); font-weight: 700; }
+      code { font-size: .92em; }
+      .skip { position: absolute; left: -9999px; }
+      .skip:focus { left: 8px; top: 8px; z-index: 20; background: var(--card); padding: 10px 14px; border-radius: 12px; }
+      .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; background: var(--brand); color: #fff; position: sticky; top: 0; z-index: 10; }
+      .back { display: flex; flex: 1; min-width: 0; min-height: 44px; align-items: center; gap: 8px; color: #fff; text-decoration: none; line-height: 1.2; }
+      .back strong { display: block; font-family: 'Fredoka Variable', system-ui, sans-serif; font-size: 1.05rem; }
+      .back span span { font-size: .88rem; font-weight: 400; text-decoration: underline; }
+      .tools { display: flex; gap: 2px; }
+      .tools button { font: inherit; width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 1.5px solid #ffffff88; background: transparent; color: #fff; cursor: pointer; touch-action: manipulation; }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .top a:focus-visible, .top button:focus-visible { outline-color: #ffd9bf; }
+      main { max-width: 720px; margin: 0 auto; padding: 8px 16px 32px; }
+      main:focus { outline: none; }
+      .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin: 10px 0; }
+      .muted { color: var(--muted); font-size: .92rem; }
+    </style>
+  </body>
+</html>

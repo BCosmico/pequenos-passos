@@ -1,0 +1,154 @@
+---
+// Privacy and cookies. Every statement here must match what the built site does; check the code before editing.
+// OWNER: before publishing, decide who is named as responsible for the site (name, address, tax details).
+// OWNER: Portugal's DL 7/2004, article 10, covers identification of online services. Nothing personal is filled in here.
+// OWNER: the contact address comes only from PUBLIC_CONTACT_EMAIL at build time; never write one into this file.
+import Info from '../../layouts/Info.astro';
+
+const contact = import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() || '';
+const ads = Boolean(__ADS_CLIENT__); // with ads off, none of the ad text reaches the HTML
+const hostname = Astro.site?.hostname ?? '';
+const host = hostname.endsWith('.github.io')
+  ? { name: 'GitHub Pages', url: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement' }
+  : hostname.endsWith('.pages.dev')
+    ? { name: 'Cloudflare Pages', url: 'https://www.cloudflare.com/privacypolicy/' }
+    : null;
+const mapPrivacy = 'https://openfreemap.org/privacy/';
+const googleInfo = 'https://policies.google.com/technologies/partner-sites';
+const cnpd = 'https://www.cnpd.pt/';
+---
+<Info title={{ pt: 'Privacidade e cookies', en: 'Privacy and cookies' }}>
+  <div data-lang="pt" lang="pt-PT">
+    <h1>Privacidade e cookies</h1>
+    <div class="box">
+      {ads
+        ? <p><strong>Em resumo:</strong> não há registo nem conta e não usamos ferramentas de estatísticas nossas. Há um anúncio da Google, que usa cookies ou armazenamento semelhante. Antes disso, é-lhe pedida autorização.</p>
+        : <p><strong>Em resumo:</strong> não há registo nem conta, não usamos ferramentas de estatísticas, não criamos cookies e não há publicidade.</p>}
+    </div>
+
+    <h2>O que fica no seu dispositivo</h2>
+    <p>Para se lembrar das suas escolhas, o site guarda-as no armazenamento local do navegador. Não as recebemos.</p>
+    <ul>
+      <li><code>lang</code>: o idioma que escolheu.</li>
+      <li><code>pp:theme</code>: o tema claro ou escuro que escolheu.</li>
+      <li><code>ages</code>: as idades escolhidas no filtro.</li>
+      <li><code>favs</code>: os sítios e eventos que guardou com ♥.</li>
+    </ul>
+    <p>Para apagar tudo, apague os dados deste site nas definições do navegador. Também pode tocar outra vez no ♥ ou limpar os filtros.</p>
+
+    <h2>Localização</h2>
+    <p>É opcional. Só é pedida se tocar em «Perto de mim». É usada no seu navegador para ordenar os sítios por distância. Não a recebemos e o site não a guarda.</p>
+
+    <h2>O que outros recebem</h2>
+    <ul>
+      <li>
+        {host
+          ? <Fragment><strong>Alojamento ({host.name}):</strong> em cada visita, recebe o endereço IP e dados técnicos do pedido, como o tipo de navegador. <a href={host.url}>Declaração de privacidade do alojamento (em inglês)</a>.</Fragment>
+          : <Fragment><strong>Alojamento:</strong> em cada visita, a empresa que aloja o site recebe o endereço IP e dados técnicos do pedido, como o tipo de navegador.</Fragment>}
+      </li>
+      <li><strong>Mapa (OpenFreeMap):</strong> nada é pedido até abrir o mapa. Depois, <code>tiles.openfreemap.org</code> recebe o endereço IP, dados técnicos do pedido e a zona do mapa que está a ver. Usa a Cloudflare para entregar o mapa. <a href={mapPrivacy}>Privacidade do OpenFreeMap (em inglês)</a>.</li>
+      <li><strong>Ligações para outros sites</strong> (como direções ou pesquisa no Google Maps): nada é enviado até tocar nelas. Depois, o outro site recebe o pedido. No caso do Google Maps, a Google recebe o local indicado na ligação.</li>
+      <li><strong>Meteorologia:</strong> a previsão é obtida quando o site é atualizado. O serviço meteorológico alemão (DWD) nunca recebe dados dos visitantes.</li>
+      {ads && <li><strong>Publicidade (Google):</strong> veja a secção seguinte.</li>}
+    </ul>
+
+    {ads && <Fragment>
+      <h2>Publicidade</h2>
+      <ul>
+        <li>O Google AdSense mostra um anúncio, identificado como publicidade.</li>
+        <li>Pedimos apenas anúncios não personalizados. Mesmo assim, usam cookies ou armazenamento semelhante, por exemplo para limitar repetições, prevenir fraudes e fazer relatórios agregados. Por isso, é primeiro pedida a sua autorização.</li>
+        <li><strong>É o próprio código da Google que mostra o pedido de autorização. Por isso, a Google recebe o seu endereço IP antes de escolher.</strong></li>
+        <li>Recusar não limita o site.</li>
+        <li>Nunca enviamos idades, sítios guardados, localização, texto pesquisado nem filtros.</li>
+        <li>Para mudar a escolha, use a ligação no fim da página principal.</li>
+        <li><a href={googleInfo}>Como a Google usa a informação de sites parceiros</a>.</li>
+      </ul>
+    </Fragment>}
+
+    <h2>Comentários e correções</h2>
+    {contact
+      ? <p>O botão de comentário abre a sua aplicação de email. Se enviar a mensagem, recebemos o seu endereço de email e o texto. O comentário pode ser publicado após revisão, sem o seu endereço.</p>
+      : <p>Pode copiar ou partilhar uma nota sobre um sítio. Não recebemos nada: a nota só vai para onde a enviar.</p>}
+
+    <h2>Crianças</h2>
+    <p>Este site é para pais e cuidadores e não se destina a crianças. Não envie informação sobre crianças.</p>
+
+    <h2>Responsável e contacto</h2>
+    {contact
+      ? <p>Para questões sobre o site ou os seus dados, escreva para <a href={`mailto:${contact}`}>{contact}</a>.</p>
+      : <p>O site ainda não tem um endereço de contacto publicado.</p>}
+
+    <h2>Os seus direitos</h2>
+    <p>Ao abrigo do RGPD, pode pedir a quem trata os seus dados pessoais o acesso, a correção ou o apagamento, e pode opor-se ao tratamento. Também pode apresentar queixa à <a href={cnpd}>CNPD, a autoridade portuguesa de proteção de dados</a>.</p>
+
+    <p><a href="../creditos/">Créditos e licenças</a></p>
+    <p class="muted">Última atualização: 1 de janeiro de 2027</p>
+  </div>
+
+  <div data-lang="en" lang="en">
+    <h1>Privacy and cookies</h1>
+    <div class="box">
+      {ads
+        ? <p><strong>In short:</strong> there is no sign-up or account and we use no analytics tools of our own. There is one ad from Google, which uses cookies or similar storage. You are asked for consent first.</p>
+        : <p><strong>In short:</strong> there is no sign-up or account, we use no analytics, we set no cookies and there are no ads.</p>}
+    </div>
+
+    <h2>What stays on your device</h2>
+    <p>To remember your choices, the site keeps them in your browser’s local storage. We do not receive them.</p>
+    <ul>
+      <li><code>lang</code>: the language you chose.</li>
+      <li><code>pp:theme</code>: the light or dark theme you chose.</li>
+      <li><code>ages</code>: the ages picked in the filter.</li>
+      <li><code>favs</code>: the places and events you saved with ♥.</li>
+    </ul>
+    <p>To delete everything, clear this site’s data in your browser settings. You can also tap ♥ again or clear the filters.</p>
+
+    <h2>Location</h2>
+    <p>It is optional. It is asked only when you tap “Near me”. Your browser uses it to sort places by distance. We do not receive it and the site does not store it.</p>
+
+    <h2>What others receive</h2>
+    <ul>
+      <li>
+        {host
+          ? <Fragment><strong>Hosting ({host.name}):</strong> on each visit, it receives your IP address and technical details of the request, such as the browser type. <a href={host.url}>The host’s privacy statement</a>.</Fragment>
+          : <Fragment><strong>Hosting:</strong> on each visit, the company hosting the site receives your IP address and technical details of the request, such as the browser type.</Fragment>}
+      </li>
+      <li><strong>Map (OpenFreeMap):</strong> nothing is requested until you open the map. Then <code>tiles.openfreemap.org</code> receives your IP address, technical details of the request and the map area you are viewing. It uses Cloudflare to deliver the map. <a href={mapPrivacy}>OpenFreeMap privacy policy</a>.</li>
+      <li><strong>Links to other sites</strong> (such as directions or search in Google Maps): nothing is sent until you tap them. Then the other site receives the request. With Google Maps, Google receives the place named in the link.</li>
+      <li><strong>Weather:</strong> the forecast is fetched when the site is updated. The German weather service (DWD) never receives visitors’ data.</li>
+      {ads && <li><strong>Advertising (Google):</strong> see the next section.</li>}
+    </ul>
+
+    {ads && <Fragment>
+      <h2>Advertising</h2>
+      <ul>
+        <li>Google AdSense shows one ad, labelled as an advertisement.</li>
+        <li>We ask for non-personalised ads only. These still use cookies or similar storage, for example to limit repeats, prevent fraud and make aggregated reports. That is why you are asked for consent first.</li>
+        <li><strong>Google’s own code shows the consent message. So Google receives your IP address before you choose.</strong></li>
+        <li>Refusing never limits the site.</li>
+        <li>We never send ages, saved places, location, search text or filters.</li>
+        <li>To change your choice, use the link at the bottom of the main page.</li>
+        <li><a href={googleInfo}>How Google uses information from partner sites</a>.</li>
+      </ul>
+    </Fragment>}
+
+    <h2>Comments and corrections</h2>
+    {contact
+      ? <p>The comment button opens your email app. If you send the message, we receive your email address and the text. Your comment may be published after review, without your address.</p>
+      : <p>You can copy or share a note about a place. We receive nothing: the note only goes where you send it.</p>}
+
+    <h2>Children</h2>
+    <p>This site is for parents and carers and is not directed at children. Please do not send information about children.</p>
+
+    <h2>Who is responsible and contact</h2>
+    {contact
+      ? <p>For questions about the site or your data, write to <a href={`mailto:${contact}`}>{contact}</a>.</p>
+      : <p>The site has no published contact address yet.</p>}
+
+    <h2>Your rights</h2>
+    <p>Under the GDPR, you can ask whoever handles your personal data for access, correction or deletion, and you can object. You can also complain to <a href={cnpd}>CNPD, the Portuguese data protection authority</a>.</p>
+
+    <p><a href="../creditos/">Credits and licences</a></p>
+    <p class="muted">Last updated: 1 January 2027</p>
+  </div>
+</Info>

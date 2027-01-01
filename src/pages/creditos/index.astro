@@ -1,0 +1,92 @@
+---
+// Credits and licences. Sources come only from src/sources.mjs.
+import Info from '../../layouts/Info.astro';
+import { sources } from '../../sources.mjs';
+
+const groups = [
+  { ids: ['lisbonPlay', 'lisbonParks', 'lisbonLibs', 'cascaisPlay', 'amadoraOsm'], pt: 'Sítios', en: 'Places' },
+  { ids: ['agendaLx'], pt: 'Eventos', en: 'Events' },
+  { ids: ['dwd'], pt: 'Meteorologia', en: 'Weather' },
+  { ids: ['map'], pt: 'Mapa', en: 'Map' },
+];
+// A new source must be given a group, or it would be missing from this page.
+const grouped = groups.flatMap((g) => g.ids);
+const missing = sources.filter((s) => !grouped.includes(s.id)).map((s) => s.id);
+if (missing.length) throw new Error(`Credits page: no group for ${missing.join(', ')}`);
+
+const ccBy = 'https://creativecommons.org/licenses/by/4.0/';
+const text = {
+  pt: {
+    locale: 'pt-PT', h1: 'Créditos e licenças', intro: 'De onde vêm os dados, com que licença e o que mudámos.',
+    publisher: 'Publicado por', licence: 'Licença', changes: 'Alterações', data: 'dados', design: 'desenho do mapa',
+    dwd: 'Fonte: Deutscher Wetterdienst',
+    osm: 'Nota sobre o extrato do OpenStreetMap e os restantes dados (em inglês)',
+    facts: 'Os detalhes nos cartões (estacionamento, sombra, café, entrada com carrinho) têm cada um uma ligação para a página de onde vieram.',
+    art: 'Ilustrações', artText: 'Feitas por nós com uma ferramenta de imagem com inteligência artificial. Não são fotografias dos locais.',
+    fonts: 'Tipos de letra', software: 'Software', licences: 'Textos das licenças (em inglês)', privacy: 'Privacidade e cookies',
+  },
+  en: {
+    locale: 'en', h1: 'Credits and licences', intro: 'Where the data comes from, under which licence, and what we changed.',
+    publisher: 'Published by', licence: 'Licence', changes: 'Changes', data: 'data', design: 'map design',
+    dwd: 'Source: Deutscher Wetterdienst',
+    osm: 'Notice about the OpenStreetMap extract and the other data',
+    facts: 'The details on cards (parking, shade, café, pushchair entrance) each link to the page they came from.',
+    art: 'Illustrations', artText: 'Made by us with an AI image tool. They are not photos of the places.',
+    fonts: 'Fonts', software: 'Software', licences: 'Licence texts', privacy: 'Privacy and cookies',
+  },
+};
+const byId = Object.fromEntries(sources.map((s) => [s.id, s]));
+---
+<Info title={{ pt: text.pt.h1, en: text.en.h1 }}>
+  {(['pt', 'en'] as const).map((lang) => {
+    const t = text[lang];
+    return (
+      <div data-lang={lang} lang={t.locale}>
+        <h1>{t.h1}</h1>
+        <p>{t.intro}</p>
+        {groups.map((group) => (
+          <section>
+            <h2>{group[lang]}</h2>
+            {group.ids.map((id) => {
+              const s = byId[id];
+              return (
+                <div class="box" data-source={id}>
+                  {id === 'map' ? (
+                    <Fragment>
+                      <h3><a href="https://openfreemap.org">OpenFreeMap</a> <a href="https://www.openmaptiles.org/">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></h3>
+                      <p>{t.publisher}: <span data-publisher>{s.publisher}</span></p>
+                      <p>{t.licence}: <a data-licence href={s.licenceUrl}>ODbL 1.0 ({t.data})</a>, <a href={ccBy}>CC BY 4.0 ({t.design})</a></p>
+                    </Fragment>
+                  ) : (
+                    <Fragment>
+                      <h3><a href={s.url}>{s.title}</a></h3>
+                      <p>{t.publisher}: <span data-publisher>{s.publisher}</span></p>
+                      <p>{t.licence}: <a data-licence href={s.licenceUrl}>{s.licence}</a></p>
+                    </Fragment>
+                  )}
+                  <p>{t.changes}: <span data-changes>{s.changes[lang]}</span></p>
+                  {id === 'dwd' && <p>{t.dwd}</p>}
+                  {id === 'amadoraOsm' && <p><a href="../data/LICENCE.md">{t.osm}</a></p>}
+                </div>
+              );
+            })}
+            {group.ids.includes('lisbonPlay') && <p>{t.facts}</p>}
+          </section>
+        ))}
+
+        <h2>{t.art}</h2>
+        <p>{t.artText}</p>
+
+        {/* PHOTO CREDITS (plan 013): add the per-photo section here, from data/photos.json, after that branch is merged. */}
+
+        <h2>{t.fonts}</h2>
+        <ul><li>Fredoka: SIL Open Font License 1.1</li><li>Nunito Sans: SIL Open Font License 1.1</li></ul>
+        <h2>{t.software}</h2>
+        <ul><li>Leaflet: BSD 2-Clause</li></ul>
+        <p><a href="../licencas.txt">{t.licences}</a></p>
+
+        <p><a href="../privacidade/">{t.privacy}</a></p>
+      </div>
+    );
+  })}
+</Info>
