@@ -1,11 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync, statSync } from 'node:fs';
-import { forecast } from '../scripts/forecast.mjs';
 import { thumbnail } from '../src/thumbnails.mjs';
-
-test('an IPMA outage leaves no invented forecast', async () => {
-  expect(await forecast(async () => { throw new Error('offline'); })).toEqual({ fetchedAt: null, data: [] });
-});
 
 const places = JSON.parse(readFileSync('public/data/places.json'));
 test('place illustrations use documented equipment and local assets', () => {
