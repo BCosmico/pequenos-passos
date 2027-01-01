@@ -49,8 +49,22 @@ export function createAd({ client, slot, lang }: { client: string; slot: string;
     closed = true;
     clearTimeout(timer);
     observer.disconnect();
-    element.hidden = true;
+    // If the visitor is looking at the slot, keep its footprint until it leaves the viewport.
+    const bounds = element.getBoundingClientRect();
     ins.remove();
+    if (bounds.bottom <= 0 || bounds.top >= window.innerHeight || !bounds.height) {
+      element.hidden = true;
+      return;
+    }
+    element.style.height = bounds.height + 'px';
+    label.hidden = true;
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) return;
+      visibility.disconnect();
+      element.hidden = true;
+      element.style.height = '';
+    });
+    visibility.observe(element);
   }
   const arm = (ms: number) => {
     clearTimeout(timer);
@@ -107,7 +121,10 @@ export function createAd({ client, slot, lang }: { client: string; slot: string;
     setLang,
     /** Call after each list render, with the number of place cards shown. */
     place(visibleCards: number) {
-      if (closed) return;
+      if (closed) {
+        if (visibleCards < CARDS_BEFORE) element.hidden = true;
+        return;
+      }
       element.hidden = visibleCards < CARDS_BEFORE;
       if (!element.hidden && !requested && !scheduled) { scheduled = true; requestAnimationFrame(request); }
     },

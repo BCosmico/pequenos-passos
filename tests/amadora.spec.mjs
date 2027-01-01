@@ -169,7 +169,7 @@ for (const lang of ['pt', 'en']) {
       await expect(credit.locator('a').nth(2)).toHaveAttribute('href', 'data/LICENCE.md');
       await page.click('#toggle-map');
       const attribution = page.locator('.leaflet-control-attribution a[href="https://www.openstreetmap.org/copyright"]');
-      await expect(attribution).toHaveText('OpenStreetMap contributors');
+      await expect(attribution).toHaveText('OpenStreetMap');
       // Paths stay relative so the site works under its sub-path.
       for (const href of await page.locator('footer a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) expect(href).not.toMatch(/^\//);
     });

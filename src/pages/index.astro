@@ -106,6 +106,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'map', 'dwd'].i
     <script>
       import L from 'leaflet';
       import { addBasemap } from '../basemap';
+      import { sourceById } from '../sources.mjs';
       import { thumbnail } from '../thumbnails.mjs';
       import { photoFor } from '../photos.mjs';
       import { mountCommunity, communityStrings } from '../community';
@@ -430,6 +431,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'map', 'dwd'].i
         const query = encodeURIComponent([r.name, r.address, r.municipality].filter(Boolean).join(', '));
         const listed = listedPhoto(r.id);
         const photo = listed && !brokenPhotos.has(listed.src) ? listed : null;
+        const source = sourceById(r.source);
         const dir = `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
         return `<li class="card">${heart}<h3>${esc(r.name)}</h3>
           ${photo ? photoFigure(r, photo) : illustration(r)}
@@ -439,7 +441,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'map', 'dwd'].i
           ${r.equipment?.length ? `<p class="meta">${t('eqp')}: ${esc(r.equipment.join(', '))}</p>` : ''}
           ${visitInfo(r.id)}
           <p class="links"><a href="${dir}" target="_blank" rel="noopener">${t('directions')}</a> · <a class="photo-search" href="https://www.google.com/maps/search/?api=1&amp;query=${query}" target="_blank" rel="noopener noreferrer">${t('mapsSearch')}</a>${r.website ? ` · <a href="${esc(r.website)}" target="_blank" rel="noopener">${t(r.kind === 'library' ? 'familyArea' : 'site')}</a>` : ''}</p>
-          <p class="src"><a href="creditos/#${state.lang === 'en' ? 'en-' : ''}${esc(r.source)}">${esc(r.credit)}</a></p>${photo ? photoCredit(photo) : ''}
+          <p class="src">${source ? `<a href="creditos/#${state.lang === 'en' ? 'en-' : ''}${source.id}">${esc(r.credit)}</a>` : esc(r.credit)}</p>${photo ? photoCredit(photo) : ''}
           <div data-community="${esc(r.id)}"></div></li>`;
       }
 
