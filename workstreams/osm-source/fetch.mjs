@@ -1,0 +1,5 @@
+// Usage: node fetch.mjs <municipality> <out-dir>. Writes osm-<municipality>.json. Run one at a time.
+import fs from 'fs';
+const [m,dir]=process.argv.slice(2);const q=`[out:json][timeout:50];area[boundary=administrative][admin_level=7][name="${m}"]->.a;(nwr[leisure=playground](area.a);nwr[leisure~"^(park|garden)$"](area.a);nwr[amenity~"^(library|school|kindergarten|childcare)$"](area.a);nwr[leisure=indoor_play](area.a););out meta geom;`;
+for(const h of ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){try{const r=await fetch(h,{method:'POST',headers:{'User-Agent':'places-coverage-check/0.1','Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q),signal:AbortSignal.timeout(55000)});if(!r.ok)throw Error(r.status);const j=await r.json();if(!j.elements.length)throw Error('empty '+j.remark);fs.writeFileSync(`${dir}/osm-${m}.json`,JSON.stringify(j));console.log(m,j.elements.length,j.osm3s.timestamp_osm_base);process.exit(0)}catch(e){console.log(m,h,e.message)}}
+process.exit(1);

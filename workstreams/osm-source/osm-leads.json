@@ -1,0 +1,936 @@
+{
+ "licence": "ODbL-1.0",
+ "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+ "attribution": "© OpenStreetMap contributors",
+ "note": "Unreviewed leads. Not for publication.",
+ "leads": {
+  "Lisboa": [
+   {
+    "osm": "node/4936666866",
+    "name": "Farol",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.73312,
+    "lon": -9.1777,
+    "access": "yes",
+    "edited": "2026-05-12"
+   },
+   {
+    "osm": "node/5446365019",
+    "name": "Parque Infantil do Parque da Pedra",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.73138,
+    "lon": -9.1768,
+    "access": "yes",
+    "edited": "2018-03-02"
+   },
+   {
+    "osm": "node/5446365021",
+    "name": "Parque Infantil da Avenida Estados Unidos da América- Lado Nascente",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.74963,
+    "lon": -9.13901,
+    "access": "yes",
+    "edited": "2025-08-13"
+   },
+   {
+    "osm": "node/6791631001",
+    "name": "Espaço de Kids - Bloco E",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.71316,
+    "lon": -9.21576,
+    "access": null,
+    "edited": "2021-03-16"
+   },
+   {
+    "osm": "node/9589795617",
+    "name": "Parque Infantil da Sarmento Beires",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.74199,
+    "lon": -9.12804,
+    "access": null,
+    "edited": "2022-08-27"
+   },
+   {
+    "osm": "node/11033777276",
+    "name": "Parque Infantil do Casal da Raposa",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.71823,
+    "lon": -9.21121,
+    "access": null,
+    "edited": "2023-07-08"
+   },
+   {
+    "osm": "node/11878804721",
+    "name": "Parque Infantil das Pedralvas",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.75454,
+    "lon": -9.20613,
+    "access": null,
+    "edited": "2024-05-04"
+   },
+   {
+    "osm": "node/11886704388",
+    "name": "Cabana Parque",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.70754,
+    "lon": -9.20923,
+    "access": null,
+    "edited": "2026-05-14"
+   },
+   {
+    "osm": "way/75193482",
+    "name": "Parque Arco-Íris",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.74256,
+    "lon": -9.17225,
+    "access": null,
+    "edited": "2024-05-06"
+   },
+   {
+    "osm": "way/174668878",
+    "name": "Canto da Música",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.76945,
+    "lon": -9.09212,
+    "access": "yes",
+    "edited": "2022-05-13"
+   },
+   {
+    "osm": "way/575285984",
+    "name": "Parque infantil-Bairro da Encarnação",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.77711,
+    "lon": -9.11903,
+    "access": "yes",
+    "edited": "2025-08-16"
+   },
+   {
+    "osm": "way/601622139",
+    "name": "Parque Infantil Dona Estefânia",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.7294,
+    "lon": -9.14023,
+    "access": null,
+    "edited": "2025-08-06"
+   },
+   {
+    "osm": "way/665881531",
+    "name": "Parque Infantil Villa Restelo",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.71418,
+    "lon": -9.21574,
+    "access": null,
+    "edited": "2019-08-19"
+   },
+   {
+    "osm": "way/733775020",
+    "name": "Parque Infantil do Miradouro",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.7099,
+    "lon": -9.19067,
+    "access": "yes",
+    "edited": "2025-12-30"
+   },
+   {
+    "osm": "way/1006604805",
+    "name": "Parque Infantil do Bairro Azul",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.73382,
+    "lon": -9.15476,
+    "access": "yes",
+    "edited": "2024-08-25"
+   },
+   {
+    "osm": "way/1023095160",
+    "name": "Parque Infantil do Casal dos Machados",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.77295,
+    "lon": -9.10431,
+    "access": "yes",
+    "edited": "2026-06-10"
+   },
+   {
+    "osm": "way/1081647722",
+    "name": "Largo do Bebedouro",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.75111,
+    "lon": -9.10896,
+    "access": "yes",
+    "edited": "2024-10-12"
+   },
+   {
+    "osm": "way/1194282926",
+    "name": "Parque Infantil",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.74001,
+    "lon": -9.16215,
+    "access": "restricted",
+    "edited": "2023-08-03"
+   },
+   {
+    "osm": "node/4692271436",
+    "name": null,
+    "park": "Jardim de Santos",
+    "parkOsm": "way/159992191",
+    "lat": 38.70728,
+    "lon": -9.15426,
+    "access": "yes",
+    "edited": "2022-09-03"
+   },
+   {
+    "osm": "node/5359058352",
+    "name": null,
+    "park": "Jardim Fernanda de Castro",
+    "parkOsm": "way/309096559",
+    "lat": 38.70574,
+    "lon": -9.20902,
+    "access": null,
+    "edited": "2025-10-01"
+   },
+   {
+    "osm": "node/14270881074",
+    "name": null,
+    "park": "Jardim Campo de Ourique",
+    "parkOsm": "way/804548953",
+    "lat": 38.72315,
+    "lon": -9.16511,
+    "access": null,
+    "edited": "2026-10-10"
+   },
+   {
+    "osm": "way/576441581",
+    "name": null,
+    "park": "Parque Tejo",
+    "parkOsm": "way/174997056",
+    "lat": 38.77604,
+    "lon": -9.0916,
+    "access": "yes",
+    "edited": "2026-10-07"
+   },
+   {
+    "osm": "way/633311250",
+    "name": null,
+    "park": "Jardim Alfredo Keil",
+    "parkOsm": "way/27258672",
+    "lat": 38.7178,
+    "lon": -9.14511,
+    "access": "yes",
+    "edited": "2024-10-27"
+   },
+   {
+    "osm": "way/681333807",
+    "name": null,
+    "park": "Jardim da Parada dos Prazeres - Praça São João Bosco",
+    "parkOsm": "way/97690267",
+    "lat": 38.71455,
+    "lon": -9.16948,
+    "access": "yes",
+    "edited": "2023-03-28"
+   },
+   {
+    "osm": "way/788178445",
+    "name": null,
+    "park": "Parque Infantil do Alvito",
+    "parkOsm": "way/154273599",
+    "lat": 38.72038,
+    "lon": -9.18613,
+    "access": "yes",
+    "edited": "2023-02-27"
+   },
+   {
+    "osm": "way/828456296",
+    "name": null,
+    "park": "Parque da Quinta das Conchas e dos Lilases",
+    "parkOsm": "relation/16536011",
+    "lat": 38.77086,
+    "lon": -9.15433,
+    "access": null,
+    "edited": "2024-06-15"
+   },
+   {
+    "osm": "way/828456302",
+    "name": null,
+    "park": "Parque da Quinta das Conchas e dos Lilases",
+    "parkOsm": "relation/16536011",
+    "lat": 38.77074,
+    "lon": -9.15574,
+    "access": null,
+    "edited": "2020-07-21"
+   },
+   {
+    "osm": "way/1116387848",
+    "name": null,
+    "park": "Quinta da Alfarrobeira",
+    "parkOsm": "way/27280325",
+    "lat": 38.74551,
+    "lon": -9.18789,
+    "access": null,
+    "edited": "2022-11-22"
+   },
+   {
+    "osm": "way/1278644659",
+    "name": null,
+    "park": "Jardim Henrique Lopes de Mendonça",
+    "parkOsm": "way/151747288",
+    "lat": 38.73032,
+    "lon": -9.14401,
+    "access": "yes",
+    "edited": "2024-07-15"
+   },
+   {
+    "osm": "way/1291722769",
+    "name": null,
+    "park": "Largo Igreja",
+    "parkOsm": "way/190596806",
+    "lat": 38.72665,
+    "lon": -9.16856,
+    "access": "yes",
+    "edited": "2025-05-23"
+   },
+   {
+    "osm": "way/1312852441",
+    "name": null,
+    "park": "Parque Infantil da Rua Gualdim Pais",
+    "parkOsm": "way/1312852445",
+    "lat": 38.73068,
+    "lon": -9.11663,
+    "access": null,
+    "edited": "2024-09-02"
+   },
+   {
+    "osm": "way/1394219863",
+    "name": null,
+    "park": "Jardim Maria de Lourdes Pintasilgo",
+    "parkOsm": "way/97717705",
+    "lat": 38.72332,
+    "lon": -9.14222,
+    "access": null,
+    "edited": "2025-08-22"
+   }
+  ],
+  "Cascais": [
+   {
+    "osm": "way/1093599317",
+    "name": "Brave Kids",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.70811,
+    "lon": -9.46088,
+    "access": null,
+    "edited": "2022-09-11"
+   },
+   {
+    "osm": "way/1188043693",
+    "name": null,
+    "park": "Parque da Aldeia de Juso",
+    "parkOsm": "way/468695198",
+    "lat": 38.72721,
+    "lon": -9.44812,
+    "access": "yes",
+    "edited": "2024-05-04"
+   }
+  ],
+  "Amadora": [
+   {
+    "osm": "node/6402373837",
+    "name": "Navio Pirata",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.74313,
+    "lon": -9.22338,
+    "access": "yes",
+    "edited": "2022-07-20"
+   },
+   {
+    "osm": "node/11229148002",
+    "name": "Parque Infantil da Praceta Dona Filipa de Lencastre",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.75594,
+    "lon": -9.24128,
+    "access": null,
+    "edited": "2023-09-30"
+   },
+   {
+    "osm": "way/475062442",
+    "name": "Parque Infantil da Atalaia",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.74634,
+    "lon": -9.2268,
+    "access": null,
+    "edited": "2024-02-09"
+   },
+   {
+    "osm": "way/626853993",
+    "name": "Parque Infantil Luís de Camões",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.76531,
+    "lon": -9.21457,
+    "access": "yes",
+    "edited": "2018-09-20"
+   },
+   {
+    "osm": "way/626853996",
+    "name": "Parque Infantil João Villaret",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.76942,
+    "lon": -9.21511,
+    "access": "yes",
+    "edited": "2018-09-20"
+   },
+   {
+    "osm": "way/629903936",
+    "name": "Parque Infantil do Parque Desportivo e Cultural da Boba",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.77409,
+    "lon": -9.22893,
+    "access": null,
+    "edited": "2018-10-02"
+   },
+   {
+    "osm": "way/631906625",
+    "name": "Parque Infantil Parque da Ribeira 3",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.72956,
+    "lon": -9.21296,
+    "access": null,
+    "edited": "2018-10-08"
+   },
+   {
+    "osm": "way/710382276",
+    "name": "Parque Infantil Paço Aliados",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.74672,
+    "lon": -9.22147,
+    "access": null,
+    "edited": "2024-04-15"
+   },
+   {
+    "osm": "way/771619052",
+    "name": "Parque Infantil Rua da Liberdade",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.76766,
+    "lon": -9.22142,
+    "access": "yes",
+    "edited": "2020-11-15"
+   },
+   {
+    "osm": "way/776509633",
+    "name": "Parque Infantil Rio da Costa",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.77597,
+    "lon": -9.21721,
+    "access": null,
+    "edited": "2025-01-12"
+   },
+   {
+    "osm": "way/776514361",
+    "name": "Casal Branco Playground",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.78542,
+    "lon": -9.22401,
+    "access": null,
+    "edited": "2020-02-26"
+   },
+   {
+    "osm": "way/815877859",
+    "name": "Parque Infantil Castelo",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.74876,
+    "lon": -9.23639,
+    "access": "yes",
+    "edited": "2024-09-02"
+   },
+   {
+    "osm": "way/1002721381",
+    "name": "Parque Revolução 25 de Abril",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.75104,
+    "lon": -9.23076,
+    "access": "yes",
+    "edited": "2024-09-17"
+   },
+   {
+    "osm": "way/1053671840",
+    "name": "Parque Infantil da Rua 5 de Outubro",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.78229,
+    "lon": -9.22597,
+    "access": null,
+    "edited": "2026-08-14"
+   },
+   {
+    "osm": "node/4358700291",
+    "name": null,
+    "park": "Parque Central da Amadora",
+    "parkOsm": "way/100444567",
+    "lat": 38.75979,
+    "lon": -9.23408,
+    "access": null,
+    "edited": "2019-04-04"
+   },
+   {
+    "osm": "node/7600379645",
+    "name": null,
+    "park": "Praça de Angola",
+    "parkOsm": "way/1212070085",
+    "lat": 38.75738,
+    "lon": -9.24307,
+    "access": null,
+    "edited": "2023-09-30"
+   },
+   {
+    "osm": "node/12998237417",
+    "name": null,
+    "park": "Jardim dos Aromas",
+    "parkOsm": "way/336723772",
+    "lat": 38.74191,
+    "lon": -9.20988,
+    "access": null,
+    "edited": "2025-07-13"
+   },
+   {
+    "osm": "node/13742928458",
+    "name": null,
+    "park": "Parque da Liberdade",
+    "parkOsm": "way/1501117284",
+    "lat": 38.74507,
+    "lon": -9.23051,
+    "access": null,
+    "edited": "2026-08-09"
+   },
+   {
+    "osm": "way/470077931",
+    "name": null,
+    "park": "Parque Infantil de Vila Chã",
+    "parkOsm": "way/470077932",
+    "lat": 38.76682,
+    "lon": -9.23762,
+    "access": null,
+    "edited": "2020-10-19"
+   },
+   {
+    "osm": "way/813435234",
+    "name": null,
+    "park": "Parque da BD – Turma da Mônica / Maurício de Sousa",
+    "parkOsm": "way/388722441",
+    "lat": 38.75553,
+    "lon": -9.22553,
+    "access": null,
+    "edited": "2020-06-06"
+   },
+   {
+    "osm": "way/815444964",
+    "name": null,
+    "park": "Parque Cristovão da Gama",
+    "parkOsm": "way/815444963",
+    "lat": 38.74864,
+    "lon": -9.21189,
+    "access": null,
+    "edited": "2022-12-30"
+   },
+   {
+    "osm": "way/860715536",
+    "name": null,
+    "park": "Parque Daniel Filipe",
+    "parkOsm": "way/470077941",
+    "lat": 38.76886,
+    "lon": -9.233,
+    "access": null,
+    "edited": "2020-10-19"
+   },
+   {
+    "osm": "way/860715545",
+    "name": null,
+    "park": "Jardim Doutor António Macedo",
+    "parkOsm": "way/470077940",
+    "lat": 38.76849,
+    "lon": -9.23198,
+    "access": null,
+    "edited": "2020-10-19"
+   },
+   {
+    "osm": "way/860753730",
+    "name": null,
+    "park": "Jardim Central de São Brás",
+    "parkOsm": "way/452903405",
+    "lat": 38.76792,
+    "lon": -9.22884,
+    "access": null,
+    "edited": "2020-10-19"
+   },
+   {
+    "osm": "way/1056220346",
+    "name": null,
+    "park": "Parque dos Eucaliptos",
+    "parkOsm": "relation/13831539",
+    "lat": 38.78041,
+    "lon": -9.23377,
+    "access": null,
+    "edited": "2022-04-30"
+   },
+   {
+    "osm": "way/1060236254",
+    "name": null,
+    "park": "Parque do Vento",
+    "parkOsm": "way/1060236347",
+    "lat": 38.76853,
+    "lon": -9.24596,
+    "access": null,
+    "edited": "2022-05-15"
+   },
+   {
+    "osm": "way/1078275175",
+    "name": null,
+    "park": "Largo da Igreja",
+    "parkOsm": "way/710557342",
+    "lat": 38.74578,
+    "lon": -9.2189,
+    "access": "yes",
+    "edited": "2022-07-25"
+   },
+   {
+    "osm": "way/1092674273",
+    "name": null,
+    "park": "Parque 25 de Abril",
+    "parkOsm": "way/1092674267",
+    "lat": 38.7478,
+    "lon": -9.21622,
+    "access": null,
+    "edited": "2022-09-07"
+   },
+   {
+    "osm": "way/1105415054",
+    "name": null,
+    "park": "Parque Terra da Eira de Alfragide",
+    "parkOsm": "way/182612817",
+    "lat": 38.73402,
+    "lon": -9.21236,
+    "access": null,
+    "edited": "2022-10-20"
+   },
+   {
+    "osm": "way/1116210585",
+    "name": null,
+    "park": "Parque dos Capitães de Abril",
+    "parkOsm": "way/1116210583",
+    "lat": 38.76649,
+    "lon": -9.20765,
+    "access": null,
+    "edited": "2022-11-22"
+   },
+   {
+    "osm": "way/1305660385",
+    "name": null,
+    "park": "Parque Pinheiro Borges",
+    "parkOsm": "way/1305660769",
+    "lat": 38.73335,
+    "lon": -9.219,
+    "access": null,
+    "edited": "2024-08-05"
+   },
+   {
+    "osm": "way/1558593672",
+    "name": null,
+    "park": "Parque Urbano Dr. Armando Romão",
+    "parkOsm": "way/489199001",
+    "lat": 38.74957,
+    "lon": -9.22675,
+    "access": null,
+    "edited": "2026-09-13"
+   }
+  ],
+  "Oeiras": [
+   {
+    "osm": "way/504143342",
+    "name": "Parque Infantil",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.71923,
+    "lon": -9.25214,
+    "access": "yes",
+    "edited": "2024-09-16"
+   },
+   {
+    "osm": "way/504143343",
+    "name": "Parque Infantil",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.72017,
+    "lon": -9.25196,
+    "access": "yes",
+    "edited": "2024-09-16"
+   },
+   {
+    "osm": "way/672679781",
+    "name": "Parque Infantilde Miraflores",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.71372,
+    "lon": -9.23162,
+    "access": null,
+    "edited": "2019-02-24"
+   },
+   {
+    "osm": "way/718390839",
+    "name": "Parque Infantil Jardim da Memória",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.73847,
+    "lon": -9.28416,
+    "access": "yes",
+    "edited": "2025-09-10"
+   },
+   {
+    "osm": "way/733951386",
+    "name": "Parque Infantil do Jardim Dom Pedro V",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.70792,
+    "lon": -9.24385,
+    "access": null,
+    "edited": "2021-07-13"
+   },
+   {
+    "osm": "way/1134543259",
+    "name": "Parque Infantil Alto dos Barronhos",
+    "park": null,
+    "parkOsm": null,
+    "lat": 38.72074,
+    "lon": -9.22939,
+    "access": null,
+    "edited": "2023-01-23"
+   },
+   {
+    "osm": "node/6476699318",
+    "name": null,
+    "park": "Jardim Municipal de Oeiras",
+    "parkOsm": "way/179535214",
+    "lat": 38.68951,
+    "lon": -9.31438,
+    "access": "yes",
+    "edited": "2026-07-26"
+   },
+   {
+    "osm": "way/144636448",
+    "name": null,
+    "park": "Parque Santa Catarina",
+    "parkOsm": "way/144636473",
+    "lat": 38.70333,
+    "lon": -9.2389,
+    "access": null,
+    "edited": "2025-09-14"
+   },
+   {
+    "osm": "way/145176169",
+    "name": null,
+    "park": "Jardim das Tílias",
+    "parkOsm": "way/733951393",
+    "lat": 38.70938,
+    "lon": -9.24537,
+    "access": null,
+    "edited": "2012-01-11"
+   },
+   {
+    "osm": "way/213534906",
+    "name": null,
+    "park": "Parque dos Poetas - Fase I",
+    "parkOsm": "way/180060361",
+    "lat": 38.70138,
+    "lon": -9.30408,
+    "access": null,
+    "edited": "2013-03-28"
+   },
+   {
+    "osm": "way/534176190",
+    "name": null,
+    "park": "Parque dos Poetas - Fase II",
+    "parkOsm": "way/179418209",
+    "lat": 38.69736,
+    "lon": -9.30102,
+    "access": "yes",
+    "edited": "2024-09-08"
+   },
+   {
+    "osm": "way/649698193",
+    "name": null,
+    "park": "Jardim Municipal de Paço de Arcos",
+    "parkOsm": "way/188626246",
+    "lat": 38.69399,
+    "lon": -9.29268,
+    "access": null,
+    "edited": "2024-06-27"
+   },
+   {
+    "osm": "way/682791013",
+    "name": null,
+    "park": "Parque Urbano Quinta de Santo António",
+    "parkOsm": "way/145336271",
+    "lat": 38.70938,
+    "lon": -9.22943,
+    "access": null,
+    "edited": "2020-03-07"
+   },
+   {
+    "osm": "way/732647719",
+    "name": null,
+    "park": "Parque Urbano de Miraflores",
+    "parkOsm": "way/160716985",
+    "lat": 38.71082,
+    "lon": -9.22555,
+    "access": "yes",
+    "edited": "2026-06-07"
+   },
+   {
+    "osm": "way/739047024",
+    "name": null,
+    "park": "Parque de Tercena",
+    "parkOsm": "way/1132031776",
+    "lat": 38.74548,
+    "lon": -9.28284,
+    "access": null,
+    "edited": "2019-10-27"
+   },
+   {
+    "osm": "way/848440670",
+    "name": null,
+    "park": "Quinta dos Aciprestes",
+    "parkOsm": "way/146507717",
+    "lat": 38.71192,
+    "lon": -9.24266,
+    "access": null,
+    "edited": "2020-09-17"
+   },
+   {
+    "osm": "way/884210156",
+    "name": null,
+    "park": "Jardim dos Sete Castelos",
+    "parkOsm": "way/180110513",
+    "lat": 38.6874,
+    "lon": -9.30949,
+    "access": null,
+    "edited": "2020-12-12"
+   },
+   {
+    "osm": "way/884224371",
+    "name": null,
+    "park": "Jardim de Algés",
+    "parkOsm": "way/144016381",
+    "lat": 38.69901,
+    "lon": -9.23127,
+    "access": "yes",
+    "edited": "2023-11-28"
+   },
+   {
+    "osm": "way/948074241",
+    "name": null,
+    "park": "Parque Urbano da Terrugem",
+    "parkOsm": "way/937254027",
+    "lat": 38.70344,
+    "lon": -9.28488,
+    "access": "yes",
+    "edited": "2022-07-08"
+   },
+   {
+    "osm": "way/1049136081",
+    "name": null,
+    "park": "Jardim dos Plátanos",
+    "parkOsm": "way/239523947",
+    "lat": 38.71376,
+    "lon": -9.2343,
+    "access": null,
+    "edited": "2022-04-04"
+   },
+   {
+    "osm": "way/1132167747",
+    "name": null,
+    "park": "Jardim Fernando Pessoa",
+    "parkOsm": "way/141427276",
+    "lat": 38.72608,
+    "lon": -9.24233,
+    "access": null,
+    "edited": "2023-01-15"
+   },
+   {
+    "osm": "way/1187406179",
+    "name": null,
+    "park": "Parque Urbano de Vila Fria",
+    "parkOsm": "way/1187406190",
+    "lat": 38.71904,
+    "lon": -9.29357,
+    "access": null,
+    "edited": "2023-07-04"
+   },
+   {
+    "osm": "way/1291717722",
+    "name": null,
+    "park": "Jardim Almirante Gago Coutinho",
+    "parkOsm": "way/1312202950",
+    "lat": 38.68564,
+    "lon": -9.313,
+    "access": null,
+    "edited": "2024-08-20"
+   },
+   {
+    "osm": "way/1452918537",
+    "name": null,
+    "park": "Jardim da Alameda de Queijas",
+    "parkOsm": "way/749197696",
+    "lat": 38.72396,
+    "lon": -9.2628,
+    "access": null,
+    "edited": "2026-07-19"
+   },
+   {
+    "osm": "way/1452921522",
+    "name": null,
+    "park": "Jardim da Alameda de Queijas",
+    "parkOsm": "way/749197696",
+    "lat": 38.72276,
+    "lon": -9.26146,
+    "access": "yes",
+    "edited": "2026-07-20"
+   },
+   {
+    "osm": "way/1455947035",
+    "name": null,
+    "park": "Parque da Quinta do Jardim",
+    "parkOsm": "way/218872016",
+    "lat": 38.71225,
+    "lon": -9.26972,
+    "access": null,
+    "edited": "2025-12-04"
+   }
+  ]
+ }
+}

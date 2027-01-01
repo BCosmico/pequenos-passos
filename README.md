@@ -10,6 +10,8 @@ GitHub Pages remains the host. [009 · Amadora expansion](plans/009-municipality
 
 [012 · Filter summary and events strip](plans/012-filter-summary.md#resume-here) replaces the Locais and Eventos tabs with one page after user feedback: a filter sentence that opens a panel, a strip with this week's events, then places. Released as v0.5.0 on 1 January 2027.
 
+[013 · Real photos on cards](plans/013-real-photos.md#resume-here) is in progress on a branch. [014 · OpenStreetMap beside council data](plans/014-osm-places.md#resume-here) is planned and needs owner decisions. [015 · Ready for ads](plans/015-ads-readiness.md#resume-here) prepares licences, privacy and hosting with ads switched off. None of these is live.
+
 [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) supersedes 001. Live intake remains unconfirmed. Plans 002–007 are complete.
 
 Deployed 16 December 2026 at [21c501c](https://github.com/BCosmico/pequenos-passos/actions/runs/49801535351). The [indoor evidence review](workstreams/indoor/recheck.md) distinguishes individual activities from mixed venues. Cascais event searches link to the municipal children’s agenda while [reuse requests](workstreams/cascais-events/permission-request.md) remain unsent.
