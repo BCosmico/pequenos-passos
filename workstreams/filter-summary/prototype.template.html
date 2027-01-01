@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Protótipo C2</title>
+<style>
+@font-face{font-family:Fred;src:url(data:font/woff2;base64,__FRED__) format('woff2');font-weight:300 700}
+@font-face{font-family:Nun;src:url(data:font/woff2;base64,__NUN__) format('woff2');font-weight:200 1000}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:var(--font-sans,system-ui);color:var(--foreground)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #e07a3f;outline-offset:2px}
+.try{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 14px}
+.try button{min-height:44px;border-radius:99px;border:1px solid var(--border);background:var(--card);padding:0 14px;font-size:14px}
+.phone{--bg:#fff8ef;--ink:#2b2a33;--muted:#6b6a75;--brand:#23786d;--line:#eadfce;--accent:#e07a3f;
+ position:relative;width:100%;max-width:390px;height:780px;margin:0 auto;border:8px solid #2b2a33;border-radius:36px;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.45 Nun,system-ui,sans-serif}
+.scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+h1,h2,h3{font-family:Fred,system-ui;margin:0;font-weight:600}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--brand);color:#fff;padding:10px 16px}
+.top svg{width:32px;height:32px}.top h1{font-size:1.2rem;flex:1}
+.sum{margin:12px 16px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.sen{display:flex;align-items:center;padding:6px 6px 6px 14px}
+.sen p{margin:0;flex:1;font-size:1.02rem;line-height:1.3}
+.sen p button{min-height:34px;border:0;background:none;padding:0;font-weight:800;text-align:left;text-decoration:underline 2px #a9d2cb;text-underline-offset:5px}
+.sen p button.on{color:var(--brand);text-decoration-color:var(--brand)}
+.tog{width:44px;height:44px;border:0;background:none;flex:none}.tog svg{width:22px;transition:transform .2s}.ex .tog svg{transform:rotate(180deg)}
+.pan{display:none;border-top:1px solid var(--line);padding:4px 14px 14px}.ex .pan{display:block}
+.pan h3{font-size:.95rem;margin:12px 0 6px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{min-height:44px;border-radius:99px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font-size:.94rem}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.foot{display:flex;gap:8px;margin-top:16px}.foot button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:0 16px;font-weight:700}.foot .pri{flex:1;background:var(--brand);border-color:var(--brand);color:#fff}
+.rain{display:flex;align-items:center;gap:10px;margin:0 16px 12px;background:#fdebd0;border-radius:12px;padding:6px 8px 6px 12px;font-size:.92rem}.rain span{flex:1}
+.rain button{min-height:44px;border:0;border-radius:99px;background:#fff;padding:0 14px;font-weight:700}
+.sec{display:flex;align-items:center;justify-content:space-between;padding:0 16px;min-height:40px}.sec h2{font-size:1.15rem}
+.lnk{border:0;background:none;color:var(--brand);font-weight:700;min-height:44px;padding:0;font-size:.92rem}
+.car{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 14px;scroll-snap-type:x proximity;scroll-padding:16px;scrollbar-width:none}
+.ev{flex:0 0 215px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:3px}
+.ev .d{color:#a94f1b;font-weight:800;font-size:.84rem}.ev h3{font-size:1rem;line-height:1.22}.ev p,.card p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.35}
+.unk{margin:0 16px 10px;border:1px dashed #cdbfa8;border-radius:12px;padding:0 12px;display:flex;align-items:center;gap:10px;font-size:.9rem;min-height:48px}.unk span{flex:1;padding:6px 0;line-height:1.3}
+.cards{list-style:none;margin:0;padding:2px 16px 24px;display:grid;gap:10px}
+.card{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+.card img{width:92px;height:76px;object-fit:cover;border-radius:10px;flex:none}.card h3{font-size:1rem;line-height:1.22;margin-bottom:2px}
+.empty{text-align:center;padding:14px;color:var(--muted)}.empty .chip{color:var(--ink);margin-top:10px}
+.cnt{margin:0;padding:0 16px 8px;color:var(--muted);font-size:.88rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="try" role="group" aria-label="Situações"><button data-s="start">Ao abrir</button><button data-s="open">Filtros abertos</button><button data-s="rain">Dia de chuva</button><button data-s="in">Só interior</button><button data-s="age">1–3 anos</button></div>
+<div class="phone"><div class="scroll">
+<div class="top"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#fff8ef"/><g fill="#23786d"><ellipse cx="38" cy="58" rx="13" ry="17"/><ellipse cx="64" cy="42" rx="11" ry="15"/><circle cx="30" cy="34" r="4"/><circle cx="38" cy="30" r="4"/><circle cx="46" cy="32" r="4"/><circle cx="58" cy="19" r="3.5"/><circle cx="65" cy="16" r="3.5"/><circle cx="72" cy="19" r="3.5"/></g></svg><h1>Pequenos Passos</h1></div>
+<section class="sum"><div class="sen"><p id="sen"></p><button class="tog" aria-label="Abrir ou fechar filtros" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div class="pan"><h3>Ambiente</h3><div class="chips" data-g="env"></div><h3>Idade</h3><div class="chips" data-g="age"></div><h3>Concelho</h3><div class="chips" data-g="muni"></div><h3>Tipo de sítio</h3><div class="chips" data-g="kind"></div>
+<div class="foot"><button id="clr">Limpar</button><button class="pri" id="ok"></button></div></div></section>
+<div class="rain" hidden><span>Chuva prevista hoje em Lisboa</span><button id="rb">Só interior</button></div>
+<div id="evs"></div><div class="sec"><h2>Sítios</h2></div><p class="cnt" role="status"></p><ul class="cards"></ul>
+</div></div>
+<script>
+const P=__P__,E=__E__,T=__T__,TODAY='2027-01-01';
+const O={env:{indoor:'Interior',outdoor:'Exterior'},age:{baby:'Bebé (0–1)',toddler:'1–3 anos',preschool:'3–6 anos',school:'6–12 anos'},muni:{Lisboa:'Lisboa',Cascais:'Cascais',Amadora:'Amadora'},kind:{playground:'Parque infantil',park:'Jardim / parque',library:'Biblioteca'}};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S;const reset=()=>S={env:'',age:[],muni:'',kind:'',rain:S?.rain||false,show:false};reset();
+for(const g in O)$(`[data-g=${g}]`).innerHTML=Object.entries(O[g]).map(([k,v])=>`<button class="chip" data-k="${k}">${v}</button>`).join('');
+const open=v=>{$('.sum').classList.toggle('ex',v);$('.tog').setAttribute('aria-expanded',v)};
+const day=d=>d.slice(8).replace(/^0/,'')+' '+['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][d.slice(5,7)-1];
+function draw(){
+ document.querySelectorAll('[data-g] .chip').forEach(b=>{const g=b.parentNode.dataset.g;b.setAttribute('aria-pressed',g=='age'?S.age.includes(b.dataset.k):S[g]==b.dataset.k)});
+ const seg=(g,t,on)=>`<button data-f="${g}" class="${on?'on':''}">${t}</button>`;
+ $('#sen').innerHTML='Para '+seg('age',S.age.length?S.age.map(a=>O.age[a]).join(', '):'todas as idades',S.age.length)+' em '+seg('muni',S.muni||'qualquer zona',S.muni)+', '+seg('env',S.env?'só '+O.env[S.env].toLowerCase():'interior ou exterior',S.env)+(S.kind?', '+seg('kind',O.kind[S.kind].toLowerCase(),1):'');
+ const base=P.filter(p=>(!S.env||p.s==S.env)&&(!S.muni||p.m==S.muni)&&(!S.kind||p.k==S.kind));
+ const rows=base.filter(p=>!S.age.length||p.g.some(a=>S.age.includes(a))),unk=S.age.length?base.filter(p=>!p.g.length).length:0;
+ const n=rows.length+(rows.length==1?' sítio':' sítios');
+ $('#ok').textContent='Ver '+n;$('.cnt').textContent=n+(unk?` · ${unk} sem idade confirmada`:'');
+ $('.cards').innerHTML=rows.slice(0,12).map(p=>`<li class="card"><img alt="" src="${T[p.t]||T.playground}"><div><h3>${esc(p.n)}</h3><p>${esc(p.a||p.m)}</p><p>${O.kind[p.k]} · ${O.env[p.s]}</p>${S.age.length?'':p.g.length?`<p>${p.g.map(a=>O.age[a]).join(', ')}</p>`:'<p>Idade por confirmar</p>'}</div></li>`).join('')||`<li class="empty">Nenhum sítio com idade confirmada para estes filtros.${S.age.length?'<br><button class="chip" id="noage">Ver todas as idades</button>':''}</li>`;
+ const ev=E.filter(e=>!S.muni||e.m==S.muni),why=[S.age.length&&'idade',S.env&&'ambiente'].filter(Boolean).join(' ou '),en=ev.length+(ev.length==1?' evento':' eventos');
+ const strip=`<div class="car" tabindex="0" aria-label="Eventos desta semana">${ev.map(e=>`<article class="ev"><span class="d">${e.d.includes(TODAY)?'Hoje':'A partir de '+day(e.d[0])} · até ${day(e.e)}${e.e.slice(0,4)!='2027'?' '+e.e.slice(0,4):''}</span><h3>${esc(e.n)}</h3><p>${esc(e.v)}</p>${why?`<p>${why[0].toUpperCase()+why.slice(1)} por confirmar</p>`:''}</article>`).join('')}</div>`;
+ $('#evs').innerHTML=!ev.length?`<div class="unk"><span>Ainda não temos eventos em ${S.muni}</span></div>`:why?`<div class="unk"><span>${en} esta semana sem ${why} ${why=='idade'?'confirmada':'confirmado'}</span><button class="lnk" id="ver" aria-expanded="${S.show}">${S.show?'Esconder':'Ver'}</button></div>${S.show?strip:''}`:`<div class="sec"><h2>Esta semana</h2><span class="cnt" style="padding:0">${en}</span></div>${strip}`;
+ const last=$('#evs .cnt');if(last)last.className='';
+ $('.rain').hidden=!S.rain||S.env=='indoor';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.k){const g=b.parentNode.dataset.g;if(g=='age')S.age=S.age.includes(d.k)?S.age.filter(x=>x!=d.k):Object.keys(O.age).filter(k=>k==d.k||S.age.includes(k));else S[g]=S[g]==d.k?'':d.k;S.show=false}
+ else if(d.f){open(true);$(`[data-g=${d.f}] .chip`).focus({preventScroll:true});const g=d.f;draw();$(`[data-g=${g}]`).previousElementSibling.scrollIntoView({block:'nearest'});return}
+ else if(b.className=='tog')open(!$('.sum').classList.contains('ex'));
+ else if(b.id=='ok'){open(false);$('.scroll').scrollTop=0}
+ else if(b.id=='clr')reset();
+ else if(b.id=='rb')S.env='indoor';
+ else if(b.id=='ver')S.show=!S.show;
+ else if(b.id=='noage')S.age=[];
+ else if(d.s){S.rain=d.s=='rain';reset();open(d.s=='open');if(d.s=='in')S.env='indoor';if(d.s=='age')S.age=['toddler'];$('.scroll').scrollTop=0}
+ draw()});
+draw();
+</script></body></html>
