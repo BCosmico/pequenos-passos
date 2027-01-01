@@ -1,13 +1,9 @@
 // Plan 007 fixes, promoted from workstreams/mobile-quality. Uses its synthetic fixtures and route mocks,
 // so nothing leaves localhost. Runs against the root config's baseURL.
 import { test, expect, open, count, events } from '../workstreams/mobile-quality/fixtures.mjs';
-import { openPanel, openSearch, openAmenities, lisbonToday } from './fixtures/plan012.mjs';
+import { openPanel, openSearch, openAmenities } from './fixtures/plan012.mjs';
 
 test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
-
-// Pin the forecast so the banner appears only when a test asks for it.
-const forecast = (page, extra = {}) => page.route('**/forecast.json', (r) => r.fulfill({ json: { data: [{ forecastDate: lisbonToday(), ...extra }] } }));
-test.beforeEach(async ({ page }) => { await forecast(page); });
 
 const LANGS = [['pt', 'pt-PT'], ['en', 'en-GB']];
 const T = {
@@ -171,8 +167,7 @@ for (const [lang] of LANGS) {
   });
 }
 test('[A-02] language button name contains its visible text; [A-03] weather banner is a live region', async ({ page }) => {
-  await forecast(page, { precipitaProb: '80' });
-  await open(page);
+  await open(page, { weather: 'rain' });
   await expect(page.locator('#rain')).toBeVisible();
   expect((await page.locator('#lang').getAttribute('aria-label')).toLowerCase()).toContain((await page.locator('#lang').innerText()).toLowerCase());
   await page.click('#lang');

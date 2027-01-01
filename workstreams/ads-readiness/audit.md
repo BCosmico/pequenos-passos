@@ -2,29 +2,30 @@
 
 Checked 1 January 2027 for plan 015, slice S1. This is not legal advice.
 
-**Not yet.** The imported datasets (Lisbon, Cascais, Agenda Cultural), the OpenStreetMap rows, the DWD forecast, the new map background, the illustrations, the fonts and Leaflet all allow commercial use, most with conditions we do not fully meet today. Some of the parking, shade, café and pushchair facts come from websites whose terms forbid commercial use (**18 Cascais facts and 3 Gulbenkian facts**), and for 10 more we could not read the terms at all. Decide those before turning ads on. The live site also still uses IPMA and the OpenStreetMap tile server, which this branch is replacing.
+The local v0.8.0 candidate uses commercial-compatible data, weather, map and imagery with attribution. With ads enabled it excludes 35 amenity observations from sites with restrictive or unverified terms. The default build retains them. The 18 Cascais observations also raise a personal-use restriction for the ads-off release.
 
 ## Summary
 
 | What we publish | Licence or basis | Commercial use | Action |
 | --- | --- | --- | --- |
 | Lisbon playgrounds (217), parks (117), libraries (15) | CC0 1.0 | Yes | None required. Keep the credit |
-| Cascais playgrounds (142), including age zones and equipment | CC BY 4.0 | Yes | Add dataset link, licence link and note of changes (S4) |
-| Events (9) from Agenda Cultural de Lisboa | CC BY 4.0 | Yes | Same (S4) |
-| Amadora places (20) and `odbl-extract.json` | ODbL 1.0 | Yes | Keep credit and share-alike |
+| Cascais playgrounds (142), including age zones and equipment | CC BY 4.0 | Yes | Dataset, licence and changes listed in Credits |
+| Events (9) from Agenda Cultural de Lisboa | CC BY 4.0 | Yes | Dataset, licence and changes listed in Credits |
+| OpenStreetMap places (60 across Amadora, Lisboa and Oeiras) and `odbl-extract.json` | ODbL 1.0 | Yes | Keep credit and share-alike |
 | Library `website` link (one family area page) | A plain link | Yes | None |
 | Facts from the Lisbon ArcGIS layer (35) | CC0 1.0 | Yes | None |
 | Facts from `ambiente.cascais.pt` and `cascais.pt` (18) | Portal terms forbid commercial use | **No, by those terms** | Open item 1 |
 | Facts from `gulbenkian.pt` (3) | Site terms forbid commercial use | **No, by those terms** | Open item 2 |
 | Facts from `lisboa.pt` (7) and `blx.cm-lisboa.pt` (3) | Not verified (pages refused our request) | **Unclear** | Open item 3 |
 | Facts from `emel.pt` (3) and `zoo.pt` (1) | Bare fact with a link. No reuse licence found | **Unclear** | Open item 4 |
-| Visitor comments (`data/comments.json`) | Empty, nothing published | Not applicable | Open item 7 |
+| Visitor comments (`data/comments.json`) | Empty, nothing published | Not applicable | Open item 5 |
 | Category illustrations (10) | Made with Apache 2.0 model weights | Yes | None |
 | `icon.svg`, web manifest | Our own simple work in this repository | Yes | None |
-| Fonts: Fredoka, Nunito Sans | SIL OFL 1.1 | Yes | Publish the licence text (open item 5) |
-| Leaflet | BSD 2-Clause | Yes | Publish the copyright notice (open item 5) |
-| Forecast (DWD) | CC BY 4.0 | Yes | Credit next to the weather message (S4) |
-| Map background (OpenFreeMap, S5) | ODbL 1.0 data, CC BY 4.0 map design | Yes | Show the attribution on the map (S5) |
+| Fonts: Fredoka, Nunito Sans | SIL OFL 1.1 | Yes | Licence texts published |
+| Leaflet | BSD 2-Clause | Yes | Copyright notice published |
+| Wikimedia Commons photos (28) | Per-file CC BY, CC BY-SA or public domain | Yes | Retain attribution and ShareAlike as applicable |
+| Forecast (DWD) | CC BY 4.0 | Yes | Credit beside the forecast |
+| Map background (OpenFreeMap, S5) | ODbL 1.0 data, CC BY 4.0 map design | Yes | Attribution shown on the map |
 
 ## Details and evidence
 
@@ -52,7 +53,7 @@ Published place fields are names, addresses, coordinates, kind, equipment, age z
 | `url` | Link to the publisher's page |
 | `ages`, `setting`, `municipality`, `credit`, `id` | Ours, or derived by us |
 
-No descriptions or images are copied. The basis is the dataset's CC BY 4.0 licence. Event cards show no credit of their own. The footer credits Agenda Cultural de Lisboa without a dataset link, licence link or note of changes (S4).
+No descriptions or images are copied. The basis is the dataset's CC BY 4.0 licence. The footer links to Agenda Cultural de Lisboa. The credits page lists its publisher, licence and changes.
 
 ### OpenStreetMap rows
 
