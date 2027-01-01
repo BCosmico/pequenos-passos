@@ -1,12 +1,12 @@
 # Pequenos Passos — family outings in Portugal
 
-[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.6.0 · local release candidate · 1 January 2027 (reviewed place photos)
+[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.6.0 · 1 January 2027 (reviewed place photos)
 
 [Parallel work plans](plans/README.md) · [Agent coordination](docs/agents.md) · [Publication audit](docs/audit.md) · [Amenities](docs/amenities.md) · [Moderation](docs/moderation.md)
 
 ## Status
 
-[Plan 013](plans/013-real-photos.md#resume-here) adds 28 local photos and visible credits to 37 Lisbon cards. Playground cards label views of the surrounding park. The default list puts photos first until a search, location or filter is active. The [contact sheet](workstreams/place-photos/contact-sheet.html) awaits owner review. The live release remains v0.5.0.
+[Plan 013](plans/013-real-photos.md#resume-here) adds 28 local photos and visible credits to 37 Lisbon cards. Playground cards label views of the surrounding park. The default list puts photos first until a search, location or filter is active. The [contact sheet](workstreams/place-photos/contact-sheet.html) shows the approved images.
 
 GitHub Pages remains the host. [009 · Amadora expansion](plans/009-municipality-expansion.md) shipped in v0.3.0 on 17 December 2026. It adds a reviewed catalogue (`data/catalogue/`) with evidence per field and 20 Amadora playgrounds from OpenStreetMap (ODbL). Refreshes now recover from the last verified deployment. [011 · Place thumbnails and photo links](plans/011-place-images.md#resume-here) adds local illustrations, external Maps searches and a build-time Lisbon forecast. Live Maps destination checks remain open. [010 · Cloudflare hosting and D1](plans/010-cloudflare.md#resume-here) is deferred. See the [ads review](docs/sources.md#advertising-review) before monetisation.
 

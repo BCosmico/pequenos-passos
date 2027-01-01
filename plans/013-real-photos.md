@@ -1,10 +1,10 @@
 # 013 · Real photos on cards
 
-P1 · Awaiting owner review · Codex · 1 January 2027
+P1 · Completed · v0.6.0 · Codex · 1 January 2027
 
 ## Resume here
 
-Review the [contact sheet](../workstreams/place-photos/contact-sheet.html) and decide whether to release the local v0.6.0 candidate on `dev-team/real-photos-5c13`. The deployed baseline is v0.5.0 at `e8fcb22`. Push, merge, tag and deployment require separate approval.
+The owner approved the [28-photo set](../workstreams/place-photos/contact-sheet.html) for v0.6.0 on 1 January 2027. Future additions require full review.
 
 The [review log](../workstreams/place-photos/review.md) covers 72 leads, 19 replacement candidates and 26 playground matches. We accepted 28 images for 37 cards, including nine playgrounds labelled with park views. Commons throttled original downloads twice. Nineteen shortlisted files still require full-resolution inspection before reconsideration. Remaining exclusions reflect subject, privacy, rights or location concerns. Review the [register](../data/photos.json) and use the [runbook](../docs/runbook.md#reviewed-photos) for changes.
 
@@ -123,7 +123,7 @@ Existing thumbnail assertions stay for illustrated places. Do not weaken them.
 - [x] Credits, labels, fallback and order work in PT and EN, light and dark.
 - [x] Build and the full Playwright suite pass. Independent findings are resolved or recorded.
 - [x] `docs/listings.md`, `docs/sources.md`, `docs/architecture.md`, `docs/runbook.md`, `README.md`, `AGENTS.md` and the index are updated.
-- [ ] The owner has seen the contact sheet and approved the release as v0.6.0.
+- [x] The owner approved release of the 28-photo set as v0.6.0.
 
 ## Cost, risks and recovery
 
