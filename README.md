@@ -1,6 +1,6 @@
 # Pequenos Passos — family outings in Portugal
 
-[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.7.1 live · v0.8.0 local candidate · 1 January 2027
+[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.8.0 · 1 January 2027
 
 [Parallel work plans](plans/README.md) · [Agent coordination](docs/agents.md) · [Publication audit](docs/audit.md) · [Amenities](docs/amenities.md) · [Moderation](docs/moderation.md)
 
@@ -14,7 +14,7 @@ GitHub Pages remains the host. [009 · Amadora expansion](plans/009-municipality
 
 [012 · Filter summary and events strip](plans/012-filter-summary.md#resume-here) replaces the Locais and Eventos tabs with one page after user feedback: a filter sentence that opens a panel, a strip with this week's events, then places. Released as v0.5.0 on 1 January 2027.
 
-[Plan 015](plans/015-ads-readiness.md#resume-here) prepares DWD weather, OpenFreeMap, bilingual privacy and credits pages, and portable hosting for v0.8.0. Ads are off. Release approval is pending.
+[Plan 015](plans/015-ads-readiness.md#resume-here) brought DWD weather, OpenFreeMap, bilingual privacy and credits pages, and portable hosting in v0.8.0. Ads are off. Turning them on needs the owner steps.
 
 [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) supersedes 001. Live intake remains unconfirmed. Plans 002–007 are complete.
 
@@ -24,7 +24,7 @@ The mobile site runs on GitHub Pages in Portuguese and English. The council feed
 
 Age chips use a lenient overlap rule (owner decision, plan 005): a place appears if its documented age range overlaps the chip at all, and the card shows the provider's own wording ("Idades (segundo a Câmara de Cascais): zona até 3 anos · zona até 12 anos"). Only Cascais has age data (58 of 142 playgrounds); Lisbon places stay unknown and are hidden and counted when an age is chosen. See `docs/architecture.md`.
 
-Four filters use dated evidence for parking, shade, pushchair entrances and cafés or kiosks. The initial 70 observations cover 53 listings. The pushchair and shade caveat appears with the filters. Playgrounds appear first by default. DWD forecasts can suggest indoor venues or shade. Saved ages, favourites, theme and language stay on the device.
+Four filters use dated evidence for parking, shade, pushchair entrances and cafés or kiosks. 52 observations cover 44 listings. Facts from Cascais council websites were removed in v0.8.0 because their terms do not allow the reuse, so no place currently qualifies for the pushchair filter and it is not shown. Playgrounds appear first by default. DWD forecasts can suggest indoor venues or shade. Saved ages, favourites, theme and language stay on the device.
 
 Visitors can write, copy and share notes. A public contact address enables draft emails. Only approved comments from the reviewed file appear on cards. No mailbox or AI moderation service is provisioned by this build.
 

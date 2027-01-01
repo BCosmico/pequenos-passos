@@ -2,7 +2,7 @@
 
 Checked 1 January 2027 for plan 015, slice S1. This is not legal advice.
 
-The local v0.8.0 candidate uses commercial-compatible data, weather, map and imagery with attribution. With ads enabled it excludes 35 amenity observations from sites with restrictive or unverified terms. The default build retains them. The 18 Cascais observations also raise a personal-use restriction for the ads-off release.
+v0.8.0 uses commercial-compatible data, weather, map and imagery with attribution. With ads enabled it excludes 17 amenity observations from sites with restrictive or unverified terms. The default build retains them. The 18 observations from Cascais council websites were removed before release (owner decision, 1 January 2027), because their terms also restrict use without ads.
 
 ## Summary
 
@@ -14,7 +14,7 @@ The local v0.8.0 candidate uses commercial-compatible data, weather, map and ima
 | OpenStreetMap places (60 across Amadora, Lisboa and Oeiras) and `odbl-extract.json` | ODbL 1.0 | Yes | Keep credit and share-alike |
 | Library `website` link (one family area page) | A plain link | Yes | None |
 | Facts from the Lisbon ArcGIS layer (35) | CC0 1.0 | Yes | None |
-| Facts from `ambiente.cascais.pt` and `cascais.pt` (18) | Portal terms forbid commercial use | **No, by those terms** | Open item 1 |
+| Facts from `ambiente.cascais.pt` and `cascais.pt` (18) | Portal terms forbid commercial use | **No, by those terms** | Removed in v0.8.0 |
 | Facts from `gulbenkian.pt` (3) | Site terms forbid commercial use | **No, by those terms** | Open item 2 |
 | Facts from `lisboa.pt` (7) and `blx.cm-lisboa.pt` (3) | Not verified (pages refused our request) | **Unclear** | Open item 3 |
 | Facts from `emel.pt` (3) and `zoo.pt` (1) | Bare fact with a link. No reuse licence found | **Unclear** | Open item 4 |
@@ -61,14 +61,14 @@ No descriptions or images are copied. The basis is the dataset's CC BY 4.0 licen
 
 ### Parking, shade, café and pushchair facts (`data/amenities.json`)
 
-70 facts on 53 places. Since v0.7.1 cards no longer show them; they drive the four filters, and their source links are still embedded in the page. The values are our own categories. The `evidence` sentences are short Portuguese paraphrases, not quotations, according to `docs/amenities.md`. We did not re-compare each one with its page in this audit.
+52 facts on 44 places (70 on 53 before the Cascais removal). Since v0.7.1 cards no longer show them; they drive the filters, and their source links are still embedded in the page. The values are our own categories. The `evidence` sentences are short Portuguese paraphrases, not quotations, according to `docs/amenities.md`. We did not re-compare each one with its page in this audit.
 
 A single fact is generally not protected by copyright. Website terms and database rights can still limit reuse, so a link alone does not settle commercial use.
 
 | Cited site | Facts | What we found on 2027-01-01 |
 | --- | ---: | --- |
 | `services.arcgis.com`, layer `POIArLivre/FeatureServer/0` | 35 | This is the Lisbon "Jardins - Parques Urbanos" layer. The [service item](https://www.arcgis.com/sharing/rest/content/items/e65d5898bfb443c9b19df421d8341734?f=json) (owner `geodados_CML`) applies CC0, asks for the author's credit when the application is reproduced, and says the mapping is not certified for legal use |
-| `ambiente.cascais.pt` (17), `www.cascais.pt` (1) | 18 | [Terms](https://www.cascais.pt/termos-e-condicoes-do-portal-mycascais) name both sites. Clause 8.5 forbids using their information for purposes that are not strictly personal, and for professional or commercial purposes. Clause 8.2 also bars automated extraction. Read twice through a page reader that shortens long pages, so check the exact wording in a browser before relying on it |
+| `ambiente.cascais.pt` (17), `www.cascais.pt` (1), **removed** | 18 | [Terms](https://www.cascais.pt/termos-e-condicoes-do-portal-mycascais) name both sites. Clause 8.5 forbids using their information for purposes that are not strictly personal, and for professional or commercial purposes. Clause 8.2 also bars automated extraction. Read twice through a page reader that shortens long pages |
 | `gulbenkian.pt` | 3 | [Terms of use](https://gulbenkian.pt/termos-de-utilizacao/) allow reuse for non-commercial purposes with the source, and forbid commercial use of the site's contents |
 | `www.lisboa.pt` (tree inventory PDF) | 7 | Terms not verified: the site answered HTTP 403 |
 | `blx.cm-lisboa.pt` (café list) | 3 | Terms not verified: the site answered HTTP 403 |
@@ -108,9 +108,9 @@ Cross-checked all 28 entries in the [photo register](../../data/photos.json) aga
 
 ## Open items and removals
 
-An ad-enabled build excludes the 35 observations below. The default build retains them. The 18 Cascais observations still need an owner decision because the terms also mention personal use.
+An ad-enabled build excludes the 17 observations in items 2 to 4. The default build retains them.
 
-1. **Cascais website facts (18), places `cs-pi-29`, `30`, `31`, `33`, `34`, `66`, `84`, `85`, `211`.** The terms forbid commercial use, and their "strictly personal" wording also reaches today's site without ads. *Recommendation:* ask the council for written permission. Without it, remove these facts before ads. Removal includes the only confirmed pushchair entrance (`cs-pi-66`), so that filter would show no places. The Cascais playground dataset is a separate CC BY source and is not affected.
+1. **Cascais website facts (18): removed in v0.8.0.** This included the only confirmed pushchair entrance (`cs-pi-66`), so the page no longer offers that filter. Ask the council for written permission before adding any back. The Cascais playground dataset is a separate CC BY source and is not affected.
 2. **Gulbenkian facts (3), place `lx-jd-4183`.** *Recommendation:* remove before ads, or ask the Foundation. Replace only with facts from an openly licensed source.
 3. **Lisbon web facts (10): `lisboa.pt` shade (`lx-jd-4124`, `4137`, `4139`, `4140`, `4150`, `4162`, `4204`) and `blx.cm-lisboa.pt` cafés (`lx-bib-170`, `297`, `343`).** *Recommendation:* the owner reads the terms in a browser. If they forbid commercial use or cannot be found, ask for permission or remove.
 4. **EMEL (3, `lx-pi-216`, `235`, `236`) and Lisbon Zoo (1, `lx-jd-4202`).** No licence. *Recommendation:* keep as bare facts with links if the owner accepts the small risk; otherwise remove.

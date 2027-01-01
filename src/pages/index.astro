@@ -455,12 +455,14 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         setTimeout(() => map!.invalidateSize(), 50);
       }
 
+      // Never offer a filter that no published fact can satisfy.
+      document.querySelectorAll<HTMLButtonElement>('[data-amenity]').forEach((button) => {
+        const key = button.dataset.amenity as Amenity;
+        button.hidden = !Object.keys(amenities).some((id) => matches(id, key));
+      });
+
       let ad: ReturnType<typeof import('../ads').createAd> | undefined;
       if (__ADS_CLIENT__) {
-        document.querySelectorAll<HTMLButtonElement>('[data-amenity]').forEach((button) => {
-          const key = button.dataset.amenity as Amenity;
-          button.hidden = !Object.keys(amenities).some((id) => matches(id, key));
-        });
         const adsReady = import('../ads').then(({ createAd }) => {
           ad = createAd({ client: __ADS_CLIENT__, slot: __ADS_SLOT__, lang: state.lang });
           keepFocus(render);

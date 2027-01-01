@@ -67,14 +67,10 @@ test('plan 003: route labels are validated, only for pushchair facts', () => {
   expect(() => prepareCommunity([{ id: 'p' }], { p: { cafe: { ...base, value: 'onsite', route: 'entrance_only', scope: 's', published: '2013-10-17' } } }, {})).toThrow();
 });
 
-test('plan 003: only Ribeira dos Mochos carries a route label; generic-ramp places have no pushchair fact', () => {
-  const { amenities } = prepareCommunity(places, read('../data/amenities.json'), {});
-  const labelled = Object.entries(amenities).filter(([, a]) => a.stroller?.route).map(([id]) => id);
-  expect(labelled).toEqual(['cs-pi-66']);
-  expect(amenities['cs-pi-66'].stroller.route).toBe('entrance_only_sand');
-  const pushchair = Object.entries(amenities).filter(([, a]) => ['easy', 'accessible'].includes(a.stroller?.value)).map(([id]) => id);
-  expect(pushchair).toEqual(['cs-pi-66']);
-  for (const id of ['cs-pi-29', 'cs-pi-33', 'cs-pi-84', 'cs-pi-120']) expect(amenities[id]?.stroller, id).toBeUndefined();
+test('no fact comes from a Cascais website, whose terms forbid this reuse (plan 015)', () => {
+  const hosts = Object.values(read('../data/amenities.json')).flatMap(a => Object.values(a).map(f => new URL(f.url).hostname));
+  expect(hosts.length).toBeGreaterThan(0);
+  expect(hosts.filter(h => /(^|\.)cascais\.pt$/.test(h))).toEqual([]);
 });
 
 test('plan 002: a stored favourite under an old ID migrates to the canonical ID, deduped', async ({ page }) => {
@@ -99,18 +95,12 @@ test('plan 002: broken or private storage does not break the app', async ({ page
   await expect(page.locator('.card').first()).toBeVisible();
 });
 
-test('plan 003: Ribeira dos Mochos passes the pushchair filter', async ({ page }) => {
-  await page.route('**/forecast.json', r => r.fulfill({ json: { data: [{ forecastDate: today(), precipitaProb: '0' }] } }));
+test('a filter with no confirmed place is not offered (plan 015)', async ({ page }) => {
+  await page.route('**/forecast.json', r => r.fulfill({ json: { data: [] } }));
   await page.goto('./');
   await openAmenities(page);
-  await page.click('[data-amenity=stroller]');
-  await openSearch(page);
-  await page.fill('#q', 'Ribeira dos Mochos');
-  const card = page.locator('.card', { hasText: 'Ribeira dos Mochos' });
-  await expect(card).toHaveCount(1);
-  // Torre dos Mochos has no such fact: filtered out
-  await page.fill('#q', 'Torre dos Mochos');
-  await expect(page.locator('.card')).toHaveCount(0);
+  await expect(page.locator('[data-amenity=parking]')).toBeVisible();
+  await expect(page.locator('[data-amenity=stroller]')).toBeHidden();
 });
 
 test('plan 003: generic ramp or icon evidence never qualifies for the pushchair filter', async ({ page }) => {

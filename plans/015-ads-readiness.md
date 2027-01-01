@@ -1,14 +1,12 @@
 # 015 · Ready for ads
 
-P1 · Local release candidate, waiting for owner approval · 1 January 2027
+P1 · Released as v0.8.0 with ads off; owner steps before ads remain · 1 January 2027
 
 ## Resume here
 
-The local v0.8.0 candidate is on `dev-team/ads-readiness-7e2a`. It includes everything released up to v0.7.1 (photos, OpenStreetMap places, simpler cards). Ads and the Cloudflare deployment job default to off. On 1 January 2027 the full suite passed (430 passed, 2 skipped) and the ads-on browser tests passed with a fake Google script. Nothing is pushed. The plan index check by the `project-plans` audit is unavailable because the index is unmanaged.
+v0.8.0 was released on 1 January 2027 with ads off; the owner approved the release. Before it, the owner decided to remove the 18 amenity facts from Cascais council websites, whose terms do not allow the reuse. No place now qualifies for the pushchair filter, so the page does not offer it. The Cloudflare deployment job stays off.
 
-See the [licence audit](../workstreams/ads-readiness/audit.md), the [owner guide](../workstreams/ads-readiness/owner-guide.md) and the [screenshots](../workstreams/ads-readiness/screenshots/). The independent review flagged photo evidence, the murmurhash-js notice and ad layout shifts. The photo register now links to the prior full-resolution checks, the MIT notice is included, and an empty slot in the viewport closes once it leaves view.
-
-Since v0.7.1 cards no longer show the amenity facts, which now only drive the filters. The owner reviews the privacy page, decides whether to retain the 18 Cascais observations in an ads-off release, and approves any release. A separate decision covers account setup, hosting, consent and ads. With ads enabled, the build filters out all 35 uncleared observations.
+Next are the owner steps in the [owner guide](../workstreams/ads-readiness/owner-guide.md): identity and contact details, a new address, then AdSense and consent. An ads-on build leaves out 17 uncleared amenity facts. See also the [licence audit](../workstreams/ads-readiness/audit.md) and the [screenshots](../workstreams/ads-readiness/screenshots/). The `project-plans` index audit is unavailable because the index is unmanaged.
 
 ## Goal
 
@@ -98,9 +96,9 @@ S1, S2 and S3 can run in parallel. `index.astro` has one writer at a time: 013 f
 - [x] Credits name the source, licence and changes in PT and EN.
 - [ ] The privacy page matches what the built site does. The owner has read it.
 - [x] With default settings there is no ad code and no change to the address.
-- [ ] Build and the full Playwright suite pass. Independent findings are resolved or recorded.
+- [x] Build and the full Playwright suite pass. Independent findings are resolved or recorded.
 - [x] `docs/sources.md`, `architecture.md`, `runbook.md`, `budget.md`, `public/data/LICENCE.md`, `README.md`, `AGENTS.md` (rules 3 and 4, and known gaps) and the index are updated.
-- [ ] The owner approved the release. The candidate version is v0.8.0, after v0.7.0.
+- [x] The owner approved the release of v0.8.0.
 
 ## Owner steps after the code is ready
 

@@ -7,8 +7,8 @@ const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta
 const places = read('public/data/places.json'), facts = read('data/amenities.json');
 const published = (result) => Object.values(result.amenities).flatMap((fields) => Object.values(fields));
 
-test('ads off publishes all 70 facts; ads on only the 35 cleared ones', () => {
-  expect(published(prepareCommunity(places, facts, {}))).toHaveLength(70);
+test('ads off publishes all 52 facts; ads on only the 35 cleared ones', () => {
+  expect(published(prepareCommunity(places, facts, {}))).toHaveLength(52);
   const on = prepareCommunity(places, facts, {}, undefined, { adsOn: true });
   expect(published(on)).toHaveLength(35);
   const { host, path } = CLEARED_FACT_SOURCES[0];

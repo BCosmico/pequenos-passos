@@ -1,18 +1,18 @@
 # Before you turn ads on
 
-Review the privacy page and approve the release first. Steps 2 to 6 apply before turning on ads.
+v0.8.0 is released with ads off. Steps 2 to 6 apply before turning on ads.
 
-## 1. Approve the release, with ads off
+## 1. Read the privacy page
 
-This puts the new weather source, map, credits and privacy page online. Read the privacy page first: it speaks in your name.
+It is online and speaks in your name. Ask an agent to change anything you would not say.
 
-## 2. Decide about 35 place details
+## 2. Decide about 17 place details
 
-The place lists are fine for ads. But 35 of the 70 details behind the parking, shade, café and pushchair filters came from websites that forbid commercial use, or whose terms we could not read. See the [audit](audit.md#open-items-and-removals).
+The place lists are fine for ads. But 17 of the 52 details behind the parking, shade and café filters came from websites that forbid commercial use, or whose terms we could not read. See the [audit](audit.md#open-items-and-removals).
 
-With ads on, the site leaves those details out by itself. To show them next to ads, get written permission first (Cascais council, Gulbenkian), or read the terms yourself (Lisbon council, its libraries, EMEL, the Zoo). Then ask an agent to add the source to the cleared list. The only confirmed pushchair entrance is one of the 35.
+With ads on, the site leaves those details out by itself. To show them next to ads, get written permission first (Gulbenkian), or read the terms yourself (Lisbon council, its libraries, EMEL, the Zoo). Then ask an agent to add the source to the cleared list.
 
-Cascais's terms also limit use to personal purposes, which could apply to today's site without ads. Decide whether to remove those 18 details from the ads-off site or seek permission to keep them.
+The 18 details from Cascais council websites are already removed, because their terms do not allow the reuse. That included the only confirmed pushchair entrance, so the site no longer shows that filter. Written permission from the council would let them back.
 
 ## 3. Decide what the site says about you
 
