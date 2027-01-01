@@ -1,6 +1,6 @@
 # OSM compared with council data
 
-Evidence for [plan 014](../../plans/014-osm-places.md). Measured 1 January 2027 (OSM timestamp 2027-01-01T16:10:03Z, places from v0.5.0). Nothing here is approved for publication.
+Evidence for [plan 014](../../plans/014-osm-places.md). Measured 1 January 2027 (OSM timestamp 2027-01-01T16:10:03Z, places from v0.5.0). Only the places marked accepted in the municipal review logs were approved for this expansion.
 
 - `summary.json` — counts per municipality.
 - `osm-leads.json` — new spots with a name or a named park. © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The Amadora list includes places already published: 12 of the 32 are over 100 m from a published pin.

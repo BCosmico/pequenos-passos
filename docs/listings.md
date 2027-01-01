@@ -37,4 +37,4 @@ Ask about their last real outing, what they checked, what went wrong and what th
 
 ## Place images
 
-Illustrations represent categories. Use the written equipment list for confirmed features. The Google Maps search opens a separate tab and sends the name, available address and municipality to Google only on selection. Search results may show another place. No third-party photos are stored or embedded.
+Illustrations represent categories. Use the written equipment list for confirmed features. The Google Maps search opens a separate tab and sends the name, available address and municipality to Google only on selection. Search results may show another place. Selected Lisbon cards show locally hosted [reviewed Commons photos](../workstreams/place-photos/review.md). “Foto do parque” / “Photo of the park” identifies the surrounding park. Check the listing for equipment details. Photos show the year taken and may predate changes to the site. Missing images revert to category illustrations.

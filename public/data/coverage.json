@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T17:54:51.228Z",
+  "generatedAt": "2027-01-01T17:52:12.689Z",
   "sources": {
     "lisbonPlay": {
       "ok": true,
@@ -17,7 +17,7 @@
       "lastGood": {
         "candidates": 220,
         "eligible": 217,
-        "at": "2026-12-17T17:54:51.228Z",
+        "at": "2027-01-01T17:52:12.689Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -42,7 +42,7 @@
       "lastGood": {
         "candidates": 147,
         "eligible": 142,
-        "at": "2026-12-17T17:54:51.228Z",
+        "at": "2027-01-01T17:52:12.689Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -91,7 +91,7 @@
       "lastGood": {
         "candidates": 146,
         "eligible": 117,
-        "at": "2026-12-17T17:54:51.228Z",
+        "at": "2027-01-01T17:52:12.689Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -282,7 +282,7 @@
       "lastGood": {
         "candidates": 186,
         "eligible": 15,
-        "at": "2026-12-17T17:54:51.228Z",
+        "at": "2027-01-01T17:52:12.689Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -291,18 +291,58 @@
     },
     "amadoraOsm": {
       "ok": true,
-      "records": 20,
-      "candidates": 20,
-      "kept": 20,
+      "records": 25,
+      "candidates": 25,
+      "kept": 25,
       "license": "ODbL-1.0",
       "withheld": {},
       "catalogue": 1,
       "status": "ok",
       "fallbackReason": null,
       "lastGood": {
-        "candidates": 20,
-        "eligible": 20,
-        "at": "2026-12-17T17:54:51.228Z",
+        "candidates": 25,
+        "eligible": 25,
+        "at": "2027-01-01T17:52:12.689Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null,
+      "review": []
+    },
+    "lisboaOsm": {
+      "ok": true,
+      "records": 16,
+      "candidates": 16,
+      "kept": 16,
+      "license": "ODbL-1.0",
+      "withheld": {},
+      "catalogue": 1,
+      "status": "ok",
+      "fallbackReason": null,
+      "lastGood": {
+        "candidates": 16,
+        "eligible": 16,
+        "at": "2027-01-01T17:52:12.689Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null,
+      "review": []
+    },
+    "oeirasOsm": {
+      "ok": true,
+      "records": 19,
+      "candidates": 19,
+      "kept": 19,
+      "license": "ODbL-1.0",
+      "withheld": {},
+      "catalogue": 1,
+      "status": "ok",
+      "fallbackReason": null,
+      "lastGood": {
+        "candidates": 19,
+        "eligible": 19,
+        "at": "2027-01-01T17:52:12.689Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -310,19 +350,20 @@
       "review": []
     },
     "events": {
-      "ok": false,
+      "ok": true,
       "pagesOk": 12,
       "pagesFailed": 0,
-      "familyEvents": 9,
-      "keptPrevious": 9,
-      "status": "fallback",
-      "fallbackReason": "eligible-drop",
-      "lastGood": null,
-      "consecutiveFailures": 2,
-      "lastFailure": {
-        "at": "2026-12-17T17:54:51.228Z",
-        "reason": "eligible-drop"
+      "familyEvents": 6,
+      "status": "ok",
+      "fallbackReason": null,
+      "lastGood": {
+        "candidates": 6,
+        "eligible": 6,
+        "at": "2027-01-01T17:52:12.689Z",
+        "runId": "local"
       },
+      "consecutiveFailures": 0,
+      "lastFailure": null,
       "review": []
     }
   },

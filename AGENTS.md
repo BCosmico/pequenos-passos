@@ -7,7 +7,7 @@
 Read this guide, the status in [README.md](README.md) and the relevant docs for your task.
 
 ## What this is
-A free, installable mobile website helping parents in Portugal (launch area: Lisbon + Cascais; Amadora pilot from reviewed OSM data) find places and events for babies, toddlers and kids up to 12, with an indoor filter, map and weather-aware suggestions. Built and operated by AI agents with **zero spend**.
+A free, installable mobile website helping parents in Portugal (Lisbon and Cascais council data, with reviewed OpenStreetMap places in Lisbon, Oeiras and Amadora) find places and events for babies, toddlers and kids up to 12, with an indoor filter, map and weather-aware suggestions. Built and operated by AI agents with **zero spend**.
 
 - Live: https://bcosmico.github.io/pequenos-passos/
 - Repo: https://github.com/BCosmico/pequenos-passos (public; owner GitHub login `BCosmico`)
@@ -57,7 +57,7 @@ Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming 
 2. Only Cascais has age data; Lisbon sources have none.
 3. Events cover Lisbon only (Agenda LX); weather is Lisbon only (IPMA id 1110600).
 4. Only one pushchair entrance has documented evidence. Increase coverage without assuming routes are accessible.
-5. Verify Maps search matches and Android handoff for 011. Brand name and domain are unchecked (trademark and availability).
+5. Only 37 cards have approved photos. Check [held candidates](workstreams/place-photos/review.md) at full resolution before extending coverage. Verify Maps search matches and Android handoff for 011. Brand name and domain are unchecked (trademark and availability).
 6. GitHub Pages remains the host. Review hosting, consent and local favourites before any future migration or monetisation (010).
 7. Amadora portal and IPMA free terms restrict commercial reuse. Amadora places come from OSM (ODbL, owner-approved) instead. See [ads review](docs/sources.md#advertising-review).
-8. Amadora has 20 OSM playgrounds without on-site checks; no events, ages or local forecast. Next municipality: see the [checklist](workstreams/amadora/checklist.md).
+8. Amadora has 25 OSM playgrounds and Oeiras has 19. Neither has events, documented ages or a local forecast. See [plan 014](plans/014-osm-places.md#resume-here) for on-site checks and held leads.
