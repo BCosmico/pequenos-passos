@@ -4,7 +4,7 @@
 
 - **[008 · Cloud moderation](008-cloud-moderation.md#resume-here)** — P0, planned and unassigned. Start at “Resume here”. No live activation authorised.
 - **[011 · Place thumbnails and photo links](011-place-images.md#resume-here)** — P1, Codex. v0.4.0 passed 216 tests. Verify live Maps search results and Android handoff.
-- **[013 · Real photos on cards](013-real-photos.md#resume-here)** — P1, planned and unassigned. About 80 cards get reviewed Wikimedia Commons photos. Next: `/dev-team` with owner approval of the team.
+- **[013 · Real photos on cards](013-real-photos.md#resume-here)** — P1, Codex. Local v0.6.0 candidate on `dev-team/real-photos-5c13` covers 37 cards with 28 photos. Owner to review the [contact sheet](../workstreams/place-photos/contact-sheet.html) and decide on release.
 - **[010 · Cloudflare hosting and D1](010-cloudflare.md#resume-here)** — P2, deferred and unassigned. Keep GitHub Pages. Reassess only when the owner reopens the hosting or database decision.
 - **001 closed** — superseded by 008. Skip local deployment.
 - **002–007, 009 and 012 completed** — original assignments delivered. Remaining gaps are recorded below.

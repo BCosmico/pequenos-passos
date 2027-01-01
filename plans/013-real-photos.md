@@ -1,12 +1,16 @@
 # 013 · Real photos on cards
 
-P1 · Planned · Unassigned · 1 January 2027
+P1 · Awaiting owner review · Codex · 1 January 2027
 
 ## Resume here
 
-Nothing is built. Next: run `/dev-team` on this plan and get the owner's approval of the team before any work starts. Begin with S1 (freeze the contract) and S2 (photo review).
+Review the [contact sheet](../workstreams/place-photos/contact-sheet.html) and decide whether to release the local v0.6.0 candidate on `dev-team/real-photos-5c13`. The deployed baseline is v0.5.0 at `e8fcb22`. Push, merge, tag and deployment require separate approval.
 
-Baseline: v0.5.0 at `e8fcb22`. Research leads are in [candidates.json](../workstreams/place-photos/candidates.json). They were checked at thumbnail size only and none is approved for publication. This plan does not authorise a push, tag or deploy.
+The [review log](../workstreams/place-photos/review.md) covers 72 leads, 19 replacement candidates and 26 playground matches. We accepted 28 images for 37 cards, including nine playgrounds labelled with park views. Commons throttled original downloads twice. Nineteen shortlisted files still require full-resolution inspection before reconsideration. Remaining exclusions reflect subject, privacy, rights or location concerns. Review the [register](../data/photos.json) and use the [runbook](../docs/runbook.md#reviewed-photos) for changes.
+
+Two offline imports produced identical files (1,523,156 image bytes). Terra identified missing work titles and a cropped signature. The card now links the supplied title, the Praça do Império crop retains the signature and labels sit at the top. Terra confirmed both fixes. The Roque Gameiro entry now records the original and crop checks.
+
+The Astro build and all 366 Playwright tests passed with three workers after a worker process exited during the six-worker run. The manual index and link check passed. The project-plans tool reports an unmanaged index.
 
 ## Goal
 
@@ -114,11 +118,11 @@ Existing thumbnail assertions stay for illustrated places. Do not weaken them.
 
 ## Acceptance
 
-- [ ] Every published photo passed the review rules, with its evidence recorded.
-- [ ] No playground card suggests a park photo shows its equipment.
-- [ ] Credits, labels, fallback and order work in PT and EN, light and dark.
-- [ ] Build and the full Playwright suite pass. Independent findings are resolved or recorded.
-- [ ] `docs/listings.md`, `docs/sources.md`, `docs/architecture.md`, `docs/runbook.md`, `README.md`, `AGENTS.md` and the index are updated. `docs/listings.md` currently says no third-party photos are stored.
+- [x] Every published photo passed the review rules, with its evidence recorded.
+- [x] No playground card suggests a park photo shows its equipment.
+- [x] Credits, labels, fallback and order work in PT and EN, light and dark.
+- [x] Build and the full Playwright suite pass. Independent findings are resolved or recorded.
+- [x] `docs/listings.md`, `docs/sources.md`, `docs/architecture.md`, `docs/runbook.md`, `README.md`, `AGENTS.md` and the index are updated.
 - [ ] The owner has seen the contact sheet and approved the release as v0.6.0.
 
 ## Cost, risks and recovery

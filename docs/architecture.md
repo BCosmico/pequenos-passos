@@ -71,3 +71,9 @@ The pipeline derives thumb after catalogue and recovery processing. The client u
 | escorregas | slide |
 
 The fixed aspect ratio reserves space before lazy loading. The illustration label is translated and decorative images have empty alt text.
+
+## Reviewed card photos
+
+[photos.mjs](../src/photos.mjs) validates the [register](../data/photos.json) at build time. The page resolves local image paths by place ID. A playground that references a park needs the park in the loaded dataset, so its label and alternate text can identify the subject. A failed image switches to its illustration and loses its photo credit for that visit.
+
+With location, search and filters clear, the list ranks photographed places first and keeps the existing order within both groups. Saved places count as a filter. A download failure leaves the order intact. Images load lazily from the site. External photo links open on user action. Photo maintenance is separate from the scheduled importer, release manifest, recovery and ODbL extract.
