@@ -1,12 +1,12 @@
 # 012 · Filter summary and events strip
 
-P1 · Implemented, not published · 1 January 2027
+P1 · Completed · v0.5.0 · 1 January 2027
 
 ## Resume here
 
-Slices S1–S4 are complete on local branch `t3/plano-012-resumo-de-filtros-dev-team`, prepared as v0.5.0. Nothing is pushed, tagged or deployed. Next action: the owner decides whether to publish. To publish, check that `main` has not moved, merge, push, tag `v0.5.0` and verify the live site.
+Closed. Slices S1–S4 are complete and the owner approved publishing v0.5.0 on 1 January 2027. Optional follow-up: try the page on a real phone and with a screen reader.
 
-Baseline: v0.4.0 at `c5924c9`. Releasing needs the owner's approval, because every push to `main` deploys.
+Baseline: v0.4.0 at `c5924c9`.
 
 ## Result
 
@@ -84,7 +84,7 @@ Keep every existing data rule assertion. Where a test used the events tab, asser
 - [x] Independent review findings are resolved or recorded.
 - [x] `README.md`, `AGENTS.md`, `docs/architecture.md` and this plan describe the new page.
 - [x] Version 0.5.0 prepared.
-- [ ] Push, tag and deploy after the owner approves.
+- [x] Owner approved push, tag and deploy.
 
 ## Constraints, cost and recovery
 

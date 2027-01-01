@@ -1,13 +1,12 @@
 # Work plans
 
-**4 open · 8 closed** · 1 January 2027
+**3 open · 9 closed** · 1 January 2027
 
 - **[008 · Cloud moderation](008-cloud-moderation.md#resume-here)** — P0, planned and unassigned. Start at “Resume here”. No live activation authorised.
 - **[011 · Place thumbnails and photo links](011-place-images.md#resume-here)** — P1, Codex. v0.4.0 passed 216 tests. Verify live Maps search results and Android handoff.
-- **[012 · Filter summary and events strip](012-filter-summary.md#resume-here)** — P1, built and reviewed on a local branch as v0.5.0. Next: owner approval to publish.
 - **[010 · Cloudflare hosting and D1](010-cloudflare.md#resume-here)** — P2, deferred and unassigned. Keep GitHub Pages. Reassess only when the owner reopens the hosting or database decision.
 - **001 closed** — superseded by 008. Skip local deployment.
-- **002–007 and 009 completed** — original assignments delivered. Remaining gaps are recorded below.
+- **002–007, 009 and 012 completed** — original assignments delivered. Remaining gaps are recorded below.
 
 ## Handoff checklist
 
@@ -30,6 +29,7 @@ This index is the source of truth for pending plans. Before finishing or pausing
 | [006 · Cascais event feed assessment](006-cascais-events.md) | Completed | [Handoff](../workstreams/cascais-events/HANDOFF.md) · Assessment and fixtures complete. Official agenda linked. [Permission requests](../workstreams/cascais-events/permission-request.md) unsent. Automated sources remain off. |
 | [009 · Municipality expansion](009-municipality-expansion.md) | Completed · v0.3.0 | [Checklist](../workstreams/amadora/checklist.md) · 20 Amadora playgrounds from OSM (ODbL) live. Recovery verified in Actions; legacy flag removed. Next municipality and pin ground-checks open. |
 | [007 · Mobile audit](007-mobile-quality.md) | Completed | [Handoff](../workstreams/mobile-quality/HANDOFF.md) · Audit and main fixes shipped. [Deferred items](../workstreams/mobile-quality/findings.md) include text zoom, category state, location feedback and theme announcement. |
+| [012 · Filter summary and events strip](012-filter-summary.md) | Completed · v0.5.0 | [Result](012-filter-summary.md#result) · One page with a filter sentence, events strip and places. Real-phone and screen reader checks remain open. |
 
 ## How to start
 
