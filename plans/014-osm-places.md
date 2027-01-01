@@ -1,12 +1,26 @@
 # 014 · OpenStreetMap beside council data
 
-P2 · Planned · Unassigned · 1 January 2027
+P2 · In progress · Claude Opus 5.6 (manager) · branch `dev-team/osm-places-9d4b` · 1 January 2027
 
 ## Resume here
 
-Nothing is built. The owner asked whether OpenStreetMap (OSM) is right, and whether it could replace the council data. **Measured answer: no as a replacement, yes as an addition.** Next: the owner confirms the recommendation and the order below. Then start with S1, after 013 has finished with `index.astro`.
+**Done on the branch, not published:** 40 new playgrounds (19 Oeiras, 16 Lisbon, 5 Amadora) reviewed from 70 leads, a snapshot date per source, tests, docs and licence notices. S1 (pipeline part), S2, S3, S4, S5 and S6 (data part) are finished.
 
-Baseline: v0.5.0 at `e8fcb22`. Evidence and scripts are in [workstreams/osm-source](../workstreams/osm-source/README.md). This plan does not authorise a push, tag or deploy.
+**Owner decisions, 1 January 2027:** add OpenStreetMap beside the council data in the order Oeiras, Lisbon, Amadora. ODbL rows are approved for Oeiras and Lisbon. Release of these places is approved once the review and tests pass. That approval does not cover 013, 015 or hiding council pins.
+
+**Next:** wait for 015 to report its reviewed `index.astro`, footer and credits commit (branch `dev-team/ads-readiness-7e2a`, which itself waits for 013). Then:
+
+1. Merge that branch into this one. Keep this version of plan 014 and of `workstreams/osm-source/`.
+2. Footer: say that all places in Oeiras and Amadora, and only some in Lisbon, come from OpenStreetMap (PT and EN). Add Oeiras to `partialMunis`, not Lisbon. Add `oeirasOsm` and `lisboaOsm` to `src/sources.mjs`.
+3. Update the tests that count places (`tests/plan009-verify.spec.mjs` expects 20 Amadora rows and three municipalities in the selector). Add PT and EN tests for the footer and notes.
+4. Run `npm run import`, `npm run build`, `node scripts/verify-dist.mjs dist`, then the full suite through `heavy.py`. Council rows may change only through the council feeds.
+5. Ask the S6 reviewer to check the page part. Then release, if 013 and 015 are approved too. Otherwise ask the owner.
+
+**Evidence:** verdicts in [review-oeiras.md](../workstreams/osm-source/review-oeiras.md), [review-lisboa.md](../workstreams/osm-source/review-lisboa.md) and [review-amadora.md](../workstreams/osm-source/review-amadora.md), pins in [council-pins.md](../workstreams/osm-source/council-pins.md). Unit tests: `npx playwright test --config workstreams/osm-source/playwright.unit.config.mjs` (one audit test needs a built `dist`).
+
+**Known limits:** nobody has checked the places on the ground. The Maps photo search goes by name, so "Jardim Campo de Ourique" (`lo-pi-9`) may open another garden 580 m away. Directions use coordinates and are not affected. One Lisbon playground has an OSM age tag that the card can't show yet.
+
+Baseline: v0.5.0 at `e8fcb22`. Measurements and scripts are in [workstreams/osm-source](../workstreams/osm-source/README.md).
 
 ## Goal
 
@@ -89,8 +103,8 @@ S5 starts with `lx-pi-250` and `lx-pi-252` (building sites in the 2025 photo), t
 
 ## Acceptance
 
-- [ ] The owner confirmed the direction, order and ODbL rows outside Amadora.
-- [ ] Every published OSM row was reviewed, with its evidence recorded.
+- [x] The owner confirmed the direction, order and ODbL rows outside Amadora.
+- [x] Every OSM row to be published was reviewed, with its evidence recorded.
 - [ ] Build and the full Playwright suite pass. Independent findings are resolved or recorded.
 - [ ] `docs/sources.md`, `docs/architecture.md`, `public/data/LICENCE.md`, `data/catalogue/LICENCE.md`, `README.md`, `AGENTS.md` and the index are updated.
 - [ ] The owner approved the release under the next free minor version.
