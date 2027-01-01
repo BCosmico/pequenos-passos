@@ -23,7 +23,7 @@ const text = {
     osm: 'Nota sobre o extrato do OpenStreetMap e os restantes dados (em inglês)',
     facts: 'Os detalhes nos cartões (estacionamento, sombra, café, entrada com carrinho) têm cada um uma ligação para a página de onde vieram.',
     art: 'Ilustrações', artText: 'Feitas por nós com uma ferramenta de imagem com inteligência artificial. Não são fotografias dos locais.',
-    fonts: 'Tipos de letra', software: 'Software', licences: 'Textos das licenças (em inglês)', privacy: 'Privacidade e cookies',
+    fonts: 'Tipos de letra', software: 'Software', licences: 'Textos das licenças (em inglês)', privacy: 'Política de privacidade',
   },
   en: {
     locale: 'en', h1: 'Credits and licences', intro: 'Where the data comes from, under which licence, and what we changed.',
@@ -32,7 +32,7 @@ const text = {
     osm: 'Notice about the OpenStreetMap extract and the other data',
     facts: 'The details on cards (parking, shade, café, pushchair entrance) each link to the page they came from.',
     art: 'Illustrations', artText: 'Made by us with an AI image tool. They are not photos of the places.',
-    fonts: 'Fonts', software: 'Software', licences: 'Licence texts', privacy: 'Privacy and cookies',
+    fonts: 'Fonts', software: 'Software', licences: 'Licence texts', privacy: 'Privacy policy',
   },
 };
 const byId = Object.fromEntries(sources.map((s) => [s.id, s]));
@@ -82,7 +82,7 @@ const byId = Object.fromEntries(sources.map((s) => [s.id, s]));
         <h2>{t.fonts}</h2>
         <ul><li>Fredoka: SIL Open Font License 1.1</li><li>Nunito Sans: SIL Open Font License 1.1</li></ul>
         <h2>{t.software}</h2>
-        <ul><li>Leaflet: BSD 2-Clause</li></ul>
+        <ul><li>Leaflet: BSD 2-Clause</li><li>MapLibre GL JS: BSD 3-Clause</li><li>maplibre-gl-leaflet: ISC</li></ul>
         <p><a href="../licencas.txt">{t.licences}</a></p>
 
         <p><a href="../privacidade/">{t.privacy}</a></p>

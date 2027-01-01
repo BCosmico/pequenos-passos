@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { sources } from '../src/sources.mjs';
 
 const pages = [
-  { path: 'privacidade/', pt: 'Privacidade e cookies', en: 'Privacy and cookies' },
+  { path: 'privacidade/', pt: 'Política de privacidade', en: 'Privacy policy' },
   { path: 'creditos/', pt: 'Créditos e licenças', en: 'Credits and licences' },
 ];
 const asEnglish = (page) => page.addInitScript(() => {
@@ -99,7 +99,7 @@ test('without JavaScript the Portuguese text is readable', async ({ browser, bas
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('privacidade/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacidade e cookies');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Política de privacidade');
   await expect(page.locator('#lang')).toBeHidden();
   await context.close();
 });
@@ -137,8 +137,8 @@ test('credits show every source with publisher, licence link and change note in 
 
 test('the licence file carries each shipped package’s copyright line', async ({ request }) => {
   const body = await (await request.get('licencas.txt')).text();
-  for (const name of ['leaflet', '@fontsource-variable/fredoka', '@fontsource-variable/nunito-sans']) {
-    const licence = readFileSync(new URL(`../node_modules/${name}/LICENSE`, import.meta.url), 'utf8');
+  for (const name of ['leaflet', 'maplibre-gl', '@maplibre/maplibre-gl-leaflet', '@fontsource-variable/fredoka', '@fontsource-variable/nunito-sans']) {
+    const licence = readFileSync(new URL(`../node_modules/${name}/LICENSE${name === 'maplibre-gl' ? '.txt' : ''}`, import.meta.url), 'utf8');
     const lines = licence.split(/\r?\n/).filter((l) => l.startsWith('Copyright '));
     expect(lines.length, name).toBeGreaterThan(0);
     for (const line of lines) expect(body).toContain(line.trim());

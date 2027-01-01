@@ -1,0 +1,4 @@
+/* One labelled ad between place cards. It must not look like a place card. */
+.ad { list-style: none; margin: 14px 0; padding: 8px 0; border-block: 1px dashed var(--line); min-width: 0; text-align: center; }
+.ad-label { margin: 0 0 6px; color: var(--muted); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.ad ins { display: block; width: 100%; height: 250px; overflow: hidden; text-decoration: none; }

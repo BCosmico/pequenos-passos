@@ -1,16 +1,34 @@
-// The licence texts of the packages shipped to browsers (the bundles carry no notices).
-// Read at build time: a missing file fails the build. Add a line here for each new package (maplibre-gl next).
-import leaflet from '../../node_modules/leaflet/LICENSE?raw';
-import fredoka from '../../node_modules/@fontsource-variable/fredoka/LICENSE?raw';
-import nunitoSans from '../../node_modules/@fontsource-variable/nunito-sans/LICENSE?raw';
+// The licence texts of the packages shipped to browsers (the bundles carry no notices), read at build time.
+// Libraries bundled inside a listed package are found through its dependencies. Add a line for each new package.
+// A package without a licence file gets its declared licence, author and address. With neither, the build fails.
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
-const packages: [string, string][] = [
-  ['Leaflet', leaflet],
-  ['Fredoka (font)', fredoka],
-  ['Nunito Sans (font)', nunitoSans],
+const shipped = [
+  'leaflet', 'maplibre-gl', '@maplibre/maplibre-gl-leaflet',
+  '@fontsource-variable/fredoka', '@fontsource-variable/nunito-sans',
 ];
 
+function collect(names: string[]) {
+  const texts = new Map<string, string>();
+  const visit = (name: string) => {
+    if (texts.has(name) || name.startsWith('@types/')) return; // types are not shipped
+    const dir = join(process.cwd(), 'node_modules', name);
+    if (!existsSync(dir)) throw new Error(`licencas.txt: ${name} is not installed`);
+    const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+    const file = readdirSync(dir).find((f) => /^licen[cs]e/i.test(f));
+    if (!file && !pkg.license) throw new Error(`licencas.txt: no licence for ${name}`);
+    const author = typeof pkg.author === 'string' ? pkg.author : pkg.author?.name;
+    texts.set(name, file
+      ? readFileSync(join(dir, file), 'utf8').trim()
+      : [`Licence: ${pkg.license}`, author && `Author: ${author.replace(/\s*<[^>]*>/, '')}`, `https://www.npmjs.com/package/${name}`].filter(Boolean).join('\n'));
+    Object.keys(pkg.dependencies ?? {}).forEach(visit);
+  };
+  names.forEach(visit);
+  return texts;
+}
+
 export function GET() {
-  const body = packages.map(([name, licence]) => `===== ${name} =====\n\n${licence.trim()}\n`).join('\n\n');
+  const body = [...collect(shipped)].map(([name, text]) => `===== ${name} =====\n\n${text}\n`).join('\n\n');
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
