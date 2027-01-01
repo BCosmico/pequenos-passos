@@ -57,6 +57,13 @@ const SOURCES = {
   oeirasCulture: { slug: 'equipamentos-de-utilizacao-coletiva-cultura-lazer-e-turismo', format: 'geojson', credit: 'Câmara Municipal de Oeiras (CC BY)' },
 };
 
+// Records the council layers still carry that must not be published (checked 1 January 2027).
+const GONE = new Set([
+  'lx-mu-658', // Museu Coleção Berardo closed; the MAC/CCB took over its space
+  'lx-mu-716', // Museu Nacional da Música left Lisbon for Mafra
+  'cs-mu-CACE', // an art collection's working centre, not a museum open to visitors
+]);
+
 const adapters = {
   lisbonPlay: (f) => ({
     id: `lx-pi-${f.properties.COD_SIG ?? f.id}`,
@@ -89,7 +96,8 @@ const adapters = {
     name: f.properties.INF_NOME?.trim(),
     address: f.properties.INF_MORADA?.trim() ?? null,
     municipality: 'Lisboa',
-    kind: 'park',
+    // The zoo and the teaching farm come in the parks layer; they are animal visits, like the aquariums. IDs stay.
+    kind: /^(jardim zoológico|quinta pedagógica)/i.test(f.properties.INF_NOME?.trim() ?? '') ? 'animals' : 'park',
     setting: 'outdoor',
     ages: [],
     note: (f.properties.INF_DESCRICAO ?? '').match(/Hor[áa]rio:\s*([^\n]+)/)?.[1] ?? null,
@@ -175,14 +183,20 @@ const feedAdapter = (key) => async () => {
   const { url, license, page } = await resourceUrl(s.slug, s.format);
   const data = await getJson(url);
   const rows = [];
-  let otherTypes = 0; // rows of a mixed layer that this app does not publish
+  let otherTypes = 0; // rows of a mixed or outdated layer that this app does not publish
+  const seenCulture = new Set();
   for (const f of data.features) {
     if (!f.geometry || f.properties.INF_ACTIVO === 0) continue;
     // Oeiras publishes metres in the national grid; the others publish degrees.
     const point = centroid(f.geometry);
     const [lon, lat] = Math.abs(point[0]) > 180 ? fromTm06(point) : point;
     const rec = adapters[key](f);
-    if (!rec) { otherTypes++; continue; }
+    if (!rec || GONE.has(rec.id) || (rec.kind === 'museum' && rec.name?.startsWith('CACE') && GONE.has('cs-mu-CACE'))) { otherTypes++; continue; }
+    // The culture layers repeat some places; one card per name (and per ID, which the name decides in Cascais).
+    if (['museum', 'library', 'ludoteca'].includes(rec.kind) && key !== 'lisbonLibs') {
+      if (seenCulture.has(rec.name) || seenCulture.has(rec.id)) { otherTypes++; continue; }
+      seenCulture.add(rec.name).add(rec.id);
+    }
     if (!rec.name || !inLisbonArea([lon, lat])) continue;
     rows.push({ ...rec, lat: round(lat), lon: round(lon), source: key, credit: s.credit, sourcePage: page });
   }

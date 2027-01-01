@@ -6,16 +6,16 @@ P1 · Complete, not released · 1 January 2027
 
 Version 0.9.0 is committed on `dev-team/coverage-6a1c` and not pushed. Next: the owner approves the push and tag. Then check the live site and the footer credits.
 
-The owner asked for coherent data across parks, museums, libraries and similar places (1 January 2027). The places list grew from 551 to 738.
+The owner asked for coherent data across parks, museums, libraries and similar places (1 January 2027). The places list grew from 551 to 734.
 
 | | Lisboa | Cascais | Amadora | Oeiras |
 | --- | --- | --- | --- | --- |
 | Playgrounds | 233 | 142 | 25 | 19 |
-| Parks and gardens | 117 | 49 | 9 | 31 |
+| Parks and gardens | 115 | 49 | 9 | 31 |
 | Libraries | 15 | 3 | 1 | 4 |
-| Museums | 63 | 16 | 1 | 3 |
+| Museums | 60 | 15 | 1 | 3 |
 | Toy libraries | 0 | 4 | 0 | 1 |
-| Animals and aquariums | 1 | 0 | 0 | 1 |
+| Animals and aquariums | 3 | 0 | 0 | 1 |
 
 `tests/coverage.spec.mjs` records the empty cells, so a new gap fails the tests.
 
@@ -28,6 +28,7 @@ The owner asked for coherent data across parks, museums, libraries and similar p
 
 - OpenStreetMap rows were screened by name and tags only. Nobody visited them, and a pin is the middle of the object's bounding box.
 - Lisbon libraries are still limited to the 15 with a confirmed family area. Other municipalities' libraries and all museums say children's activities are not confirmed.
-- The Lisbon zoo and teaching farm stay under parks, as the council lists them, so their saved IDs and descriptions do not change.
+- The Lisbon zoo and teaching farm moved from parks to animals and keep their IDs.
+- The importer leaves out the closed Berardo museum, the music museum that moved to Mafra and the Cascais CACE centre (`GONE` in `scripts/import.mjs`). The Museu das Crianças stays: no source found says it is open or closed.
 - Some museums are very small (a windmill, a tide gauge). The council lists them as museum rooms.
 - Lisbon museum details come from the feed and may be out of date.

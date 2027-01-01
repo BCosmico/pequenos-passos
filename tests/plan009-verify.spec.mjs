@@ -510,8 +510,10 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
     expect(by(baseline, 'Amadora')).toHaveLength(0);
     // Museums, libraries and toy libraries from the culture layers came later; the earlier feeds are unchanged.
     const later = new Set(['lisbonMuseums', 'cascaisCulture', 'oeirasCulture']);
-    for (const m of ['Lisboa', 'Cascais']) expect(by(current, m).filter((p) => p.catalogue !== 1 && !later.has(p.source)).map(({ thumb, ...original }) => original)).toEqual(by(baseline, m));
-    expect(current).toHaveLength(baseline.length + current.filter((p) => p.catalogue === 1 || later.has(p.source)).length);
+    // The zoo and the teaching farm moved from parks to animals; nothing else about them changed.
+    const asBefore = (p) => (['lx-jd-4202', 'lx-jd-4233'].includes(p.id) ? { ...p, kind: 'park' } : p);
+    for (const m of ['Lisboa', 'Cascais']) expect(by(current, m).filter((p) => p.catalogue !== 1 && !later.has(p.source)).map(({ thumb, ...original }) => asBefore(original))).toEqual(by(baseline, m));
+    expect(current).toHaveLength(baseline.length + 243); // 60 playgrounds from plan 014 and 009, the rest from plan 016
   });
 
   for (const lang of ['pt', 'en']) {

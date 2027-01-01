@@ -52,12 +52,14 @@ for (const [municipality, c] of Object.entries(CONF)) {
   // Rebuild only the kinds this script owns.
   const mine = new Set(cat.places.filter((p) => WANTED[municipality].includes(p.kind)));
   const dropped = new Set([...mine].flatMap((p) => Object.values(p.evidence).flat()));
+  // An OSM object keeps its ID across rebuilds, and a retired number is never handed out again (saved favourites).
+  const known = new Map([...mine].map((p) => [`${p.kind} ${p.ids[0].type}/${p.ids[0].id}`, p.id]));
   cat.places = cat.places.filter((p) => !mine.has(p));
   const used = new Set(cat.places.flatMap((p) => Object.values(p.evidence).flat()));
   for (const k of dropped) if (!used.has(k)) delete cat.evidence[k];
   const gone = new Set([...mine].map((p) => p.id));
   cat.mappings = cat.mappings.filter((x) => !gone.has(x.app));
-  for (const k of Object.keys(TYPE)) if (k === 'park' || WANTED[municipality].includes(k)) cat.idSeq[TYPE[k]] = 0;
+  for (const k of WANTED[municipality]) cat.idSeq[TYPE[k]] ??= 0;
 
   const kept = [];
   const list = leads.filter((l) => l.municipality === municipality && WANTED[municipality].includes(l.kind))
@@ -72,7 +74,7 @@ for (const [municipality, c] of Object.entries(CONF)) {
     if (why) continue;
     kept.push(l);
     const type = TYPE[l.kind];
-    const id = `${c.prefix}-${type}-${++cat.idSeq[type]}`;
+    const id = known.get(`${l.kind} ${l.osm}`) ?? `${c.prefix}-${type}-${++cat.idSeq[type]}`;
     const [osmType, osmId] = l.osm.split('/');
     const ev = `ev-${osmType}-${osmId}-${l.kind}`;
     cat.evidence[ev] = {

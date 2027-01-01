@@ -4,12 +4,12 @@
   "runAttempt": 1,
   "sha": null,
   "ref": null,
-  "generatedAt": "2027-01-01T22:40:34.342Z",
+  "generatedAt": "2027-01-01T22:42:56.456Z",
   "files": {
     "places.json": {
-      "sha256": "c41b94b52a23c06ae3633bc25643e06f53104159771fab4575737ac8ed17132e",
-      "bytes": 287153,
-      "count": 738
+      "sha256": "195d6693997659ef9174e7271b92d58849dbfe2ddee816f31ce79e5250da6265",
+      "bytes": 285558,
+      "count": 734
     },
     "events.json": {
       "sha256": "a5cdc59092505ad6899ab9b992558e1fa86c8273a5049161e94665fb51af2157",
@@ -17,7 +17,7 @@
       "count": 6
     },
     "coverage.json": {
-      "sha256": "21d100394c5ecc6418dec4f03c9888b604c0bd532b65757c2fa9cc9249bbc5cc",
+      "sha256": "e01fc68e696c838c0e5a4689587a98f4df83e4c8d60479d279f8bd79d6c66cae",
       "bytes": 15179
     },
     "odbl-extract.json": {
@@ -39,7 +39,7 @@
       "lastGood": {
         "candidates": 220,
         "eligible": 217,
-        "at": "2027-01-01T22:40:34.342Z",
+        "at": "2027-01-01T22:42:56.456Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -50,7 +50,7 @@
       "lastGood": {
         "candidates": 147,
         "eligible": 142,
-        "at": "2027-01-01T22:40:34.342Z",
+        "at": "2027-01-01T22:42:56.456Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -61,7 +61,7 @@
       "lastGood": {
         "candidates": 146,
         "eligible": 117,
-        "at": "2027-01-01T22:40:34.342Z",
+        "at": "2027-01-01T22:42:56.456Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -72,7 +72,7 @@
       "lastGood": {
         "candidates": 186,
         "eligible": 15,
-        "at": "2027-01-01T22:40:34.342Z",
+        "at": "2027-01-01T22:42:56.456Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -81,9 +81,9 @@
     "lisbonMuseums": {
       "status": "ok",
       "lastGood": {
-        "candidates": 63,
-        "eligible": 63,
-        "at": "2027-01-01T22:40:34.342Z",
+        "candidates": 60,
+        "eligible": 60,
+        "at": "2027-01-01T22:42:56.456Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -92,9 +92,9 @@
     "cascaisCulture": {
       "status": "ok",
       "lastGood": {
-        "candidates": 23,
-        "eligible": 23,
-        "at": "2027-01-01T22:40:34.342Z",
+        "candidates": 22,
+        "eligible": 22,
+        "at": "2027-01-01T22:42:56.456Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -105,7 +105,7 @@
       "lastGood": {
         "candidates": 9,
         "eligible": 9,
-        "at": "2027-01-01T22:40:34.342Z",
+        "at": "2027-01-01T22:42:56.456Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -116,7 +116,7 @@
       "lastGood": {
         "candidates": 36,
         "eligible": 36,
-        "at": "2027-01-01T22:40:34.342Z",
+        "at": "2027-01-01T22:42:56.456Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -127,7 +127,7 @@
       "lastGood": {
         "candidates": 49,
         "eligible": 49,
-        "at": "2027-01-01T22:40:34.342Z",
+        "at": "2027-01-01T22:42:56.456Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -138,7 +138,7 @@
       "lastGood": {
         "candidates": 17,
         "eligible": 17,
-        "at": "2027-01-01T22:40:34.342Z",
+        "at": "2027-01-01T22:42:56.456Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -149,7 +149,7 @@
       "lastGood": {
         "candidates": 50,
         "eligible": 50,
-        "at": "2027-01-01T22:40:34.342Z",
+        "at": "2027-01-01T22:42:56.456Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -160,7 +160,7 @@
       "lastGood": {
         "candidates": 6,
         "eligible": 6,
-        "at": "2027-01-01T22:40:34.342Z",
+        "at": "2027-01-01T22:42:56.456Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
