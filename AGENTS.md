@@ -1,6 +1,6 @@
 # AGENTS.md — Pequenos Passos
 
-**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned. [011 · Place thumbnails](plans/011-place-images.md#resume-here) (P1) has live Maps checks pending for v0.4.0. [015 · Ready for ads](plans/015-ads-readiness.md#resume-here) (P1) shipped v0.8.0 with ads off; the owner steps before ads remain. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
+**Open plans** · [016 · Coverage](plans/016-coverage.md#resume-here) (v0.9.0) waits for the owner to approve the push. [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned. [011 · Place thumbnails](plans/011-place-images.md#resume-here) (P1) has live Maps checks pending for v0.4.0. [015 · Ready for ads](plans/015-ads-readiness.md#resume-here) (P1) shipped v0.8.0 with ads off; the owner steps before ads remain. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
 
 **Required handoff.** Before finishing or pausing work, check the [plan index](plans/README.md#handoff-checklist). If pending work, decisions or project state changed, update this file’s summary and known gaps, the index and the affected plan in the same change. Keep this summary short. Link to the next action and put details in the plan. Parallel contributors report changes to the integration owner, who updates shared files.
 
@@ -53,11 +53,11 @@ Run the tests before every push. The site is served under `/pequenos-passos/`, s
 Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming work. See the [audit](docs/audit.md) and [moderation rules](docs/moderation.md).
 
 ## Known gaps (highest value first)
-1. No open feed of **indoor play venues / classes** (soft play, museums with family programmes). Biggest data gap.
+1. No open feed of **indoor play venues / classes** (soft play, museum family programmes). Biggest data gap.
 2. Only Cascais has age data; Lisbon sources have none.
 3. Events cover Lisbon only (Agenda LX); weather is Lisbon only (DWD station 08579).
 4. No place has a documented pushchair entrance, so that filter is hidden. Find openly licensed evidence without assuming routes are accessible.
 5. Only 37 cards have approved photos. Check [held candidates](workstreams/place-photos/review.md) at full resolution before extending coverage. Verify Maps search matches and Android handoff for 011. Brand name and domain are unchecked (trademark and availability).
 6. GitHub Pages remains the host. Review hosting, consent and local favourites before any future migration or monetisation (010).
 7. The Amadora portal restricts commercial reuse. Do not reuse facts from Cascais council websites without permission. Ad-enabled builds exclude 17 uncleared amenity facts. See [ads review](docs/sources.md#advertising-review).
-8. Amadora has 25 OSM playgrounds and Oeiras has 19. Neither has events, documented ages or a local forecast. See [plan 014](plans/014-osm-places.md#resume-here) for on-site checks and held leads.
+8. Outside Lisbon, parks come from OSM, screened by name only, with no visits. No events, ages or local forecast in Amadora or Oeiras. No toy library source for Lisbon or Amadora (see [plan 016](plans/016-coverage.md#open-gaps)).

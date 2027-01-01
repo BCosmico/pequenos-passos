@@ -1,0 +1,33 @@
+# 016 · Same kinds of place in every municipality
+
+P1 · Complete, not released · 1 January 2027
+
+## Resume here
+
+Version 0.9.0 is committed on `dev-team/coverage-6a1c` and not pushed. Next: the owner approves the push and tag. Then check the live site and the footer credits.
+
+The owner asked for coherent data across parks, museums, libraries and similar places (1 January 2027). The places list grew from 551 to 738.
+
+| | Lisboa | Cascais | Amadora | Oeiras |
+| --- | --- | --- | --- | --- |
+| Playgrounds | 233 | 142 | 25 | 19 |
+| Parks and gardens | 117 | 49 | 9 | 31 |
+| Libraries | 15 | 3 | 1 | 4 |
+| Museums | 63 | 16 | 1 | 3 |
+| Toy libraries | 0 | 4 | 0 | 1 |
+| Animals and aquariums | 1 | 0 | 0 | 1 |
+
+`tests/coverage.spec.mjs` records the empty cells, so a new gap fails the tests.
+
+## Sources
+
+- Council open data first: Lisbon museums (CC0), Cascais cultural facilities (CC BY), Oeiras culture and leisure (CC BY). The importer refreshes them like the other feeds.
+- OpenStreetMap (ODbL) only where no council layer exists: parks in Cascais, Oeiras and Amadora, the Amadora library and museum, and the Oceanário in Lisbon. Screening method and every verdict: [review](../workstreams/coverage/review.md). Rebuild with `node workstreams/coverage/build.mjs`.
+
+## Open gaps
+
+- OpenStreetMap rows were screened by name and tags only. Nobody visited them, and a pin is the middle of the object's bounding box.
+- Lisbon libraries are still limited to the 15 with a confirmed family area. Other municipalities' libraries and all museums say children's activities are not confirmed.
+- The Lisbon zoo and teaching farm stay under parks, as the council lists them, so their saved IDs and descriptions do not change.
+- Some museums are very small (a windmill, a tide gauge). The council lists them as museum rooms.
+- Lisbon museum details come from the feed and may be out of date.

@@ -6,7 +6,7 @@ import { version } from '../../package.json';
 import community from '../../scripts/community.mjs';
 import { sources } from '../sources.mjs';
 import '../photos.mjs'; // validates data/photos.json, so bad photo data fails the build
-const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'lisboaOsm', 'map', 'dwd'].includes(id));
+const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'lisboaOsm', 'cascaisOsm', 'map', 'dwd'].includes(id));
 ---
 <!doctype html>
 <html lang="pt-PT">
@@ -14,7 +14,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#23786d" />
-    <meta name="description" content="Parques infantis, passeios e atividades para bebés e crianças em Lisboa e Cascais." />
+    <meta name="description" content="Parques infantis, jardins, museus, bibliotecas e atividades para bebés e crianças em Lisboa, Cascais, Amadora e Oeiras." />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <title>Pequenos Passos</title>
@@ -131,38 +131,38 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
 
       const T: Record<string, Record<string, string>> = {
         pt: { filters: 'Filtros', places: 'Sítios', events: 'Eventos', indoor: 'Interior', outdoor: 'Exterior', setting: 'Ambiente', area: 'Zona', reset: 'Limpar',
-          sayFor: 'Para', sayAllAges: 'todas as idades', sayBaby: 'bebés (0–1)', sayToddler: '1–3 anos', sayPreschool: '3–6 anos', saySchool: '6–12 anos', sayAnywhere: 'qualquer zona', sayBoth: 'interior ou exterior', sayIndoor: 'só interior', sayOutdoor: 'só exterior', sayPlayground: 'só parques infantis', sayPark: 'só jardins e parques', sayLibrary: 'só bibliotecas', sayNear: 'perto de mim', sayWith: 'com', sayParking: 'estacionamento', sayShade: 'sombra no recinto', sayStroller: 'entrada com carrinho', sayCafe: 'café ou quiosque',
+          sayFor: 'Para', sayAllAges: 'todas as idades', sayBaby: 'bebés (0–1)', sayToddler: '1–3 anos', sayPreschool: '3–6 anos', saySchool: '6–12 anos', sayAnywhere: 'qualquer zona', sayBoth: 'interior ou exterior', sayIndoor: 'só interior', sayOutdoor: 'só exterior', sayPlayground: 'só parques infantis', sayPark: 'só jardins e parques', sayLibrary: 'só bibliotecas', sayMuseum: 'só museus', sayLudoteca: 'só ludotecas', sayAnimals: 'só animais e aquários', sayNear: 'perto de mim', sayWith: 'com', sayParking: 'estacionamento', sayShade: 'sombra no recinto', sayStroller: 'entrada com carrinho', sayCafe: 'café ou quiosque',
           showPlaces1: 'Ver 1 sítio', showPlaces: 'Ver {n} sítios', weekTitle: 'Esta semana', nextTitle: 'Próximos eventos', seeAll: 'Ver todos', event1: '1 evento', eventsN: '{n} eventos', thisWeek: ' esta semana', unAge: 'sem idade confirmada', unSetting: 'sem ambiente confirmado', unBoth: 'sem idade ou ambiente confirmado', tagAge: 'Idade por confirmar', tagSetting: 'Ambiente por confirmar', show: 'Ver', hide: 'Esconder', noDate: 'Sem eventos nesta data.',
           hiddenAge1: 'oculto por falta de idade confirmada', hiddenPlace1: '1 sítio oculto por falta de idade confirmada', hiddenPlaces: '{n} sítios ocultos por falta de idade confirmada', anyAge: 'Ver todas as idades', baby: 'Bebé (0–1)', toddler: '1–3 anos', preschool: '3–6 anos', school: '6–12 anos', near: '📍 Perto de mim', showMap: 'Mostrar mapa', hideMap: 'Esconder mapa', saved: 'Guardados', more: 'Mostrar mais', coverage: 'Estado dos dados',
           openData: 'Dados abertos', credits: 'Créditos e licenças', privacy: 'Política de privacidade', choices: 'Privacidade e cookies', choicesUnavailable: 'As opções de privacidade estão indisponíveis.', weatherSource: 'Fonte: Deutscher Wetterdienst',
           foot2: 'Informação não confirmada aparece como “desconhecido”. Confirme sempre junto do local antes de sair.',
           all: 'Categorias', allMuni: 'Municípios', anyDate: 'Qualquer data', today: 'Hoje', tomorrow: 'Amanhã', weekend: 'Fim de semana',
           ...communityStrings.pt,
-          theme: 'Tema', langName: 'English (EN)', save: 'Guardar', result: 'resultado', clear: 'Limpar filtros', retry: 'Tentar novamente', noSaved: 'Ainda não guardou nenhum local. Toque no ♡ de um cartão para guardar.', noEventsMuni: 'Ainda não temos eventos para {m}.', noEventsPartial: 'Sem eventos para {m} nesta versão.', partialNote: 'Cobertura parcial: só parques infantis e jardins verificados, a partir do OpenStreetMap. Sem eventos, atividades interiores nem previsão local.', osmAll: 'Todos os espaços em {m}', osmSome: 'Alguns espaços em {m}', osmName: 'contribuidores do OpenStreetMap', licenceLink: 'Dados e licença', muniAgenda: 'Ver a agenda infantil oficial', tilesFail: 'Mapa indisponível; a lista continua a funcionar.',
+          theme: 'Tema', langName: 'English (EN)', save: 'Guardar', result: 'resultado', clear: 'Limpar filtros', retry: 'Tentar novamente', noSaved: 'Ainda não guardou nenhum local. Toque no ♡ de um cartão para guardar.', noEventsMuni: 'Ainda não temos eventos para {m}.', noEventsPartial: 'Sem eventos para {m} nesta versão.', partialNote: 'Cobertura parcial: locais de dados abertos e do OpenStreetMap, sem visita ao local. Sem eventos nem previsão local.', osmAll: 'Todos os espaços em {m}', osmSome: 'Alguns espaços em {m}', osmName: 'contribuidores do OpenStreetMap', licenceLink: 'Dados e licença', muniAgenda: 'Ver a agenda infantil oficial', tilesFail: 'Mapa indisponível; a lista continua a funcionar.',
           type: 'Tipo', ages: 'Idades', amenities: 'Estacionamento, sombra e mais', confirmedOnly: 'Só aparecem locais com confirmação de todas as opções escolhidas. A cobertura ainda é limitada.',
           parking: 'Estacionamento', shade: 'Sombra no recinto', stroller: 'Entrada com carrinho', cafe: 'Café ou quiosque',
           familyArea: 'Espaço Família', limits: 'A entrada com carrinho ou a sombra no recinto não garantem essas condições na zona de brincar.',
           heat: 'Hoje em Lisboa, máxima de {t} °C.', heatBtn: 'Ver locais com sombra', loadError: 'Erro ao carregar dados.',
-          playground: 'Parque infantil', park: 'Jardim / parque', library: 'Biblioteca', indoorT: 'Interior', outdoorT: 'Exterior', unknown: 'desconhecido',
+          playground: 'Parque infantil', park: 'Jardim / parque', library: 'Biblioteca', museum: 'Museu', ludoteca: 'Ludoteca', animals: 'Animais e aquários', indoorT: 'Interior', outdoorT: 'Exterior', unknown: 'desconhecido',
           photoLabel: 'Fotografia', parkPhoto: 'Foto do parque', photoAlt: 'Fotografia de {name}', parkAlt: 'Foto do parque {name}', unknownAuthor: 'autor desconhecido', cropped: 'recortada',
           illustration: 'Ilustração', mapsSearch: 'Pesquisar no Google Maps', mapsPrivacy: 'Ao abrir a pesquisa de fotos no Google Maps, envia o nome, a morada disponível e o município do local à Google.',
           agesConfirmed: 'Indicado para', agesPerCascais: 'Idades (segundo a Câmara de Cascais)', zoneUpto3: 'zona até 3 anos', zoneUpto12: 'zona até 12 anos', agesUnknown: 'Idades: desconhecido', famUnknown: 'Atividades para crianças: não confirmado', directions: 'Direções', site: 'Site', details: 'Mais informação', report: 'Reportar erro',
           results: 'resultados', hiddenAges: 'ocultos por falta de idade confirmada', none: 'Nenhum resultado com estes filtros. Isto não significa que não existam atividades; a nossa cobertura é parcial.',
           rain: 'Prevê-se chuva em Lisboa hoje ({p}%). Ver só atividades de interior?', rainBtn: 'Mostrar interior', locDenied: 'Sem localização. Pode escolher o município.', km: 'km', free: 'Grátis', search: 'Pesquisar…', eqp: 'Equipamento' },
         en: { filters: 'Filters', places: 'Places', events: 'Events', indoor: 'Indoor', outdoor: 'Outdoor', setting: 'Setting', area: 'Area', reset: 'Clear',
-          sayFor: 'For', sayAllAges: 'all ages', sayBaby: 'babies (0–1)', sayToddler: '1–3 yrs', sayPreschool: '3–6 yrs', saySchool: '6–12 yrs', sayAnywhere: 'anywhere', sayBoth: 'indoor or outdoor', sayIndoor: 'indoor only', sayOutdoor: 'outdoor only', sayPlayground: 'playgrounds only', sayPark: 'gardens and parks only', sayLibrary: 'libraries only', sayNear: 'near me', sayWith: 'with', sayParking: 'parking', sayShade: 'shade on site', sayStroller: 'a pushchair entrance', sayCafe: 'a café or kiosk',
+          sayFor: 'For', sayAllAges: 'all ages', sayBaby: 'babies (0–1)', sayToddler: '1–3 yrs', sayPreschool: '3–6 yrs', saySchool: '6–12 yrs', sayAnywhere: 'anywhere', sayBoth: 'indoor or outdoor', sayIndoor: 'indoor only', sayOutdoor: 'outdoor only', sayPlayground: 'playgrounds only', sayPark: 'gardens and parks only', sayLibrary: 'libraries only', sayMuseum: 'museums only', sayLudoteca: 'toy libraries only', sayAnimals: 'animals and aquariums only', sayNear: 'near me', sayWith: 'with', sayParking: 'parking', sayShade: 'shade on site', sayStroller: 'a pushchair entrance', sayCafe: 'a café or kiosk',
           showPlaces1: 'Show 1 place', showPlaces: 'Show {n} places', weekTitle: 'This week', nextTitle: 'Upcoming events', seeAll: 'See all', event1: '1 event', eventsN: '{n} events', thisWeek: ' this week', unAge: 'without confirmed age', unSetting: 'without confirmed setting', unBoth: 'without confirmed age or setting', tagAge: 'Age not confirmed', tagSetting: 'Setting not confirmed', show: 'Show', hide: 'Hide', noDate: 'No events on this date.',
           hiddenAge1: 'hidden: age not confirmed', hiddenPlace1: '1 place hidden: age not confirmed', hiddenPlaces: '{n} places hidden: age not confirmed', anyAge: 'Show all ages', baby: 'Baby (0–1)', toddler: '1–3 yrs', preschool: '3–6 yrs', school: '6–12 yrs', near: '📍 Near me', showMap: 'Show map', hideMap: 'Hide map', saved: 'Saved', more: 'Show more', coverage: 'Data status',
           openData: 'Open data', credits: 'Credits and licences', privacy: 'Privacy policy', choices: 'Privacy and cookies', choicesUnavailable: 'Privacy choices are unavailable.', weatherSource: 'Source: Deutscher Wetterdienst',
           foot2: 'Unconfirmed information is shown as “unknown”. Always check with the venue before you go.',
           all: 'Categories', allMuni: 'Municipalities', anyDate: 'Any date', today: 'Today', tomorrow: 'Tomorrow', weekend: 'Weekend',
           ...communityStrings.en,
-          theme: 'Theme', langName: 'Português (PT)', save: 'Save', result: 'result', clear: 'Clear filters', retry: 'Retry', noSaved: 'Nothing saved yet. Tap the ♡ on a card to save it.', noEventsMuni: 'We don’t have events for {m} yet.', noEventsPartial: 'No events for {m} in this version.', partialNote: 'Partial coverage: verified playgrounds and parks only, from OpenStreetMap. No events, indoor activities or local forecast.', osmAll: 'All places in {m}', osmSome: 'Some places in {m}', osmName: 'OpenStreetMap contributors', licenceLink: 'Data and licence', muniAgenda: 'See the official children’s agenda', tilesFail: 'Map unavailable; the list still works.',
+          theme: 'Theme', langName: 'Português (PT)', save: 'Save', result: 'result', clear: 'Clear filters', retry: 'Retry', noSaved: 'Nothing saved yet. Tap the ♡ on a card to save it.', noEventsMuni: 'We don’t have events for {m} yet.', noEventsPartial: 'No events for {m} in this version.', partialNote: 'Partial coverage: places from open data and OpenStreetMap, not visited. No events or local forecast.', osmAll: 'All places in {m}', osmSome: 'Some places in {m}', osmName: 'OpenStreetMap contributors', licenceLink: 'Data and licence', muniAgenda: 'See the official children’s agenda', tilesFail: 'Map unavailable; the list still works.',
           type: 'Type', ages: 'Ages', amenities: 'Parking, shade and more', confirmedOnly: 'Only places with all selected features confirmed are shown. Coverage is still limited.',
           parking: 'Parking', shade: 'Shade on site', stroller: 'Pushchair entrance', cafe: 'Café or kiosk',
           familyArea: 'Family area', limits: 'Pushchair access at the entrance or shade on site may not extend to the play area.',
           heat: 'High of {t} °C in Lisbon today.', heatBtn: 'Show places with shade', loadError: 'Failed to load data.',
-          playground: 'Playground', park: 'Garden / park', library: 'Library', indoorT: 'Indoor', outdoorT: 'Outdoor', unknown: 'unknown',
+          playground: 'Playground', park: 'Garden / park', library: 'Library', museum: 'Museum', ludoteca: 'Toy library', animals: 'Animals', indoorT: 'Indoor', outdoorT: 'Outdoor', unknown: 'unknown',
           photoLabel: 'Photo', parkPhoto: 'Photo of the park', photoAlt: 'Photo of {name}', parkAlt: 'Photo of the park {name}', unknownAuthor: 'unknown author', cropped: 'cropped',
           illustration: 'Illustration', mapsSearch: 'Search on Google Maps', mapsPrivacy: 'Opening the Google Maps photo search sends the place name, available address and municipality to Google.',
           agesConfirmed: 'Suitable for', agesPerCascais: 'Ages (per Cascais Municipality)', zoneUpto3: 'area up to 3', zoneUpto12: 'area up to 12', agesUnknown: 'Ages: unknown', famUnknown: 'Children’s activities: not confirmed', directions: 'Directions', site: 'Website', details: 'More info', report: 'Report a problem',
@@ -408,7 +408,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         const heart = heartHtml(r.id, r.name);
         const ages = r.ages.length ? `<span class="badge ok">${t('agesConfirmed')}: ${r.ages.map((a: string) => t(a)).join(', ')}</span>` : `<span class="badge">${t('agesUnknown')}</span>`;
         const ageWords = r.ageNote?.source === 'cascais' ? `<p class="meta" data-age-note>${t('agesPerCascais')}: ${r.ageNote.zones.map((z: string) => t('zone' + z.replace(/^./, (c) => c.toUpperCase()))).join(' · ')}</p>` : '';
-        const fam = r.kind === 'library' ? `<span class="badge warn">${t('famUnknown')}</span>` : '';
+        const fam = r.kind === 'library' || r.kind === 'museum' ? `<span class="badge warn">${t('famUnknown')}</span>` : '';
         const d = r.d !== undefined ? ` · ${r.d.toFixed(1)} ${t('km')}` : '';
         const query = encodeURIComponent([r.name, r.address, r.municipality].filter(Boolean).join(', '));
         const listed = listedPhoto(r.id);
@@ -527,7 +527,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
       }
 
       function fillSelects() {
-        const kinds = ['playground', 'park', 'library'];
+        const kinds = ['playground', 'park', 'library', 'museum', 'ludoteca', 'animals'];
         $<HTMLSelectElement>('#kind').innerHTML = `<option value="">${t('all')}</option>` + kinds.map((k) => `<option value="${k}">${t(k)}</option>`).join('');
         $<HTMLSelectElement>('#kind').value = state.kind;
         const munis = [...new Set([...places, ...events].map((p) => p.municipality))].sort();

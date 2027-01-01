@@ -1,0 +1,2515 @@
+{
+  "schema": 1,
+  "municipality": "Cascais",
+  "idPrefix": "co",
+  "source": "cascaisOsm",
+  "idSeq": {
+    "pi": 0,
+    "jd": 49
+  },
+  "bbox": {
+    "minLon": -9.5,
+    "maxLon": -9.3,
+    "minLat": 38.67,
+    "maxLat": 38.79
+  },
+  "evidence": {
+    "ev-way-1429738229-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/1429738229",
+      "originalId": {
+        "type": "way",
+        "id": 1429738229
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2025-11-21",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1465656440-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/1465656440",
+      "originalId": {
+        "type": "way",
+        "id": 1465656440
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2026-01-10",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-22947633-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/22947633",
+      "originalId": {
+        "type": "way",
+        "id": 22947633
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-11-14",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-559979905-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/559979905",
+      "originalId": {
+        "type": "way",
+        "id": 559979905
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2019-03-12",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-relation-8246284-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/relation/8246284",
+      "originalId": {
+        "type": "relation",
+        "id": 8246284
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-02-05",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-95418225-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/95418225",
+      "originalId": {
+        "type": "way",
+        "id": 95418225
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2026-10-31",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-559974305-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/559974305",
+      "originalId": {
+        "type": "way",
+        "id": 559974305
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-02-15",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-559981284-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/559981284",
+      "originalId": {
+        "type": "way",
+        "id": 559981284
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-02-15",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-559981160-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/559981160",
+      "originalId": {
+        "type": "way",
+        "id": 559981160
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-02-15",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-559981558-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/559981558",
+      "originalId": {
+        "type": "way",
+        "id": 559981558
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-02-18",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-618278591-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/618278591",
+      "originalId": {
+        "type": "way",
+        "id": 618278591
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2018-08-20",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-569046079-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/569046079",
+      "originalId": {
+        "type": "way",
+        "id": 569046079
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-03-08",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-145113851-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/145113851",
+      "originalId": {
+        "type": "way",
+        "id": 145113851
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-03-22",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-559981484-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/559981484",
+      "originalId": {
+        "type": "way",
+        "id": 559981484
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2025-03-05",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-137530925-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/137530925",
+      "originalId": {
+        "type": "way",
+        "id": 137530925
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2025-12-05",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-183091598-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/183091598",
+      "originalId": {
+        "type": "way",
+        "id": 183091598
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2025-12-05",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-relation-8246185-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/relation/8246185",
+      "originalId": {
+        "type": "relation",
+        "id": 8246185
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2022-12-21",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-368457414-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/368457414",
+      "originalId": {
+        "type": "way",
+        "id": 368457414
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-03-06",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-583908110-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/583908110",
+      "originalId": {
+        "type": "way",
+        "id": 583908110
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-12-11",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-559979895-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/559979895",
+      "originalId": {
+        "type": "way",
+        "id": 559979895
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-02-15",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-145114568-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/145114568",
+      "originalId": {
+        "type": "way",
+        "id": 145114568
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2019-07-14",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-473339175-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/473339175",
+      "originalId": {
+        "type": "way",
+        "id": 473339175
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-02-15",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-547684599-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/547684599",
+      "originalId": {
+        "type": "way",
+        "id": 547684599
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2022-09-15",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-196541339-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/196541339",
+      "originalId": {
+        "type": "way",
+        "id": 196541339
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-02-15",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-182914164-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/182914164",
+      "originalId": {
+        "type": "way",
+        "id": 182914164
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-05-04",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-184241496-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/184241496",
+      "originalId": {
+        "type": "way",
+        "id": 184241496
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2022-11-27",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1258584868-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/1258584868",
+      "originalId": {
+        "type": "way",
+        "id": 1258584868
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-03-07",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-554972182-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/554972182",
+      "originalId": {
+        "type": "way",
+        "id": 554972182
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2021-05-09",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-293590925-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/293590925",
+      "originalId": {
+        "type": "way",
+        "id": 293590925
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2014-07-20",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-468695198-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/468695198",
+      "originalId": {
+        "type": "way",
+        "id": 468695198
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-05-05",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-469203831-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/469203831",
+      "originalId": {
+        "type": "way",
+        "id": 469203831
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-03-08",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-840344444-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/840344444",
+      "originalId": {
+        "type": "way",
+        "id": 840344444
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-08-24",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-469202231-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/469202231",
+      "originalId": {
+        "type": "way",
+        "id": 469202231
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2017-03-17",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-290336528-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/290336528",
+      "originalId": {
+        "type": "way",
+        "id": 290336528
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2023-07-12",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-228758880-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/228758880",
+      "originalId": {
+        "type": "way",
+        "id": 228758880
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2025-11-22",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-492863386-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/492863386",
+      "originalId": {
+        "type": "way",
+        "id": 492863386
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2017-05-11",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-583939083-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/583939083",
+      "originalId": {
+        "type": "way",
+        "id": 583939083
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-10-09",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-583944480-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/583944480",
+      "originalId": {
+        "type": "way",
+        "id": 583944480
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2018-04-27",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-101090594-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/101090594",
+      "originalId": {
+        "type": "way",
+        "id": 101090594
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2026-10-31",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-492818530-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/492818530",
+      "originalId": {
+        "type": "way",
+        "id": 492818530
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2017-05-11",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1145067982-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/1145067982",
+      "originalId": {
+        "type": "way",
+        "id": 1145067982
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2023-02-14",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1453091754-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/1453091754",
+      "originalId": {
+        "type": "way",
+        "id": 1453091754
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2025-12-05",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-relation-15084846-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/relation/15084846",
+      "originalId": {
+        "type": "relation",
+        "id": 15084846
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-03-19",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-relation-8062280-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/relation/8062280",
+      "originalId": {
+        "type": "relation",
+        "id": 8062280
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2022-12-05",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-node-8162715199-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/node/8162715199",
+      "originalId": {
+        "type": "node",
+        "id": 8162715199
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-11-24",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-473643568-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/473643568",
+      "originalId": {
+        "type": "way",
+        "id": 473643568
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2021-03-15",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-559982304-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/559982304",
+      "originalId": {
+        "type": "way",
+        "id": 559982304
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2023-07-07",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-559973805-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/559973805",
+      "originalId": {
+        "type": "way",
+        "id": 559973805
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-03-14",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-559974545-park": {
+      "source": "cascaisOsm",
+      "url": "https://www.openstreetmap.org/way/559974545",
+      "originalId": {
+        "type": "way",
+        "id": 559974545
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2021-05-27",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    }
+  },
+  "places": [
+    {
+      "id": "co-jd-1",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 1429738229,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Bosque do Livramento",
+        "lat": 38.71631,
+        "lon": -9.375,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1429738229-park"
+        ],
+        "location": [
+          "ev-way-1429738229-park"
+        ],
+        "kind": [
+          "ev-way-1429738229-park"
+        ],
+        "setting": [
+          "ev-way-1429738229-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-2",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 1465656440,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Bosque dos Gaios",
+        "lat": 38.71539,
+        "lon": -9.38367,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1465656440-park"
+        ],
+        "location": [
+          "ev-way-1465656440-park"
+        ],
+        "kind": [
+          "ev-way-1465656440-park"
+        ],
+        "setting": [
+          "ev-way-1465656440-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-3",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 22947633,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Carlos Anjos",
+        "lat": 38.7044,
+        "lon": -9.40874,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-22947633-park"
+        ],
+        "location": [
+          "ev-way-22947633-park"
+        ],
+        "kind": [
+          "ev-way-22947633-park"
+        ],
+        "setting": [
+          "ev-way-22947633-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-4",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 559979905,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim da Alagoa",
+        "lat": 38.69377,
+        "lon": -9.33849,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-559979905-park"
+        ],
+        "location": [
+          "ev-way-559979905-park"
+        ],
+        "kind": [
+          "ev-way-559979905-park"
+        ],
+        "setting": [
+          "ev-way-559979905-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-5",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "relation",
+          "id": 8246284,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim da Junta de Freguesia de Carcavelos",
+        "lat": 38.68932,
+        "lon": -9.33306,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-relation-8246284-park"
+        ],
+        "location": [
+          "ev-relation-8246284-park"
+        ],
+        "kind": [
+          "ev-relation-8246284-park"
+        ],
+        "setting": [
+          "ev-relation-8246284-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-6",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 95418225,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim da Parada",
+        "lat": 38.69523,
+        "lon": -9.42231,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-95418225-park"
+        ],
+        "location": [
+          "ev-way-95418225-park"
+        ],
+        "kind": [
+          "ev-way-95418225-park"
+        ],
+        "setting": [
+          "ev-way-95418225-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-7",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 559974305,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim da Rua do Astrolábio",
+        "lat": 38.69765,
+        "lon": -9.43815,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-559974305-park"
+        ],
+        "location": [
+          "ev-way-559974305-park"
+        ],
+        "kind": [
+          "ev-way-559974305-park"
+        ],
+        "setting": [
+          "ev-way-559974305-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-8",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 559981284,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim da Rua General Norton de Matos",
+        "lat": 38.74494,
+        "lon": -9.38927,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-559981284-park"
+        ],
+        "location": [
+          "ev-way-559981284-park"
+        ],
+        "kind": [
+          "ev-way-559981284-park"
+        ],
+        "setting": [
+          "ev-way-559981284-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-9",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 559981160,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim da Urbanização Terras do Moinho",
+        "lat": 38.73638,
+        "lon": -9.33771,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-559981160-park"
+        ],
+        "location": [
+          "ev-way-559981160-park"
+        ],
+        "kind": [
+          "ev-way-559981160-park"
+        ],
+        "setting": [
+          "ev-way-559981160-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-10",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 559981558,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim da Urbanização Torre da Pampilheira",
+        "lat": 38.70987,
+        "lon": -9.44036,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-559981558-park"
+        ],
+        "location": [
+          "ev-way-559981558-park"
+        ],
+        "kind": [
+          "ev-way-559981558-park"
+        ],
+        "setting": [
+          "ev-way-559981558-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-11",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 618278591,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim das Rosas",
+        "lat": 38.68806,
+        "lon": -9.35632,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-618278591-park"
+        ],
+        "location": [
+          "ev-way-618278591-park"
+        ],
+        "kind": [
+          "ev-way-618278591-park"
+        ],
+        "setting": [
+          "ev-way-618278591-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-12",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 569046079,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim do Casino do Estoril",
+        "lat": 38.70513,
+        "lon": -9.39803,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-569046079-park"
+        ],
+        "location": [
+          "ev-way-569046079-park"
+        ],
+        "kind": [
+          "ev-way-569046079-park"
+        ],
+        "setting": [
+          "ev-way-569046079-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-13",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 145113851,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim do Junqueiro - Espaços Verdes",
+        "lat": 38.68709,
+        "lon": -9.34165,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-145113851-park"
+        ],
+        "location": [
+          "ev-way-145113851-park"
+        ],
+        "kind": [
+          "ev-way-145113851-park"
+        ],
+        "setting": [
+          "ev-way-145113851-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-14",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 559981484,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim do Museu Verdades Faria",
+        "lat": 38.71055,
+        "lon": -9.40514,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-559981484-park"
+        ],
+        "location": [
+          "ev-way-559981484-park"
+        ],
+        "kind": [
+          "ev-way-559981484-park"
+        ],
+        "setting": [
+          "ev-way-559981484-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-15",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 137530925,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Doutor Armando Martins Janeira",
+        "lat": 38.70454,
+        "lon": -9.37999,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-137530925-park"
+        ],
+        "location": [
+          "ev-way-137530925-park"
+        ],
+        "kind": [
+          "ev-way-137530925-park"
+        ],
+        "setting": [
+          "ev-way-137530925-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-16",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 183091598,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Doutor José Azeredo Perdigão",
+        "lat": 38.70536,
+        "lon": -9.38601,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-183091598-park"
+        ],
+        "location": [
+          "ev-way-183091598-park"
+        ],
+        "kind": [
+          "ev-way-183091598-park"
+        ],
+        "setting": [
+          "ev-way-183091598-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-17",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "relation",
+          "id": 8246185,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Fernando Nunes",
+        "lat": 38.69135,
+        "lon": -9.33926,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-relation-8246185-park"
+        ],
+        "location": [
+          "ev-relation-8246185-park"
+        ],
+        "kind": [
+          "ev-relation-8246185-park"
+        ],
+        "setting": [
+          "ev-relation-8246185-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-18",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 368457414,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim José Francisco Lino",
+        "lat": 38.70075,
+        "lon": -9.3786,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-368457414-park"
+        ],
+        "location": [
+          "ev-way-368457414-park"
+        ],
+        "kind": [
+          "ev-way-368457414-park"
+        ],
+        "setting": [
+          "ev-way-368457414-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-19",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 583908110,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Júlio Moreira",
+        "lat": 38.69083,
+        "lon": -9.33435,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-583908110-park"
+        ],
+        "location": [
+          "ev-way-583908110-park"
+        ],
+        "kind": [
+          "ev-way-583908110-park"
+        ],
+        "setting": [
+          "ev-way-583908110-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-20",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 559979895,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Lopes Quadros",
+        "lat": 38.6931,
+        "lon": -9.3406,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-559979895-park"
+        ],
+        "location": [
+          "ev-way-559979895-park"
+        ],
+        "kind": [
+          "ev-way-559979895-park"
+        ],
+        "setting": [
+          "ev-way-559979895-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-21",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 145114568,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Padre Alves Brás",
+        "lat": 38.68398,
+        "lon": -9.3441,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-145114568-park"
+        ],
+        "location": [
+          "ev-way-145114568-park"
+        ],
+        "kind": [
+          "ev-way-145114568-park"
+        ],
+        "setting": [
+          "ev-way-145114568-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-22",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 473339175,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Rua Álvaro de Campos",
+        "lat": 38.69826,
+        "lon": -9.35103,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-473339175-park"
+        ],
+        "location": [
+          "ev-way-473339175-park"
+        ],
+        "kind": [
+          "ev-way-473339175-park"
+        ],
+        "setting": [
+          "ev-way-473339175-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-23",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 547684599,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Ruy Athoughia",
+        "lat": 38.69236,
+        "lon": -9.35025,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-547684599-park"
+        ],
+        "location": [
+          "ev-way-547684599-park"
+        ],
+        "kind": [
+          "ev-way-547684599-park"
+        ],
+        "setting": [
+          "ev-way-547684599-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-24",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 196541339,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Tenente Álvaro Machado",
+        "lat": 38.7093,
+        "lon": -9.41688,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-196541339-park"
+        ],
+        "location": [
+          "ev-way-196541339-park"
+        ],
+        "kind": [
+          "ev-way-196541339-park"
+        ],
+        "setting": [
+          "ev-way-196541339-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-25",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 182914164,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Visconde da Luz",
+        "lat": 38.69944,
+        "lon": -9.42114,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-182914164-park"
+        ],
+        "location": [
+          "ev-way-182914164-park"
+        ],
+        "kind": [
+          "ev-way-182914164-park"
+        ],
+        "setting": [
+          "ev-way-182914164-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-26",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 184241496,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardins do Museu do Mar",
+        "lat": 38.69519,
+        "lon": -9.42382,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-184241496-park"
+        ],
+        "location": [
+          "ev-way-184241496-park"
+        ],
+        "kind": [
+          "ev-way-184241496-park"
+        ],
+        "setting": [
+          "ev-way-184241496-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-27",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 1258584868,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque C.M.C (Restaurada em 1924)",
+        "lat": 38.69733,
+        "lon": -9.34665,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1258584868-park"
+        ],
+        "location": [
+          "ev-way-1258584868-park"
+        ],
+        "kind": [
+          "ev-way-1258584868-park"
+        ],
+        "setting": [
+          "ev-way-1258584868-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-28",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 554972182,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Chafariz do Penedo",
+        "lat": 38.70422,
+        "lon": -9.35571,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-554972182-park"
+        ],
+        "location": [
+          "ev-way-554972182-park"
+        ],
+        "kind": [
+          "ev-way-554972182-park"
+        ],
+        "setting": [
+          "ev-way-554972182-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-29",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 293590925,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque d'«Os Santinhos»",
+        "lat": 38.69758,
+        "lon": -9.3526,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-293590925-park"
+        ],
+        "location": [
+          "ev-way-293590925-park"
+        ],
+        "kind": [
+          "ev-way-293590925-park"
+        ],
+        "setting": [
+          "ev-way-293590925-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-30",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 468695198,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque da Aldeia de Juso",
+        "lat": 38.72749,
+        "lon": -9.44862,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-468695198-park"
+        ],
+        "location": [
+          "ev-way-468695198-park"
+        ],
+        "kind": [
+          "ev-way-468695198-park"
+        ],
+        "setting": [
+          "ev-way-468695198-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-31",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 469203831,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque da Cruz da Guia",
+        "lat": 38.70291,
+        "lon": -9.43942,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-469203831-park"
+        ],
+        "location": [
+          "ev-way-469203831-park"
+        ],
+        "kind": [
+          "ev-way-469203831-park"
+        ],
+        "setting": [
+          "ev-way-469203831-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-32",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 840344444,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque da Pampilheira",
+        "lat": 38.71127,
+        "lon": -9.43354,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-840344444-park"
+        ],
+        "location": [
+          "ev-way-840344444-park"
+        ],
+        "kind": [
+          "ev-way-840344444-park"
+        ],
+        "setting": [
+          "ev-way-840344444-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-33",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 469202231,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque da Torre",
+        "lat": 38.70215,
+        "lon": -9.44141,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-469202231-park"
+        ],
+        "location": [
+          "ev-way-469202231-park"
+        ],
+        "kind": [
+          "ev-way-469202231-park"
+        ],
+        "setting": [
+          "ev-way-469202231-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-34",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 290336528,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque das Penhas do Marmeleiro",
+        "lat": 38.73029,
+        "lon": -9.43256,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-290336528-park"
+        ],
+        "location": [
+          "ev-way-290336528-park"
+        ],
+        "kind": [
+          "ev-way-290336528-park"
+        ],
+        "setting": [
+          "ev-way-290336528-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-35",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 228758880,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque de Palmela",
+        "lat": 38.7049,
+        "lon": -9.41315,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-228758880-park"
+        ],
+        "location": [
+          "ev-way-228758880-park"
+        ],
+        "kind": [
+          "ev-way-228758880-park"
+        ],
+        "setting": [
+          "ev-way-228758880-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-36",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 492863386,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque do Norte",
+        "lat": 38.71549,
+        "lon": -9.33226,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-492863386-park"
+        ],
+        "location": [
+          "ev-way-492863386-park"
+        ],
+        "kind": [
+          "ev-way-492863386-park"
+        ],
+        "setting": [
+          "ev-way-492863386-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-37",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 583939083,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Jacinto Isidoro de Sousa",
+        "lat": 38.69467,
+        "lon": -9.33481,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-583939083-park"
+        ],
+        "location": [
+          "ev-way-583939083-park"
+        ],
+        "kind": [
+          "ev-way-583939083-park"
+        ],
+        "setting": [
+          "ev-way-583939083-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-38",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 583944480,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Manuel Almeida Vasconcelos",
+        "lat": 38.69559,
+        "lon": -9.33452,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-583944480-park"
+        ],
+        "location": [
+          "ev-way-583944480-park"
+        ],
+        "kind": [
+          "ev-way-583944480-park"
+        ],
+        "setting": [
+          "ev-way-583944480-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-39",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 101090594,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Marechal Carmona",
+        "lat": 38.693,
+        "lon": -9.42292,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-101090594-park"
+        ],
+        "location": [
+          "ev-way-101090594-park"
+        ],
+        "kind": [
+          "ev-way-101090594-park"
+        ],
+        "setting": [
+          "ev-way-101090594-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-40",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 492818530,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque S.Miguel",
+        "lat": 38.70424,
+        "lon": -9.33705,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-492818530-park"
+        ],
+        "location": [
+          "ev-way-492818530-park"
+        ],
+        "kind": [
+          "ev-way-492818530-park"
+        ],
+        "setting": [
+          "ev-way-492818530-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-41",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 1145067982,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Urbano da Abóboda",
+        "lat": 38.72767,
+        "lon": -9.32796,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1145067982-park"
+        ],
+        "location": [
+          "ev-way-1145067982-park"
+        ],
+        "kind": [
+          "ev-way-1145067982-park"
+        ],
+        "setting": [
+          "ev-way-1145067982-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-42",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 1453091754,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Urbano da Quinta da Carreira",
+        "lat": 38.70325,
+        "lon": -9.3813,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1453091754-park"
+        ],
+        "location": [
+          "ev-way-1453091754-park"
+        ],
+        "kind": [
+          "ev-way-1453091754-park"
+        ],
+        "setting": [
+          "ev-way-1453091754-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-43",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "relation",
+          "id": 15084846,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Urbano da Ribeira dos Mochos",
+        "lat": 38.70143,
+        "lon": -9.43248,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-relation-15084846-park"
+        ],
+        "location": [
+          "ev-relation-15084846-park"
+        ],
+        "kind": [
+          "ev-relation-15084846-park"
+        ],
+        "setting": [
+          "ev-relation-15084846-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-44",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "relation",
+          "id": 8062280,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Urbano do Outeiro de Polima",
+        "lat": 38.71345,
+        "lon": -9.32553,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-relation-8062280-park"
+        ],
+        "location": [
+          "ev-relation-8062280-park"
+        ],
+        "kind": [
+          "ev-relation-8062280-park"
+        ],
+        "setting": [
+          "ev-relation-8062280-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-45",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "node",
+          "id": 8162715199,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Urbano do Penedo",
+        "lat": 38.70766,
+        "lon": -9.35931,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-node-8162715199-park"
+        ],
+        "location": [
+          "ev-node-8162715199-park"
+        ],
+        "kind": [
+          "ev-node-8162715199-park"
+        ],
+        "setting": [
+          "ev-node-8162715199-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-46",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 473643568,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Urbano Outeiro da Vela",
+        "lat": 38.70675,
+        "lon": -9.42063,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-473643568-park"
+        ],
+        "location": [
+          "ev-way-473643568-park"
+        ],
+        "kind": [
+          "ev-way-473643568-park"
+        ],
+        "setting": [
+          "ev-way-473643568-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-47",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 559982304,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Pinhal da Charneca",
+        "lat": 38.73148,
+        "lon": -9.45088,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-559982304-park"
+        ],
+        "location": [
+          "ev-way-559982304-park"
+        ],
+        "kind": [
+          "ev-way-559982304-park"
+        ],
+        "setting": [
+          "ev-way-559982304-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-48",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 559973805,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Pinhal de Santa Maria",
+        "lat": 38.70476,
+        "lon": -9.38791,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-559973805-park"
+        ],
+        "location": [
+          "ev-way-559973805-park"
+        ],
+        "kind": [
+          "ev-way-559973805-park"
+        ],
+        "setting": [
+          "ev-way-559973805-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "co-jd-49",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "cascaisOsm",
+          "type": "way",
+          "id": 559974545,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Pinhal dos Rotários",
+        "lat": 38.70302,
+        "lon": -9.43673,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-559974545-park"
+        ],
+        "location": [
+          "ev-way-559974545-park"
+        ],
+        "kind": [
+          "ev-way-559974545-park"
+        ],
+        "setting": [
+          "ev-way-559974545-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    }
+  ],
+  "mappings": [
+    {
+      "app": "co-jd-3",
+      "feed": "cs-pi-8",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-4",
+      "feed": "cs-pi-29",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-5",
+      "feed": "cs-pi-16",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-8",
+      "feed": "cs-pi-151",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-23",
+      "feed": "cs-pi-139",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-26",
+      "feed": "cs-mu-940670793",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-26",
+      "feed": "cs-mu-22512746",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-31",
+      "feed": "cs-pi-78",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-32",
+      "feed": "cs-pi-108",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-34",
+      "feed": "cs-pi-69",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-39",
+      "feed": "cs-pi-33",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-41",
+      "feed": "cs-pi-145",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-44",
+      "feed": "cs-pi-84",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-45",
+      "feed": "cs-pi-127",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    },
+    {
+      "app": "co-jd-48",
+      "feed": "cs-pi-94",
+      "relation": "distinct",
+      "decided": "2027-01-01"
+    }
+  ],
+  "withdrawn": [],
+  "aliases": {}
+}

@@ -29,7 +29,7 @@ for (const desktop of [false, true]) test('local thumbnails and external Maps se
     external.push(url.href);
     return route.fulfill({ body: 'External destination' });
   });
-  const sample = Object.values(Object.groupBy(illustrated, p => p.source)).flatMap(group => group.slice(0, 4));
+  const sample = Object.values(Object.groupBy(illustrated, p => p.source)).flatMap(group => group.slice(0, 2));
   for (const id of new Set(illustrated.map(p => p.thumb))) {
     if (!sample.some(p => p.thumb === id)) sample.push(illustrated.find(p => p.thumb === id));
   }

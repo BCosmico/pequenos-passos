@@ -5,7 +5,8 @@
   "source": "lisboaOsm",
   "idSeq": {
     "pi": 16,
-    "jd": 0
+    "jd": 0,
+    "an": 1
   },
   "bbox": {
     "minLon": -9.24,
@@ -392,6 +393,20 @@
       "credit": "OpenStreetMap contributors (ODbL)",
       "changes": "Name copied unchanged from park way 97717705. The park's own geometry is not published; the pin is the playground's, not the park's.",
       "providerUpdated": "2025-08-22",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-relation-3084517-animals": {
+      "source": "lisboaOsm",
+      "url": "https://www.openstreetmap.org/relation/3084517",
+      "originalId": {
+        "type": "relation",
+        "id": 3084517
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from tourism=aquarium.",
+      "providerUpdated": "2025-05-22",
       "snapshot": "2027-01-01",
       "reviewed": "2027-01-01"
     }
@@ -1017,6 +1032,41 @@
         ],
         "setting": [
           "ev-way-1394219863"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "lo-an-1",
+      "status": "active",
+      "kind": "animals",
+      "ids": [
+        {
+          "source": "lisboaOsm",
+          "type": "relation",
+          "id": 3084517,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Oceanário de Lisboa",
+        "lat": 38.76277,
+        "lon": -9.09372,
+        "setting": "indoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-relation-3084517-animals"
+        ],
+        "location": [
+          "ev-relation-3084517-animals"
+        ],
+        "kind": [
+          "ev-relation-3084517-animals"
+        ],
+        "setting": [
+          "ev-relation-3084517-animals"
         ]
       },
       "rejected": [],

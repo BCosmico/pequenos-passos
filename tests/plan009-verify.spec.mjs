@@ -417,12 +417,12 @@ test.describe('5. committed artifacts', () => {
       total += published;
     }
     expect(total).toBe(places.length);
-    expect(cov.sources.amadoraOsm).toMatchObject({ ok: true, records: 25, kept: 25, withheld: {}, status: 'ok' });
+    expect(cov.sources.amadoraOsm).toMatchObject({ ok: true, records: 36, kept: 36, withheld: {}, status: 'ok' });
     expect(new Set(places.map((p) => p.id)).size).toBe(places.length);
   });
 
   test('every Amadora row: inside the box, no ages, ODbL, credited, only allow-listed keys', () => {
-    expect(amadora).toHaveLength(25);
+    expect(amadora).toHaveLength(36);
     const b = cat.bbox;
     for (const p of amadora) {
       expect(p.lon, p.id).toBeGreaterThanOrEqual(b.minLon);
@@ -432,12 +432,12 @@ test.describe('5. committed artifacts', () => {
       expect(p.ages, p.id).toEqual([]);
       expect(p.licences, p.id).toEqual(['ODbL-1.0']);
       expect(p.credit?.length, p.id).toBeGreaterThan(0);
-      expect(p.id).toMatch(/^am-(pi|jd)-\d+$/);
+      expect(p.id).toMatch(/^am-(pi|jd|bb|mu)-\d+$/);
       expect(p.sourcePage).toMatch(/^https:\/\/www\.openstreetmap\.org\/(way|relation|node)\/\d+$/);
       for (const k of Object.keys(p)) expect(ALLOWED, `${p.id}.${k}`).toContain(k);
       expect(p.ageNote ?? null, p.id).toBeNull();
     }
-    expect(new Set(amadora.map((p) => `${p.lat},${p.lon}`)).size).toBe(25);
+    expect(new Set(amadora.map((p) => `${p.lat},${p.lon}`)).size).toBe(36);
     expect(cat.places.filter((p) => p.status === 'active').map((p) => p.id).sort()).toEqual(amadora.map((p) => p.id).sort());
   });
 
@@ -487,8 +487,8 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
   const AM = by(current, 'Amadora');
   const oeiras = by(current, 'Oeiras');
   const T = {
-    pt: { hidden: 'ocultos por falta de idade confirmada', none: 'Nenhum resultado com estes filtros', partial: 'Cobertura parcial', oeirasEvents: 'Sem eventos para Oeiras nesta versão.', osm: ['Todos os espaços em Amadora e Oeiras', 'Alguns espaços em Lisboa'] },
-    en: { hidden: 'hidden: age not confirmed', none: 'No results with these filters', partial: 'Partial coverage', oeirasEvents: 'No events for Oeiras in this version.', osm: ['All places in Amadora and Oeiras', 'Some places in Lisboa'] },
+    pt: { hidden: 'ocultos por falta de idade confirmada', none: 'Nenhum resultado com estes filtros', partial: 'Cobertura parcial', oeirasEvents: 'Sem eventos para Oeiras nesta versão.', osm: ['Todos os espaços em Amadora', 'Alguns espaços em Cascais, Lisboa e Oeiras'] },
+    en: { hidden: 'hidden: age not confirmed', none: 'No results with these filters', partial: 'Partial coverage', oeirasEvents: 'No events for Oeiras in this version.', osm: ['All places in Amadora', 'Some places in Cascais, Lisboa and Oeiras'] },
   };
 
   async function open(page, lang, favs) {
@@ -508,8 +508,10 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
 
   test('baseline: Lisboa and Cascais source fields match the pre-Amadora baseline, Amadora is new', () => {
     expect(by(baseline, 'Amadora')).toHaveLength(0);
-    for (const m of ['Lisboa', 'Cascais']) expect(by(current, m).filter((p) => p.catalogue !== 1).map(({ thumb, ...original }) => original)).toEqual(by(baseline, m));
-    expect(current).toHaveLength(baseline.length + 60);
+    // Museums, libraries and toy libraries from the culture layers came later; the earlier feeds are unchanged.
+    const later = new Set(['lisbonMuseums', 'cascaisCulture', 'oeirasCulture']);
+    for (const m of ['Lisboa', 'Cascais']) expect(by(current, m).filter((p) => p.catalogue !== 1 && !later.has(p.source)).map(({ thumb, ...original }) => original)).toEqual(by(baseline, m));
+    expect(current).toHaveLength(baseline.length + current.filter((p) => p.catalogue === 1 || later.has(p.source)).length);
   });
 
   for (const lang of ['pt', 'en']) {
@@ -556,7 +558,7 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
         const expected = AM.filter((p) => p.name.toLowerCase().includes(target.toLowerCase())).length;
         await expect(page.locator('.card')).toHaveCount(expected);
         await expect(pins).toHaveCount(expected);
-        await page.selectOption('#kind', 'park'); // no Amadora parks
+        await page.selectOption('#kind', 'ludoteca'); // no Amadora toy libraries
         await expect(page.locator('.card')).toHaveCount(0);
         await expect(pins).toHaveCount(0);
         await expect(page.locator('.empty')).toContainText(T[lang].none);

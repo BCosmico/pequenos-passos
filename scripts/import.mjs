@@ -2,11 +2,13 @@
 // Missing evidence stays "unknown"; a failed source never wipes previous data.
 // I/O wiring only: fetch feeds, read the catalogue, resolve the previous release, run the pipeline, write files.
 // Recovery and decisions live in recovery.mjs and pipeline.mjs (plan 009).
+import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { cascaisAges } from '../src/ages.mjs';
 import { RecoveryError, resolvePrevious } from './recovery.mjs';
 import { runPipeline } from './pipeline.mjs';
 import { guessCatalogueSource } from './catalogue.mjs';
+import { fromTm06 } from './tm06.mjs';
 
 const OUT = new URL('../public/data/', import.meta.url);
 const CATALOGUE = new URL('../data/catalogue/', import.meta.url);
@@ -41,6 +43,8 @@ const centroid = (g) => {
   return [pts.reduce((s, p) => s + p[0], 0) / n, pts.reduce((s, p) => s + p[1], 0) / n];
 };
 const round = (n) => Math.round(n * 1e5) / 1e5;
+const webUrl = (v) => { const s = v?.trim(); return !s ? null : /^https?:\/\//i.test(s) ? s : /^www\./i.test(s) ? `https://${s}` : null; };
+const hash = (s) => parseInt(createHash('sha1').update(String(s).trim()).digest('hex').slice(0, 8), 16);
 const inLisbonArea = ([lon, lat]) => lon > -9.6 && lon < -8.7 && lat > 38.4 && lat < 39.0;
 
 const SOURCES = {
@@ -48,6 +52,9 @@ const SOURCES = {
   cascaisPlay: { slug: 'parques-infantis-3', format: 'geojson', credit: 'Câmara Municipal de Cascais (CC BY)' },
   lisbonParks: { slug: 'jardins-parques-urbanos', format: 'geojson', credit: 'Câmara Municipal de Lisboa (CC0)' },
   lisbonLibs: { slug: 'bibliotecas-arquivos-e-centros-de-documentacao', format: 'geojson', credit: 'Câmara Municipal de Lisboa (CC0)' },
+  lisbonMuseums: { slug: 'museus', format: 'geojson', credit: 'Câmara Municipal de Lisboa (CC0)' },
+  cascaisCulture: { slug: 'geocascais-equipamentocultural', format: 'geojson', credit: 'Câmara Municipal de Cascais (CC BY)' },
+  oeirasCulture: { slug: 'equipamentos-de-utilizacao-coletiva-cultura-lazer-e-turismo', format: 'geojson', credit: 'Câmara Municipal de Oeiras (CC BY)' },
 };
 
 const adapters = {
@@ -97,6 +104,60 @@ const adapters = {
     ages: [],
     website: f.properties.INF_SITE?.trim() || null,
   }),
+  lisbonMuseums: (f) => ({
+    id: `lx-mu-${f.properties.COD_SIG ?? f.id}`,
+    // The feed still carries closure notes that ended in 2019.
+    name: f.properties.INF_NOME?.replace(/\s*\(encerrad[oa] até \p{L}+ 2019\)/u, '').trim(),
+    address: f.properties.INF_MORADA?.trim() || null,
+    municipality: 'Lisboa',
+    kind: 'museum',
+    setting: 'indoor',
+    ages: [],
+    website: webUrl(f.properties.INF_SITE),
+  }),
+  cascaisCulture: (f) => {
+    const p = f.properties;
+    const [prefix, kind] = CASCAIS_TYPES[p.tipo] ?? [];
+    if (!kind) return null;
+    return {
+      // The feed has no identifier; the name is the stable key.
+      id: `cs-${prefix}-${hash(p.nome)}`,
+      name: p.nome?.replace(/\s+/g, ' ').trim(),
+      address: [[p.rua, p.numero_policia].filter(Boolean).join(' ').trim(), p.local].filter(Boolean).join(', ') || null,
+      municipality: 'Cascais',
+      kind,
+      setting: 'indoor',
+      ages: [],
+      note: p.horario_funcionamento?.trim() || null,
+      updated: p.data_actualizacao || null,
+    };
+  },
+  oeirasCulture: (f) => {
+    const p = f.properties;
+    const type = p.d_classificacoes_nome;
+    // Closed or not operating facilities are left out.
+    if (p.estado_operacional_id !== 1 || p.situacao_id === 0) return null;
+    const [prefix, kind] = /^ludoteca/i.test(p.nome) ? ['lud', 'ludoteca']
+      : /^aquário/i.test(p.nome) ? ['an', 'animals']
+        : type === 'Biblioteca' ? ['bib', 'library']
+          : type === 'Museu/Museu ao Ar Livre' ? ['mu', 'museum'] : [];
+    if (!kind) return null;
+    return {
+      id: `oe-${prefix}-${p.gid}`,
+      name: p.nome?.replace(/\s+/g, ' ').trim(),
+      address: p.v_arruamentos_freguesia || null,
+      municipality: 'Oeiras',
+      kind,
+      setting: 'indoor',
+      ages: [],
+      website: webUrl(p.url_web),
+    };
+  },
+};
+
+const CASCAIS_TYPES = {
+  Museu: ['mu', 'museum'], 'Núcleo Museológico': ['mu', 'museum'], 'Casa/Espaço Memória': ['mu', 'museum'],
+  Biblioteca: ['bib', 'library'], Ludoteca: ['lud', 'ludoteca'],
 };
 
 const readJson = async (url) => { try { return JSON.parse(await readFile(url, 'utf8')); } catch { return null; } };
@@ -114,14 +175,18 @@ const feedAdapter = (key) => async () => {
   const { url, license, page } = await resourceUrl(s.slug, s.format);
   const data = await getJson(url);
   const rows = [];
+  let otherTypes = 0; // rows of a mixed layer that this app does not publish
   for (const f of data.features) {
     if (!f.geometry || f.properties.INF_ACTIVO === 0) continue;
-    const [lon, lat] = centroid(f.geometry);
+    // Oeiras publishes metres in the national grid; the others publish degrees.
+    const point = centroid(f.geometry);
+    const [lon, lat] = Math.abs(point[0]) > 180 ? fromTm06(point) : point;
     const rec = adapters[key](f);
+    if (!rec) { otherTypes++; continue; }
     if (!rec.name || !inLisbonArea([lon, lat])) continue;
     rows.push({ ...rec, lat: round(lat), lon: round(lon), source: key, credit: s.credit, sourcePage: page });
   }
-  return { rows, records: data.features.length, license };
+  return { rows, records: data.features.length - otherTypes, license };
 };
 
 // Events (Agenda Cultural de Lisboa): tolerate failing pages.

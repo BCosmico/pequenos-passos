@@ -106,7 +106,7 @@ const restrictedHosts = (register) => Object.values(register.sources).flatMap((s
 // ---------------------------------------------------------------------------------------------
 // Catalogue
 
-const KIND_BY_TYPE = { pi: 'playground', jd: 'park' };
+const KIND_BY_TYPE = { pi: 'playground', jd: 'park', bb: 'library', mu: 'museum', an: 'animals' };
 const EVIDENCE_FIELDS = [...PUBLIC_PLACE_FIELDS.filter((f) => f !== 'lat' && f !== 'lon'), 'location', 'kind'];
 const EVIDENCE_KEYS = ['source', 'url', 'originalId', 'licence', 'credit', 'changes', 'providerUpdated', 'snapshot', 'reviewed'];
 const PLACE_KEYS = ['id', 'status', 'kind', 'ids', 'values', 'evidence', 'rejected', 'reviewed'];
@@ -149,7 +149,7 @@ export function loadCatalogue(json, register) {
     }
   }
   const prefix = json.idPrefix;
-  const idRe = new RegExp(`^${prefix}-(pi|jd)-([1-9]\\d*)$`);
+  const idRe = new RegExp(`^${prefix}-(pi|jd|bb|mu|an)-([1-9]\\d*)$`);
   const places = json.places ?? [];
   if (!Array.isArray(places)) fail('catalogue: places must be an array');
   const seen = new Set();

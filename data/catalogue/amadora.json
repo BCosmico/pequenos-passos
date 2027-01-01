@@ -5,7 +5,9 @@
   "source": "amadoraOsm",
   "idSeq": {
     "pi": 25,
-    "jd": 0
+    "jd": 9,
+    "bb": 1,
+    "mu": 1
   },
   "bbox": {
     "minLon": -9.28,
@@ -687,6 +689,160 @@
       "credit": "OpenStreetMap contributors (ODbL)",
       "changes": "Name copied unchanged from park way 182612817. The park's own geometry is not published; the pin is the playground's, not the park's.",
       "providerUpdated": "2026-12-20",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-470079393-library": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/470079393",
+      "originalId": {
+        "type": "way",
+        "id": 470079393
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from amenity=library.",
+      "providerUpdated": "2023-08-21",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-813659353-museum": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/813659353",
+      "originalId": {
+        "type": "way",
+        "id": 813659353
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from tourism=museum.",
+      "providerUpdated": "2026-11-11",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-537529306-park": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/537529306",
+      "originalId": {
+        "type": "way",
+        "id": 537529306
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2020-02-15",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-710382275-park": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/710382275",
+      "originalId": {
+        "type": "way",
+        "id": 710382275
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2022-12-30",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1212085294-park": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1212085294",
+      "originalId": {
+        "type": "way",
+        "id": 1212085294
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2023-11-28",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-626853989-park": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/626853989",
+      "originalId": {
+        "type": "way",
+        "id": 626853989
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-04-27",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-537529308-park": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/537529308",
+      "originalId": {
+        "type": "way",
+        "id": 537529308
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-09-20",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1316823464-park": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/1316823464",
+      "originalId": {
+        "type": "way",
+        "id": 1316823464
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-09-20",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-475059657-park": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/475059657",
+      "originalId": {
+        "type": "way",
+        "id": 475059657
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2024-09-28",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-336723775-park": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/336723775",
+      "originalId": {
+        "type": "way",
+        "id": 336723775
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2023-05-30",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-484796333-park": {
+      "source": "amadoraOsm",
+      "url": "https://www.openstreetmap.org/way/484796333",
+      "originalId": {
+        "type": "way",
+        "id": 484796333
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = centre of the mapped object, rounded to 5 decimals; not an entrance. Kind from leisure=park or garden.",
+      "providerUpdated": "2026-05-05",
       "snapshot": "2027-01-01",
       "reviewed": "2027-01-01"
     }
@@ -1703,6 +1859,391 @@
         ],
         "setting": [
           "ev-way-1105415054"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "am-bb-1",
+      "status": "active",
+      "kind": "library",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 470079393,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Biblioteca Municipal Fernando Piteira Santos",
+        "lat": 38.75253,
+        "lon": -9.23324,
+        "setting": "indoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-470079393-library"
+        ],
+        "location": [
+          "ev-way-470079393-library"
+        ],
+        "kind": [
+          "ev-way-470079393-library"
+        ],
+        "setting": [
+          "ev-way-470079393-library"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "am-mu-1",
+      "status": "active",
+      "kind": "museum",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 813659353,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Casa Roque Gameiro",
+        "lat": 38.75791,
+        "lon": -9.24235,
+        "setting": "indoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-813659353-museum"
+        ],
+        "location": [
+          "ev-way-813659353-museum"
+        ],
+        "kind": [
+          "ev-way-813659353-museum"
+        ],
+        "setting": [
+          "ev-way-813659353-museum"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "am-jd-1",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 537529306,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Caracol do Victor",
+        "lat": 38.73474,
+        "lon": -9.20787,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-537529306-park"
+        ],
+        "location": [
+          "ev-way-537529306-park"
+        ],
+        "kind": [
+          "ev-way-537529306-park"
+        ],
+        "setting": [
+          "ev-way-537529306-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "am-jd-2",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 710382275,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Carvalho Araújo",
+        "lat": 38.74697,
+        "lon": -9.21884,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-710382275-park"
+        ],
+        "location": [
+          "ev-way-710382275-park"
+        ],
+        "kind": [
+          "ev-way-710382275-park"
+        ],
+        "setting": [
+          "ev-way-710382275-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "am-jd-3",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1212085294,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim da Casa Roque Gameiro",
+        "lat": 38.75783,
+        "lon": -9.24243,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1212085294-park"
+        ],
+        "location": [
+          "ev-way-1212085294-park"
+        ],
+        "kind": [
+          "ev-way-1212085294-park"
+        ],
+        "setting": [
+          "ev-way-1212085294-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "am-jd-4",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 626853989,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Luís de Camões",
+        "lat": 38.76558,
+        "lon": -9.21403,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-626853989-park"
+        ],
+        "location": [
+          "ev-way-626853989-park"
+        ],
+        "kind": [
+          "ev-way-626853989-park"
+        ],
+        "setting": [
+          "ev-way-626853989-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "am-jd-5",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 537529308,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Porta do Viveiro de Alfragide",
+        "lat": 38.73947,
+        "lon": -9.20764,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-537529308-park"
+        ],
+        "location": [
+          "ev-way-537529308-park"
+        ],
+        "kind": [
+          "ev-way-537529308-park"
+        ],
+        "setting": [
+          "ev-way-537529308-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "am-jd-6",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 1316823464,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque do Casal do Zambujal",
+        "lat": 38.73666,
+        "lon": -9.20859,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1316823464-park"
+        ],
+        "location": [
+          "ev-way-1316823464-park"
+        ],
+        "kind": [
+          "ev-way-1316823464-park"
+        ],
+        "setting": [
+          "ev-way-1316823464-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "am-jd-7",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 475059657,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Professor Doutor António Flores",
+        "lat": 38.74715,
+        "lon": -9.23254,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-475059657-park"
+        ],
+        "location": [
+          "ev-way-475059657-park"
+        ],
+        "kind": [
+          "ev-way-475059657-park"
+        ],
+        "setting": [
+          "ev-way-475059657-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "am-jd-8",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 336723775,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Urbano da Buraca",
+        "lat": 38.74515,
+        "lon": -9.20945,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-336723775-park"
+        ],
+        "location": [
+          "ev-way-336723775-park"
+        ],
+        "kind": [
+          "ev-way-336723775-park"
+        ],
+        "setting": [
+          "ev-way-336723775-park"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "am-jd-9",
+      "status": "active",
+      "kind": "park",
+      "ids": [
+        {
+          "source": "amadoraOsm",
+          "type": "way",
+          "id": 484796333,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Urbano do Alto da Cabreira",
+        "lat": 38.72473,
+        "lon": -9.21111,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-484796333-park"
+        ],
+        "location": [
+          "ev-way-484796333-park"
+        ],
+        "kind": [
+          "ev-way-484796333-park"
+        ],
+        "setting": [
+          "ev-way-484796333-park"
         ]
       },
       "rejected": [],

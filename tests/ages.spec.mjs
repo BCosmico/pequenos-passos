@@ -98,7 +98,7 @@ test.describe('UI', () => {
   });
 
   test('unknown ages stay hidden and counted', async ({ page }) => {
-    const unknown = cascais.filter((p) => !p.ages.length).length;
+    const unknown = places.filter((p) => p.municipality === 'Cascais' && !p.ages.length).length;
     expect(unknown).toBeGreaterThan(0);
     await page.click('[data-age=baby]');
     // Only places with NO age data count as "hidden: age not confirmed"; places with other known ages are simply filtered out.

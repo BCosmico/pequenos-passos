@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T17:52:12.689Z",
+  "generatedAt": "2027-01-01T22:40:34.342Z",
   "sources": {
     "lisbonPlay": {
       "ok": true,
@@ -17,7 +17,7 @@
       "lastGood": {
         "candidates": 220,
         "eligible": 217,
-        "at": "2027-01-01T17:52:12.689Z",
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -42,7 +42,7 @@
       "lastGood": {
         "candidates": 147,
         "eligible": 142,
-        "at": "2027-01-01T17:52:12.689Z",
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -91,7 +91,7 @@
       "lastGood": {
         "candidates": 146,
         "eligible": 117,
-        "at": "2027-01-01T17:52:12.689Z",
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -282,7 +282,64 @@
       "lastGood": {
         "candidates": 186,
         "eligible": 15,
-        "at": "2027-01-01T17:52:12.689Z",
+        "at": "2027-01-01T22:40:34.342Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null,
+      "review": []
+    },
+    "lisbonMuseums": {
+      "ok": true,
+      "records": 63,
+      "candidates": 63,
+      "kept": 63,
+      "license": "cc-zero",
+      "withheld": {},
+      "status": "ok",
+      "fallbackReason": null,
+      "lastGood": {
+        "candidates": 63,
+        "eligible": 63,
+        "at": "2027-01-01T22:40:34.342Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null,
+      "review": []
+    },
+    "cascaisCulture": {
+      "ok": true,
+      "records": 23,
+      "candidates": 23,
+      "kept": 23,
+      "license": "cc-by",
+      "withheld": {},
+      "status": "ok",
+      "fallbackReason": null,
+      "lastGood": {
+        "candidates": 23,
+        "eligible": 23,
+        "at": "2027-01-01T22:40:34.342Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null,
+      "review": []
+    },
+    "oeirasCulture": {
+      "ok": true,
+      "records": 9,
+      "candidates": 9,
+      "kept": 9,
+      "license": "cc-by",
+      "withheld": {},
+      "status": "ok",
+      "fallbackReason": null,
+      "lastGood": {
+        "candidates": 9,
+        "eligible": 9,
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -291,18 +348,38 @@
     },
     "amadoraOsm": {
       "ok": true,
-      "records": 25,
-      "candidates": 25,
-      "kept": 25,
+      "records": 36,
+      "candidates": 36,
+      "kept": 36,
       "license": "ODbL-1.0",
       "withheld": {},
       "catalogue": 1,
       "status": "ok",
       "fallbackReason": null,
       "lastGood": {
-        "candidates": 25,
-        "eligible": 25,
-        "at": "2027-01-01T17:52:12.689Z",
+        "candidates": 36,
+        "eligible": 36,
+        "at": "2027-01-01T22:40:34.342Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null,
+      "review": []
+    },
+    "cascaisOsm": {
+      "ok": true,
+      "records": 49,
+      "candidates": 49,
+      "kept": 49,
+      "license": "ODbL-1.0",
+      "withheld": {},
+      "catalogue": 1,
+      "status": "ok",
+      "fallbackReason": null,
+      "lastGood": {
+        "candidates": 49,
+        "eligible": 49,
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -311,18 +388,18 @@
     },
     "lisboaOsm": {
       "ok": true,
-      "records": 16,
-      "candidates": 16,
-      "kept": 16,
+      "records": 17,
+      "candidates": 17,
+      "kept": 17,
       "license": "ODbL-1.0",
       "withheld": {},
       "catalogue": 1,
       "status": "ok",
       "fallbackReason": null,
       "lastGood": {
-        "candidates": 16,
-        "eligible": 16,
-        "at": "2027-01-01T17:52:12.689Z",
+        "candidates": 17,
+        "eligible": 17,
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -331,18 +408,18 @@
     },
     "oeirasOsm": {
       "ok": true,
-      "records": 19,
-      "candidates": 19,
-      "kept": 19,
+      "records": 50,
+      "candidates": 50,
+      "kept": 50,
       "license": "ODbL-1.0",
       "withheld": {},
       "catalogue": 1,
       "status": "ok",
       "fallbackReason": null,
       "lastGood": {
-        "candidates": 19,
-        "eligible": 19,
-        "at": "2027-01-01T17:52:12.689Z",
+        "candidates": 50,
+        "eligible": 50,
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -359,7 +436,7 @@
       "lastGood": {
         "candidates": 6,
         "eligible": 6,
-        "at": "2027-01-01T17:52:12.689Z",
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,

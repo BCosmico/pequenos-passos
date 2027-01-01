@@ -35,6 +35,10 @@ A removed page preserves unaffected records. An expired workshop disappears from
 
 A [verificação de espaços interiores](../workstreams/indoor/recheck.md) separa a atividade do edifício. O Laser Maze tem indicação de interior e idade mínima de seis anos. Não se aplica essa indicação ao resto do Playbowling. Não foram ativadas novas fontes. Para Cascais, a lista vazia de eventos remete para a agenda infantil municipal. Os [pedidos de autorização](../workstreams/cascais-events/permission-request.md) são rascunhos.
 
+## Museums, libraries and parks in every municipality (plan 016)
+
+Added 1 January 2027. Importer feeds: Lisbon [museums](https://dados.gov.pt/datasets/museus) (CC0), Cascais [cultural facilities](https://dados.gov.pt/datasets/geocascais-equipamentocultural) (CC BY: museums, museum rooms, memorial houses, libraries that are not school libraries, toy libraries) and Oeiras [culture and leisure](https://dados.gov.pt/datasets/equipamentos-de-utilizacao-coletiva-cultura-lazer-e-turismo) (CC BY: operating libraries, museums, the toy library and the aquarium; coordinates are EPSG:3763 and converted by `scripts/tm06.mjs`). OpenStreetMap fills only what no council layer has; see the [plan](../plans/016-coverage.md) and [verdicts](../workstreams/coverage/review.md). No reusable source was found for a toy library in Lisbon or Amadora, or for animal visits in Cascais or Amadora.
+
 ## Amadora · OpenStreetMap catalogue (plan 009)
 
 Reviewed 17 December 2026, extended 1 January 2027 by [plan 014](#oeiras-and-lisbon--openstreetmap-beside-council-data-plan-014). Covers Amadora's playgrounds and the parks that contain them. Events, indoor places and local weather are not covered.

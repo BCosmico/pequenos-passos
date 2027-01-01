@@ -37,8 +37,8 @@ const accessUnclear = new Set([
 ]);
 
 // Prefix -> municipality for reviewed catalogue rows. Callers may extend it (opts.municipalities).
-export const MUNICIPALITY_PREFIXES = Object.freeze({ lx: 'Lisboa', cs: 'Cascais', am: 'Amadora' });
-const KINDS = new Set(['playground', 'park', 'library']);
+export const MUNICIPALITY_PREFIXES = Object.freeze({ lx: 'Lisboa', cs: 'Cascais', am: 'Amadora', oe: 'Oeiras' });
+const KINDS = new Set(['playground', 'park', 'library', 'museum', 'ludoteca', 'animals', 'indoorplay']);
 
 // Reviewed rows come from the catalogue loader (data/catalogue). They skip the Lisbon-specific name rules
 // but keep structural checks. Fail closed: a row is reviewed only if its ID is in opts.reviewed.
@@ -52,7 +52,10 @@ function reviewedReason(p, municipalities) {
 
 function reason(p, ids) {
   if (!p.name?.trim() || !/-\d+$/.test(p.id)) return 'invalid';
+  if (['museum', 'ludoteca', 'animals'].includes(p.kind)) return;
   if (p.kind === 'library') {
+    // Only Lisbon's network documents family areas; elsewhere the card says activities are not confirmed.
+    if (!p.id.startsWith('lx-')) return;
     if (familyBranches.get(p.id) !== p.name) return 'family-area-unverified';
   } else if (p.kind === 'playground') {
     if (/\bda (escola|eb\d*)\b/i.test(p.name)) return 'school-access-unverified';
@@ -78,7 +81,7 @@ export function auditPlaces(rows, opts = {}) {
   for (const p of rows) {
     const why = reviewed.has(p.id) ? reviewedReason(p, municipalities) : reason(p, ids);
     if (why) withheld[p.id] = why;
-    else places.push(p.kind === 'library' ? { ...p, website: familyArea } : p);
+    else places.push(p.kind === 'library' && !reviewed.has(p.id) && p.id.startsWith('lx-') ? { ...p, website: familyArea } : p);
   }
   return { places, withheld };
 }

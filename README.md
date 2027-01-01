@@ -1,10 +1,12 @@
 # Pequenos Passos — family outings in Portugal
 
-[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.8.0 · 1 January 2027
+[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.9.0 · 1 January 2027
 
 [Parallel work plans](plans/README.md) · [Agent coordination](docs/agents.md) · [Publication audit](docs/audit.md) · [Amenities](docs/amenities.md) · [Moderation](docs/moderation.md)
 
 ## Status
+
+[Plan 016](plans/016-coverage.md#resume-here) gives Lisbon, Cascais, Amadora and Oeiras the same kinds of place in v0.9.0: parks, libraries and museums, plus toy libraries and animal visits where a reusable source lists one. The list grew from 551 to 738 places.
 
 [Plan 014](plans/014-osm-places.md#resume-here) adds 19 playgrounds in Oeiras, 16 in Lisbon and five in Amadora. The 551-place release snapshot includes 60 reviewed OpenStreetMap rows, available with their attribution and licence in the [data extract](public/data/odbl-extract.json). Oeiras and Amadora have playground coverage only, with no events or local forecast.
 

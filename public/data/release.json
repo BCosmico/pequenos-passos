@@ -4,12 +4,12 @@
   "runAttempt": 1,
   "sha": null,
   "ref": null,
-  "generatedAt": "2027-01-01T17:52:12.689Z",
+  "generatedAt": "2027-01-01T22:40:34.342Z",
   "files": {
     "places.json": {
-      "sha256": "66f4985d309507ab4592cc625c01314710e6786a727005615d76ae019e875f8f",
-      "bytes": 216527,
-      "count": 551
+      "sha256": "c41b94b52a23c06ae3633bc25643e06f53104159771fab4575737ac8ed17132e",
+      "bytes": 287153,
+      "count": 738
     },
     "events.json": {
       "sha256": "a5cdc59092505ad6899ab9b992558e1fa86c8273a5049161e94665fb51af2157",
@@ -17,20 +17,21 @@
       "count": 6
     },
     "coverage.json": {
-      "sha256": "a0fb45c9862fe6f2e52c0ea1fc91d44eea509c141a609c7f05ce1aafa1a62434",
-      "bytes": 13419
+      "sha256": "21d100394c5ecc6418dec4f03c9888b604c0bd532b65757c2fa9cc9249bbc5cc",
+      "bytes": 15179
     },
     "odbl-extract.json": {
-      "sha256": "6d758f335bdb8d1863cef391a234060525bc1df0428fea2a4482a448ad5643cf",
-      "bytes": 21960,
-      "count": 60
+      "sha256": "7eebcab3ba9b88d50dde3ad2b5f6a2c1831acbde0812233af4cb5356dac5c313",
+      "bytes": 53864,
+      "count": 152
     }
   },
   "catalogue": {
-    "sources.json": "56ba168e04b2fa8aa6a9c65c59dd54d87d9b0c2df7dd838d9226772a0e180bb7",
-    "amadora.json": "cad4949c89ad9442dcc3a7ebd65d00c244f1fe626d55b3448273d6659b905da2",
-    "lisboa-osm.json": "9e3f93184fd3e796314aac17587eb8ee2e2e1b83254bd38ba5ab2651cc3aed86",
-    "oeiras.json": "973229ecde5b6760729137f64db0eb2bda59725a2006387f8e39c83aec6ee06f"
+    "sources.json": "bc3bfc1ebd17e7b5555d871fc3a17a53d0d8a7cd8027f808a2a3351c9c75bd77",
+    "amadora.json": "b563d6e0c5544e5ca2913d24587a33fbe909c8387ec01c2cf0c37e8885d32c38",
+    "cascais-osm.json": "0a93f3540d825a14ce44a08558c2ed0865a1527b34a86d1c8f4a757e48343f35",
+    "lisboa-osm.json": "8fd14dfb3a47d129d7bea7ea58a127b33dd92d626a112a9ea8ac56b997c2be97",
+    "oeiras.json": "7a8e06b882861afe59475b09e3a7c79e3901028ee10752c04e89074741ed514c"
   },
   "sources": {
     "lisbonPlay": {
@@ -38,7 +39,7 @@
       "lastGood": {
         "candidates": 220,
         "eligible": 217,
-        "at": "2027-01-01T17:52:12.689Z",
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -49,7 +50,7 @@
       "lastGood": {
         "candidates": 147,
         "eligible": 142,
-        "at": "2027-01-01T17:52:12.689Z",
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -60,7 +61,7 @@
       "lastGood": {
         "candidates": 146,
         "eligible": 117,
-        "at": "2027-01-01T17:52:12.689Z",
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -71,7 +72,40 @@
       "lastGood": {
         "candidates": 186,
         "eligible": 15,
-        "at": "2027-01-01T17:52:12.689Z",
+        "at": "2027-01-01T22:40:34.342Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null
+    },
+    "lisbonMuseums": {
+      "status": "ok",
+      "lastGood": {
+        "candidates": 63,
+        "eligible": 63,
+        "at": "2027-01-01T22:40:34.342Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null
+    },
+    "cascaisCulture": {
+      "status": "ok",
+      "lastGood": {
+        "candidates": 23,
+        "eligible": 23,
+        "at": "2027-01-01T22:40:34.342Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null
+    },
+    "oeirasCulture": {
+      "status": "ok",
+      "lastGood": {
+        "candidates": 9,
+        "eligible": 9,
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -80,9 +114,20 @@
     "amadoraOsm": {
       "status": "ok",
       "lastGood": {
-        "candidates": 25,
-        "eligible": 25,
-        "at": "2027-01-01T17:52:12.689Z",
+        "candidates": 36,
+        "eligible": 36,
+        "at": "2027-01-01T22:40:34.342Z",
+        "runId": "local"
+      },
+      "consecutiveFailures": 0,
+      "lastFailure": null
+    },
+    "cascaisOsm": {
+      "status": "ok",
+      "lastGood": {
+        "candidates": 49,
+        "eligible": 49,
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -91,9 +136,9 @@
     "lisboaOsm": {
       "status": "ok",
       "lastGood": {
-        "candidates": 16,
-        "eligible": 16,
-        "at": "2027-01-01T17:52:12.689Z",
+        "candidates": 17,
+        "eligible": 17,
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -102,9 +147,9 @@
     "oeirasOsm": {
       "status": "ok",
       "lastGood": {
-        "candidates": 19,
-        "eligible": 19,
-        "at": "2027-01-01T17:52:12.689Z",
+        "candidates": 50,
+        "eligible": 50,
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -115,7 +160,7 @@
       "lastGood": {
         "candidates": 6,
         "eligible": 6,
-        "at": "2027-01-01T17:52:12.689Z",
+        "at": "2027-01-01T22:40:34.342Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
