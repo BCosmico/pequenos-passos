@@ -487,14 +487,25 @@ import community from '../../scripts/community.mjs';
       }
       // Results that arrive late (location, retry) redraw the list: keep the user's place in it.
       function keepFocus(redraw: () => void) {
-        const at = document.activeElement, card = at?.closest('#list .card');
+        const at = document.activeElement as HTMLElement | null, card = at?.closest('#list .card'), group = at?.dataset.openFilter;
         const stops = (c?: Element | null) => [...(c?.querySelectorAll<HTMLElement>('a, button, summary, input, textarea, select') ?? [])];
-        const id = card?.querySelector<HTMLElement>('.heart')?.dataset.fav, i = stops(card).indexOf(at as HTMLElement);
+        const id = card?.querySelector<HTMLElement>('.heart')?.dataset.fav, i = stops(card).indexOf(at!);
+        const caret = at instanceof HTMLTextAreaElement ? [at.selectionStart, at.selectionEnd] : null;
         redraw();
-        if (!card || card.isConnected) return;
+        if (!at || at.isConnected) return;
+        if (group) return $(`[data-open-filter="${group}"]`).focus({ preventScroll: true });
+        if (!card) return;
         const heart = [...document.querySelectorAll<HTMLElement>('#list .heart')].find((h) => h.dataset.fav === id);
-        const again = stops(heart?.closest('.card'))[i];
-        again ? again.focus({ preventScroll: true }) : focusOn($('#status'));
+        const next = heart?.closest('.card');
+        const restore = () => {
+          const again = stops(next)[i];
+          if (!again) return focusOn($('#status'));
+          again.focus({ preventScroll: true });
+          if (caret && again instanceof HTMLTextAreaElement) again.setSelectionRange(caret[0], caret[1]);
+        };
+        // The note editor is rebuilt by its own toggle event, which fires after this redraw.
+        const notes = at.closest('form') && next?.querySelector<HTMLDetailsElement>('[data-community] details');
+        if (notes) notes.addEventListener('toggle', restore, { once: true }); else restore();
       }
       new ResizeObserver(() => { document.documentElement.style.scrollPaddingTop = Math.max(88, $('.top').offsetHeight + 16) + 'px'; }).observe($('.top'));
 
@@ -600,9 +611,9 @@ import community from '../../scripts/community.mjs';
         else if (el.id === 'clear') { clearFilters(); focusOn($('#status')); }
         else if (el.id === 'retry') {
           const inEvents = !!el.closest('#events');
-          load().then(() => {
-            // Move focus only if the button went away, not if the user has moved on.
-            if (document.activeElement && document.activeElement !== document.body) return;
+          el.focus();
+          load().then((onRetry) => {
+            if (!onRetry) return; // the user has moved on
             focusOn(document.getElementById('retry') ?? (inEvents && !$('#events').hidden ? $('#events-title') : $('#status')));
           });
         }
@@ -647,7 +658,9 @@ import community from '../../scripts/community.mjs';
       syncPressed();
       // Each dataset loads on its own: one failing file must not take the other offline.
       const loaded = { places: false, events: false };
-      async function load() {
+      let loading: Promise<boolean> | undefined; // one request at a time, however often retry is tapped
+      const load = () => loading ??= fetchData().finally(() => { loading = undefined; });
+      async function fetchData() {
         // A retry asks only for what is missing, so it cannot break data already on screen.
         const get = async (key: 'places' | 'events') => {
           if (loaded[key]) return;
@@ -661,7 +674,9 @@ import community from '../../scripts/community.mjs';
           failed[key] = !loaded[key];
         };
         await Promise.all([get('places'), get('events')]);
+        const onRetry = document.activeElement?.id === 'retry';
         keepFocus(applyLang);
+        return onRetry;
       }
       load();
     </script>

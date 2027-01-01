@@ -1,12 +1,20 @@
 # 012 · Filter summary and events strip
 
-P1 · Planned · Unassigned · 1 January 2027
+P1 · Implemented, not published · 1 January 2027
 
 ## Resume here
 
-Nothing is implemented. The owner approved option C as an interactive prototype on 1 January 2027. Next action: run the dev-team setup approval, then start slice S1.
+Slices S1–S4 are complete on local branch `t3/plano-012-resumo-de-filtros-dev-team`, prepared as v0.5.0. Nothing is pushed, tagged or deployed. Next action: the owner decides whether to publish. To publish, check that `main` has not moved, merge, push, tag `v0.5.0` and verify the live site.
 
-Baseline: v0.4.0 at `c5924c9`. Branch `plan/012-filter-summary` holds this plan. Releasing needs the owner's approval, because every push to `main` deploys.
+Baseline: v0.4.0 at `c5924c9`. Releasing needs the owner's approval, because every push to `main` deploys.
+
+## Result
+
+- **Checks** — build and the full Playwright suite pass (286 tests). In Portuguese the first event starts at 218 px with filters closed, at 360 and 412 px.
+- **Review** — an independent reviewer found seven issues. Six were fixed with regression tests or stricter assertions: clock-change dates, an unreachable date filter, damaged saved ages, a retry that broke loaded data, late callbacks, and repeated announcements. A second pass on the fixes found four rarer retry and focus cases. These are fixed with regression tests, without a third review.
+- **Kept as is** — with Saved on and no favourites, "Ver todas as idades" is not offered, because clearing ages cannot produce a result.
+- **Choices made while building** — the full events list is titled "Próximos eventos"; "Ver todos" shows a count only for confirmed events; a search hides the no-events line for an area; "Limpar" also turns off saved and near me.
+- **Not checked** — a real phone and screen reader speech.
 
 Build the prototype to compare against: `node workstreams/filter-summary/build-prototype.cjs <output path outside the repo>`. It is a reference for layout and wording. Where it differs from this plan, follow the plan.
 
@@ -70,12 +78,13 @@ Keep every existing data rule assertion. Where a test used the events tab, asser
 
 ## Acceptance
 
-- [ ] Decisions 1–14 hold in PT and EN, light and dark.
-- [ ] Keyboard and screen reader: panel state exposed with `aria-expanded`, focus never lost or hidden under the sticky header, strip reachable by keyboard.
-- [ ] Build and the full Playwright suite pass on the integrated branch.
-- [ ] Independent review findings are resolved or recorded.
-- [ ] `README.md`, `AGENTS.md`, `docs/architecture.md` and this plan describe the new page.
-- [ ] Version 0.5.0 prepared. Push, tag and deploy only after the owner approves.
+- [x] Decisions 1–14 hold in PT and EN, light and dark.
+- [x] Keyboard and screen reader: panel state exposed with `aria-expanded`, focus never lost or hidden under the sticky header, strip reachable by keyboard.
+- [x] Build and the full Playwright suite pass on the integrated branch.
+- [x] Independent review findings are resolved or recorded.
+- [x] `README.md`, `AGENTS.md`, `docs/architecture.md` and this plan describe the new page.
+- [x] Version 0.5.0 prepared.
+- [ ] Push, tag and deploy after the owner approves.
 
 ## Constraints, cost and recovery
 

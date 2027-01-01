@@ -697,3 +697,58 @@ test('the full list is titled as upcoming, and a search hides the no-events line
   await page.fill('#q', 'Charlie');
   await expect(page.locator('#events')).toBeHidden();
 });
+
+// A location answer and an events answer that the test releases by hand.
+const lateLocation = (page) => page.addInitScript(() => {
+  navigator.geolocation.getCurrentPosition = (ok) => { window.locate = () => ok({ coords: { latitude: 38.7, longitude: -9.15 } }); };
+});
+
+test('two retry taps send one request', async ({ page }) => {
+  await open(page, { fail: { events: true } });
+  let release, calls = 0;
+  const gate = new Promise((done) => { release = done; });
+  await page.route('**/data/events.json', async (r) => { calls++; await gate; await r.fulfill({ json: EVENTS }); });
+  await page.click('#retry');
+  await page.click('#retry');
+  release();
+  await expectIds(strip(page), THIS_WEEK);
+  expect(calls).toBe(1);
+  await expect(page.locator('#events-title')).toBeFocused(); // the focused button is gone
+});
+
+test('a slow retry leaves focus alone after the user clicks elsewhere', async ({ page }) => {
+  await open(page, { fail: { events: true } });
+  let release;
+  const gate = new Promise((done) => { release = done; });
+  await page.route('**/data/events.json', async (r) => { await gate; await r.fulfill({ json: EVENTS }); });
+  await page.click('#retry');
+  await page.locator('#list h3').first().click();
+  release();
+  await expectIds(strip(page), THIS_WEEK);
+  await expect(page.locator('#events-title')).not.toBeFocused();
+});
+
+test('a late location keeps a note being written, with its cursor', async ({ page }) => {
+  await lateLocation(page);
+  await open(page);
+  await pick(page, '#near');
+  const host = page.locator('#list [data-community=p-c]');
+  await host.locator('summary').click();
+  await host.locator('textarea').fill('Boa sombra');
+  await host.locator('textarea').evaluate((el) => el.setSelectionRange(3, 3));
+  await page.evaluate(() => window.locate());
+  await expect(page.locator('#near')).toHaveAttribute('aria-pressed', 'true');
+  await expect(host.locator('textarea')).toBeFocused();
+  await expect(host.locator('textarea')).toHaveValue('Boa sombra');
+  expect(await host.locator('textarea').evaluate((el) => el.selectionStart)).toBe(3);
+});
+
+test('a late location keeps focus in the filter sentence', async ({ page }) => {
+  await lateLocation(page);
+  await open(page);
+  await pick(page, '#near');
+  await page.locator('[data-open-filter=age]').focus();
+  await page.evaluate(() => window.locate());
+  await expect(page.locator('#near')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-open-filter=age]')).toBeFocused();
+});

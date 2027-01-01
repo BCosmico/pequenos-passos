@@ -1,6 +1,6 @@
 # Pequenos Passos — family outings in Portugal
 
-[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.4.0 · 20 December 2026 (place illustrations, plan 011)
+[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.5.0 · 1 January 2027 (filter sentence and events strip, plan 012)
 
 [Parallel work plans](plans/README.md) · [Agent coordination](docs/agents.md) · [Publication audit](docs/audit.md) · [Amenities](docs/amenities.md) · [Moderation](docs/moderation.md)
 
@@ -8,7 +8,7 @@
 
 GitHub Pages remains the host. [009 · Amadora expansion](plans/009-municipality-expansion.md) shipped in v0.3.0 on 17 December 2026. It adds a reviewed catalogue (`data/catalogue/`) with evidence per field and 20 Amadora playgrounds from OpenStreetMap (ODbL). Refreshes now recover from the last verified deployment. [011 · Place thumbnails and photo links](plans/011-place-images.md#resume-here) adds local illustrations, external Maps searches and a build-time Lisbon forecast. Live Maps destination checks remain open. [010 · Cloudflare hosting and D1](plans/010-cloudflare.md#resume-here) is deferred. See the [ads review](docs/sources.md#advertising-review) before monetisation.
 
-[012 · Filter summary and events strip](plans/012-filter-summary.md#resume-here) is planned after user feedback on the filters.
+[012 · Filter summary and events strip](plans/012-filter-summary.md#resume-here) replaces the Locais and Eventos tabs with one page after user feedback: a filter sentence that opens a panel, a strip with this week's events, then places. It is prepared as v0.5.0 and not yet deployed.
 
 [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) supersedes 001. Live intake remains unconfirmed. Plans 002–007 are complete.
 
