@@ -8,8 +8,8 @@ const valid = new Map([
   ['stroller', ['easy', 'difficult', 'accessible', 'no']],
   ['cafe', ['onsite', 'nearby', 'view', 'none']],
 ]);
-// Optional route-status code for a pushchair fact (plan 003). It only labels the card; the filter
-// still uses `value`. Codes match LABELS in index.astro.
+// Optional route-status code for a pushchair fact (plan 003). Recorded evidence only, not displayed; the filter
+// uses `value`. See docs/amenities.md.
 const routeCodes = ['entrance_only', 'entrance_only_sand'];
 const isDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) &&
   Number.isFinite(Date.parse(value)) && new Date(value).toISOString().startsWith(value);

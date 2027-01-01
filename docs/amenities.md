@@ -1,5 +1,7 @@
 # Family facilities and access
 
+Cards no longer show these facts (owner decision, 1 January 2027: the "Planear a visita" section was confusing). The data powers the four filters and the hot-day shade suggestion. The filter panel warns that a pushchair entrance or shade on site may not extend to the play area.
+
 The 15 December 2026 review recorded 70 facts for 53 published listings. These are checks of source material. No on-site visits took place. Two play areas in one park can share the same facilities, so the counts below refer to listings.
 
 | Filter | Listings with evidence | What a match means |
@@ -14,13 +16,13 @@ The 15 December 2026 review recorded 70 facts for 53 published listings. These a
 1. Match the ID in `public/data/places.json` against the operator's name, locality and address or coordinates. For a play area inside a park, verify that it belongs to that park. Do not copy amenities to other places with similar names.
 2. Check each attribute independently. A generic ramp, a restaurant or a photo of trees alone cannot establish pushchair suitability, a café or shade. Keep the field absent when evidence is missing or disputed.
 3. Edit `data/amenities.json` under that ID. Each attribute requires an allowed `value` from `scripts/community.mjs`, an HTTPS source `url`, a Lisbon calendar date `checked` in YYYY-MM-DD format and a short Portuguese paraphrase in `evidence`. Record the review date, even for an older publication. A successful scheduled import does not renew the review.
-4. Run `node scripts/community.mjs` to validate the fields, then `npx playwright test`. Check the published card in both languages and follow the source link. Review any IDs that disappear after an import. The build skips those IDs. If a location changes, review its facts before using the same ID again.
+4. Run `node scripts/community.mjs` to validate the fields, then `npx playwright test`. Open the source `url` yourself and check that the listing appears under the matching filter. Review any IDs that disappear after an import. The build skips those IDs. If a location changes, review its facts before using the same ID again.
 
-## Pushchair route label (plan 003)
+## Pushchair route codes (plan 003)
 
-The filter is unchanged: a confirmed pushchair entrance qualifies. When the evidence covers only the entrance, the card adds a short label so nobody reads it as a confirmed route to the play area. Add `route` to the `stroller` fact together with `scope` (who the source says the entrance serves, and where) and `published` (the source's own date, YYYY-MM-DD). `scripts/community.mjs` rejects a `route` on any other field, an unknown code, or a missing `scope` or `published`.
+The filter is unchanged: a confirmed pushchair entrance qualifies. When the evidence covers only the entrance, record that in the data. The site no longer displays these codes. Add `route` to the `stroller` fact together with `scope` (who the source says the entrance serves, and where) and `published` (the source's own date, YYYY-MM-DD). `scripts/community.mjs` rejects a `route` on any other field, an unknown code, or a missing `scope` or `published`.
 
-| `route` | Portuguese | English |
+| `route` | Meaning in Portuguese | English |
 | --- | --- | --- |
 | `entrance_only` | Entrada com carrinho confirmada; percurso até ao parque infantil por confirmar | Pushchair entrance confirmed; route to the playground not confirmed |
 | `entrance_only_sand` | Entrada com carrinho confirmada, depois areia; percurso por confirmar | Pushchair entrance confirmed, then sand; route not confirmed |

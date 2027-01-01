@@ -99,7 +99,7 @@ test('plan 002: broken or private storage does not break the app', async ({ page
   await expect(page.locator('.card').first()).toBeVisible();
 });
 
-test('plan 003: Ribeira dos Mochos shows the entrance-only label in PT and EN and still passes the filter', async ({ page }) => {
+test('plan 003: Ribeira dos Mochos passes the pushchair filter', async ({ page }) => {
   await page.route('**/forecast.json', r => r.fulfill({ json: { data: [{ forecastDate: today(), precipitaProb: '0' }] } }));
   await page.goto('./');
   await openAmenities(page);
@@ -108,12 +108,6 @@ test('plan 003: Ribeira dos Mochos shows the entrance-only label in PT and EN an
   await page.fill('#q', 'Ribeira dos Mochos');
   const card = page.locator('.card', { hasText: 'Ribeira dos Mochos' });
   await expect(card).toHaveCount(1);
-  const label = card.locator('[data-route=entrance_only_sand]');
-  await expect(label).toHaveText('Entrada com carrinho confirmada, depois areia; percurso por confirmar');
-  await expect(label).not.toContainText(/rampa/i);
-  await page.click('#lang');
-  await expect(label).toHaveText('Pushchair entrance confirmed, then sand; route not confirmed');
-  await expect(label).not.toContainText(/ramp/i);
   // Torre dos Mochos has no such fact: filtered out
   await page.fill('#q', 'Torre dos Mochos');
   await expect(page.locator('.card')).toHaveCount(0);
@@ -139,5 +133,4 @@ test('plan 003: generic ramp or icon evidence never qualifies for the pushchair 
   await openAmenities(page);
   await page.click('[data-amenity=stroller]');
   await expect(page.locator('.card h3')).toHaveText(['entrance']);
-  await expect(page.locator('[data-route=entrance_only]')).toHaveText('Entrada com carrinho confirmada; percurso até ao parque infantil por confirmar');
 });

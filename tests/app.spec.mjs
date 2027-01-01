@@ -64,12 +64,14 @@ test('amenity filters require evidence, combine and work in English on a hot day
     expect(await count(page)).toBe(expected);
   }
   await expect(page.locator('.card h3')).toHaveText('all');
-  await expect(page.locator('.visit a')).toHaveCount(4);
-  await expect(page.locator('.visit a').first()).toHaveAttribute('href', 'https://example.org/data');
+  // Cards carry no facility section. The caveat sits beside the filters.
+  await expect(page.locator('.card').getByText('Planear a visita')).toHaveCount(0);
+  await expect(page.locator('.card').getByText('Entrada com carrinho')).toHaveCount(0);
+  await expect(page.locator('#amenities')).toContainText('não garantem essas condições na zona de brincar');
   await page.click('#lang');
-  await expect(page.locator('.visit')).toContainText('Pushchair entrance');
+  await expect(page.locator('#amenities')).toContainText('may not extend to the play area');
+  await expect(page.locator('.card').getByText('Plan your visit')).toHaveCount(0);
   await expect(page.locator('#active-count')).toHaveText(/^\(?4\)?$/);
-  await expect(page.locator('.visit')).toContainText('Partial');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   // Amenities are place-only filters, and a used banner stays hidden.
   await expect(page.locator('#events-strip li.event')).toHaveCount(1);
