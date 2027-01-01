@@ -1,0 +1,1331 @@
+{
+  "schema": 1,
+  "municipality": "Oeiras",
+  "idPrefix": "oe",
+  "source": "oeirasOsm",
+  "idSeq": {
+    "pi": 19,
+    "jd": 0
+  },
+  "bbox": {
+    "minLon": -9.34,
+    "maxLon": -9.2,
+    "minLat": 38.66,
+    "maxLat": 38.77
+  },
+  "boundary": {
+    "ev": "ev-boundary",
+    "checked": "2027-01-01"
+  },
+  "evidence": {
+    "ev-boundary": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/relation/5400892",
+      "originalId": {
+        "type": "relation",
+        "id": 5400892
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Municipal boundary (admin_level 7, ref:ine 1110, source DGT CAOP 2022) used only to check that each pin lies inside Oeiras. Not published.",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-718390839": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/718390839",
+      "originalId": {
+        "type": "way",
+        "id": 718390839
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged. Pin = area-weighted centroid of playground way 718390839 computed from its node coordinates, rounded to 5 decimals; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2025-09-10",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-733951386": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/733951386",
+      "originalId": {
+        "type": "way",
+        "id": 733951386
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 733951386 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2021-07-13",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-733951382": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/733951382",
+      "originalId": {
+        "type": "way",
+        "id": 733951382
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 733951382. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2019-10-12",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-884902037": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/884902037",
+      "originalId": {
+        "type": "way",
+        "id": 884902037
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 884902037 computed from its node coordinates, rounded to 5 decimals; one of 2 mapped playgrounds in the park (the only one mapped as an area); not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": null,
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-179535214": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/179535214",
+      "originalId": {
+        "type": "way",
+        "id": 179535214
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 179535214. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2026-07-19",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-144636448": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/144636448",
+      "originalId": {
+        "type": "way",
+        "id": 144636448
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 144636448 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2025-09-14",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-144636473": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/144636473",
+      "originalId": {
+        "type": "way",
+        "id": 144636473
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 144636473. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2022-10-19",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-145176169": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/145176169",
+      "originalId": {
+        "type": "way",
+        "id": 145176169
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 145176169 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2012-01-11",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-733951393": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/733951393",
+      "originalId": {
+        "type": "way",
+        "id": 733951393
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 733951393. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2025-07-08",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-213534906": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/213534906",
+      "originalId": {
+        "type": "way",
+        "id": 213534906
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 213534906 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2013-03-28",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-180060361": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/180060361",
+      "originalId": {
+        "type": "way",
+        "id": 180060361
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 180060361. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2023-07-17",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-534176190": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/534176190",
+      "originalId": {
+        "type": "way",
+        "id": 534176190
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 534176190 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2024-09-08",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-179418209": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/179418209",
+      "originalId": {
+        "type": "way",
+        "id": 179418209
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 179418209. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2020-12-21",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-649698193": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/649698193",
+      "originalId": {
+        "type": "way",
+        "id": 649698193
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 649698193 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2024-06-27",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-188626246": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/188626246",
+      "originalId": {
+        "type": "way",
+        "id": 188626246
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 188626246. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2026-04-02",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-682791013": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/682791013",
+      "originalId": {
+        "type": "way",
+        "id": 682791013
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 682791013 computed from its node coordinates, rounded to 5 decimals; one of 2 mapped playgrounds in the park (the larger one, way/682791014, shows only lawn and a water channel at its centroid on the DGT 2025 photo and is not used); not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2020-03-07",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-145336271": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/145336271",
+      "originalId": {
+        "type": "way",
+        "id": 145336271
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 145336271. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2023-10-01",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-732647719": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/732647719",
+      "originalId": {
+        "type": "way",
+        "id": 732647719
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 732647719 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2026-06-07",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-160716985": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/160716985",
+      "originalId": {
+        "type": "way",
+        "id": 160716985
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 160716985. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2024-08-11",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-739047024": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/739047024",
+      "originalId": {
+        "type": "way",
+        "id": 739047024
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 739047024 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2019-10-27",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1132031776": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/1132031776",
+      "originalId": {
+        "type": "way",
+        "id": 1132031776
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 1132031776. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2026-02-28",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-884210156": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/884210156",
+      "originalId": {
+        "type": "way",
+        "id": 884210156
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 884210156 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2020-12-12",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-180110513": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/180110513",
+      "originalId": {
+        "type": "way",
+        "id": 180110513
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 180110513. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2020-12-12",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-884224371": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/884224371",
+      "originalId": {
+        "type": "way",
+        "id": 884224371
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 884224371 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2023-11-28",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-144016381": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/144016381",
+      "originalId": {
+        "type": "way",
+        "id": 144016381
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 144016381. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2026-11-07",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1049136081": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/1049136081",
+      "originalId": {
+        "type": "way",
+        "id": 1049136081
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1049136081 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2022-04-04",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-239523947": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/239523947",
+      "originalId": {
+        "type": "way",
+        "id": 239523947
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 239523947. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2023-01-21",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1132167747": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/1132167747",
+      "originalId": {
+        "type": "way",
+        "id": 1132167747
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1132167747 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2023-01-15",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-141427276": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/141427276",
+      "originalId": {
+        "type": "way",
+        "id": 141427276
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 141427276. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2024-12-28",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1187406179": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/1187406179",
+      "originalId": {
+        "type": "way",
+        "id": 1187406179
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1187406179 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2023-07-04",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1187406190": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/1187406190",
+      "originalId": {
+        "type": "way",
+        "id": 1187406190
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 1187406190. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2023-07-05",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1291717722": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/1291717722",
+      "originalId": {
+        "type": "way",
+        "id": 1291717722
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1291717722 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2024-08-20",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1312202950": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/1312202950",
+      "originalId": {
+        "type": "way",
+        "id": 1312202950
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 1312202950. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2024-08-30",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1452921522": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/1452921522",
+      "originalId": {
+        "type": "way",
+        "id": 1452921522
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1452921522 computed from its node coordinates, rounded to 5 decimals; one of 2 mapped playgrounds in the park (the larger one lies in an enclosed yard by a kindergarten and is not used); not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2026-07-20",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-749197696": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/749197696",
+      "originalId": {
+        "type": "way",
+        "id": 749197696
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 749197696. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2026-09-23",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-1455947035": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/1455947035",
+      "originalId": {
+        "type": "way",
+        "id": 1455947035
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Pin = area-weighted centroid of playground way 1455947035 computed from its node coordinates, rounded to 5 decimals; the only mapped playground in the park; not an entrance. Kind and outdoor setting from leisure=playground.",
+      "providerUpdated": "2025-12-04",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    },
+    "ev-way-218872016": {
+      "source": "oeirasOsm",
+      "url": "https://www.openstreetmap.org/way/218872016",
+      "originalId": {
+        "type": "way",
+        "id": 218872016
+      },
+      "licence": "ODbL-1.0",
+      "credit": "OpenStreetMap contributors (ODbL)",
+      "changes": "Name copied unchanged from park way 218872016. The park's own geometry is not published; the pin is the playground's, not the park's.",
+      "providerUpdated": "2020-12-15",
+      "snapshot": "2027-01-01",
+      "reviewed": "2027-01-01"
+    }
+  },
+  "places": [
+    {
+      "id": "oe-pi-1",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 718390839,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Infantil Jardim da Memória",
+        "lat": 38.73847,
+        "lon": -9.28417,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-718390839"
+        ],
+        "location": [
+          "ev-way-718390839"
+        ],
+        "kind": [
+          "ev-way-718390839"
+        ],
+        "setting": [
+          "ev-way-718390839"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-2",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 733951382,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 733951386,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque D. Pedro V",
+        "lat": 38.7079,
+        "lon": -9.24383,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-733951382"
+        ],
+        "location": [
+          "ev-way-733951386"
+        ],
+        "kind": [
+          "ev-way-733951386"
+        ],
+        "setting": [
+          "ev-way-733951386"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-3",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 179535214,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 884902037,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Municipal de Oeiras",
+        "lat": 38.68955,
+        "lon": -9.31439,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-179535214"
+        ],
+        "location": [
+          "ev-way-884902037"
+        ],
+        "kind": [
+          "ev-way-884902037"
+        ],
+        "setting": [
+          "ev-way-884902037"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-4",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 144636473,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 144636448,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Santa Catarina",
+        "lat": 38.70333,
+        "lon": -9.23888,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-144636473"
+        ],
+        "location": [
+          "ev-way-144636448"
+        ],
+        "kind": [
+          "ev-way-144636448"
+        ],
+        "setting": [
+          "ev-way-144636448"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-5",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 733951393,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 145176169,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim das Tílias",
+        "lat": 38.70938,
+        "lon": -9.24536,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-733951393"
+        ],
+        "location": [
+          "ev-way-145176169"
+        ],
+        "kind": [
+          "ev-way-145176169"
+        ],
+        "setting": [
+          "ev-way-145176169"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-6",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 180060361,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 213534906,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque dos Poetas - Fase I",
+        "lat": 38.70136,
+        "lon": -9.30407,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-180060361"
+        ],
+        "location": [
+          "ev-way-213534906"
+        ],
+        "kind": [
+          "ev-way-213534906"
+        ],
+        "setting": [
+          "ev-way-213534906"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-7",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 179418209,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 534176190,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque dos Poetas - Fase II",
+        "lat": 38.69734,
+        "lon": -9.30104,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-179418209"
+        ],
+        "location": [
+          "ev-way-534176190"
+        ],
+        "kind": [
+          "ev-way-534176190"
+        ],
+        "setting": [
+          "ev-way-534176190"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-8",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 188626246,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 649698193,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Municipal de Paço de Arcos",
+        "lat": 38.694,
+        "lon": -9.29268,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-188626246"
+        ],
+        "location": [
+          "ev-way-649698193"
+        ],
+        "kind": [
+          "ev-way-649698193"
+        ],
+        "setting": [
+          "ev-way-649698193"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-9",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 145336271,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 682791013,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Urbano Quinta de Santo António",
+        "lat": 38.70937,
+        "lon": -9.22942,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-145336271"
+        ],
+        "location": [
+          "ev-way-682791013"
+        ],
+        "kind": [
+          "ev-way-682791013"
+        ],
+        "setting": [
+          "ev-way-682791013"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-10",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 160716985,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 732647719,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Urbano de Miraflores",
+        "lat": 38.71083,
+        "lon": -9.22556,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-160716985"
+        ],
+        "location": [
+          "ev-way-732647719"
+        ],
+        "kind": [
+          "ev-way-732647719"
+        ],
+        "setting": [
+          "ev-way-732647719"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-11",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 1132031776,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 739047024,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque de Tercena",
+        "lat": 38.74548,
+        "lon": -9.28284,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1132031776"
+        ],
+        "location": [
+          "ev-way-739047024"
+        ],
+        "kind": [
+          "ev-way-739047024"
+        ],
+        "setting": [
+          "ev-way-739047024"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-12",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 180110513,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 884210156,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim dos Sete Castelos",
+        "lat": 38.6874,
+        "lon": -9.30949,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-180110513"
+        ],
+        "location": [
+          "ev-way-884210156"
+        ],
+        "kind": [
+          "ev-way-884210156"
+        ],
+        "setting": [
+          "ev-way-884210156"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-13",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 144016381,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 884224371,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim de Algés",
+        "lat": 38.69901,
+        "lon": -9.23127,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-144016381"
+        ],
+        "location": [
+          "ev-way-884224371"
+        ],
+        "kind": [
+          "ev-way-884224371"
+        ],
+        "setting": [
+          "ev-way-884224371"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-14",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 239523947,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 1049136081,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim dos Plátanos",
+        "lat": 38.71374,
+        "lon": -9.23424,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-239523947"
+        ],
+        "location": [
+          "ev-way-1049136081"
+        ],
+        "kind": [
+          "ev-way-1049136081"
+        ],
+        "setting": [
+          "ev-way-1049136081"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-15",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 141427276,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 1132167747,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Fernando Pessoa",
+        "lat": 38.72609,
+        "lon": -9.24233,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-141427276"
+        ],
+        "location": [
+          "ev-way-1132167747"
+        ],
+        "kind": [
+          "ev-way-1132167747"
+        ],
+        "setting": [
+          "ev-way-1132167747"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-16",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 1187406190,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 1187406179,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque Urbano de Vila Fria",
+        "lat": 38.71904,
+        "lon": -9.29357,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1187406190"
+        ],
+        "location": [
+          "ev-way-1187406179"
+        ],
+        "kind": [
+          "ev-way-1187406179"
+        ],
+        "setting": [
+          "ev-way-1187406179"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-17",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 1312202950,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 1291717722,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim Almirante Gago Coutinho",
+        "lat": 38.68565,
+        "lon": -9.31301,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-1312202950"
+        ],
+        "location": [
+          "ev-way-1291717722"
+        ],
+        "kind": [
+          "ev-way-1291717722"
+        ],
+        "setting": [
+          "ev-way-1291717722"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-18",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 749197696,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 1452921522,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Jardim da Alameda de Queijas",
+        "lat": 38.72276,
+        "lon": -9.26146,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-749197696"
+        ],
+        "location": [
+          "ev-way-1452921522"
+        ],
+        "kind": [
+          "ev-way-1452921522"
+        ],
+        "setting": [
+          "ev-way-1452921522"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "oe-pi-19",
+      "status": "active",
+      "kind": "playground",
+      "ids": [
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 218872016,
+          "retired": false
+        },
+        {
+          "source": "oeirasOsm",
+          "type": "way",
+          "id": 1455947035,
+          "retired": false
+        }
+      ],
+      "values": {
+        "name": "Parque da Quinta do Jardim",
+        "lat": 38.71226,
+        "lon": -9.26972,
+        "setting": "outdoor"
+      },
+      "evidence": {
+        "name": [
+          "ev-way-218872016"
+        ],
+        "location": [
+          "ev-way-1455947035"
+        ],
+        "kind": [
+          "ev-way-1455947035"
+        ],
+        "setting": [
+          "ev-way-1455947035"
+        ]
+      },
+      "rejected": [],
+      "reviewed": "2027-01-01"
+    }
+  ],
+  "mappings": [],
+  "withdrawn": [],
+  "aliases": {}
+}

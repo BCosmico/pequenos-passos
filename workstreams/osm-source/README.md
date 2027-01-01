@@ -22,3 +22,7 @@ node workstreams/osm-source/compare.mjs <temp-dir> public/data/places.json
 - "Nothing in OSM" can mean a missing playground or a misplaced pin on either side.
 - Provenance: 164 Lisbon playgrounds carry `source=dadosabertos.cm-lisboa.pt`, and 154 share a council name once accents and punctuation are ignored. 80 of those were last edited in March 2018. In Cascais only one name matches.
 - Aerial check: 64 disagreements viewed once by one agent on [DGT 2025 orthophotos](https://dados.gov.pt/datasets/ortofotos-25-cm-portugal-continental-2025), 80 m wide. Trees hide many sites. Use it to pick what to review, never as a verdict.
+
+## Amadora recheck
+
+On 1 January 2027 every OpenStreetMap object behind the 20 published Amadora rows was fetched live again. None was edited after the first snapshot (16 December 2026), and all names match. The register therefore dates the Amadora source 2027-01-01. Each evidence record keeps its own snapshot date. The Amadora box now reaches 38.79 north, because the municipality does.

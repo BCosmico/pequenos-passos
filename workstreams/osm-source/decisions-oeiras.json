@@ -1,0 +1,157 @@
+{
+ "decisions": [
+  {
+   "osm": "way/504143342",
+   "verdict": "hold",
+   "reason": "Tagged access=yes, but the only name is the generic \"Parque Infantil\" and no named park contains it. Held until a specific name is evidenced."
+  },
+  {
+   "osm": "way/504143343",
+   "verdict": "hold",
+   "reason": "Tagged access=yes, but the only name is the generic \"Parque Infantil\" and no named park contains it; a second playground with the same generic name is about 95 m away. Held until a specific name is evidenced."
+  },
+  {
+   "osm": "way/672679781",
+   "verdict": "hold",
+   "reason": "Standalone playground with no access tag, operator or opening hours, and no named park contains it, so public access is not evidenced (rule 2). Its name also has a typing slip (\"Infantilde\")."
+  },
+  {
+   "osm": "way/718390839",
+   "verdict": "accept",
+   "reason": "Tagged access=yes with a specific name of its own; the DGT 2025 photo shows a play surface among trees.",
+   "nameFrom": "self"
+  },
+  {
+   "osm": "way/733951386",
+   "verdict": "accept",
+   "reason": "Lies inside the named leisure=park \"Parque D. Pedro V\" with no restrictive tag. Trees and shade hide the surface on the DGT 2025 photo, which does not contradict it.",
+   "nameFrom": "way/733951382"
+  },
+  {
+   "osm": "way/1134543259",
+   "verdict": "hold",
+   "reason": "Specific name, but standalone with no access tag, operator or opening hours, and the park area around it is unnamed, so public access is not evidenced (rule 2)."
+  },
+  {
+   "osm": "node/6476699318",
+   "verdict": "accept",
+   "reason": "access=yes, inside Jardim Municipal de Oeiras (leisure=park with opening hours). The node lies within playground way/884902037, which supplies the pin; tree cover on the DGT 2025 photo.",
+   "nameFrom": "way/179535214",
+   "pinFrom": "way/884902037",
+   "pinWhy": "the only one mapped as an area"
+  },
+  {
+   "osm": "way/144636448",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Parque Santa Catarina\" with no restrictive tag; the playground is clearly visible on the DGT 2025 photo.",
+   "nameFrom": "way/144636473"
+  },
+  {
+   "osm": "way/145176169",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Jardim das Tílias\" with no restrictive tag. The object is unedited since 2012 and deep building shadow hides the site on the DGT 2025 photo, which neither confirms nor contradicts it.",
+   "nameFrom": "way/733951393"
+  },
+  {
+   "osm": "way/213534906",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Parque dos Poetas - Fase I\"; play areas clearly visible on the DGT 2025 photo. About 520 m from the Fase II playground and in a separately mapped park, so a separate destination.",
+   "nameFrom": "way/180060361"
+  },
+  {
+   "osm": "way/534176190",
+   "verdict": "accept",
+   "reason": "access=yes, inside the named leisure=park \"Parque dos Poetas - Fase II\"; play surfaces visible on the DGT 2025 photo. About 520 m from the Fase I playground and in a separately mapped park, so a separate destination.",
+   "nameFrom": "way/179418209"
+  },
+  {
+   "osm": "way/649698193",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Jardim Municipal de Paço de Arcos\" with no restrictive tag; playground visible on the DGT 2025 photo. Pin is 88 m inside the municipal border.",
+   "nameFrom": "way/188626246"
+  },
+  {
+   "osm": "way/682791013",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Parque Urbano Quinta de Santo António\"; a large playground is clearly visible at this pin on the DGT 2025 photo. The larger mapped sibling way/682791014 is not used as pin because its centroid shows only lawn and a water channel.",
+   "nameFrom": "way/145336271",
+   "pinWhy": "the larger one, way/682791014, shows only lawn and a water channel at its centroid on the DGT 2025 photo and is not used"
+  },
+  {
+   "osm": "way/732647719",
+   "verdict": "accept",
+   "reason": "access=yes, inside the named leisure=park \"Parque Urbano de Miraflores\"; large playground clearly visible on the DGT 2025 photo.",
+   "nameFrom": "way/160716985"
+  },
+  {
+   "osm": "way/739047024",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Parque de Tercena\" with no restrictive tag; a circular play surface is visible on the DGT 2025 photo.",
+   "nameFrom": "way/1132031776"
+  },
+  {
+   "osm": "way/848440670",
+   "verdict": "hold",
+   "reason": "Inside the named leisure=park \"Quinta dos Aciprestes\", but the park is walled, sits beside the Palácio dos Aciprestes and has no access tag, operator or opening hours. Public access is not clear enough; a visit or an access tag would settle it. Manager changed accept to hold."
+  },
+  {
+   "osm": "way/884210156",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Jardim dos Sete Castelos\" with no restrictive tag; a play surface shows partly under trees on the DGT 2025 photo.",
+   "nameFrom": "way/180110513"
+  },
+  {
+   "osm": "way/884224371",
+   "verdict": "accept",
+   "reason": "access=yes, inside the named leisure=park \"Jardim de Algés\"; playground clearly visible on the DGT 2025 photo.",
+   "nameFrom": "way/144016381"
+  },
+  {
+   "osm": "way/948074241",
+   "verdict": "reject",
+   "reason": "Tagged ruins=yes and condition=bad, so it fails rule 1 despite access=yes."
+  },
+  {
+   "osm": "way/1049136081",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Jardim dos Plátanos\" with no restrictive tag; playground visible on the DGT 2025 photo.",
+   "nameFrom": "way/239523947"
+  },
+  {
+   "osm": "way/1132167747",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Jardim Fernando Pessoa\" with no restrictive tag; fenced playground clearly visible on the DGT 2025 photo.",
+   "nameFrom": "way/141427276"
+  },
+  {
+   "osm": "way/1187406179",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Parque Urbano de Vila Fria\" with no restrictive tag; playground clearly visible on the DGT 2025 photo.",
+   "nameFrom": "way/1187406190"
+  },
+  {
+   "osm": "way/1291717722",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Jardim Almirante Gago Coutinho\", whose operator is the Câmara Municipal de Oeiras. Tree cover hides the surface on the DGT 2025 photo.",
+   "nameFrom": "way/1312202950"
+  },
+  {
+   "osm": "way/1452918537",
+   "verdict": "reject",
+   "reason": "On the DGT 2025 photo it is a walled sandy yard enclosed by a building complex, 21 m from the kindergarten \"Jardim de Infância Caíque\", with no access tag. It appears to be kindergarten or closed-courtyard ground; the photo changed the verdict (it is the larger playground in the park)."
+  },
+  {
+   "osm": "way/1452921522",
+   "verdict": "accept",
+   "reason": "access=yes, inside the named leisure=park \"Jardim da Alameda de Queijas\"; open fenced playground visible on the DGT 2025 photo. It carries the park row because the larger sibling lies in an enclosed yard by a kindergarten.",
+   "nameFrom": "way/749197696",
+   "pinWhy": "the larger one lies in an enclosed yard by a kindergarten and is not used"
+  },
+  {
+   "osm": "way/1455947035",
+   "verdict": "accept",
+   "reason": "Inside the named leisure=park \"Parque da Quinta do Jardim\" with no restrictive tag; large playground clearly visible on the DGT 2025 photo.",
+   "nameFrom": "way/218872016"
+  }
+ ]
+}
