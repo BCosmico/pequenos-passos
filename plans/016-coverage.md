@@ -19,6 +19,10 @@ The owner asked for coherent data across parks, museums, libraries and similar p
 
 `tests/coverage.spec.mjs` records the empty cells, so a new gap fails the tests.
 
+## Release note
+
+GitHub Actions cannot reach dados.gov.pt (every council feed failed in each run checked on 1 January 2027, before this plan too), so the live site keeps the previous release's council rows. v0.9.0 therefore deployed without the new council feeds. v0.9.1 starts a new feed from the committed rows. Council data only changes when someone runs `npm run import` locally and a release carries a feed the live site does not have; existing feeds stay frozen until this is fixed.
+
 ## Sources
 
 - Council open data first: Lisbon museums (CC0), Cascais cultural facilities (CC BY), Oeiras culture and leisure (CC BY). The importer refreshes them like the other feeds.

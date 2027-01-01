@@ -81,6 +81,9 @@ export function auditPlaces(rows, opts = {}) {
   for (const p of rows) {
     const why = reviewed.has(p.id) ? reviewedReason(p, municipalities) : reason(p, ids);
     if (why) withheld[p.id] = why;
+    // The zoo and the teaching farm come in the parks layer; they are animal visits, like the aquariums. IDs stay.
+    // Done here so rows kept from an earlier release are corrected too.
+    else if (p.kind === 'park' && /^(jardim zoológico|quinta pedagógica)/i.test(p.name)) places.push({ ...p, kind: 'animals' });
     else places.push(p.kind === 'library' && !reviewed.has(p.id) && p.id.startsWith('lx-') ? { ...p, website: familyArea } : p);
   }
   return { places, withheld };

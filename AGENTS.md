@@ -53,6 +53,7 @@ Run the tests before every push. The site is served under `/pequenos-passos/`, s
 Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming work. See the [audit](docs/audit.md) and [moderation rules](docs/moderation.md).
 
 ## Known gaps (highest value first)
+0. **GitHub Actions cannot reach dados.gov.pt**, so the live council rows are not refreshed ([plan 016](plans/016-coverage.md#release-note)).
 1. No open feed of **indoor play venues / classes** (soft play, museum family programmes). Biggest data gap.
 2. Only Cascais has age data; Lisbon sources have none.
 3. Events cover Lisbon only (Agenda LX); weather is Lisbon only (DWD station 08579).

@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { cascaisAges } from '../src/ages.mjs';
 import { RecoveryError, resolvePrevious } from './recovery.mjs';
-import { runPipeline } from './pipeline.mjs';
+import { runPipeline, seedNewFeeds } from './pipeline.mjs';
 import { guessCatalogueSource } from './catalogue.mjs';
 import { fromTm06 } from './tm06.mjs';
 
@@ -96,8 +96,7 @@ const adapters = {
     name: f.properties.INF_NOME?.trim(),
     address: f.properties.INF_MORADA?.trim() ?? null,
     municipality: 'Lisboa',
-    // The zoo and the teaching farm come in the parks layer; they are animal visits, like the aquariums. IDs stay.
-    kind: /^(jardim zoológico|quinta pedagógica)/i.test(f.properties.INF_NOME?.trim() ?? '') ? 'animals' : 'park',
+    kind: 'park',
     setting: 'outdoor',
     ages: [],
     note: (f.properties.INF_DESCRICAO ?? '').match(/Hor[áa]rio:\s*([^\n]+)/)?.[1] ?? null,
@@ -262,7 +261,8 @@ async function readCatalogue() {
 
 try {
   const env = process.env;
-  const previous = await resolvePrevious({ env, fetch, readCommitted, now: () => new Date(), sleep });
+  const resolved = await resolvePrevious({ env, fetch, readCommitted, now: () => new Date(), sleep });
+  const previous = seedNewFeeds(resolved, await readCommitted(), Object.keys(SOURCES));
   const cat = await readCatalogue();
   const result = await runPipeline({
     previous,

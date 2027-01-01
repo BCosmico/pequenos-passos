@@ -44,6 +44,14 @@ function auditFeed(rows) {
   return { places: out.places, withheld: { ...out.withheld, ...bad } };
 }
 
+// A feed added in this release has no rows in the live one. If it cannot be fetched either, start it from the
+// committed rows instead of publishing nothing. Feeds the live release already has are left alone.
+export function seedNewFeeds(previous, committed, keys) {
+  const live = new Set(previous.places.map((p) => p.source));
+  const added = committed.places.filter((p) => keys.includes(p.source) && !live.has(p.source));
+  return added.length ? { ...previous, places: [...previous.places, ...added] } : previous;
+}
+
 export async function runPipeline({ previous, adapters, catalogues = [], register, run, now, catalogueFiles = {}, registerBytes = null }) {
   const nowIso = toIso(now);
   const prev = { kind: 'committed', places: [], events: [], coverage: null, release: null, ...previous };
