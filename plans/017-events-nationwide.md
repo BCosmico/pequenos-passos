@@ -22,6 +22,8 @@ Choices made while building, open to the owner:
 
 ## S10 · Council places
 
+Follow-up, v0.12.2: when the dados.gov.pt catalogue does not answer, the Lisbon and Cascais feeds are read from the council servers at the addresses in `scripts/feed-address.mjs`. Oeiras is left out because its server refused an automated request.
+
 When a place feed fails or drops, `runPipeline` keeps whichever is newer by `lastGood.at`: the previous release's rows or the committed rows. Committed rows pass `auditFeed` and the register check, and are refused when empty or under half of the previous rows. When they win, the release records their `lastGood`. Catalogue sources are unchanged.
 
 ## Goal

@@ -1,6 +1,6 @@
 # Pequenos Passos — family outings in Portugal
 
-[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.12.1 · 2 January 2027
+[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.12.2 · 2 January 2027
 
 [Parallel work plans](plans/README.md) · [Agent coordination](docs/agents.md) · [Publication audit](docs/audit.md) · [Amenities](docs/amenities.md) · [Moderation](docs/moderation.md)
 

@@ -54,7 +54,7 @@ Run the tests before every push. The site is served under `/pequenos-passos/`, s
 Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming work. See the [audit](docs/audit.md) and [moderation rules](docs/moderation.md).
 
 ## Known gaps (highest value first)
-0. **GitHub Actions cannot reach dados.gov.pt**, so council places refresh only through a local `npm run import` that is committed and released ([runbook](docs/runbook.md#a-data-source-broke)). Nothing warns when they go stale.
+0. **GitHub Actions cannot reach the dados.gov.pt catalogue.** Lisbon and Cascais feeds then use the file address recorded in `scripts/feed-address.mjs`; whether they loaded shows in `coverage.json`. Oeiras (9 places) refreshes only through a local `npm run import` that is committed and released ([runbook](docs/runbook.md#a-data-source-broke)). Nothing warns when data goes stale.
 1. No open feed of **indoor play venues / classes** (soft play, museum family programmes). Biggest data gap.
 2. Only Cascais has age data; Lisbon sources have none.
 3. Events cover the country thinly: Viral gives the first 20 per district and most council feeds had nothing for children; Oeiras and Amadora had none on 2 January. Before ads, review every event source with `commercialUse: "unknown"`. Weather is Lisbon only (DWD station 08579). Casa da Música is non-commercial (ad builds drop it). Rejected candidates: [plan 018](plans/018-more-event-sources.md#resume-here).

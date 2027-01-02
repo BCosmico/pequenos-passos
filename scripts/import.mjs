@@ -10,12 +10,12 @@ import { runPipeline, seedNewFeeds } from './pipeline.mjs';
 import { guessCatalogueSource } from './catalogue.mjs';
 import { runEvents } from './events/index.mjs';
 import { fromTm06 } from './tm06.mjs';
+import { SOURCES, feedAddress } from './feed-address.mjs';
 
 const OUT = new URL('../public/data/', import.meta.url);
 const CATALOGUE = new URL('../data/catalogue/', import.meta.url);
 const EVENT_SOURCES = new URL('../data/event-sources.json', import.meta.url);
 const AREAS = new URL('../data/areas.json', import.meta.url);
-const CKAN = 'https://dados.gov.pt/api/1/datasets/';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function getJson(url, tries = 3) {
@@ -33,12 +33,6 @@ async function getJson(url, tries = 3) {
   throw new Error(`${url}: ${err.message}`);
 }
 
-async function resourceUrl(slug, format) {
-  const d = await getJson(`${CKAN}${slug}/`);
-  const r = d.resources.find((x) => x.format?.toLowerCase() === format) ?? d.resources[0];
-  return { url: r.url, license: d.license, page: d.page };
-}
-
 const centroid = (g) => {
   if (g.type === 'Point') return g.coordinates;
   const pts = g.coordinates.flat(g.type === 'MultiPolygon' ? 2 : 1);
@@ -49,16 +43,6 @@ const round = (n) => Math.round(n * 1e5) / 1e5;
 const webUrl = (v) => { const s = v?.trim(); return !s ? null : /^https?:\/\//i.test(s) ? s : /^www\./i.test(s) ? `https://${s}` : null; };
 const hash = (s) => parseInt(createHash('sha1').update(String(s).trim()).digest('hex').slice(0, 8), 16);
 const inLisbonArea = ([lon, lat]) => lon > -9.6 && lon < -8.7 && lat > 38.4 && lat < 39.0;
-
-const SOURCES = {
-  lisbonPlay: { slug: 'parques-infantis', format: 'geojson', credit: 'Câmara Municipal de Lisboa (CC0)' },
-  cascaisPlay: { slug: 'parques-infantis-3', format: 'geojson', credit: 'Câmara Municipal de Cascais (CC BY)' },
-  lisbonParks: { slug: 'jardins-parques-urbanos', format: 'geojson', credit: 'Câmara Municipal de Lisboa (CC0)' },
-  lisbonLibs: { slug: 'bibliotecas-arquivos-e-centros-de-documentacao', format: 'geojson', credit: 'Câmara Municipal de Lisboa (CC0)' },
-  lisbonMuseums: { slug: 'museus', format: 'geojson', credit: 'Câmara Municipal de Lisboa (CC0)' },
-  cascaisCulture: { slug: 'geocascais-equipamentocultural', format: 'geojson', credit: 'Câmara Municipal de Cascais (CC BY)' },
-  oeirasCulture: { slug: 'equipamentos-de-utilizacao-coletiva-cultura-lazer-e-turismo', format: 'geojson', credit: 'Câmara Municipal de Oeiras (CC BY)' },
-};
 
 // Records the council layers still carry that must not be published (checked 1 January 2027).
 const GONE = new Set([
@@ -182,7 +166,7 @@ const readCommitted = async () => ({
 
 const feedAdapter = (key) => async () => {
   const s = SOURCES[key];
-  const { url, license, page } = await resourceUrl(s.slug, s.format);
+  const { url, license, page } = await feedAddress(s, getJson);
   const data = await getJson(url);
   const rows = [];
   let otherTypes = 0; // rows of a mixed or outdated layer that this app does not publish
