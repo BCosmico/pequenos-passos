@@ -1,10 +1,22 @@
 # 017 · Events across all of Portugal
 
-P1 · Planned · unassigned · 2 January 2027 · target v0.10.0
+P1 · Built, not published · 2 January 2027 · v0.10.0
 
 ## Resume here
 
-Nothing is implemented. Start at slice S1. The research is in [event sources](../workstreams/event-sources/README.md); that folder, the plans 017–019 and the 1–2 January documentation edits are **uncommitted in the project root** on `main` (v0.9.1), so commit them as the first commit of the implementation branch. Do not drop the stashes. Never push without the owner's approval: every push to `main` deploys.
+All slices are done on branch `dev-team/events-nationwide-a6f3` (worktree `C:/Users/bcosm/.t3/worktrees/baby-app/dev-team-events-nationwide-a6f3`). **Next: the owner decides whether to push.** Every push to `main` deploys. The project root still holds the same planning files uncommitted (they are the branch's first commit): check they match and restore them before merging. Do not drop the stashes.
+
+After an approved push: tag `v0.10.0`, check the live site and record each source's result from GitHub Actions here (reachability from Actions is untested).
+
+Verified on 2 January: full Playwright suite; a real local import (295 events, 63 municipalities, about 140 KB, all 32 sources ok); 30 random events compared with their own pages (title, date, municipality and child relevance matched).
+
+Choices made while building, open to the owner:
+- Duplicates within one source also need the same venue, so two libraries' story hours both stay.
+- A date range from Viral or Agenda Porto is listed as every day in it and shown as "first – last". Some sessions may only be on some of those days.
+- Viral's own dates are kept even when odd (one Christmas house runs to December 2027).
+- Council feeds lose their date filters; they return the same items without them.
+- Area names come from CAOP2025 (CC BY), credited on the credits page.
+- Events appear on cards with their source name; on the same day, one-off events come first.
 
 ## Goal
 

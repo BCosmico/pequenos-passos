@@ -14,7 +14,7 @@ concurrency: { group: refresh, cancel-in-progress: false }
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15       # recovery may wait for Pages propagation (4 x 45 s)
+    timeout-minutes: 20       # recovery may wait for Pages propagation (4 x 45 s); about 35 event sources, 15 s each if unreachable
     permissions: { contents: read, actions: read }
     steps:
       - uses: actions/checkout@v4

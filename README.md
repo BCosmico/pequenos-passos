@@ -1,16 +1,16 @@
 # Pequenos Passos — family outings in Portugal
 
-[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.9.1 · 1 January 2027
+[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.10.0 · 2 January 2027
 
 [Parallel work plans](plans/README.md) · [Agent coordination](docs/agents.md) · [Publication audit](docs/audit.md) · [Amenities](docs/amenities.md) · [Moderation](docs/moderation.md)
 
 ## Status
 
-Next: [plan 017](plans/017-events-nationwide.md#resume-here) takes events to the whole country (planned, not started). [018](plans/018-more-event-sources.md#resume-here) adds venues and [019](plans/019-places-nationwide.md#resume-here), places across Portugal, is deferred.
+[Plan 017](plans/017-events-nationwide.md#resume-here) takes events to the whole country in v0.10.0 (built and tested, waiting for the owner's approval to publish): 295 events in 63 municipalities from Agenda LX, Agenda Porto, the Lisbon Metropolitan Area, Viral Agenda and 28 council feeds, with a district and municipality choice. Places are still only in Lisbon, Cascais, Oeiras and Amadora. [018](plans/018-more-event-sources.md#resume-here) adds venues and [019](plans/019-places-nationwide.md#resume-here), places across Portugal, is deferred.
 
 [Plan 016](plans/016-coverage.md#resume-here) gives Lisbon, Cascais, Amadora and Oeiras the same kinds of place in v0.9.0: parks, libraries and museums, plus toy libraries and animal visits where a reusable source lists one. The list grew from 551 to 734 places.
 
-[Plan 014](plans/014-osm-places.md#resume-here) adds 19 playgrounds in Oeiras, 16 in Lisbon and five in Amadora. The 551-place release snapshot includes 60 reviewed OpenStreetMap rows, available with their attribution and licence in the [data extract](public/data/odbl-extract.json). Oeiras and Amadora have playground coverage only, with no events or local forecast.
+[Plan 014](plans/014-osm-places.md#resume-here) adds 19 playgrounds in Oeiras, 16 in Lisbon and five in Amadora. The 551-place release snapshot includes 60 reviewed OpenStreetMap rows, available with their attribution and licence in the [data extract](public/data/odbl-extract.json). Oeiras and Amadora have no local forecast.
 
 [Plan 013](plans/013-real-photos.md#resume-here) adds 28 local photos and visible credits to 37 Lisbon cards. Playground cards label views of the surrounding park. The default list puts photos first until a search, location or filter is active. The [contact sheet](workstreams/place-photos/contact-sheet.html) shows the approved images.
 

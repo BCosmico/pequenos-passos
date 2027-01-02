@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T16:34:15.380Z",
+  "generatedAt": "2027-01-02T16:39:09.133Z",
   "sources": {
     "lisbonPlay": {
       "ok": true,
@@ -17,7 +17,7 @@
       "lastGood": {
         "candidates": 220,
         "eligible": 217,
-        "at": "2027-01-02T16:34:15.380Z",
+        "at": "2027-01-02T16:39:09.133Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -42,7 +42,7 @@
       "lastGood": {
         "candidates": 147,
         "eligible": 142,
-        "at": "2027-01-02T16:34:15.380Z",
+        "at": "2027-01-02T16:39:09.133Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -91,7 +91,7 @@
       "lastGood": {
         "candidates": 146,
         "eligible": 117,
-        "at": "2027-01-02T16:34:15.380Z",
+        "at": "2027-01-02T16:39:09.133Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -282,7 +282,7 @@
       "lastGood": {
         "candidates": 186,
         "eligible": 15,
-        "at": "2027-01-02T16:34:15.380Z",
+        "at": "2027-01-02T16:39:09.133Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -301,7 +301,7 @@
       "lastGood": {
         "candidates": 60,
         "eligible": 60,
-        "at": "2027-01-02T16:34:15.380Z",
+        "at": "2027-01-02T16:39:09.133Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -320,7 +320,7 @@
       "lastGood": {
         "candidates": 22,
         "eligible": 22,
-        "at": "2027-01-02T16:34:15.380Z",
+        "at": "2027-01-02T16:39:09.133Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -339,7 +339,7 @@
       "lastGood": {
         "candidates": 9,
         "eligible": 9,
-        "at": "2027-01-02T16:34:15.380Z",
+        "at": "2027-01-02T16:39:09.133Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -359,7 +359,7 @@
       "lastGood": {
         "candidates": 36,
         "eligible": 36,
-        "at": "2027-01-02T16:34:15.380Z",
+        "at": "2027-01-02T16:39:09.133Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -379,7 +379,7 @@
       "lastGood": {
         "candidates": 49,
         "eligible": 49,
-        "at": "2027-01-02T16:34:15.380Z",
+        "at": "2027-01-02T16:39:09.133Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -399,7 +399,7 @@
       "lastGood": {
         "candidates": 17,
         "eligible": 17,
-        "at": "2027-01-02T16:34:15.380Z",
+        "at": "2027-01-02T16:39:09.133Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -419,7 +419,7 @@
       "lastGood": {
         "candidates": 50,
         "eligible": 50,
-        "at": "2027-01-02T16:34:15.380Z",
+        "at": "2027-01-02T16:39:09.133Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -437,8 +437,8 @@
           "eligible": 29,
           "notForKids": 0,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 29
         },
         "porto": {
@@ -447,8 +447,8 @@
           "eligible": 20,
           "notForKids": 0,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 20
         },
         "aml": {
@@ -457,8 +457,8 @@
           "eligible": 9,
           "notForKids": 0,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 7
         },
         "viral": {
@@ -467,8 +467,8 @@
           "eligible": 241,
           "notForKids": 0,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 226
         },
         "wm-alvaiazere": {
@@ -477,8 +477,8 @@
           "eligible": 0,
           "notForKids": 30,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-anadia": {
@@ -487,8 +487,8 @@
           "eligible": 0,
           "notForKids": 11,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-batalha": {
@@ -497,8 +497,8 @@
           "eligible": 0,
           "notForKids": 25,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-boticas": {
@@ -507,8 +507,8 @@
           "eligible": 0,
           "notForKids": 1,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-carregal-do-sal": {
@@ -517,8 +517,8 @@
           "eligible": 0,
           "notForKids": 6,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-chamusca": {
@@ -527,8 +527,8 @@
           "eligible": 0,
           "notForKids": 24,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-lagoa": {
@@ -537,8 +537,8 @@
           "eligible": 0,
           "notForKids": 12,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-lamego": {
@@ -547,8 +547,8 @@
           "eligible": 0,
           "notForKids": 1,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-marinha-grande": {
@@ -557,8 +557,8 @@
           "eligible": 0,
           "notForKids": 1,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-moita": {
@@ -567,8 +567,8 @@
           "eligible": 10,
           "notForKids": 20,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 10
         },
         "wm-montalegre": {
@@ -577,8 +577,8 @@
           "eligible": 0,
           "notForKids": 30,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-montemor-o-velho": {
@@ -587,8 +587,8 @@
           "eligible": 0,
           "notForKids": 30,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-murca": {
@@ -597,8 +597,8 @@
           "eligible": 0,
           "notForKids": 28,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-odemira": {
@@ -607,8 +607,8 @@
           "eligible": 2,
           "notForKids": 16,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 2
         },
         "wm-oliveira-do-bairro": {
@@ -617,8 +617,8 @@
           "eligible": 0,
           "notForKids": 7,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-pampilhosa-da-serra": {
@@ -627,8 +627,8 @@
           "eligible": 0,
           "notForKids": 26,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-pedrogao-grande": {
@@ -637,8 +637,8 @@
           "eligible": 0,
           "notForKids": 5,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-penafiel": {
@@ -647,8 +647,8 @@
           "eligible": 0,
           "notForKids": 30,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-penamacor": {
@@ -657,8 +657,8 @@
           "eligible": 0,
           "notForKids": 5,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-ponta-delgada": {
@@ -667,8 +667,8 @@
           "eligible": 0,
           "notForKids": 3,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-ponte-da-barca": {
@@ -677,8 +677,8 @@
           "eligible": 0,
           "notForKids": 30,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-ribeira-grande": {
@@ -687,8 +687,8 @@
           "eligible": 0,
           "notForKids": 5,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-ribeira-de-pena": {
@@ -697,8 +697,8 @@
           "eligible": 0,
           "notForKids": 30,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-sao-joao-da-pesqueira": {
@@ -707,8 +707,8 @@
           "eligible": 0,
           "notForKids": 30,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-valpacos": {
@@ -717,8 +717,8 @@
           "eligible": 0,
           "notForKids": 3,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-viana-do-castelo": {
@@ -727,8 +727,8 @@
           "eligible": 1,
           "notForKids": 29,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 1
         },
         "wm-vila-nova-de-paiva": {
@@ -737,8 +737,8 @@
           "eligible": 0,
           "notForKids": 9,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         },
         "wm-agueda": {
@@ -747,8 +747,8 @@
           "eligible": 0,
           "notForKids": 2,
           "unknownArea": 0,
-          "fetchedAt": "2027-01-02T16:34:18.962Z",
-          "checkedAt": "2027-01-02T16:34:18.962Z",
+          "fetchedAt": "2027-01-02T16:39:12.101Z",
+          "checkedAt": "2027-01-02T16:39:12.101Z",
           "published": 0
         }
       },
@@ -757,7 +757,7 @@
       "lastGood": {
         "candidates": 295,
         "eligible": 295,
-        "at": "2027-01-02T16:34:15.380Z",
+        "at": "2027-01-02T16:39:09.133Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,

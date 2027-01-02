@@ -109,9 +109,25 @@ The reviewed [register](../data/photos.json) records the source file page, credi
 
 Use the [review rules](../plans/013-real-photos.md#photo-review-rules) for every new candidate. Check the Commons file page, full original and final crop. Accept CC BY, CC BY-SA, CC0 or documented public domain. Require a named author except for public domain. Reject unclear rights, warnings, identifiable children, readable plates, adult subjects, prominent modern works and uncertain matches. Record decisions in the [review log](../workstreams/place-photos/review.md). Check a playground’s name and address against the park before sharing an image. Distance alone is insufficient.
 
+## Events across Portugal (plan 017) · 2 January 2027
+
+Active sources are listed in [data/event-sources.json](../data/event-sources.json). Only title, dates, venue, municipality, price, age wording and link are kept. First local run: 295 events in 63 municipalities; 16 state an age.
+
+| Source | Events | Notes |
+| --- | --- | --- |
+| Viral Agenda, kids listing of 20 districts | 226 | First 20 per district only (`?page=2` answers 403). Their commercial database: the owner accepted the risk. Switch off with `enabled: false`. |
+| Agenda Cultural de Lisboa (CC BY) | 29 | Read to the last page. |
+| Agenda Porto, families section | 20 | No terms page found. |
+| 28 council RSS feeds (Wiremaze) | 13 | [Terms review](../workstreams/event-sources/wiremaze-terms.md): none forbids reading. Only 3 had upcoming children's events. Date filters removed from feed addresses. |
+| Área Metropolitana de Lisboa, "infantil" | 7 | No terms page found. |
+
+Area names: [CAOP2025](https://dados.gov.pt/datasets/carta-administrativa-oficial-de-portugal-caop2025-continente) (Direção-Geral do Território, CC BY, mainland plus the [Azores](https://dados.gov.pt/datasets/carta-administrativa-oficial-de-portugal-caop2025-raa) and [Madeira](https://dados.gov.pt/datasets/carta-administrativa-oficial-de-portugal-caop2025-ram) sets), read 2 January 2027. `data/areas.json` holds 308 municipalities in 20 groups. The Portuguese preposition (`em`, `no`, `na`) is ours.
+
+**Before ads:** only Agenda LX has a licence that clearly allows commercial reuse. Every other event source is `commercialUse: "unknown"` and needs review.
+
 ## Event sources beyond Agenda LX · checked 1 January 2027
 
-Owner decision: no permission requests and nobody is contacted. No source below is active.
+Owner decision: no permission requests and nobody is contacted. This is the earlier screening; the section above lists what is active.
 
 **Update, 2 January 2027.** The owner set the rule: a site may be read if it does not expressly prohibit it. Conditions: `robots.txt` allows our client, no refusal is bypassed, the client identifies itself, and only facts and a link are kept. The [screening of council sites](../workstreams/event-sources/README.md) replaces the table below for choosing sources; site terms found there still apply.
 

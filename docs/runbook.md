@@ -10,6 +10,11 @@
 2. Previous data is retained automatically, so the site still works. Fix the parser in `scripts/import.mjs` (field names or dataset slug may have changed on dados.gov.pt) and run `npm run import` locally.
 3. Compare candidates, kept counts and withheld reasons with [the audit](audit.md). Check that old data still passes the eligibility rules.
 
+## An event source broke or must be switched off
+1. `coverage.sources.events.bySource` shows each source's count, date and error. A failed source keeps its previous events.
+2. Fix its reader in `scripts/events/sources/`, or switch it off with `"enabled": false` in `data/event-sources.json` and release. Its events leave on that deploy.
+3. If only GitHub Actions cannot reach a source, run `npm run import` locally and release the refreshed `public/data/`: the newer committed rows are used.
+
 ## Recovery failures
 The import step fails before deploy, with a code, when it cannot prove what the last deployment contained. **The live site is untouched and the next schedule retries.** Read the log line `RecoveryError: <code>`.
 
@@ -47,6 +52,10 @@ Each override is a deliberate, owner-approved action. Record it in the plan hand
 **`ALLOW_LEGACY_LIVE`.** It was a one-time migration for a live site that had no `data/release.json`. It ran on 17 December 2026 and was removed from `.github/workflows/refresh.yml` after the next run reported `verified-release` (plan 009 slice S6). A test keeps it out of the workflow. The importer still honours the variable, but use the `recovery=committed` override above instead.
 
 ## Adding a data source
+For events: add an entry to `data/event-sources.json` (terms read, `commercialUse`), a reader in `scripts/events/sources/` if needed, a credit in `src/sources.mjs` and a test with a trimmed fixture.
+
+For places:
+
 1. Confirm the licence allows reuse and record it in `docs/sources.md` with a credit line.
 2. Add it to `SOURCES`, map only fields with positive evidence (never infer age or indoor), include `credit`.
 3. Add a Playwright test and update `docs/sources.md`.
