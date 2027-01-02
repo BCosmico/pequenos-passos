@@ -33,7 +33,7 @@ A removed page preserves unaffected records. An expired workshop disappears from
 
 ## Revisão de 16 de dezembro de 2026
 
-A [verificação de espaços interiores](../workstreams/indoor/recheck.md) separa a atividade do edifício. O Laser Maze tem indicação de interior e idade mínima de seis anos. Não se aplica essa indicação ao resto do Playbowling. Não foram ativadas novas fontes. Para Cascais, a lista vazia de eventos remete para a agenda infantil municipal. Os [pedidos de autorização](../workstreams/cascais-events/permission-request.md) são rascunhos.
+A [verificação de espaços interiores](../workstreams/indoor/recheck.md) separa a atividade do edifício. O Laser Maze tem indicação de interior e idade mínima de seis anos. Não se aplica essa indicação ao resto do Playbowling. Não foram ativadas novas fontes. Para Cascais, a lista vazia de eventos remete para a agenda infantil municipal. Em 1 de janeiro de 2027 o responsável decidiu não pedir autorizações. Os rascunhos foram apagados.
 
 ## Museums, libraries and parks in every municipality (plan 016)
 
@@ -108,3 +108,19 @@ The app uses local category illustrations and links to Google Maps searches. It 
 The reviewed [register](../data/photos.json) records the source file page, credited author, year, licence and deed, review date and crop focus. Each [local derivative](../public/img/photos/LICENCE.md) retains its own licence, including the same ShareAlike terms where applicable. Credits on the card identify the title, author, source, licence and crop. See the [CC BY-SA 2.0 attribution terms](https://creativecommons.org/licenses/by-sa/2.0/legalcode.en).
 
 Use the [review rules](../plans/013-real-photos.md#photo-review-rules) for every new candidate. Check the Commons file page, full original and final crop. Accept CC BY, CC BY-SA, CC0 or documented public domain. Require a named author except for public domain. Reject unclear rights, warnings, identifiable children, readable plates, adult subjects, prominent modern works and uncertain matches. Record decisions in the [review log](../workstreams/place-photos/review.md). Check a playground’s name and address against the park before sharing an image. Distance alone is insufficient.
+
+## Event sources beyond Agenda LX · checked 1 January 2027
+
+Owner decision: no permission requests and nobody is contacted. No source below is active.
+
+**Update, 2 January 2027.** The owner set the rule: a site may be read if it does not expressly prohibit it. Conditions: `robots.txt` allows our client, no refusal is bypassed, the client identifies itself, and only facts and a link are kept. The [screening of council sites](../workstreams/event-sources/README.md) replaces the table below for choosing sources; site terms found there still apply.
+
+| Source | Finding |
+| --- | --- |
+| Agenda LX | About 330 events with `per_page=50` read to the end; 29 family events, 8 for babies. The importer reads only 12 pages of 10 and published 6. |
+| CCB (`/wp-json/tribe/events/v1/events`) | Open API, no reuse licence ("all rights reserved"). January to March 2027: 34 "Famílias" sessions, 32 also tagged schools, 8 titles. Too little to justify. |
+| Lisbon libraries (`blx.cm-lisboa.pt`) | `robots.txt` allows general robots (only named AI crawlers are disallowed), but the server answers 403 to our client. Do not disguise the client. Some library events arrive through Agenda LX. |
+| Cascais council sites | Terms forbid extraction and commercial reuse. |
+| Oeiras site | Content protected by copyright, no reuse licence. No event dataset found on the Oeiras open data portal. |
+| Amadora site | All rights reserved; directory reuse is non-profit only. |
+| GEPAC national events (CC BY) | Endpoint is under a `robots.txt` disallow; on 16 December it held no Cascais family event. |

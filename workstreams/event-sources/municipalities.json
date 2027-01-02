@@ -1,0 +1,3674 @@
+{
+ "screened": "2027-01-02",
+ "note": "Automated screening. Read each terms page before activating a source. \"restricted\" rows were confirmed by reading the matched clause.",
+ "municipalities": [
+  {
+   "name": "Abrantes",
+   "url": "https://www.cm-abrantes.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Aguiar da Beira",
+   "url": "https://www.cm-aguiardabeira.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Alandroal",
+   "url": "https://www.cm-alandroal.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-alandroal.pt/municipe/agenda-e-noticias/"
+  },
+  {
+   "name": "Albergaria-a-Velha",
+   "url": "https://www.cm-albergaria.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-albergaria.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-albergaria.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-albergaria.pt/municipio/comunicacao-e-transparencia/noticias-do-municipio/noticia/gisela-joao-jose-raposo-e-benedita-pereira-sobem-ao-palco-do-cineteatro-alba-em-novo-ciclo-de-programacao"
+  },
+  {
+   "name": "Albufeira",
+   "url": "https://www.cm-albufeira.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "drupal"
+   ],
+   "terms": [
+    "https://www.cm-albufeira.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-albufeira.pt/agenda-de-eventos"
+  },
+  {
+   "name": "Alcanena",
+   "url": "https://www.cm-alcanena.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://cm-alcanena.pt/index.php/ficha-tecnica"
+   ],
+   "agenda": "https://cm-alcanena.pt/index.php/comunicacao/agenda",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Alcobaça",
+   "url": "https://www.cm-alcobaca.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://policies.google.com/terms"
+   ],
+   "agenda": "https://cm-alcobaca.pt/agenda"
+  },
+  {
+   "name": "Alcochete",
+   "url": "https://www.cm-alcochete.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://www.cm-alcochete.pt/detalhe/avisos-legais",
+    "https://www.cm-alcochete.pt/detalhe/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-alcochete.pt/ListaEventos/Eventos"
+  },
+  {
+   "name": "Alcoutim",
+   "url": "https://www.cm-alcoutim.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Alcácer do Sal",
+   "url": "https://www.cm-alcacerdosal.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cm-alcacerdosal.pt/municipio/atualidade/agenda/"
+  },
+  {
+   "name": "Alenquer",
+   "url": "https://www.cm-alenquer.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Alfândega da Fé",
+   "url": "https://www.cm-alfandegadafe.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-alfandegadafe.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-alfandegadafe.pt/conhecer/agenda-cultural/eventos"
+  },
+  {
+   "name": "Alijó",
+   "url": "https://www.cm-alijo.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-alijo.pt/avisos-legais",
+    "https://www.cm-alijo.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-alijo.pt/municipio/comunicacao/agenda-municipal"
+  },
+  {
+   "name": "Aljezur",
+   "url": "https://www.cm-aljezur.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://cm-aljezur.pt/pt/noticias/74619/aviso-a-populacao---agravamento-severo-das-condicoes-meteorologicas.aspx"
+   ],
+   "agenda": "https://cm-aljezur.pt/pt/agenda.aspx"
+  },
+  {
+   "name": "Aljustrel",
+   "url": "https://www.mun-aljustrel.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.mun-aljustrel.pt/eventos"
+  },
+  {
+   "name": "Almada",
+   "url": "https://www.cm-almada.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "drupal"
+   ],
+   "agenda": "https://www.cm-almada.pt/eventos"
+  },
+  {
+   "name": "Almeida",
+   "url": "https://www.cm-almeida.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-almeida.pt/ficha-tecnica-do-portal-do-municipio/"
+   ],
+   "agenda": "https://www.cm-almeida.pt/eventos/",
+   "feeds": [
+    "jsonld",
+    "microdata",
+    "ical",
+    "rss",
+    "tribe-api"
+   ]
+  },
+  {
+   "name": "Almeirim",
+   "url": "https://www.cm-almeirim.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.cm-almeirim.pt/informacoes/eventos",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Almodôvar",
+   "url": "https://www.cm-almodovar.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cm-almodovar.pt/agenda/"
+  },
+  {
+   "name": "Alpiarça",
+   "url": "https://www.cm-alpiarca.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.cm-alpiarca.pt/noticias/alpiarca-agenda-novembro-e-dezembro-2026"
+  },
+  {
+   "name": "Alter do Chão",
+   "url": "https://www.cm-alter-chao.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ]
+  },
+  {
+   "name": "Alvaiázere",
+   "url": "https://www.cm-alvaiazere.pt",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-alvaiazere.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-alvaiazere.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-alvaiazere.pt/municipio/comunicacao/eventos",
+   "rss": "https://www.cm-alvaiazere.pt/pages/municipio%2Fcomunicacao%2Feventos.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Alvito",
+   "url": "https://www.cm-alvito.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Amadora",
+   "url": "https://www.cm-amadora.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.cm-amadora.pt/pt/eventos?view=timeline&past=0&sort=0"
+  },
+  {
+   "name": "Amarante",
+   "url": "https://www.cm-amarante.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-amarante.pt/atualidade/agenda/"
+  },
+  {
+   "name": "Amares",
+   "url": "https://amares.pt/",
+   "status": "not-accessible",
+   "access": "robots-disallow"
+  },
+  {
+   "name": "Anadia",
+   "url": "https://www.cm-anadia.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-anadia.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-anadia.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-anadia.pt/visitar/agenda-de-eventos",
+   "rss": "https://www.cm-anadia.pt/pages/visitar%2Fagenda-de-eventos.rss?start_date=2027-01-02",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Angra do Heroísmo",
+   "url": "https://angradoheroismo.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://angradoheroismo.pt/regulamento-municipal-de-apoio-a-habitacao/"
+   ],
+   "agenda": "https://angradoheroismo.pt/agenda/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Ansião",
+   "url": "https://www.cm-ansiao.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-ansiao.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-ansiao.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-ansiao.pt/municipes/camara-municipal/atendimento-prioritario"
+  },
+  {
+   "name": "Arcos de Valdevez",
+   "url": "https://www.cmav.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cmav.pt/glossario-de-termos-complexos-ou-tecnicos"
+   ],
+   "agenda": "https://www.cmav.pt/informar/agenda-de-eventos"
+  },
+  {
+   "name": "Arganil",
+   "url": "https://www.cm-arganil.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-arganil.pt/agenda-de-eventos/",
+   "feeds": [
+    "jsonld",
+    "microdata",
+    "ical",
+    "rss",
+    "tribe-api"
+   ]
+  },
+  {
+   "name": "Armamar",
+   "url": "https://www.cm-armamar.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-armamar.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-armamar.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-armamar.pt/conhecer/feiras-e-eventos"
+  },
+  {
+   "name": "Arouca",
+   "url": "https://www.cm-arouca.pt",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-arouca.pt/visitar/eventos/",
+   "feeds": [
+    "jsonld",
+    "microdata",
+    "rss"
+   ]
+  },
+  {
+   "name": "Arraiolos",
+   "url": "https://www.cm-arraiolos.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-arraiolos.pt/municipe/agenda/"
+  },
+  {
+   "name": "Arronches",
+   "url": "https://www.cm-arronches.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://cm-arronches.pt/menu/179/ficha-tecnica"
+   ],
+   "agenda": "https://cm-arronches.pt/pt/agenda"
+  },
+  {
+   "name": "Arruda dos Vinhos",
+   "url": "https://www.cm-arruda.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-arruda.pt/avisos-legais",
+    "https://www.cm-arruda.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-arruda.pt/comunicar/agenda-de-eventos",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Aveiro",
+   "url": "https://www.cm-aveiro.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-aveiro.pt/ficha-tecnica",
+    "https://www.cm-aveiro.pt/investidores/centro-de-congressos-de-aveiro/salas-e-condicoes-tecnicas"
+   ],
+   "agenda": "https://aveiroon.cm-aveiro.pt/eventos/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Avis",
+   "url": "https://www.cm-avis.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cm-avis.pt/eventos/",
+   "feeds": [
+    "ical",
+    "rss",
+    "tribe-api"
+   ]
+  },
+  {
+   "name": "Azambuja",
+   "url": "https://www.cm-azambuja.pt/",
+   "status": "restricted",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://www.cm-azambuja.pt/informacao/politica-de-privacidade",
+    "https://www.cm-azambuja.pt/termos-de-utilizacao"
+   ],
+   "agenda": "https://www.cm-azambuja.pt/informacao/publicacoes/agendas-culturais"
+  },
+  {
+   "name": "Baião",
+   "url": "https://www.cm-baiao.pt/",
+   "status": "not-accessible",
+   "access": "unreachable"
+  },
+  {
+   "name": "Barcelos",
+   "url": "https://www.cm-barcelos.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://agenda.barcelos.pt/"
+  },
+  {
+   "name": "Barrancos",
+   "url": "https://cm-barrancos.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Barreiro",
+   "url": "https://www.cm-barreiro.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-barreiro.pt/ficha-tecnica/"
+   ],
+   "agenda": "https://www.cm-barreiro.pt/conhecer/agenda-de-eventos/"
+  },
+  {
+   "name": "Batalha",
+   "url": "https://www.cm-batalha.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-batalha.pt/avisos-legais",
+    "https://www.cm-batalha.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-batalha.pt/visitar/agenda-cultural",
+   "rss": "https://www.cm-batalha.pt/pages/visitar%2Fagenda-cultural.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Beja",
+   "url": "https://www.cm-beja.pt",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-beja.pt/agenda",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Belmonte",
+   "url": "https://www.cm-belmonte.pt/",
+   "status": "restricted",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-belmonte.pt/aviso-legal/"
+   ],
+   "agenda": "https://www.cm-belmonte.pt/agenda-de-eventos/",
+   "feeds": [
+    "microdata",
+    "rss"
+   ]
+  },
+  {
+   "name": "Benavente",
+   "url": "https://www.cm-benavente.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-benavente.pt/index.php/agenda/",
+   "feeds": [
+    "jsonld",
+    "microdata",
+    "ical",
+    "rss"
+   ]
+  },
+  {
+   "name": "Bombarral",
+   "url": "https://www.cm-bombarral.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Borba",
+   "url": "https://www.cm-borba.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-borba.pt/municipe/agenda-e-noticias/boletim-municipal/"
+  },
+  {
+   "name": "Boticas",
+   "url": "https://www.cm-boticas.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-boticas.pt/acessibilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-boticas.pt/avisos-legais"
+   ],
+   "agenda": "https://www.cm-boticas.pt/informacao-municipal/comunicacao-municipal/eventos",
+   "rss": "https://www.cm-boticas.pt/pages/informacao-municipal%2Fcomunicacao-municipal%2Feventos.rss?start_date=2027-01-02",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Braga",
+   "url": "https://www.cm-braga.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://www.cm-braga.pt/en/0107/avisos-legais"
+   ],
+   "agenda": "https://www.cm-braga.pt/en/1101/investir/porque-investir-em-braga/eventos-empresariais",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Bragança",
+   "url": "https://www.cm-braganca.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-braganca.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-braganca.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-braganca.pt/servicos/balcao-unico/agendamentos-e-marcacoes-online"
+  },
+  {
+   "name": "Cabeceiras de Basto",
+   "url": "https://cabeceirasdebasto.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://cabeceirasdebasto.pt/cultura-agenda-cultural"
+  },
+  {
+   "name": "Cadaval",
+   "url": "https://www.cm-cadaval.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Caldas da Rainha",
+   "url": "https://www.mcr.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.mcr.pt/agenda/nos-estranhos"
+  },
+  {
+   "name": "Calheta",
+   "url": "https://www.cm-calheta.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Calheta",
+   "url": "https://www.cmcalheta.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.cmcalheta.pt/pt/cultura/agenda-cultural"
+  },
+  {
+   "name": "Caminha",
+   "url": "https://www.cm-caminha.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-caminha.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-caminha.pt/ficha-tecnica/mapa-do-site"
+   ],
+   "agenda": "https://www.cm-caminha.pt/visitar/agenda-proximos-eventos"
+  },
+  {
+   "name": "Campo Maior",
+   "url": "https://www.cm-campo-maior.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Cantanhede",
+   "url": "https://www.cm-cantanhede.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Carrazeda de Ansiães",
+   "url": "https://www.cm-carrazedadeansiaes.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-carrazedadeansiaes.pt/avisos-legais",
+    "https://www.cm-carrazedadeansiaes.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-carrazedadeansiaes.pt/autarquia/orgaos-municipais/camara-municipal/agenda-de-atividades"
+  },
+  {
+   "name": "Carregal do Sal",
+   "url": "https://www.cm-carregal.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-carregal.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-carregal.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-carregal.pt/conhecer/comunicacao/agenda-proximos-eventos",
+   "rss": "https://www.cm-carregal.pt/pages/conhecer%2Fcomunicacao%2Fagenda-proximos-eventos.rss?start_date=2027-01-02",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Cartaxo",
+   "url": "https://www.cm-cartaxo.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://www.cm-cartaxo.pt/servicos-municipais/urbanismo/gestao-urbanistica/regime-juridico-da-urbanizacao-e-da-edificacao/elementos-instrutorios-condicoes-de-apresentacao"
+   ],
+   "agenda": "https://www.cm-cartaxo.pt/informacao/agenda",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Cascais",
+   "url": "https://www.cascais.pt/",
+   "status": "restricted",
+   "access": "ok",
+   "platform": [
+    "drupal"
+   ],
+   "terms": [
+    "https://www.cascais.pt/termos-e-condicoes-do-portal-mycascais"
+   ],
+   "agenda": "https://360.cascais.pt/pt"
+  },
+  {
+   "name": "Castanheira de Pera",
+   "url": "https://www.cm-castanheiradepera.pt/",
+   "status": "not-accessible",
+   "access": "unreachable"
+  },
+  {
+   "name": "Castelo Branco",
+   "url": "https://www.cm-castelobranco.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-castelobranco.pt/municipe/programacao-cultural/"
+  },
+  {
+   "name": "Castelo de Paiva",
+   "url": "https://www.cm-castelo-paiva.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://agenda.cm-castelo-paiva.pt/"
+  },
+  {
+   "name": "Castelo de Vide",
+   "url": "https://www.cm-castelo-vide.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Castro Daire",
+   "url": "https://www.cm-castrodaire.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Castro Marim",
+   "url": "https://www.cm-castromarim.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "drupal"
+   ],
+   "agenda": "http://cm-castromarim.pt/info/eventos"
+  },
+  {
+   "name": "Castro Verde",
+   "url": "https://www.cm-castroverde.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Celorico da Beira",
+   "url": "https://www.cm-celoricodabeira.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-celoricodabeira.pt/aviso-legal/"
+   ],
+   "agenda": "https://www.cm-celoricodabeira.pt/agenda-de-eventos/",
+   "feeds": [
+    "jsonld",
+    "microdata",
+    "ical",
+    "rss",
+    "tribe-api"
+   ]
+  },
+  {
+   "name": "Celorico de Basto",
+   "url": "https://www.mun-celoricodebasto.pt/",
+   "status": "not-accessible",
+   "access": "unreachable"
+  },
+  {
+   "name": "Chamusca",
+   "url": "https://www.cm-chamusca.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-chamusca.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos"
+   ],
+   "agenda": "https://www.cm-chamusca.pt/informacoes/comunicacao-institucional/agenda-cultural",
+   "rss": "https://www.cm-chamusca.pt/pages/informacoes%2Fcomunicacao-institucional%2Fagenda-cultural.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Chaves",
+   "url": "https://www.chaves.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.chaves.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.chaves.pt/termos-de-utilizacao"
+   ],
+   "agenda": "https://www.chaves.pt/agenda-cultural"
+  },
+  {
+   "name": "Cinfães",
+   "url": "https://www.cm-cinfaes.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://cm-cinfaes.pt/eventos/cinema"
+  },
+  {
+   "name": "Coimbra",
+   "url": "https://www.cm-coimbra.pt/",
+   "status": "not-accessible",
+   "access": "refused"
+  },
+  {
+   "name": "Condeixa-a-Nova",
+   "url": "https://www.cm-condeixa.pt/",
+   "status": "not-accessible",
+   "access": "refused"
+  },
+  {
+   "name": "Constância",
+   "url": "https://www.cm-constancia.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://www.cm-constancia.pt/ficha-tecnica"
+   ],
+   "agenda": "http://agenda.mediotejo.pt/"
+  },
+  {
+   "name": "Coruche",
+   "url": "https://www.cm-coruche.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.cm-coruche.pt/informacoes/eventos",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Covilhã",
+   "url": "https://www.cm-covilha.pt",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Crato",
+   "url": "https://www.cm-crato.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cm-crato.pt/eventos/bora-la-treinar/"
+  },
+  {
+   "name": "Cuba",
+   "url": "https://www.cm-cuba.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Câmara de Lobos",
+   "url": "https://www.cm-camaradelobos.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://agenda.cm-camaradelobos.pt/"
+  },
+  {
+   "name": "Elvas",
+   "url": "https://www.cm-elvas.pt/",
+   "status": "restricted",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://cm-elvas.pt/contactos/termos-de-utilizacao/"
+   ],
+   "agenda": "https://cm-elvas.pt/events/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Entroncamento",
+   "url": "https://www.cm-entroncamento.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://www.cm-entroncamento.pt/index.php/component/content/article/fichatecnicacme?catid=328:ficha-tecnica&Itemid=470"
+   ],
+   "agenda": "http://agenda.mediotejo.pt/"
+  },
+  {
+   "name": "Espinho",
+   "url": "https://portal.cm-espinho.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://portal.cm-espinho.pt/pt/eventos/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Esposende",
+   "url": "https://www.cm-esposende.pt/",
+   "status": "not-accessible",
+   "access": "unreachable"
+  },
+  {
+   "name": "Estarreja",
+   "url": "https://www.cm-estarreja.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://www.cm-estarreja.pt/ficha_tecnica"
+   ],
+   "agenda": "https://www.cm-estarreja.pt/agenda"
+  },
+  {
+   "name": "Estremoz",
+   "url": "https://www.cm-estremoz.pt/",
+   "status": "not-accessible",
+   "access": "unreachable"
+  },
+  {
+   "name": "Fafe",
+   "url": "https://www.cm-fafe.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-fafe.pt/agenda"
+  },
+  {
+   "name": "Faro",
+   "url": "https://www.cm-faro.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://www.cm-faro.pt/pt/menu/1394/termos-e-condicoes-de-utilizacao.aspx",
+    "https://www.cm-faro.pt/pt/menu/1396/ficha-tecnica.aspx"
+   ],
+   "agenda": "https://www.cm-faro.pt/pt/agenda.aspx"
+  },
+  {
+   "name": "Felgueiras",
+   "url": "https://cm-felgueiras.pt/",
+   "status": "not-accessible",
+   "access": "unreachable"
+  },
+  {
+   "name": "Ferreira do Alentejo",
+   "url": "https://ferreiradoalentejo.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://ferreiradoalentejo.pt/agenda/"
+  },
+  {
+   "name": "Ferreira do Zêzere",
+   "url": "https://www.cm-ferreiradozezere.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://cm-ferreiradozezere.pt/component/content/article/82-termos-e-condicoes"
+   ],
+   "agenda": "https://cm-ferreiradozezere.pt/comunicacao/agenda",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Figueira da Foz",
+   "url": "https://www.cm-figfoz.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-figfoz.pt/pages/1010?news_id=3494"
+   ],
+   "agenda": "https://www.cm-figfoz.pt/pages/691",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Figueira de Castelo Rodrigo",
+   "url": "https://www.cm-fcr.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-fcr.pt/aviso-legal/",
+    "https://www.cm-fcr.pt/ficha-tecnica/"
+   ],
+   "agenda": "https://www.cm-fcr.pt/agendamento-bupi/",
+   "feeds": [
+    "ical",
+    "rss",
+    "tribe-api"
+   ]
+  },
+  {
+   "name": "Figueiró dos Vinhos",
+   "url": "https://www.cm-figueirodosvinhos.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.cm-figueirodosvinhos.pt/index.php/agendamensal2"
+  },
+  {
+   "name": "Fornos de Algodres",
+   "url": "https://www.cm-fornosdealgodres.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-fornosdealgodres.pt/aviso-legal/"
+   ],
+   "agenda": "https://www.cm-fornosdealgodres.pt/agenda-cultural/",
+   "feeds": [
+    "ical",
+    "rss",
+    "tribe-api"
+   ]
+  },
+  {
+   "name": "Freixo de Espada à Cinta",
+   "url": "https://www.cm-freixoespadacinta.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-freixoespadacinta.pt/agenda.php"
+  },
+  {
+   "name": "Fronteira",
+   "url": "https://www.cm-fronteira.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cm-fronteira.pt/pt/agenda/"
+  },
+  {
+   "name": "Funchal",
+   "url": "https://www.funchal.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.funchal.pt/parque-de-santa-catarina-recebe-festa-de-fim-de-ano-com-entrada-gratuita-e-programacao-diversificada-kora-collab-espetaculo-do-casino-da-madeira-smooth-criminal-e-dj-bibox-integra/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Fundão",
+   "url": "https://www.cm-fundao.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://cm-fundao.pt/images/2026/Agenda/ressoar.jpeg"
+  },
+  {
+   "name": "Gavião",
+   "url": "https://www.cm-gaviao.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cm-gaviao.pt/agenda/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Golegã",
+   "url": "https://www.cm-golega.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.cm-golega.pt/informacoes/listaeventos"
+  },
+  {
+   "name": "Gondomar",
+   "url": "https://www.cm-gondomar.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ]
+  },
+  {
+   "name": "Gouveia",
+   "url": "https://www.cm-gouveia.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-gouveia.pt/agenda/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Grândola",
+   "url": "https://www.cm-grandola.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-grandola.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-grandola.pt/agenda"
+  },
+  {
+   "name": "Guarda",
+   "url": "https://www.mun-guarda.pt/",
+   "status": "restricted",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.mun-guarda.pt/termos-e-condicoes-de-utilizacao/"
+   ],
+   "agenda": "https://www.mun-guarda.pt/agenda-de-eventos/",
+   "feeds": [
+    "microdata",
+    "rss"
+   ]
+  },
+  {
+   "name": "Guimarães",
+   "url": "https://www.cm-guimaraes.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-guimaraes.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-guimaraes.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-guimaraes.pt/atendimento-presencial-por-marcacao-previa-no-balcao-unico"
+  },
+  {
+   "name": "Góis",
+   "url": "https://www.cm-gois.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-gois.pt/avisos-legais",
+    "https://www.cm-gois.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-gois.pt/viver/ambiente/agendas"
+  },
+  {
+   "name": "Horta",
+   "url": "https://www.cmhorta.pt/",
+   "status": "not-accessible",
+   "access": "unreachable"
+  },
+  {
+   "name": "Idanha-a-Nova",
+   "url": "https://www.cm-idanhanova.pt",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-idanhanova.pt/turismo/estacao_nautica/agenda.aspx"
+  },
+  {
+   "name": "Lagoa",
+   "url": "https://www.cm-lagoa.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-lagoa.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-lagoa.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-lagoa.pt/conhecer/eventos",
+   "rss": "https://www.cm-lagoa.pt/pages/conhecer%2Feventos.rss?start_date=2027-01-02",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Lagoa",
+   "url": "https://lagoa-acores.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Lagos",
+   "url": "https://www.cm-lagos.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.cm-lagos.pt/areas-de-atuacao/educacao/a-escola-por-dentro/agenda-educativa-24-25"
+  },
+  {
+   "name": "Lajes do Pico",
+   "url": "https://cm-lajesdopico.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://cm-lajesdopico.pt/menu/359/agenda-municipal"
+  },
+  {
+   "name": "Lamego",
+   "url": "https://www.cm-lamego.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-lamego.pt/avisos-legais",
+    "https://www.cm-lamego.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-lamego.pt/visitar-lamego/agenda-proximos-eventos",
+   "rss": "https://www.cm-lamego.pt/pages/visitar-lamego%2Fagenda-proximos-eventos.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Leiria",
+   "url": "https://www.cm-leiria.pt",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-leiria.pt/ficha-tecnica",
+    "https://www.cm-leiria.pt/municipio/comunicacao/noticias/noticia/municipio-de-leiria-prepara-requalificacao-de-quatro-escolas-para-melhorar-condicoes-de-ensino-e-reforcar-a-resiliencia-dos-edificios"
+   ],
+   "agenda": "https://leiriagenda.cm-leiria.pt/pt"
+  },
+  {
+   "name": "Lisboa",
+   "url": "https://www.lisboa.pt/",
+   "status": "not-accessible",
+   "access": "refused"
+  },
+  {
+   "name": "Loulé",
+   "url": "https://www.cm-loule.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://cms.cm-loule.pt/upload_files/client_id_1/website_id_1/files/termos-e-condicoes.pdf",
+    "https://cms.cm-loule.pt/upload_files/client_id_1/website_id_2/files/termos-e-condicoes.pdf"
+   ],
+   "agenda": "https://www.cm-loule.pt/pt/agenda.aspx"
+  },
+  {
+   "name": "Loures",
+   "url": "https://www.cm-loures.pt",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-loures.pt/Ligacao.aspx?DisplayId=472"
+  },
+  {
+   "name": "Lourinhã",
+   "url": "https://cm-lourinha.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Lousada",
+   "url": "https://www.cm-lousada.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-lousada.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-lousada.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-lousada.pt/apoio-ao-cidadao/atendimento-e-agendamentos"
+  },
+  {
+   "name": "Lousã",
+   "url": "https://www.cm-lousa.pt/",
+   "status": "not-accessible",
+   "access": "refused"
+  },
+  {
+   "name": "Macedo de Cavaleiros",
+   "url": "https://www.cm-macedodecavaleiros.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-macedodecavaleiros.pt/ficha-tecnica",
+    "https://www.cm-macedodecavaleiros.pt/municipio/informacao-geografica/normas-para-atribuicao-de-topinima-e-numero-de-policia"
+   ],
+   "agenda": "https://www.centrocultural-macedodecavaleiros.pt/programa%C3%A7%C3%A3o",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Machico",
+   "url": "https://www.cm-machico.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://agenda.cm-machico.pt/"
+  },
+  {
+   "name": "Madalena",
+   "url": "https://www.cm-madalena.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Mafra",
+   "url": "https://www.cm-mafra.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-mafra.pt/pages/2449",
+    "https://www.cm-mafra.pt/pages/365"
+   ],
+   "agenda": "https://www.cm-mafra.pt/pages/1188"
+  },
+  {
+   "name": "Maia",
+   "url": "https://www.cm-maia.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-maia.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-maia.pt/avisos-legais"
+   ],
+   "agenda": "https://www.cm-maia.pt/institucional/atualidade-e-participacao/agenda/todos-os-eventos"
+  },
+  {
+   "name": "Mangualde",
+   "url": "https://www.cmmangualde.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Manteigas",
+   "url": "https://www.cm-manteigas.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://cm-manteigas.pt/ficha-tecnica/",
+    "https://cm-manteigas.pt/informacao-legal/"
+   ],
+   "agenda": "https://cm-manteigas.pt/agenda-de-eventos/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Marco de Canaveses",
+   "url": "https://www.cm-marco-canaveses.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "feeds": [
+    "ical",
+    "tribe-api"
+   ]
+  },
+  {
+   "name": "Marinha Grande",
+   "url": "https://www.cm-mgrande.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-mgrande.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-mgrande.pt/ficha-tecnica-4"
+   ],
+   "agenda": "https://www.cm-mgrande.pt/comunicar/eventos",
+   "rss": "https://www.cm-mgrande.pt/pages/comunicar%2Feventos.rss?event_month=202701",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Marvão",
+   "url": "https://www.cm-marvao.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-marvao.pt/agenda-3/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Matosinhos",
+   "url": "https://www.cm-matosinhos.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-matosinhos.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-matosinhos.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-matosinhos.pt/municipio/agenda"
+  },
+  {
+   "name": "Mação",
+   "url": "https://www.cm-macao.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://cm-macao.protecaodedados.pt/p/politicas/fichastecnicas/"
+   ],
+   "agenda": "http://agenda.mediotejo.pt/"
+  },
+  {
+   "name": "Mealhada",
+   "url": "https://www.cm-mealhada.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-mealhada.pt/eventos/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Melgaço",
+   "url": "https://www.cm-melgaco.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-melgaco.pt/visitar/eventos-2/agenda/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Mesão Frio",
+   "url": "https://www.cm-mesaofrio.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://portal.act.gov.pt/Pages/Home.aspx",
+    "https://www.cm-mesaofrio.pt/pages/365"
+   ],
+   "agenda": "https://www.cm-mesaofrio.pt/pages/1047"
+  },
+  {
+   "name": "Mira",
+   "url": "https://www.cm-mira.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "drupal"
+   ],
+   "terms": [
+    "https://www.cm-mira.pt/avisos-legais",
+    "https://www.cm-mira.pt/node/4497"
+   ]
+  },
+  {
+   "name": "Miranda do Corvo",
+   "url": "https://www.cm-mirandadocorvo.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Miranda do Douro",
+   "url": "https://www.cm-mdouro.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-mdouro.pt/balcao-virtual/area-municipe/termos-e-condicoes",
+    "https://www.cm-mdouro.pt/avisos-legais-67"
+   ],
+   "agenda": "https://www.cm-mdouro.pt/municipio/comunicacao/agenda-cultural"
+  },
+  {
+   "name": "Mirandela",
+   "url": "https://www.cm-mirandela.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-mirandela.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-mirandela.pt/ficha-tecnica/"
+   ],
+   "agenda": "https://www.cm-mirandela.pt/eventos"
+  },
+  {
+   "name": "Mogadouro",
+   "url": "https://www.mogadouro.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.mogadouro.pt/glossario-de-termos-complexos",
+    "https://www.mogadouro.pt/avisos-legais"
+   ],
+   "agenda": "https://agenda.mogadouro.pt/"
+  },
+  {
+   "name": "Moimenta da Beira",
+   "url": "https://www.cm-moimenta.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-moimenta.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-moimenta.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-moimenta.pt/municipio/justica-cidadania-e-participacao/comunicacao/eventos/"
+  },
+  {
+   "name": "Moita",
+   "url": "https://www.cm-moita.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-moita.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-moita.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-moita.pt/conhecer/agenda-de-eventos",
+   "rss": "https://www.cm-moita.pt/pages/conhecer%2Fagenda-de-eventos.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Monchique",
+   "url": "https://www.cm-monchique.pt",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Mondim de Basto",
+   "url": "https://www.cm-mondimdebasto.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://municipio.mondimdebasto.pt/index.php/ficha-tecnica.html"
+   ]
+  },
+  {
+   "name": "Monforte",
+   "url": "https://www.cm-monforte.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cm-monforte.pt/agenda/"
+  },
+  {
+   "name": "Montalegre",
+   "url": "https://www.cm-montalegre.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-montalegre.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-montalegre.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-montalegre.pt/turista/o-que-fazer/agenda-cultural",
+   "rss": "https://www.cm-montalegre.pt/pages/turista%2Fo-que-fazer%2Fagenda-cultural.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Montemor-o-Novo",
+   "url": "https://www.cm-montemornovo.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-montemornovo.pt/municipe/agenda-e-noticias/app-2/"
+  },
+  {
+   "name": "Montemor-o-Velho",
+   "url": "https://www.cm-montemorvelho.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-montemorvelho.pt/avisos-legais",
+    "https://www.cm-montemorvelho.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-montemorvelho.pt/viver/pessoas-e-comunidade/comunicacao/agenda",
+   "rss": "https://www.cm-montemorvelho.pt/pages/viver%2Fpessoas-e-comunidade%2Fcomunicacao%2Fagenda.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Montijo",
+   "url": "https://www.mun-montijo.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.mun-montijo.pt/ficha-tecnica",
+    "https://www.mun-montijo.pt/regulamento-geral-de-protecao-de-dados"
+   ],
+   "agenda": "https://www.mun-montijo.pt/viver/acao-social/rede-social/agenda"
+  },
+  {
+   "name": "Monção",
+   "url": "https://www.cm-moncao.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Mora",
+   "url": "https://www.cm-mora.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-mora.pt/municipe/agenda-e-noticias/agenda/eventos/"
+  },
+  {
+   "name": "Mortágua",
+   "url": "https://www.cm-mortagua.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-mortagua.pt/ficha-tecnica/acessibilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-mortagua.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-mortagua.pt/eventos"
+  },
+  {
+   "name": "Moura",
+   "url": "https://www.cm-moura.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-moura.pt/acessibilidade/galeria",
+    "https://www.cm-moura.pt/galeria-134"
+   ],
+   "agenda": "https://www.cm-moura.pt/autarquia/informacao-autarquica/comunicacao/galeria-11"
+  },
+  {
+   "name": "Mourão",
+   "url": "https://www.cm-mourao.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-mourao.pt/municipe/agenda-e-noticias/galeria/"
+  },
+  {
+   "name": "Município do Corvo",
+   "url": "https://www.cm-corvo.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://cm-corvo.pt/condicoes/"
+   ],
+   "agenda": "https://cm-corvo.pt/eventos/"
+  },
+  {
+   "name": "Murtosa",
+   "url": "https://www.cm-murtosa.pt",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-murtosa.pt/pages/365"
+   ],
+   "agenda": "https://www.cm-murtosa.pt/pages/533",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Murça",
+   "url": "https://www.cm-murca.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-murca.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos/",
+    "https://www.cm-murca.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-murca.pt/municipio/camara-municipal/gestao-da-autarquia/agenda-de-atividades/",
+   "rss": "https://www.cm-murca.pt/pages/municipio%2Fcamara-municipal%2Fgestao-da-autarquia%2Fagenda-de-atividades.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Mértola",
+   "url": "https://www.cm-mertola.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Mêda",
+   "url": "https://www.cm-meda.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-meda.pt/aviso-legal/"
+   ],
+   "agenda": "https://www.cm-meda.pt/agenda-de-eventos/",
+   "feeds": [
+    "microdata",
+    "rss"
+   ]
+  },
+  {
+   "name": "Nazaré",
+   "url": "https://www.cm-nazare.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-nazare.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-nazare.pt/balcao-virtual/agenda-municipal"
+  },
+  {
+   "name": "Nelas",
+   "url": "https://www.cm-nelas.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-nelas.pt/viver/cultura/eventos/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Nisa",
+   "url": "https://www.cm-nisa.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.cm-nisa.pt/index.php/imagem/agenda-cultural-e-desportiva"
+  },
+  {
+   "name": "Nordeste",
+   "url": "https://cmnordeste.pt",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cmnordeste.pt/agenda/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Odemira",
+   "url": "https://www.cm-odemira.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-odemira.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-odemira.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-odemira.pt/municipio/comunicacao-e-informacao/agenda-municipal",
+   "rss": "https://www.cm-odemira.pt/pages/municipio%2Fcomunicacao-e-informacao%2Fagenda-municipal.rss?start_date=2027-01-02",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Odivelas",
+   "url": "https://www.cm-odivelas.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-odivelas.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-odivelas.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-odivelas.pt/descubra-odivelas/agenda-e-eventos"
+  },
+  {
+   "name": "Oeiras",
+   "url": "https://www.oeiras.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "liferay"
+   ],
+   "terms": [
+    "https://www.oeiras.pt/termos-e-condi%C3%A7%C3%B5es"
+   ],
+   "agenda": "https://www.oeiras.pt/agenda"
+  },
+  {
+   "name": "Oleiros",
+   "url": "https://www.cm-oleiros.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Olhão",
+   "url": "https://www.cm-olhao.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Oliveira de Azeméis",
+   "url": "https://www.cm-oaz.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-oaz.pt/agenda.4.html",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Oliveira de Frades",
+   "url": "https://www.cm-ofrades.com/",
+   "status": "not-accessible",
+   "access": "unreachable"
+  },
+  {
+   "name": "Oliveira do Bairro",
+   "url": "https://www.cm-olb.pt",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-olb.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-olb.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-olb.pt/municipio/comunicacao/agenda-proximos-eventos",
+   "rss": "https://www.cm-olb.pt/pages/municipio%2Fcomunicacao%2Fagenda-proximos-eventos.rss?start_date=2027-01-02",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Oliveira do Hospital",
+   "url": "https://www.cm-oliveiradohospital.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-oliveiradohospital.pt/cmeventos/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Ourique",
+   "url": "http://www.cm-ourique.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://policies.google.com/terms"
+   ]
+  },
+  {
+   "name": "Ourém",
+   "url": "https://www.ourem.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.ourem.pt/agenda/",
+   "feeds": [
+    "ical",
+    "rss",
+    "tribe-api"
+   ]
+  },
+  {
+   "name": "Ovar",
+   "url": "https://www.jf-ovar.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "drupal"
+   ],
+   "terms": [
+    "https://www.jf-ovar.pt/termos-e-condicoes"
+   ],
+   "agenda": "https://www.jf-ovar.pt/freguesia/agenda",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Palmela",
+   "url": "https://www.cm-palmela.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-palmela.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.aconteceagenda.pt/pages/700"
+  },
+  {
+   "name": "Pampilhosa da Serra",
+   "url": "https://www.cm-pampilhosadaserra.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-pampilhosadaserra.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-pampilhosadaserra.pt/viver-na-pampilhosa/espaco-informativo/eventos",
+   "rss": "https://www.cm-pampilhosadaserra.pt/pages/viver-na-pampilhosa%2Fespaco-informativo%2Feventos.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Paredes",
+   "url": "https://www.cm-paredes.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-paredes.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-paredes.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-paredes.pt/visitar/agenda"
+  },
+  {
+   "name": "Paredes de Coura",
+   "url": "https://www.paredesdecoura.pt",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.paredesdecoura.pt/agenda/"
+  },
+  {
+   "name": "Paços de Ferreira",
+   "url": "https://www.cm-pacosdeferreira.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://cm-pacosdeferreira.pt/3012/fichatecnica"
+   ],
+   "agenda": "https://cm-pacosdeferreira.pt/agenda",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Pedrógão Grande",
+   "url": "https://www.cm-pedrogaogrande.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-pedrogaogrande.pt/avisos-legais",
+    "https://www.cm-pedrogaogrande.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-pedrogaogrande.pt/viver/cultura/agenda-de-eventos",
+   "rss": "https://www.cm-pedrogaogrande.pt/pages/viver%2Fcultura%2Fagenda-de-eventos.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Penacova",
+   "url": "http://www.cm-penacova.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Penafiel",
+   "url": "https://www.cm-penafiel.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-penafiel.pt/acessibilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-penafiel.pt/avisos-legais"
+   ],
+   "agenda": "https://www.cm-penafiel.pt/areas-de-intervencao/comunicacao/agenda-de-eventos",
+   "rss": "https://www.cm-penafiel.pt/pages/areas-de-intervencao%2Fcomunicacao%2Fagenda-de-eventos.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Penalva do Castelo",
+   "url": "https://www.cm-penalvadocastelo.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-penalvadocastelo.pt/informacoes/aviso-legal/"
+   ],
+   "agenda": "https://www.cm-penalvadocastelo.pt/viver/cultura/agenda-cultural/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Penamacor",
+   "url": "https://www.cm-penamacor.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-penamacor.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos-53",
+    "https://www.cm-penamacor.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-penamacor.pt/autarquia/comunicacao/agenda-cultural/todos-os-eventos",
+   "rss": "https://www.cm-penamacor.pt/pages/autarquia%2Fcomunicacao%2Fagenda-cultural%2Ftodos-os-eventos.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Penedono",
+   "url": "https://www.cm-penedono.pt/",
+   "status": "restricted",
+   "access": "ok",
+   "terms": [
+    "https://www.cm-penedono.pt/acessibilidade/glossario-de-termos-tecnicos",
+    "https://www.cm-penedono.pt/termos-e-condicoes/"
+   ],
+   "agenda": "https://www.cm-penedono.pt/eventos/"
+  },
+  {
+   "name": "Penela",
+   "url": "https://www.cm-penela.pt/",
+   "status": "restricted",
+   "access": "ok",
+   "terms": [
+    "https://www.cm-penela.pt/termos-utilizacao.php"
+   ],
+   "agenda": "https://www.cm-penela.pt/eventos"
+  },
+  {
+   "name": "Peniche",
+   "url": "https://www.cm-peniche.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-peniche.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-peniche.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-peniche.pt/visitar/agenda-de-eventos"
+  },
+  {
+   "name": "Peso da Régua",
+   "url": "https://www.cm-pesoregua.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-pesoregua.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos/",
+    "https://www.cm-pesoregua.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-pesoregua.pt/atividade-municipal/comunicacao/agenda-proximos-eventos",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Pinhel",
+   "url": "https://www.cm-pinhel.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-pinhel.pt/ficha-tecnica/"
+   ],
+   "agenda": "https://www.cm-pinhel.pt/agenda-cultural/19071/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Pombal",
+   "url": "https://www.cm-pombal.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-pombal.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-pombal.pt/ficha-tecnica/politica-de-privacidade-e-termos-de-utilizacao"
+   ],
+   "agenda": "https://balcaodigital.cm-pombal.pt/servicos/83"
+  },
+  {
+   "name": "Ponta Delgada",
+   "url": "https://www.cm-pontadelgada.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-pontadelgada.pt/glossario-de-termos-complexos",
+    "https://www.cm-pontadelgada.pt/avisos-legais/politica-de-privacidade-e-seguranca"
+   ],
+   "agenda": "https://www.cm-pontadelgada.pt/municipio/agenda",
+   "rss": "https://www.cm-pontadelgada.pt/pages/municipio%2Fagenda.rss?start_date=2027-01-02",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Ponta do Sol",
+   "url": "https://www.cm-pontadosol.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://www.cm-pontadosol.pt/viver/informacoes-uteis/privacidade-termos-rgpd-e-cookies"
+   ],
+   "agenda": "https://agenda.cm-pontadosol.pt/"
+  },
+  {
+   "name": "Ponte da Barca",
+   "url": "https://www.cmpb.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cmpb.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cmpb.pt/avisos-legais"
+   ],
+   "agenda": "https://www.cmpb.pt/servicos-e-informacoes/comunicacao/agenda-cultural",
+   "rss": "https://www.cmpb.pt/pages/servicos-e-informacoes%2Fcomunicacao%2Fagenda-cultural.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Ponte de Lima",
+   "url": "https://www.cm-pontedelima.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-pontedelima.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-pontedelima.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-pontedelima.pt/municipio/comunicacao/agenda-de-ponte-de-lima"
+  },
+  {
+   "name": "Ponte de Sor",
+   "url": "https://www.cm-pontedesor.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-pontedesor.pt/agenda/"
+  },
+  {
+   "name": "Portalegre",
+   "url": "https://www.cm-portalegre.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-portalegre.pt/municipes/servicos-municipalizados/transportes/condicoes-gerais-de-transportes/"
+   ],
+   "agenda": "https://www.cm-portalegre.pt/comunicacao/agenda-portalegre/"
+  },
+  {
+   "name": "Portel",
+   "url": "https://www.cm-portel.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ]
+  },
+  {
+   "name": "Portimão",
+   "url": "https://www.cm-portimao.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://www.cm-portimao.pt/rodape/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-portimao.pt/menus/servicos/biblioteca/agenda-biblioteca"
+  },
+  {
+   "name": "Porto",
+   "url": "https://www.cm-porto.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://cultura.cm-porto.pt/agenda"
+  },
+  {
+   "name": "Porto Moniz",
+   "url": "https://www.portomoniz.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.portomoniz.pt/pt/residentes"
+  },
+  {
+   "name": "Porto Santo",
+   "url": "https://www.cm-portosanto.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cm-portosanto.pt/category/eventos/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Porto de Mós",
+   "url": "https://www.municipio-portodemos.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.municipio-portodemos.pt/pages/365"
+   ],
+   "agenda": "https://www.municipio-portodemos.pt/pages/1339"
+  },
+  {
+   "name": "Povoação",
+   "url": "https://www.cm-povoacao.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.cm-povoacao.pt/index.php/agenda",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Praia da Vitória",
+   "url": "https://www.cmpv.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cmpv.pt/index.php?op=46"
+  },
+  {
+   "name": "Proença-a-Nova",
+   "url": "https://www.cm-proencanova.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Póvoa de Lanhoso",
+   "url": "https://www.cm-povoadelanhoso.pt/",
+   "status": "not-accessible",
+   "access": "unreachable"
+  },
+  {
+   "name": "Póvoa de Varzim",
+   "url": "https://www.cm-pvarzim.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-pvarzim.pt/contactos/ficha-tecnica/"
+   ],
+   "agenda": "https://www.cm-pvarzim.pt/agenda/"
+  },
+  {
+   "name": "Redondo",
+   "url": "https://www.cm-redondo.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-redondo.pt/municipe/agenda-e-noticias/agenda/"
+  },
+  {
+   "name": "Reguengos de Monsaraz",
+   "url": "https://www.cm-reguengos-monsaraz.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-reguengos-monsaraz.pt/divulgacao-de-eventos-associativos-agenda-municipal/"
+  },
+  {
+   "name": "Resende",
+   "url": "https://www.cm-resende.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cm-resende.pt/eventos/"
+  },
+  {
+   "name": "Ribeira Brava",
+   "url": "https://www.cm-ribeirabrava.pt/",
+   "status": "not-accessible",
+   "access": "unreachable"
+  },
+  {
+   "name": "Ribeira Grande",
+   "url": "https://www.cm-ribeiragrande.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-ribeiragrande.pt/avisos-legais",
+    "https://www.cm-ribeiragrande.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-ribeiragrande.pt/municipio/comunicacao/agenda",
+   "rss": "https://www.cm-ribeiragrande.pt/pages/municipio%2Fcomunicacao%2Fagenda.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Ribeira de Pena",
+   "url": "https://www.cm-rpena.pt",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-rpena.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-rpena.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-rpena.pt/municipio/comunicacao/agenda",
+   "rss": "https://www.cm-rpena.pt/pages/municipio%2Fcomunicacao%2Fagenda.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Rio Maior",
+   "url": "https://www.cm-riomaior.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.cm-riomaior.pt/viver-rio-maior/eventos/tasquinhas-2023"
+  },
+  {
+   "name": "Sabrosa",
+   "url": "https://www.sabrosa.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.sabrosa.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.sabrosa.pt/avisos-legais"
+   ],
+   "agenda": "https://www.sabrosa.pt/viver/comunicacao/acontece-em-sabrosa"
+  },
+  {
+   "name": "Sabugal",
+   "url": "https://www.cm-sabugal.pt/",
+   "status": "restricted",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-sabugal.pt/municipio/camara-municipal/termos-e-condicoes/"
+   ],
+   "agenda": "https://www.cm-sabugal.pt/agenda-de-eventos/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Salvaterra de Magos",
+   "url": "https://www.cm-salvaterrademagos.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://www.cm-salvaterrademagos.pt/informacoes/ficha-tecnica"
+   ],
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Santa Comba Dão",
+   "url": "https://www.cm-santacombadao.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://cm-santacombadao.pt/menu/240/ficha-tecnica"
+   ],
+   "agenda": "https://cm-santacombadao.pt/agenda"
+  },
+  {
+   "name": "Santa Cruz",
+   "url": "https://www.cm-santacruz.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.cm-santacruz.pt/index.php/conhecer/cultura-e-promocao-turistica/agenda-cultural",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Santa Cruz da Graciosa",
+   "url": "https://www.cm-graciosa.pt//",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-graciosa.pt/avisos-legais/politica-de-privacidade-e-seguranca",
+    "https://www.cm-graciosa.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-graciosa.pt/comunicacao/agenda",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Santa Cruz das Flores",
+   "url": "https://www.cmscflores.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://www.cmscflores.pt/termos.php",
+    "https://www.cmscflores.pt/ficha.php"
+   ],
+   "agenda": "http://www.cmscflores.pt/agenda/"
+  },
+  {
+   "name": "Santa Maria da Feira",
+   "url": "https://www.cm-feira.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "liferay"
+   ],
+   "agenda": "https://cm-feira.pt/eventos"
+  },
+  {
+   "name": "Santa Marta de Penaguião",
+   "url": "https://www.cm-smpenaguiao.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-smpenaguiao.pt/agenda/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Santana",
+   "url": "https://www.cm-santana.com/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://www.agendasantana.cm-santana.com/"
+  },
+  {
+   "name": "Santarém",
+   "url": "https://www.cm-santarem.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress",
+    "joomla"
+   ],
+   "terms": [
+    "https://www.cm-santarem.pt/avisos-legais"
+   ],
+   "agenda": "https://www.cm-santarem.pt/descobrir-santarem/agenda-de-eventos",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Santiago do Cacém",
+   "url": "https://www.cm-santiagocacem.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-santiagocacem.pt/ficha-tecnica/"
+   ],
+   "agenda": "https://www.cm-santiagocacem.pt/calendario/",
+   "feeds": [
+    "jsonld",
+    "microdata",
+    "ical",
+    "rss",
+    "tribe-api"
+   ]
+  },
+  {
+   "name": "Santo Tirso",
+   "url": "https://www.cm-stirso.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-stirso.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-stirso.pt/avisos-legais"
+   ],
+   "agenda": "https://www.cm-stirso.pt/conhecer/comunicacao/eventos"
+  },
+  {
+   "name": "Sardoal",
+   "url": "https://www.cm-sardoal.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://www.cm-sardoal.pt/index.php/ficha-tecnica"
+   ],
+   "agenda": "http://agenda.mediotejo.pt/"
+  },
+  {
+   "name": "Seia",
+   "url": "https://www.cm-seia.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://cm-seia.pt/wp-content/uploads/2026/05/Termos-e-condicoes-CM-Seia.pdf"
+   ],
+   "agenda": "https://cm-seia.pt/eventos/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Seixal",
+   "url": "https://www.cm-seixal.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "drupal"
+   ],
+   "terms": [
+    "https://www.cm-seixal.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-seixal.pt/agenda"
+  },
+  {
+   "name": "Sernancelhe",
+   "url": "https://www.cm-sernancelhe.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-sernancelhe.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-sernancelhe.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-sernancelhe.pt/pages/1134"
+  },
+  {
+   "name": "Serpa",
+   "url": "https://www.cm-serpa.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-serpa.pt/pt/agenda.aspx"
+  },
+  {
+   "name": "Sertã",
+   "url": "https://cm-serta.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://cm-serta.pt/component/content/article/avisos-legais?catid=46:ficha-tecnica&Itemid=750",
+    "https://cm-serta.pt/index.php/viver/acao-social"
+   ],
+   "agenda": "http://agenda.mediotejo.pt/"
+  },
+  {
+   "name": "Sesimbra",
+   "url": "https://www.sesimbra.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://www.sesimbra.pt/avisos-legais",
+    "https://www.sesimbra.pt/avisos-legais/politica-de-privacidade/poi/encarregado-de-protecao-de-dados"
+   ],
+   "agenda": "https://www.sesimbra.pt/geral/agenda-online",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Setúbal",
+   "url": "https://www.mun-setubal.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.mun-setubal.pt/termos-e-condicoes-de-utilizacao/"
+   ],
+   "agenda": "https://juventude.mun-setubal.pt/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Sever do Vouga",
+   "url": "https://www.cm-sever.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-sever.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-sever.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-sever.pt/noticia-27/agenda-cultural-4-trimestre-de-2026"
+  },
+  {
+   "name": "Silves",
+   "url": "https://www.cm-silves.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-silves.pt/pt/agenda.aspx"
+  },
+  {
+   "name": "Sines",
+   "url": "https://www.sines.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "agenda": "https://www.sines.pt/p/agenda"
+  },
+  {
+   "name": "Sintra",
+   "url": "https://cm-sintra.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://agendaculturaldesintra.pt/"
+  },
+  {
+   "name": "Sobral de Monte Agraço",
+   "url": "https://www.cm-sobral-monte-agraco.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Soure",
+   "url": "https://www.cm-soure.pt/",
+   "status": "restricted",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://cm-soure.pt/termos-condicoes/"
+   ],
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Sousel",
+   "url": "https://www.cm-sousel.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cm-sousel.pt/agenda-3/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Sátão",
+   "url": "https://www.cm-satao.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-satao.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-satao.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-satao.pt/agenda-cultural-65"
+  },
+  {
+   "name": "São Brás de Alportel",
+   "url": "https://www.cm-sbras.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-sbras.pt/pt/agenda.aspx"
+  },
+  {
+   "name": "São João da Madeira",
+   "url": "https://www.cm-sjm.pt/",
+   "status": "restricted",
+   "access": "ok",
+   "terms": [
+    "https://www.cm-sjm.pt/pt/termos-e-condicoes"
+   ],
+   "agenda": "https://www.cm-sjm.pt/pt/agenda"
+  },
+  {
+   "name": "São João da Pesqueira",
+   "url": "https://www.sjpesqueira.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.sjpesqueira.pt/1738",
+    "https://www.sjpesqueira.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.sjpesqueira.pt/turismo/cultura-e-patrimonio/programacao-cultural",
+   "rss": "https://www.sjpesqueira.pt/pages/turismo%2Fcultura-e-patrimonio%2Fprogramacao-cultural.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "São Pedro do Sul",
+   "url": "https://www.cm-spsul.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-spsul.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-spsul.pt/avisos-legais"
+   ],
+   "agenda": "https://www.cm-spsul.pt/municipio/comunicacao/comunicacao/agenda-cultural"
+  },
+  {
+   "name": "São Roque do Pico",
+   "url": "https://cm-saoroquedopico.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-saoroquedopico.pt/eventos"
+  },
+  {
+   "name": "São Vicente",
+   "url": "http://www.cm-saovicente.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://cm-saovicente.pt/atividade-municipal/onde-atuamos/causa-animal/adotar/condicoes-para-adocao-e-recomendacoes"
+   ]
+  },
+  {
+   "name": "Tabuaço",
+   "url": "https://www.cm-tabuaco.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://www.cm-tabuaco.pt/pagina/termos-de-utilizacao",
+    "https://www.cm-tabuaco.pt/indice-de-transparencia-municipal/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-tabuaco.pt/agenda"
+  },
+  {
+   "name": "Tarouca",
+   "url": "https://www.cm-tarouca.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "agenda": "https://www.cm-tarouca.pt/p/agendacultural"
+  },
+  {
+   "name": "Tavira",
+   "url": "https://www.cm-tavira.pt/",
+   "status": "not-accessible",
+   "access": "refused"
+  },
+  {
+   "name": "Terras de Bouro",
+   "url": "https://www.cm-terrasdebouro.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "agenda": "https://eventos.cm-terrasdebouro.pt/calendario"
+  },
+  {
+   "name": "Tomar",
+   "url": "https://www.cm-tomar.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://www.cm-tomar.pt/ficha-tecnica"
+   ],
+   "agenda": "http://agenda.mediotejo.pt/"
+  },
+  {
+   "name": "Tondela",
+   "url": "https://www.cm-tondela.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Torre de Moncorvo",
+   "url": "https://www.cm-moncorvo.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "agenda": "https://www.cm-moncorvo.pt/pages/1266?return_to=%2Fp%2Fagenda"
+  },
+  {
+   "name": "Torres Novas",
+   "url": "https://www.cm-torresnovas.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://cm-torresnovas.pt/index.php/ficha-tecnica"
+   ],
+   "agenda": "http://agenda.mediotejo.pt/"
+  },
+  {
+   "name": "Torres Vedras",
+   "url": "https://www.cm-tvedras.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-tvedras.pt/agenda/"
+  },
+  {
+   "name": "Trancoso",
+   "url": "https://www.cm-trancoso.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress",
+    "joomla",
+    "drupal"
+   ],
+   "agenda": "https://www.cm-trancoso.pt/agenda-de-eventos/",
+   "feeds": [
+    "jsonld",
+    "microdata",
+    "ical",
+    "rss",
+    "tribe-api"
+   ]
+  },
+  {
+   "name": "Trofa",
+   "url": "https://www.mun-trofa.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://mun-trofa.pt/agenda"
+  },
+  {
+   "name": "Tábua",
+   "url": "https://www.cm-tabua.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://cm-tabua.pt/autarquia/conselhos-e-comissoes/comissoes-de-vistoria/salubridade-mas-condicoes-de-seguranca-e-reclamacoes-diversas/",
+    "https://cm-tabua.pt/viver/urbanismo-e-ordenamento-do-territorio/urbanismo/acessos-aos-incentivos/condicoes-para-atribuicao-de-subsidios/"
+   ],
+   "agenda": "https://tabuaoencantodasbeiras.pt/em-agenda/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Vagos",
+   "url": "https://www.cm-vagos.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-vagos.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-vagos.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-vagos.pt/visitar/agenda"
+  },
+  {
+   "name": "Vale de Cambra",
+   "url": "https://www.cm-valedecambra.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "agenda": "https://www.cm-valedecambra.pt/pages/16"
+  },
+  {
+   "name": "Valença",
+   "url": "https://www.cm-valenca.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cm-valenca.pt/arquivo-de-eventos/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Valongo",
+   "url": "https://www.cm-valongo.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-valongo.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-valongo.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-valongo.pt/diretorio-servicos/comunicacao/valongo-em-agenda"
+  },
+  {
+   "name": "Valpaços",
+   "url": "https://www.valpacos.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://valpacos.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://valpacos.pt/ficha-tecnica"
+   ],
+   "agenda": "https://valpacos.pt/sou-visitante/agenda-proximos-eventos",
+   "rss": "https://valpacos.pt/pages/sou-visitante%2Fagenda-proximos-eventos.rss?start_date=2027-01-02",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Velas",
+   "url": "https://cmvelas.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cmvelas.pt/agenda/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Vendas Novas",
+   "url": "https://www.cm-vendasnovas.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-vendasnovas.pt/municipe/agenda-e-noticias/"
+  },
+  {
+   "name": "Viana do Alentejo",
+   "url": "https://www.cm-vianadoalentejo.pt/",
+   "status": "not-accessible",
+   "access": "error"
+  },
+  {
+   "name": "Viana do Castelo",
+   "url": "https://www.cm-viana-castelo.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-viana-castelo.pt/acessibilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-viana-castelo.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-viana-castelo.pt/areas-de-atividade/comunicacao/agenda-de-eventos",
+   "rss": "https://www.cm-viana-castelo.pt/pages/areas-de-atividade%2Fcomunicacao%2Fagenda-de-eventos.rss?start_date=2027-01-02",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Vidigueira",
+   "url": "https://www.cm-vidigueira.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://cm-vidigueira.pt/agenda"
+  },
+  {
+   "name": "Vieira do Minho",
+   "url": "https://www.cm-vminho.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cm-vminho.pt/pt/lista-de-eventos/"
+  },
+  {
+   "name": "Vila Flor",
+   "url": "https://www.cm-vilaflor.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-vilaflor.pt/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-vilaflor.pt/pages/806"
+   ],
+   "agenda": "https://www.cm-vilaflor.pt/conhecer/o-que-fazer/eventos-e-espetaculos",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Vila Franca de Xira",
+   "url": "https://www.cm-vfxira.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-vfxira.pt/glossario-de-termos-complexos-ou-tecnicos-89",
+    "https://www.cm-vfxira.pt/ficha-tecnica"
+   ],
+   "agenda": "https://agenda.cm-vfxira.pt/"
+  },
+  {
+   "name": "Vila Franca do Campo",
+   "url": "https://www.cmvfc.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://cmvfc.pt/vila-franca-do-campo-apresenta-programacao-vibrante-para-as-noites-de-verao-de-agosto-e-setembro/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Vila Nova da Barquinha",
+   "url": "https://www.cm-vnbarquinha.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://www.cm-vnbarquinha.pt/index.php/ficha-tecnica"
+   ],
+   "agenda": "http://www.agenda.mediotejo.pt/"
+  },
+  {
+   "name": "Vila Nova de Cerveira",
+   "url": "https://www.cm-vncerveira.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "agenda": "https://www.cm-vncerveira.pt/pages/852"
+  },
+  {
+   "name": "Vila Nova de Famalicão",
+   "url": "https://www.famalicao.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.famalicao.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.famalicao.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.famalicao.pt/comunicacao/agenda",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Vila Nova de Foz Côa",
+   "url": "https://www.cm-fozcoa.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress",
+    "joomla"
+   ],
+   "agenda": "https://www.cm-fozcoa.pt/index.php/agenda/45-desporto/1144-escola-de-natacao"
+  },
+  {
+   "name": "Vila Nova de Gaia",
+   "url": "https://www.cm-gaia.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "agenda": "https://www.cm-gaia.pt/pt/eventos/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Vila Nova de Paiva",
+   "url": "https://www.cm-vnpaiva.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-vnpaiva.pt/glossario-de-termos-complexos",
+    "https://www.cm-vnpaiva.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-vnpaiva.pt/viver/comunicacao/agenda-de-atividades",
+   "rss": "https://www.cm-vnpaiva.pt/pages/viver%2Fcomunicacao%2Fagenda-de-atividades.rss",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Vila Nova de Poiares",
+   "url": "https://www.cm-vilanovadepoiares.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Vila Pouca de Aguiar",
+   "url": "https://www.cm-vpaguiar.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://cm-vpaguiar.pt/termos-e-condicoes-redes-sociais/"
+   ],
+   "agenda": "https://cm-vpaguiar.pt/documentos-categoria/agenda/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Vila Real",
+   "url": "https://www.cm-vilareal.pt",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ]
+  },
+  {
+   "name": "Vila Real de Santo António",
+   "url": "https://www.cm-vrsa.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://www.cm-vrsa.pt/pt/menu/3544/monte-gordo-condicoes-especiais-para-trabalhadores.aspx"
+   ],
+   "agenda": "https://www.cm-vrsa.pt/pt/agenda.aspx"
+  },
+  {
+   "name": "Vila Velha de Ródão",
+   "url": "https://www.cm-vvrodao.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "terms": [
+    "https://www.cm-vvrodao.pt/ficha-tecnica/"
+   ],
+   "agenda": "https://www.cm-vvrodao.pt/municipio/comunicacao/publicacoes/agenda-cultural/"
+  },
+  {
+   "name": "Vila Verde",
+   "url": "https://www.cm-vilaverde.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "agenda": "https://www.cm-vilaverde.pt/agenda/"
+  },
+  {
+   "name": "Vila Viçosa",
+   "url": "https://www.cm-vilavicosa.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-vilavicosa.pt/municipe/revista-callipole/ficha-tecnica/"
+   ],
+   "agenda": "https://www.cm-vilavicosa.pt/municipe/agenda-e-noticias/agenda/eventos/"
+  },
+  {
+   "name": "Vila de Rei",
+   "url": "https://www.cm-viladerei.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "joomla"
+   ],
+   "terms": [
+    "https://www.cm-viladerei.pt/index.php/component/content/article/ficha-tecnica?catid=2:uncategorised&Itemid=1033"
+   ],
+   "agenda": "https://www.cm-viladerei.pt/index.php/comunicacao/agenda",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Vila do Bispo",
+   "url": "https://www.cm-viladobispo.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok"
+  },
+  {
+   "name": "Vila do Conde",
+   "url": "https://www.cm-viladoconde.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-viladoconde.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-viladoconde.pt/ficha-tecnica"
+   ],
+   "agenda": "https://agenda.cm-viladoconde.pt/"
+  },
+  {
+   "name": "Vila do Porto",
+   "url": "https://www.cm-viladoporto.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ]
+  },
+  {
+   "name": "Vimioso",
+   "url": "https://www.cm-vimioso.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-vimioso.pt/avisos-legais",
+    "https://www.cm-vimioso.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-vimioso.pt/viver/comunicacao/agenda-de-eventos"
+  },
+  {
+   "name": "Vinhais",
+   "url": "https://www.cm-vinhais.pt/",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "agenda": "https://www.cm-vinhais.pt/viver-em-vinhais/espaco-informativo/eventos"
+  },
+  {
+   "name": "Viseu",
+   "url": "https://www.cm-viseu.pt",
+   "status": "no-ban-no-terms-found",
+   "access": "ok",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Vizela",
+   "url": "https://www.cm-vizela.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-vizela.pt/acessibilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-vizela.pt/avisos-legais"
+   ],
+   "agenda": "https://www.cm-vizela.pt/balcao-virtual-e-servicos/atendimento-e-contactos"
+  },
+  {
+   "name": "Vouzela",
+   "url": "https://www.cm-vouzela.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-vouzela.pt/acessibilidade/glossario-de-termos-complexos",
+    "https://www.cm-vouzela.pt/avisos-legais"
+   ],
+   "agenda": "https://www.cm-vouzela.pt/servicos/comunicacao/agenda-cultural/",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Águeda",
+   "url": "https://www.cm-agueda.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-agueda.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos-54",
+    "https://www.cm-agueda.pt/ficha-tecnica"
+   ],
+   "agenda": "https://www.cm-agueda.pt/viver/comunicacao/eventos-agueda",
+   "rss": "https://www.cm-agueda.pt/pages/viver%2Fcomunicacao%2Feventos-agueda.rss?end_date=2027-02-02&start_date=2027-01-02",
+   "feeds": [
+    "rss"
+   ]
+  },
+  {
+   "name": "Évora",
+   "url": "https://www.cm-evora.pt",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wordpress"
+   ],
+   "terms": [
+    "https://www.cm-evora.pt/municipe/equipamentos/equipamentos-desportivos/piscinas-municipais/condicoes-de-utilizacao/",
+    "https://www.cm-evora.pt/municipe/projetos-municipais/pel-projeto-educativo-local/termos-e-condicoes-de-utilizacao-dos-dados/"
+   ],
+   "agenda": "https://www.cm-evora.pt/formulario-agenda-cultural/"
+  },
+  {
+   "name": "Ílhavo",
+   "url": "https://www.cm-ilhavo.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-ilhavo.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-ilhavo.pt/ficha-tecnica-87"
+   ],
+   "agenda": "https://www.cm-ilhavo.pt/agenda"
+  },
+  {
+   "name": "Óbidos",
+   "url": "https://www.cm-obidos.pt/",
+   "status": "no-ban-terms-read",
+   "access": "ok",
+   "platform": [
+    "wiremaze"
+   ],
+   "terms": [
+    "https://www.cm-obidos.pt/ficha-tecnica/declaracao-de-acessibilidade-e-usabilidade/glossario-de-termos-complexos-ou-tecnicos",
+    "https://www.cm-obidos.pt/ficha-tecnica"
+   ],
+   "agenda": "https://agenda.obidos.pt/",
+   "feeds": [
+    "rss"
+   ]
+  }
+ ]
+}

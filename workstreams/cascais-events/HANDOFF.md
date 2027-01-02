@@ -1,8 +1,10 @@
 # Handoff · plan 006 Cascais events (research v2)
 
+**Owner decision, 1 January 2027:** no one will be contacted. The permission drafts were deleted; the "permission" routes below are closed.
+
 Branch `research/cascais-events-v2` (from `t3/mobile-sources-ux-tests`). Commit SHA: `git log -1 -- workstreams/cascais-events`. Assessed 2026-12-16 (Europe/Lisbon). Nobody was contacted, no form submitted, no account created, no access restriction bypassed.
 
-Owned files: `workstreams/cascais-events/{sources.json, normalise.mjs, cascais.spec.mjs, playwright.config.mjs, permission-request.md, HANDOFF.md, .gitignore}`. `scripts/import.mjs` is untouched.
+Owned files: `workstreams/cascais-events/{sources.json, normalise.mjs, cascais.spec.mjs, playwright.config.mjs, HANDOFF.md, .gitignore}`. `scripts/import.mjs` is untouched.
 
 ## Verdict: no lawful route exists TODAY for Cascais family events. The route is permission.
 
@@ -11,7 +13,7 @@ Owned files: `workstreams/cascais-events/{sources.json, normalise.mjs, cascais.s
 | Agenda Cascais 360º (360.cascais.pt) | **forbidden** | Terms read directly (not a summary). 8.2: "Fica igualmente vedada qualquer extração, ou tentativa de extração de informação, por meios automáticos (incluindo [...] crawling ou scrapping e [...] software spider)". 8.1 also bans caching and republishing "salvo [...] consentimento prévio e expresso do Município". Section 1 names 360.cascais.pt and agenda.cascais.pt as part of "o Portal", so the first pass's open caveat is closed. |
 | cultura.cascais.pt incl. municipal libraries | **forbidden** | 8.1 covers "todos os [...] subdomínios e domínios". Library story hours are published only in the 360 agenda. |
 | Municipal open data (dadosabertos.cascais.pt, dados.gov.pt org) | **no feed** | 55 datasets on dados.gov.pt (58 on the portal), all CC BY (one CC0), refreshed 2026-12-15, but zero events: searches cascais agenda/eventos/espetáculos/biblioteca/museu return 0. Useful for places (see below). |
-| GEPAC "Eventos do Portal da Cultura" (national JSON API) | **usable with attribution**, one condition | Dataset on dados.gov.pt, licence cc-by, resource updated daily. 79 events, explicit audience field. Cascais: 2 events, both "Adultos" (Fundação D. Luís I exhibitions), so **0 Cascais family events today**. Condition: robots.txt has `Disallow: /umbraco/`, which covers the endpoint; get written confirmation first (permission-request.md no. 3). |
+| GEPAC "Eventos do Portal da Cultura" (national JSON API) | **usable with attribution**, one condition | Dataset on dados.gov.pt, licence cc-by, resource updated daily. 79 events, explicit audience field. Cascais: 2 events, both "Adultos" (Fundação D. Luís I exhibitions), so **0 Cascais family events today**. Condition: robots.txt has `Disallow: /umbraco/`, which covers the endpoint; would need written confirmation, so it stays off. |
 | Teatro Gil Vicente | **needs permission** | schema.org TheaterEvent JSON-LD on /programacao, robots allow `/`. No terms or licence found, and no audience field, so the "explicit audience only" rule drops every show (a children's show on 19-20 Dec exists). |
 | Visit Cascais (/en/events) | **needs permission** | Real events URL found (the old one was a 404). Terms: use or reproduction of content "is subject to prior approval by Visit Cascais". Only 7 tourist events, no family content. |
 | Fundação D. Luís I / Bairro dos Museus | **needs permission** | Highest-value family content outside the municipal portal; no feed, no terms found, /wp-json/ 403 (not bypassed). |
@@ -21,10 +23,7 @@ Owned files: `workstreams/cascais-events/{sources.json, normalise.mjs, cascais.s
 Quotes, robots lines and URLs per source are in `sources.json`. Disclosed in it: two single requests went to robots-disallowed API paths (`dadosabertos.cascais.pt/api/...` once to list datasets, `culturaportugal.gov.pt/umbraco/...` once to read the data resource named in a CC BY dataset record). Neither is automated here.
 
 ## Recommended route
-1. **Send `permission-request.md` no. 1 (Município) and no. 2 (Fundação D. Luís I) now.** Best outcome: the Município publishes its agenda as a CC BY dataset on dados.gov.pt, which fits the importer exactly as the playgrounds dataset does. Second best: an iCal/JSON export or written consent.
-2. Send no. 3 (GEPAC) and no. 4 (Teatro Gil Vicente); both are quick. Ask the theatre to add `audience`/`typicalAgeRange` and fix the `+00:00` suffix.
-3. Meanwhile, hand-curated link-outs ("ver agenda de Cascais" to https://360.cascais.pt/en/agenda/children) are not extraction. No data is copied.
-4. Separately (places workstream): the CC BY layer "Equipamentos Culturais" (geocascais-equipamentocultural on dados.gov.pt) can add museums, libraries and theatres as venues with attribution.
+Link out to the official agenda (https://360.cascais.pt/en/agenda/children). No data is copied.
 
 ## What was built (all synthetic fixtures, not connected to the importer)
 `normalise.mjs` adds, on top of the v1 normaliser:

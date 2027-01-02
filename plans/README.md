@@ -1,8 +1,11 @@
 # Work plans
 
-**4 open · 12 closed** · 1 January 2027
+**7 open · 12 closed** · 2 January 2027
 
 - **[008 · Cloud moderation](008-cloud-moderation.md#resume-here)** — P0, planned and unassigned. Start at “Resume here”. No live activation authorised.
+- **[017 · Events across all of Portugal](017-events-nationwide.md#resume-here)** — P1, planned and unassigned. Start at slice S1. No push without owner approval.
+- **[018 · Venues and more event sources](018-more-event-sources.md#resume-here)** — P2, planned; waits for 017.
+- **[019 · Places across all of Portugal](019-places-nationwide.md#resume-here)** — P2, deferred: the owner chose events first.
 - **[011 · Place thumbnails and photo links](011-place-images.md#resume-here)** — P1, Codex. v0.4.0 passed 216 tests. Verify live Maps search results and Android handoff.
 - **[015 · Ready for ads](015-ads-readiness.md#resume-here)** — P1, unassigned. v0.8.0 released with ads off. Next: owner steps before ads (identity and contact, new address, AdSense and consent).
 - **[010 · Cloudflare hosting and D1](010-cloudflare.md#resume-here)** — P2, deferred and unassigned. Keep GitHub Pages. Reassess only when the owner reopens the hosting or database decision.
@@ -27,7 +30,7 @@ This index is the source of truth for pending plans. Before finishing or pausing
 | [003 · Pushchair access](003-pushchair-access.md) | Completed | [Handoff](../workstreams/pushchair/HANDOFF.md) · 20 destinations checked. Owner kept verified entrances eligible. Route and surface remain separate. Only one entrance documented. |
 | [004 · Indoor venue research](004-indoor-venues.md) | Completed | [Handoff](../workstreams/indoor/HANDOFF.md) · 17 candidates assessed and seven rechecked. [Evidence holds](../workstreams/indoor/recheck.md) remain. No new feed activated. |
 | [005 · Lisbon age research](005-lisbon-ages.md) | Completed | [Handoff](../workstreams/lisbon-ages/HANDOFF.md) · 20 checked, no usable Lisbon ranges. Owner chose lenient overlap everywhere. Use [production rules](../src/ages.mjs) over early proposals. |
-| [006 · Cascais event feed assessment](006-cascais-events.md) | Completed | [Handoff](../workstreams/cascais-events/HANDOFF.md) · Assessment and fixtures complete. Official agenda linked. [Permission requests](../workstreams/cascais-events/permission-request.md) unsent. Automated sources remain off. |
+| [006 · Cascais event feed assessment](006-cascais-events.md) | Completed | [Handoff](../workstreams/cascais-events/HANDOFF.md) · Assessment and fixtures complete. Official agenda linked. Owner dropped permission requests (1 January 2027). Automated sources remain off. |
 | [009 · Municipality expansion](009-municipality-expansion.md) | Completed · v0.3.0 | [Checklist](../workstreams/amadora/checklist.md) · 20 Amadora playgrounds from OSM (ODbL) live. Recovery verified in Actions; legacy flag removed. Next municipality and pin ground-checks open. |
 | [007 · Mobile audit](007-mobile-quality.md) | Completed | [Handoff](../workstreams/mobile-quality/HANDOFF.md) · Audit and main fixes shipped. [Deferred items](../workstreams/mobile-quality/findings.md) include text zoom, category state, location feedback and theme announcement. |
 | [012 · Filter summary and events strip](012-filter-summary.md) | Completed · v0.5.0 | [Result](012-filter-summary.md#result) · One page with a filter sentence, events strip and places. Real-phone and screen reader checks remain open. |

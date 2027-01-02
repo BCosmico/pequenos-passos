@@ -58,13 +58,6 @@ test.describe('sources.json assessment', () => {
     expect(() => assertReusable({ id: 'x', reuse: {} })).toThrow();
     expect(() => assertReusable(undefined)).toThrow();
   });
-  test('permission request exists, has placeholders and no personal data', () => {
-    const t = readFileSync(new URL('./permission-request.md', import.meta.url), 'utf8');
-    expect(t).toContain('[NOME]');
-    expect(t).toContain('CC BY');
-    expect(t).not.toMatch(/bcosme|gmail|BCosmico/i);
-    expect(t).toMatch(/NÃO ENVIADO|NOT SENT/);
-  });
 });
 
 test.describe('normaliser', () => {

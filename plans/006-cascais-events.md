@@ -2,7 +2,7 @@
 
 **P2 · Completed · 16 December 2026** · [Plan index](README.md) · [Handoff](../workstreams/cascais-events/HANDOFF.md)
 
-Assessment and fixtures complete. Official agenda linked. [Permission requests](../workstreams/cascais-events/permission-request.md) unsent. Automated sources remain off.
+Assessment and fixtures complete. Official agenda linked. The owner dropped permission requests (1 January 2027). Automated sources remain off.
 
 Extend event coverage beyond Agenda LX while preserving Lisbon results during source failures.
 

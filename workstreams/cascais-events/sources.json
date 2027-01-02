@@ -9,7 +9,7 @@
     "forbidden": "The publisher's terms expressly prohibit automated extraction. Do not fetch automatically, not even with permission-less workarounds.",
     "no-feed": "Nothing machine-readable and licensed exists for events."
   },
-  "summary": "No Cascais source is usable today for Cascais FAMILY events. Forbidden: the municipal portal (360.cascais.pt, cultura.cascais.pt) bans crawling/scraping in clauses 8.1 and 8.2, and the municipal open-data portal has no events dataset. Usable with attribution but nearly empty: the national GEPAC events API (CC BY) holds 2 Cascais events, both adult-only. Needs permission: Teatro Gil Vicente (schema.org JSON-LD, robots allow, but no terms and no audience field), Visit Cascais, Fundação D. Luís I. The route is permission: see permission-request.md.",
+  "summary": "No Cascais source is usable today for Cascais FAMILY events. Forbidden: the municipal portal (360.cascais.pt, cultura.cascais.pt) bans crawling/scraping in clauses 8.1 and 8.2, and the municipal open-data portal has no events dataset. Usable with attribution but nearly empty: the national GEPAC events API (CC BY) holds 2 Cascais events, both adult-only. Needs permission: Teatro Gil Vicente (schema.org JSON-LD, robots allow, but no terms and no audience field), Visit Cascais, Fundação D. Luís I. The owner will not request permission (1 January 2027), so these stay off.",
   "method": "Pages read directly over HTTPS with a plain GET and a descriptive browser User-Agent, one request per page, no login, no form, no retries against 403, no robots.txt-disallowed paths except the two exceptions listed under 'disclosures'. Nobody was contacted.",
   "disclosures": [
     "https://dadosabertos.cascais.pt/api/3/action/package_list (one catalogue-listing request) is under a path that robots.txt of that host disallows (Disallow: /api/, Crawl-Delay: 10). It was used once only to list dataset names, and the same information is on dados.gov.pt. Do not automate it.",
@@ -34,12 +34,12 @@
       "decision": "forbidden",
       "verdict": "forbidden",
       "reason": "Clauses 8.1 and 8.2 prohibit automated extraction, caching and republication of the portal's content, and 360.cascais.pt is named as part of the portal. Only the Município's prior express written consent lifts this. Link-outs by a person (a plain hyperlink to an agenda page) are not extraction.",
-      "reuse": { "automatedAllowed": false, "evidenceUrl": "https://www.cascais.pt/termos-e-condicoes-do-portal-mycascais", "note": "Permission route: see permission-request.md, recipient 1." },
+      "reuse": { "automatedAllowed": false, "evidenceUrl": "https://www.cascais.pt/termos-e-condicoes-do-portal-mycascais", "note": "No permission will be requested." },
       "accessMethod": "HTML pages only, no feed",
       "pagination": "not applicable (not fetched)",
       "occurrenceSemantics": "single date or start-end range on cards; not a list of sessions",
       "cancellationSignal": "none found",
-      "unresolved": ["Whether the Município will grant consent or an export (permission-request.md)"]
+      "unresolved": ["Whether the Município ever publishes an export"]
     },
     {
       "id": "cascaisCultura",
@@ -82,7 +82,7 @@
       "decision": "no-feed",
       "verdict": "no-feed",
       "reason": "Licensed (CC BY) and fresh, but contains no events or programme data. The cultural-equipment layer is a good lead for venues, e.g. museums and libraries, to be added to places with attribution, which is a different workstream.",
-      "reuse": { "automatedAllowed": false, "evidenceUrl": "https://dados.gov.pt/pt/organizations/camara-municipal-de-cascais/", "note": "Nothing to reuse for events. Ask the Município to publish its agenda here (permission-request.md)." },
+      "reuse": { "automatedAllowed": false, "evidenceUrl": "https://dados.gov.pt/pt/organizations/camara-municipal-de-cascais/", "note": "Nothing to reuse for events." },
       "accessMethod": "downloads",
       "pagination": "not applicable",
       "occurrenceSemantics": "not applicable",
@@ -105,7 +105,7 @@
       "assessed": "2026-12-16",
       "decision": "usable-with-attribution",
       "verdict": "usable-with-attribution",
-      "condition": "Activate only after GEPAC confirms in writing that the endpoint may be fetched automatically despite 'Disallow: /umbraco/' (permission-request.md, recipient 3), and only with a municipality allow-list. The volume is tiny and the Cascais family yield is zero today, so the value is as a lawful channel that begins to produce when Fundação D. Luís I lists family programmes.",
+      "condition": "Activate only after GEPAC confirms in writing that the endpoint may be fetched automatically despite 'Disallow: /umbraco/', and only with a municipality allow-list. The volume is tiny and the Cascais family yield is zero today, so the value is as a lawful channel that begins to produce when Fundação D. Luís I lists family programmes.",
       "reason": "CC BY is an express licence, and the audience field is explicit. Events have no ID (derive one from the URL slug), the time part of StartDate is a template artefact (use the date only), permanent items exist, there is no cancellation field, and some events carry null dates.",
       "reuse": { "automatedAllowed": false, "licenceAllowsReuse": true, "evidenceUrl": "https://dados.gov.pt/datasets/eventos-portal-da-cultura", "note": "automatedAllowed stays false until the robots contradiction is cleared; the licence itself permits reuse with attribution." },
       "accessMethod": "JSON array, single response, no pagination",
@@ -131,7 +131,7 @@
       "decision": "needs-permission",
       "verdict": "needs-permission",
       "reason": "Technically the cleanest source (public structured data, robots allow). But there is no licence, and without an audience field no event qualifies as family. Ask the theatre for permission and to expose audience/age in JSON-LD.",
-      "reuse": { "automatedAllowed": false, "evidenceUrl": "https://www.teatrogilvicente.pt/robots.txt", "note": "robots allow is not a licence. Contact on the site: geral@teatrogilvicente.pt (permission-request.md, recipient 4)." },
+      "reuse": { "automatedAllowed": false, "evidenceUrl": "https://www.teatrogilvicente.pt/robots.txt", "note": "robots allow is not a licence. Contact on the site: geral@teatrogilvicente.pt." },
       "accessMethod": "HTML page with JSON-LD",
       "pagination": "none seen",
       "occurrenceSemantics": "one node per session (startDate)",
@@ -179,7 +179,7 @@
       "decision": "needs-permission",
       "verdict": "needs-permission",
       "reason": "Best family content after the municipal agenda, and the only route with real volume that does not depend on the Município's portal terms. No feed and no terms, so an agreed export or JSON-LD is the ask.",
-      "reuse": { "automatedAllowed": false, "evidenceUrl": "https://www.fdl.pt/", "note": "permission-request.md, recipient 2. Verify the contact address before sending; the bookings address was found via search." },
+      "reuse": { "automatedAllowed": false, "evidenceUrl": "https://www.fdl.pt/", "note": "No permission will be requested." },
       "accessMethod": "HTML (client-rendered)",
       "pagination": "not established",
       "occurrenceSemantics": "not established",
@@ -235,7 +235,7 @@
       "unresolved": ["Carcavelos e Parede and Cascais Ambiente sites did not respond; not assessed"]
     }
   ],
-  "decision": "Do not activate any importer. Cascais family events cannot lawfully be read from the sources that hold them (the municipal agenda and Fundação D. Luís I) without consent. Send the permission requests (permission-request.md), starting with the Município, and meanwhile link out by hand. The GEPAC adapter is built and tested and can be switched on once GEPAC confirms the robots question, but it yields no Cascais family event today.",
+  "decision": "Do not activate any importer. Cascais family events cannot lawfully be read from the sources that hold them (the municipal agenda and Fundação D. Luís I) without consent. No permission will be requested; link out by hand. The GEPAC adapter is built and tested and can be switched on once GEPAC confirms the robots question, but it yields no Cascais family event today.",
   "activationChecklist": [
     "reuse.automatedAllowed: true for the source, with the written consent or licence stored as reuse.evidenceUrl",
     "Attribution text agreed and added to the source credit",
