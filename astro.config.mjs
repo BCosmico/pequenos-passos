@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
-import { adSafeEvents } from './scripts/events/ads.mjs';
+import { adSafeDist } from './scripts/events/ads.mjs';
 import { siteConfig } from './scripts/site-config.mjs';
 
 // Throws on an invalid setting, which fails every build. See docs/hosting.md.
@@ -24,9 +24,7 @@ const adSafeData = {
     'astro:build:done': async ({ dir }) => {
       if (!ads.client) return;
       const register = JSON.parse(await readFile(new URL('./data/event-sources.json', import.meta.url), 'utf8'));
-      const file = new URL('data/events.json', dir);
-      const events = JSON.parse(await readFile(file, 'utf8'));
-      await writeFile(file, JSON.stringify(adSafeEvents(events, register)));
+      await adSafeDist(dir, register);
     },
   },
 };

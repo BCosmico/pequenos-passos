@@ -125,6 +125,17 @@ Area names: [CAOP2025](https://dados.gov.pt/datasets/carta-administrativa-oficia
 
 **Before ads:** only Agenda LX has a licence that clearly allows commercial reuse. Every other event source is `commercialUse: "unknown"` and needs review.
 
+## Venues (plan 018) · 2 January 2027
+
+| Source | Events | Terms and notes |
+| --- | --- | --- |
+| Centro Cultural de Belém, events API, category Famílias | 8 | No terms of use found ("all rights reserved"). `robots.txt` allows the path. |
+| Casa da Música, agenda filtered by its children and family filters | 4 | [Terms](https://casadamusica.com/termos-de-utilizacao/): non-commercial use with source and link. `commercialUse: "no"`: ad-enabled builds drop these events. |
+| Serralves agenda | 2 | No terms page found. |
+| Museu do Oriente, family workshops | 2 | [Legal information](https://www.foriente.pt/a-fundacao/informacao-legal) states no reuse limits. |
+
+Rejected candidates and reasons: [plan 018](../plans/018-more-event-sources.md#resume-here).
+
 ## Event sources beyond Agenda LX · checked 1 January 2027
 
 Owner decision: no permission requests and nobody is contacted. This is the earlier screening; the section above lists what is active.
@@ -134,7 +145,7 @@ Owner decision: no permission requests and nobody is contacted. This is the earl
 | Source | Finding |
 | --- | --- |
 | Agenda LX | About 330 events with `per_page=50` read to the end; 29 family events, 8 for babies. The importer reads only 12 pages of 10 and published 6. |
-| CCB (`/wp-json/tribe/events/v1/events`) | Open API, no reuse licence ("all rights reserved"). January to March 2027: 34 "Famílias" sessions, 32 also tagged schools, 8 titles. Too little to justify. |
+| CCB (`/wp-json/tribe/events/v1/events`) | Open API, no reuse licence ("all rights reserved"). January to March 2027: 34 "Famílias" sessions, 32 also tagged schools, 8 titles. Too little to justify on 1 January; added on 2 January (plan 018). |
 | Lisbon libraries (`blx.cm-lisboa.pt`) | `robots.txt` allows general robots (only named AI crawlers are disallowed), but the server answers 403 to our client. Do not disguise the client. Some library events arrive through Agenda LX. |
 | Cascais council sites | Terms forbid extraction and commercial reuse. |
 | Oeiras site | Content protected by copyright, no reuse licence. No event dataset found on the Oeiras open data portal. |

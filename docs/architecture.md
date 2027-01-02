@@ -26,7 +26,7 @@ GitHub Pages and the combined static JSON files remain the delivery path for [Am
 
 ## Events (`scripts/events/`)
 
-- `data/event-sources.json` lists every source: Agenda LX, Agenda Porto, the Lisbon Metropolitan Area agenda, Viral Agenda and 28 council RSS feeds. `enabled: false` switches one off; `commercialUse: "no"` is never read.
+- `data/event-sources.json` lists every source: Agenda LX, Agenda Porto, the Lisbon Metropolitan Area agenda, Viral Agenda, 28 council RSS feeds, CCB, Serralves, Museu do Oriente and Casa da Música. `enabled: false` switches one off. `commercialUse: "no"` (Casa da Música) is read, and `ads.mjs` drops those events from `dist/` (and updates `release.json` there) when a build has ads on. The committed data keeps them.
 - `lib.mjs` is the only way to the network. It identifies as `pequenos-passos-importer`, reads `robots.txt` once per host (any error other than 404 means do not read), never retries a 403, 429 or waiting queue, waits 1 s between requests to a host and stops at 150 requests a run (Agenda LX not counted).
 - `sources/<adapter>.mjs` only reads and parses. It throws when the page no longer has the expected structure. Facts and a link only: no descriptions or images.
 - `kids.mjs` publishes an event only with positive evidence (the source's children section or category, or the title) and drops adult and senior titles.

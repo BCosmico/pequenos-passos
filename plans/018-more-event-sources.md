@@ -1,10 +1,29 @@
 # 018 · Venues and more event sources
 
-P2 · Planned · unassigned · 2 January 2027 · after [017](017-events-nationwide.md)
+P2 · Built, not published · 2 January 2027 · v0.11.0
 
 ## Resume here
 
-Waits for plan 017's adapter framework. Nothing is implemented. Follow 017's rules, contract and done checks. One adapter per source, each its own small slice with a fixture and a test.
+Built on branch `dev-team/event-venues-018`. **Next: the coordinator publishes** (push and tag `v0.11.0`), then checks the four new sources on GitHub Actions (reachability from Actions is untested).
+
+Local import, 2 January 2027: 309 events in 63 municipalities. Casa da Música 4, CCB 8, Museu do Oriente 2, Serralves 2. Viral Agenda still refused this PC (`fetch failed`), so 224 events came from the last good run; it read from Actions on v0.10.0. Not retried.
+
+| Candidate | Outcome |
+| --- | --- |
+| CCB | Live: events API, category Famílias (39 sessions, 13 titles, 8 within 90 days). Many are also tagged for schools, so some weekday dates may be school sessions. One talk for educators comes with the category. |
+| Serralves | Live: activity cards whose title names families or children, only at Serralves spaces. |
+| Museu do Oriente (Fundação Oriente) | Live: family workshop cards; no year or page per event, so the year is inferred and the link is the listing. |
+| Casa da Música | Live, `commercialUse: "no"`: filters "até 6 anos", "+6 anos" and "Música para Famílias". Ad-enabled builds drop its events. Only the first page of each filter is read. |
+| Teatro Gil Vicente | Not added: 2 sessions, no stated audience. |
+| Pavilhão do Conhecimento | Not added: no dated events readable on the programme page. |
+| Jardim Zoológico | Not added: the agenda lists adult training only. `robots.txt` also sets `ai-input=no`. |
+| Exploratório | Not added: no dated events readable by a plain request (Wix page). |
+| Portugal dos Pequenitos (`agenda.fbb.pt`) | Not added: its page lists no events; the foundation's agenda has no child events. |
+| Ohana Eco Park, Teatro Para Bebés | Not added: no dated events. |
+| Oeiras | Not added: the site answers a first request with a cookie check (DiamWall). The client keeps no cookies and does not pass such checks. |
+| Councils with iCal or an event API | Not added: 10 event APIs read, 18 upcoming events, none for children. |
+
+A source with under five child events a quarter should be dropped. Serralves and Museu do Oriente show two each now: check them in April 2027.
 
 ## Goal
 

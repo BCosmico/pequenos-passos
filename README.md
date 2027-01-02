@@ -1,12 +1,12 @@
 # Pequenos Passos — family outings in Portugal
 
-[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.10.0 · 2 January 2027
+[Open the site](https://bcosmico.github.io/pequenos-passos/) · v0.11.0 · 2 January 2027
 
 [Parallel work plans](plans/README.md) · [Agent coordination](docs/agents.md) · [Publication audit](docs/audit.md) · [Amenities](docs/amenities.md) · [Moderation](docs/moderation.md)
 
 ## Status
 
-[Plan 017](plans/017-events-nationwide.md#resume-here) took events to the whole country in v0.10.0 (live on 2 January 2027): 295 events in 63 municipalities from Agenda LX, Agenda Porto, the Lisbon Metropolitan Area, Viral Agenda and 28 council feeds, with a district and municipality choice. Places are still only in Lisbon, Cascais, Oeiras and Amadora. [018](plans/018-more-event-sources.md#resume-here) adds venues and [019](plans/019-places-nationwide.md#resume-here), places across Portugal, is deferred.
+[Plan 017](plans/017-events-nationwide.md#resume-here) took events to the whole country in v0.10.0 (live on 2 January 2027): 295 events in 63 municipalities from Agenda LX, Agenda Porto, the Lisbon Metropolitan Area, Viral Agenda and 28 council feeds, with a district and municipality choice. Places are still only in Lisbon, Cascais, Oeiras and Amadora. [018](plans/018-more-event-sources.md#resume-here) adds CCB, Serralves, Museu do Oriente and Casa da Música in v0.11.0 (309 events) and [019](plans/019-places-nationwide.md#resume-here), places across Portugal, is deferred.
 
 [Plan 016](plans/016-coverage.md#resume-here) gives Lisbon, Cascais, Amadora and Oeiras the same kinds of place in v0.9.0: parks, libraries and museums, plus toy libraries and animal visits where a reusable source lists one. The list grew from 551 to 734 places.
 

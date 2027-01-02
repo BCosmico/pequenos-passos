@@ -1,7 +1,9 @@
 // Venue sources of plan 018: parsers on trimmed fixtures, and what ad-enabled builds may show.
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { adSafeEvents } from '../scripts/events/ads.mjs';
+import { cpSync, mkdirSync, readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { verifyDist } from '../scripts/verify-dist.mjs';
+import { adSafeDist, adSafeEvents } from '../scripts/events/ads.mjs';
 import { classify } from '../scripts/events/kids.mjs';
 import ccb, { parsePage as parseCcb } from '../scripts/events/sources/ccb.mjs';
 import cdm, { parsePage as parseCdm } from '../scripts/events/sources/cdm.mjs';
@@ -64,6 +66,17 @@ test('a non-commercial source is read, and left out only beside ads', async () =
     loaders: { cdm: async () => [record], porto: async () => [{ ...record, sourceId: 'y', title: 'Conto para bebés' }] } });
   expect(result.events.map((e) => e.source).sort()).toEqual(['cdm', 'porto']);
   expect(adSafeEvents(result.events, register).map((e) => e.source)).toEqual(['porto']);
+});
+
+test('an ad build drops them from the built files and verify-dist still passes', async ({}, info) => {
+  const dist = info.outputPath('dist');
+  mkdirSync(`${dist}/data`, { recursive: true });
+  cpSync('public/data', `${dist}/data`, { recursive: true });
+  await adSafeDist(pathToFileURL(`${dist}/`), register);
+  const events = JSON.parse(readFileSync(`${dist}/data/events.json`, 'utf8'));
+  expect(events.filter((e) => e.source === 'cdm')).toEqual([]);
+  expect(events.length).toBeGreaterThan(0);
+  await expect(verifyDist(dist)).resolves.toBeTruthy();
 });
 
 test('every venue source is credited', () => {
