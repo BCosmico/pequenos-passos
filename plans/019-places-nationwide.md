@@ -1,10 +1,10 @@
 # 019 · Places across all of Portugal
 
-P2 · Built, not published · 2 January 2027 · v0.12.0
+P2 · Completed · 2 January 2027 · v0.12.0
 
 ## Resume here
 
-Built on branch `dev-team/places-nationwide-019-c7e1`. **Next: the coordinator publishes** (push and tag `v0.12.0`).
+Completed. **v0.12.0 went live on 2 January 2027** (GitHub Actions run 53332291071): 308 events and the district files served. In that run the Lisbon Metropolitan Area agenda timed out and kept its 7 previous events; no other event source failed. No further action.
 
 4580 places in 304 municipalities, OpenStreetMap snapshot 2027-01-02. First page load grows by the 8 KB index plus a few KB of script; a district file is at most 69 KB. Full suite: 516 passed, 2 skipped. 30 random places matched OpenStreetMap.
 
