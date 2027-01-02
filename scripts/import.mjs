@@ -238,6 +238,7 @@ try {
   const cat = await readCatalogue();
   const result = await runPipeline({
     previous,
+    committed,
     adapters: { sources: Object.fromEntries(Object.keys(SOURCES).map((k) => [k, feedAdapter(k)])), events: ({ previous }) => runEvents({ register, areas, previous, committed, sleep }) },
     ...cat,
     run: { runId: env.GITHUB_RUN_ID ?? 'local', runAttempt: Number(env.GITHUB_RUN_ATTEMPT ?? 1), sha: env.GITHUB_SHA ?? null, ref: env.GITHUB_REF ?? null },

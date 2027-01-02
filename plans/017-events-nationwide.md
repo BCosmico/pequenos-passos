@@ -4,9 +4,13 @@ P1 · Built, not published · 2 January 2027 · v0.10.0
 
 ## Resume here
 
-All slices are done on branch `dev-team/events-nationwide-a6f3` (worktree `C:/Users/bcosm/.t3/worktrees/baby-app/dev-team-events-nationwide-a6f3`). **Next: the owner decides whether to push.** Every push to `main` deploys. The project root still holds the same planning files uncommitted (they are the branch's first commit): check they match and restore them before merging. Do not drop the stashes.
+All slices, including S10 (added by the owner on 2 January: council places were stuck at the previous release's rows), are done on branch `dev-team/events-nationwide-a6f3` (worktree `C:/Users/bcosm/.t3/worktrees/baby-app/dev-team-events-nationwide-a6f3`). **Next: publish.** The owner authorised publishing after verification; the coordinator thread does the push and tag. Every push to `main` deploys. The project root still holds the same planning files uncommitted (they are the branch's first commit): check they match and restore them before merging. Do not drop the stashes.
 
-After an approved push: tag `v0.10.0`, check the live site and record each source's result from GitHub Actions here (reachability from Actions is untested).
+After the push: tag `v0.10.0`, check the live site and record each source's result from GitHub Actions here (reachability from Actions is untested). The seven council feeds should show `keptFrom: "committed"` with the local import's date.
+
+**Open: Viral Agenda.** After several full imports that day, the last two (about 17:49 and 17:50) and one single `robots.txt` request could not open a connection to `www.viralagenda.com` (connect timeout). It may be an outage or a block of this PC. The committed data keeps the 226 Viral events from the last good run, marked `ok: false`. Do not retry in a loop or work around it. Check its line in `coverage.json` after publishing; if it is a lasting block, set `enabled: false`.
+
+S10 verified on 2 January: 500 tests passed and 2 skipped; a real local import dated all seven council feeds that day; a simulation starting from the live v0.9.1 files with those seven unreachable kept the committed rows (734 places).
 
 Verified on 2 January: full Playwright suite; a real local import (295 events, 63 municipalities, about 140 KB, all 32 sources ok); 30 random events compared with their own pages (title, date, municipality and child relevance matched).
 
@@ -17,6 +21,10 @@ Choices made while building, open to the owner:
 - Council feeds lose their date filters; they return the same items without them.
 - Area names come from CAOP2025 (CC BY), credited on the credits page.
 - Events appear on cards with their source name; on the same day, one-off events come first.
+
+## S10 · Council places
+
+When a place feed fails or drops, `runPipeline` keeps whichever is newer by `lastGood.at`: the previous release's rows or the committed rows. Committed rows pass `auditFeed` and the register check, and are refused when empty or under half of the previous rows. When they win, the release records their `lastGood`. Catalogue sources are unchanged.
 
 ## Goal
 
@@ -88,6 +96,7 @@ Frugal routing (owner asked for a lean team). Escalate one tier only after a rea
 | S6 AML adapter | small | S1 | `sources/aml.mjs`, fixture, test | fixture test; live count recorded |
 | S7 Agenda Porto adapter | small | S1 | `sources/porto.mjs`, fixture, test | fixture test; live count recorded |
 | S8 Interface | mid | S1, S2 | `src/pages/index.astro`, credits and privacy pages, `tests/events-areas.spec.mjs`, `tests/filters.spec.mjs` | area, district, remember choice, strip cap, empty states, age wording, PT and EN, 360 px |
+| S10 Council places stop being stuck | manager | S9 | `scripts/pipeline.mjs`, `scripts/import.mjs`, `tests/pipeline.spec.mjs`, `public/data/`, docs | newer committed rows win, newer release wins, under half never wins; real local import dates all seven feeds today; full suite |
 | S9 Integration and release | manager | all | `public/data/`, `README.md`, `docs/`, `AGENTS.md`, `plans/`, `package*.json` | real import run; 30 random events checked by hand for child relevance and correct date and area; full suite via `python C:/Users/bcosm/.agents/tools/heavy.py -- npx playwright test` |
 
 S2 and S3 can run beside S1. S4–S7 are parallel. S1 registers each adapter key up front so later slices only add their file; register entries for councils come from S5 and are added by the manager.

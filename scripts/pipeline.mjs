@@ -53,7 +53,18 @@ export function seedNewFeeds(previous, committed, keys) {
   return added.length ? { ...previous, places: [...previous.places, ...added] } : previous;
 }
 
-export async function runPipeline({ previous, adapters, catalogues = [], register, run, now, catalogueFiles = {}, registerBytes = null }) {
+// A feed that Actions cannot reach is repaired by a local import: these are its committed rows when they were loaded
+// more recently than the previous ones. No date means oldest. They pass the same checks, and never when they would
+// empty the source or leave less than half of the previous rows.
+function newerCommitted(committed, key, prior, keptRows, reg) {
+  const lastGood = committed?.coverage?.sources?.[key]?.lastGood;
+  if (!lastGood?.at || lastGood.at <= (prior?.lastGood?.at ?? '')) return null;
+  const audit = auditFeed(committed.places.filter((p) => p.source === key && rowEligible(p, reg)));
+  if (!audit.places.length || audit.places.length < keptRows * 0.5) return null;
+  return { ...audit, lastGood };
+}
+
+export async function runPipeline({ previous, committed = null, adapters, catalogues = [], register, run, now, catalogueFiles = {}, registerBytes = null }) {
   const nowIso = toIso(now);
   const prev = { kind: 'committed', places: [], events: [], coverage: null, release: null, ...previous };
   const reg = loadRegister(register ?? emptyRegister(), { today: lisbonDate(nowIso) });
@@ -120,11 +131,16 @@ export async function runPipeline({ previous, adapters, catalogues = [], registe
       }
     } catch (e) {
       if (!e.decided) dec = decideSource({ prior, fetchError: e, now: nowIso, run });
-      places.push(...fallback.places);
+      const newer = newerCommitted(committed, key, prior, fallback.places.length, reg);
+      // The release records when these rows were loaded, so the next run compares the right date.
+      if (newer) dec = { ...dec, state: { ...dec.state, lastGood: newer.lastGood } };
+      const kept = newer ?? fallback;
+      places.push(...kept.places);
       entry = {
-        ok: false, error: e.message, keptPrevious: fallback.places.length,
-        candidates: prior?.lastGood?.candidates ?? prevRows.length,
-        withheld: { ...priorCov?.withheld, ...fallback.withheld },
+        ok: false, error: e.message, keptPrevious: kept.places.length,
+        candidates: dec.state.lastGood?.candidates ?? prevRows.length,
+        withheld: { ...priorCov?.withheld, ...kept.withheld },
+        ...(newer && { keptFrom: 'committed' }),
       };
     }
     finish(key, dec, entry);

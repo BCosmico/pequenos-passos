@@ -4,7 +4,7 @@
   "runAttempt": 1,
   "sha": null,
   "ref": null,
-  "generatedAt": "2027-01-02T16:39:09.133Z",
+  "generatedAt": "2027-01-02T16:50:24.297Z",
   "files": {
     "places.json": {
       "sha256": "195d6693997659ef9174e7271b92d58849dbfe2ddee816f31ce79e5250da6265",
@@ -17,8 +17,8 @@
       "count": 295
     },
     "coverage.json": {
-      "sha256": "d59605e1f1a88a12a102f8f5190b9bf6d6afb11a619fb38efcc85cd37b545692",
-      "bytes": 24550
+      "sha256": "d0a0f81585dba0b60050597d294b879725080d0431bf14393c9fae3f0c89c3a6",
+      "bytes": 24509
     },
     "odbl-extract.json": {
       "sha256": "7eebcab3ba9b88d50dde3ad2b5f6a2c1831acbde0812233af4cb5356dac5c313",
@@ -39,7 +39,7 @@
       "lastGood": {
         "candidates": 220,
         "eligible": 217,
-        "at": "2027-01-02T16:39:09.133Z",
+        "at": "2027-01-02T16:50:24.297Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -50,7 +50,7 @@
       "lastGood": {
         "candidates": 147,
         "eligible": 142,
-        "at": "2027-01-02T16:39:09.133Z",
+        "at": "2027-01-02T16:50:24.297Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -61,7 +61,7 @@
       "lastGood": {
         "candidates": 146,
         "eligible": 117,
-        "at": "2027-01-02T16:39:09.133Z",
+        "at": "2027-01-02T16:50:24.297Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -72,7 +72,7 @@
       "lastGood": {
         "candidates": 186,
         "eligible": 15,
-        "at": "2027-01-02T16:39:09.133Z",
+        "at": "2027-01-02T16:50:24.297Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -83,7 +83,7 @@
       "lastGood": {
         "candidates": 60,
         "eligible": 60,
-        "at": "2027-01-02T16:39:09.133Z",
+        "at": "2027-01-02T16:50:24.297Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -94,7 +94,7 @@
       "lastGood": {
         "candidates": 22,
         "eligible": 22,
-        "at": "2027-01-02T16:39:09.133Z",
+        "at": "2027-01-02T16:50:24.297Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -105,7 +105,7 @@
       "lastGood": {
         "candidates": 9,
         "eligible": 9,
-        "at": "2027-01-02T16:39:09.133Z",
+        "at": "2027-01-02T16:50:24.297Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -116,7 +116,7 @@
       "lastGood": {
         "candidates": 36,
         "eligible": 36,
-        "at": "2027-01-02T16:39:09.133Z",
+        "at": "2027-01-02T16:50:24.297Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -127,7 +127,7 @@
       "lastGood": {
         "candidates": 49,
         "eligible": 49,
-        "at": "2027-01-02T16:39:09.133Z",
+        "at": "2027-01-02T16:50:24.297Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -138,7 +138,7 @@
       "lastGood": {
         "candidates": 17,
         "eligible": 17,
-        "at": "2027-01-02T16:39:09.133Z",
+        "at": "2027-01-02T16:50:24.297Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -149,7 +149,7 @@
       "lastGood": {
         "candidates": 50,
         "eligible": 50,
-        "at": "2027-01-02T16:39:09.133Z",
+        "at": "2027-01-02T16:50:24.297Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,
@@ -160,7 +160,7 @@
       "lastGood": {
         "candidates": 295,
         "eligible": 295,
-        "at": "2027-01-02T16:39:09.133Z",
+        "at": "2027-01-02T16:50:24.297Z",
         "runId": "local"
       },
       "consecutiveFailures": 0,

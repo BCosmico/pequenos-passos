@@ -3,7 +3,7 @@
 **7 open · 12 closed** · 2 January 2027
 
 - **[008 · Cloud moderation](008-cloud-moderation.md#resume-here)** — P0, planned and unassigned. Start at “Resume here”. No live activation authorised.
-- **[017 · Events across all of Portugal](017-events-nationwide.md#resume-here)** — P1, built as v0.10.0, not pushed. Next: owner approval to publish, then the live and GitHub Actions checks.
+- **[017 · Events across all of Portugal](017-events-nationwide.md#resume-here)** — P1, built as v0.10.0 (with S10, council places), not pushed. Next: the coordinator publishes, then the live and GitHub Actions checks.
 - **[018 · Venues and more event sources](018-more-event-sources.md#resume-here)** — P2, planned; waits for 017.
 - **[019 · Places across all of Portugal](019-places-nationwide.md#resume-here)** — P2, deferred: the owner chose events first.
 - **[011 · Place thumbnails and photo links](011-place-images.md#resume-here)** — P1, Codex. v0.4.0 passed 216 tests. Verify live Maps search results and Android handoff.

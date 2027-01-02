@@ -9,6 +9,7 @@
 1. Open `public/data/coverage.json` (or the live `/data/coverage.json`) to see which source failed and its counts.
 2. Previous data is retained automatically, so the site still works. Fix the parser in `scripts/import.mjs` (field names or dataset slug may have changed on dados.gov.pt) and run `npm run import` locally.
 3. Compare candidates, kept counts and withheld reasons with [the audit](audit.md). Check that old data still passes the eligibility rules.
+4. GitHub Actions cannot reach dados.gov.pt. To refresh the council places, run `npm run import` locally, check that the feeds have today's `lastGood.at` in `public/data/coverage.json`, and release `public/data/`. The deploy keeps those newer committed rows (`keptFrom: "committed"`).
 
 ## An event source broke or must be switched off
 1. `coverage.sources.events.bySource` shows each source's count, date and error. A failed source keeps its previous events.

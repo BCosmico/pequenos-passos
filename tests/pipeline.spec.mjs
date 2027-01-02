@@ -320,3 +320,52 @@ test('verify-dist accepts a matching build and rejects tampering and a missing m
     await expect(verifyDist(dir)).rejects.toBeInstanceOf(RecoveryError);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+// --- committed rows repair a feed that cannot be reached (plan 017 S10) ---------------------------
+
+// Rows loaded at `at`: as a local import commits them, or as an earlier release published them.
+async function loadedAt(at, numbers) {
+  const r = await run({ kind: 'committed', places: [], events: [], coverage: null, release: null },
+    { amadoraOsm: feed(numbers.map((n) => good(n))) }, { now: at });
+  return next(r);
+}
+const span = (from, n) => Array.from({ length: n }, (_, i) => from + i);
+const ids = (r) => r.places.map((p) => p.id);
+
+test('newer committed rows replace the previous ones of a failed feed, and stay', async () => {
+  const release = await loadedAt('2026-12-01T00:00:00.000Z', span(0, 10));
+  const committed = await loadedAt('2026-12-10T00:00:00.000Z', span(100, 8));
+  const r = await run(release, { amadoraOsm: broken() }, { committed });
+  expect(ids(r)).toEqual(ids(committed));
+  expect(r.coverage.sources.amadoraOsm).toMatchObject({ ok: false, keptPrevious: 8, keptFrom: 'committed', candidates: 8, lastGood: { at: '2026-12-10T00:00:00.000Z' } });
+  expect(state(r)).toMatchObject({ status: 'fallback', consecutiveFailures: 1, lastGood: { at: '2026-12-10T00:00:00.000Z', eligible: 8 } });
+  const again = await run(next(r), { amadoraOsm: broken() }, { committed });
+  expect(ids(again)).toEqual(ids(committed));
+  expect(again.coverage.sources.amadoraOsm.keptFrom).toBeUndefined();
+  // A drop in what was fetched falls back the same way; a release with no date counts as the oldest.
+  const dropped = await run(release, { amadoraOsm: feed([good(0)]) }, { committed });
+  expect(ids(dropped)).toEqual(ids(committed));
+  const undated = { kind: 'verified-release', places: release.places, events: [], coverage: { sources: {} }, release: { sources: { amadoraOsm: { lastGood: null } } } };
+  expect(ids(await run(undated, { amadoraOsm: broken() }, { committed }))).toEqual(ids(committed));
+});
+
+test('a newer release keeps its rows over older committed ones', async () => {
+  const release = await loadedAt('2026-12-10T00:00:00.000Z', span(0, 10));
+  const committed = await loadedAt('2026-12-01T00:00:00.000Z', span(100, 10));
+  const r = await run(release, { amadoraOsm: broken() }, { committed });
+  expect(ids(r)).toEqual(ids(release));
+  expect(r.coverage.sources.amadoraOsm.keptFrom).toBeUndefined();
+  expect(state(r).lastGood.at).toBe('2026-12-10T00:00:00.000Z');
+});
+
+test('newer committed rows are refused below half of the previous ones, after the usual checks', async () => {
+  const release = await loadedAt('2026-12-01T00:00:00.000Z', span(0, 10));
+  const few = await loadedAt('2026-12-10T00:00:00.000Z', span(100, 4));
+  expect(ids(await run(release, { amadoraOsm: broken() }, { committed: few }))).toEqual(ids(release));
+  // Rows the current rules withhold do not count towards the half.
+  const full = await loadedAt('2026-12-10T00:00:00.000Z', span(100, 10));
+  const spoiled = { ...full, places: full.places.map((p, i) => (i < 6 ? { ...p, name: `Rua ${i}` } : p)) };
+  expect(ids(await run(release, { amadoraOsm: broken() }, { committed: spoiled }))).toEqual(ids(release));
+  const empty = { ...full, places: [] };
+  expect(ids(await run(release, { amadoraOsm: broken() }, { committed: empty }))).toEqual(ids(release));
+});

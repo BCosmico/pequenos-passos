@@ -1,6 +1,6 @@
 # AGENTS.md — Pequenos Passos
 
-**Open plans** · [017 · Events across all of Portugal](plans/017-events-nationwide.md#resume-here) (P1) is built as v0.10.0 and waits for the owner's approval to push. [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned; [018](plans/018-more-event-sources.md#resume-here) (ask before starting) and deferred [019](plans/019-places-nationwide.md#resume-here) (P2) follow. [011 · Place thumbnails](plans/011-place-images.md#resume-here) (P1) has live Maps checks pending for v0.4.0. [015 · Ready for ads](plans/015-ads-readiness.md#resume-here) (P1) shipped v0.8.0 with ads off; the owner steps before ads remain. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
+**Open plans** · [017 · Events across all of Portugal](plans/017-events-nationwide.md#resume-here) (P1) is built as v0.10.0 (events nationwide, and council places repairable by a local import) and is ready to publish. [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned; [018](plans/018-more-event-sources.md#resume-here) (ask before starting) and deferred [019](plans/019-places-nationwide.md#resume-here) (P2) follow. [011 · Place thumbnails](plans/011-place-images.md#resume-here) (P1) has live Maps checks pending for v0.4.0. [015 · Ready for ads](plans/015-ads-readiness.md#resume-here) (P1) shipped v0.8.0 with ads off; the owner steps before ads remain. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
 
 **Required handoff.** Before finishing or pausing work, check the [plan index](plans/README.md#handoff-checklist). If pending work, decisions or project state changed, update this file’s summary and known gaps, the index and the affected plan in the same change. Keep this summary short. Link to the next action and put details in the plan. Parallel contributors report changes to the integration owner, who updates shared files.
 
@@ -53,7 +53,7 @@ Run the tests before every push. The site is served under `/pequenos-passos/`, s
 Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming work. See the [audit](docs/audit.md) and [moderation rules](docs/moderation.md).
 
 ## Known gaps (highest value first)
-0. **GitHub Actions cannot reach dados.gov.pt**, so the live council rows are not refreshed ([plan 016](plans/016-coverage.md#release-note)).
+0. **GitHub Actions cannot reach dados.gov.pt**, so council places refresh only through a local `npm run import` that is committed and released ([runbook](docs/runbook.md#a-data-source-broke)). Nothing warns when they go stale.
 1. No open feed of **indoor play venues / classes** (soft play, museum family programmes). Biggest data gap.
 2. Only Cascais has age data; Lisbon sources have none.
 3. Events cover the country thinly: Viral gives the first 20 per district and most council feeds had nothing for children; Oeiras and Amadora had none on 2 January. Before ads, review every event source with `commercialUse: "unknown"`. Weather is Lisbon only (DWD station 08579). More sources: [plan 018](plans/018-more-event-sources.md).
