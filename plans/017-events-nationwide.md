@@ -8,7 +8,7 @@ All slices, including S10 (added by the owner on 2 January: council places were 
 
 After the push: tag `v0.10.0`, check the live site and record each source's result from GitHub Actions here (reachability from Actions is untested). The seven council feeds should show `keptFrom: "committed"` with the local import's date.
 
-**Open: Viral Agenda.** After several full imports that day, the last two (about 17:49 and 17:50) and one single `robots.txt` request could not open a connection to `www.viralagenda.com` (connect timeout). It may be an outage or a block of this PC. The committed data keeps the 226 Viral events from the last good run, marked `ok: false`. Do not retry in a loop or work around it. Check its line in `coverage.json` after publishing; if it is a lasting block, set `enabled: false`.
+**Open: Viral Agenda.** After several full imports that day, the last two (about 16:49 and 16:50 Lisbon time) and one single `robots.txt` request could not open a connection to `www.viralagenda.com` (connect timeout). It may be an outage or a block of this PC. The committed data keeps the 226 Viral events from the last good run, marked `ok: false`. Do not retry in a loop or work around it. Check its line in `coverage.json` after publishing; if it is a lasting block, set `enabled: false`.
 
 S10 verified on 2 January: 500 tests passed and 2 skipped; a real local import dated all seven council feeds that day; a simulation starting from the live v0.9.1 files with those seven unreachable kept the committed rows (734 places).
 
