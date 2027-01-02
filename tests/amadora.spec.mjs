@@ -13,14 +13,14 @@ const event = { id: 'zz-ev-1', title: 'Evento Exemplo', url: 'https://example.or
 
 const S = {
   pt: {
-    partial: 'Cobertura parcial: locais de dados abertos e do OpenStreetMap, sem visita ao local. Sem eventos nem previsão local.',
+    partial: 'Cobertura parcial: locais de dados abertos e do OpenStreetMap, sem visita ao local. Sem previsão local.',
     noEvents: 'Sem eventos para Amadora nesta versão.', cascaisNoEvents: 'Ainda não temos eventos para Cascais',
     credit: 'Todos os espaços em Amadora: © contribuidores do OpenStreetMap (ODbL). Dados e licença',
     hidden: 'ocultos por falta de idade confirmada', rain: 'Prevê-se chuva em Lisboa hoje', none: 'Nenhum resultado com estes filtros',
     unknownAges: 'Idades: desconhecido',
   },
   en: {
-    partial: 'Partial coverage: places from open data and OpenStreetMap, not visited. No events or local forecast.',
+    partial: 'Partial coverage: places from open data and OpenStreetMap, not visited. No local forecast.',
     noEvents: 'No events for Amadora in this version.', cascaisNoEvents: 'We don’t have events for Cascais',
     credit: 'All places in Amadora: © OpenStreetMap contributors (ODbL). Data and licence',
     hidden: 'hidden: age not confirmed', rain: 'Rain is forecast in Lisbon today', none: 'No results with these filters',
@@ -51,7 +51,7 @@ for (const lang of ['pt', 'en']) {
     test('selecting Amadora lists only its verified places, credited to OpenStreetMap', async ({ page }) => {
       await open(page, { lang });
       await expect(page.locator('#partial')).toBeHidden();
-      await expect(page.locator('#muni option')).toHaveText([/./, 'Amadora', 'Cascais', 'Lisboa']);
+      await expect(page.locator('#muni option')).toHaveText([/./, /distrito de Lisboa|Lisboa district/, 'Amadora', 'Cascais', 'Lisboa']);
       await page.selectOption('#muni', 'Amadora');
       expect(await count(page)).toBe(AMADORA.length);
       expect((await names(page)).sort()).toEqual(AMADORA.map((p) => p.name).sort());
@@ -178,7 +178,7 @@ for (const lang of ['pt', 'en']) {
 test('the OpenStreetMap credit and partial note are data-driven: absent when no Amadora row is published', async ({ page }) => {
   await open(page, { lang: 'pt', places: fixture.filter((p) => p.municipality !== 'Amadora') });
   await expect(page.locator('#osm-credit')).toBeHidden();
-  await expect(page.locator('#muni option')).toHaveText([/./, 'Cascais', 'Lisboa']);
+  await expect(page.locator('#muni option')).toHaveText([/./, /distrito de Lisboa/, 'Cascais', 'Lisboa']);
 });
 
 test.describe('Lisbon and Cascais are unchanged on the committed snapshot', () => {

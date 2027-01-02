@@ -7,14 +7,18 @@ const places = json('../public/data/places.json');
 const events = json('../public/data/events.json');
 const register = json('../data/catalogue/sources.json');
 
-const IDS = ['lisbonPlay', 'lisbonParks', 'lisbonLibs', 'cascaisPlay', 'lisbonMuseums', 'cascaisCulture', 'oeirasCulture', 'amadoraOsm', 'oeirasOsm', 'lisboaOsm', 'cascaisOsm', 'agendaLx', 'dwd', 'map'];
+const IDS = ['lisbonPlay', 'lisbonParks', 'lisbonLibs', 'cascaisPlay', 'lisbonMuseums', 'cascaisCulture', 'oeirasCulture', 'amadoraOsm', 'oeirasOsm', 'lisboaOsm', 'cascaisOsm', 'agendaLx', 'agendaPorto', 'aml', 'councils', 'viral', 'dwd', 'map'];
 // The wording used in row credits, mapped to the short licence name in the source list.
 const CREDIT_LICENCE = { CC0: 'CC0 1.0', 'CC BY': 'CC BY 4.0', ODbL: 'ODbL 1.0' };
 const licenceInCredit = (credit) => CREDIT_LICENCE[credit.match(/\((CC0|CC BY|ODbL)\)/)?.[1]];
 
 test('every published place source and every event has an entry', () => {
   for (const id of new Set(places.map((p) => p.source))) expect(sourceById(id), id).toBeTruthy();
-  for (const e of events) expect(e.credit, e.id).toContain(sourceById('agendaLx').title);
+  const listed = { lx: 'agendaLx', porto: 'agendaPorto', aml: 'aml', viral: 'viral' };
+  for (const e of events) {
+    if (e.source.startsWith('wm-')) expect(e.credit, e.id).toMatch(/^Câmara Municipal /);
+    else expect(e.credit, e.id).toContain(sourceById(listed[e.source]).title);
+  }
   expect(sourceById('nope')).toBeUndefined();
 });
 

@@ -520,7 +520,7 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
     test.describe(lang, () => {
       test('selector offers Amadora and Oeiras, and municipality counts match the data', async ({ page }) => {
         await open(page, lang);
-        await expect(page.locator('#muni option')).toHaveText([/./, 'Amadora', 'Cascais', 'Lisboa', 'Oeiras']);
+        await expect(page.locator('#muni option')).toHaveText([/./, /distrito de Lisboa|Lisboa district/, 'Amadora', 'Cascais', 'Lisboa', 'Oeiras']);
         expect(await count(page)).toBe(current.length);
         for (const m of ['Lisboa', 'Cascais']) {
           await page.selectOption('#muni', m);
@@ -597,6 +597,7 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
         expect(savedId).toMatch(/^am-/);
         await heart.click();
         await expect(heart).toHaveAttribute('aria-pressed', 'true');
+        await page.selectOption('#muni', ''); // the area is remembered (plan 017)
         await page.reload();
         await expect(page.locator('.card').first()).toBeVisible();
         await page.click('#favs');

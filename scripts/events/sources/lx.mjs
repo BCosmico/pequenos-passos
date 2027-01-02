@@ -28,7 +28,7 @@ export default async function load({ fetchText, source }) {
         price: price ? plainText(price) : null,
         categories: audience, familySection: true,
         // The agenda's own "bebés" audience is explicit wording for the baby band.
-        ageText: audience.includes('bebes') ? 'Para bebés' : null,
+        ageText: audience.includes('bebes') ? 'bebés' : null,
       });
     }
   }

@@ -53,7 +53,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
             <button class="chip" data-age="school" aria-pressed="false" data-i18n="school">6–12 anos</button>
           </div>
           <h3 data-i18n="area">Zona</h3>
-          <div class="row"><select id="muni" data-label="allMuni"></select></div>
+          <div class="row"><select id="muni" data-label="area"></select></div>
           <h3 data-i18n="type">Tipo</h3>
           <div class="row"><select id="kind" data-label="all"></select></div>
           <div class="row near"><button id="near" class="chip" aria-pressed="false" data-i18n="near">📍 Perto de mim</button></div>
@@ -80,7 +80,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         <p id="events-note" class="note" hidden></p>
         <p id="events-unconfirmed" class="note" hidden><span></span> <button id="show-unconfirmed" class="link" aria-expanded="false"></button></p>
         <ul id="events-strip" tabindex="0" data-label="events"></ul>
-        <div id="events-list" hidden><div class="row"><select id="when" data-label="anyDate"></select></div><p class="note" data-i18n="noDate" hidden></p><ul></ul></div>
+        <div id="events-list" hidden><div class="row"><select id="when" data-label="anyDate"></select></div><p class="note" data-i18n="noDate" hidden></p><ul></ul><button id="events-more" class="ghost" data-i18n="moreEvents" hidden></button></div>
       </section>
 
       <section aria-labelledby="places-title">
@@ -94,7 +94,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
 
     <footer>
       <p data-i18n="mapsPrivacy"></p>
-      <p><span data-i18n="openData">Dados abertos</span>: {footerSources.map((source, i) => <Fragment>{i > 0 && ' · '}<a href={source.url}>{source.title}</a></Fragment>)}</p>
+      <p><span data-i18n="openData">Fontes</span>: {footerSources.map((source, i) => <Fragment>{i > 0 && ' · '}<a href={source.url}>{source.title}</a></Fragment>)}</p>
       <p><a href="creditos/" data-i18n="credits">Créditos e licenças</a> · <a href="privacidade/" data-i18n="privacy">Política de privacidade</a></p>
       {__ADS_CLIENT__ && <p><button id="privacy-choices" class="ghost" data-i18n="choices">Privacidade e cookies</button> <span id="privacy-choices-status" role="status"></span></p>}
       <p id="osm-credit" hidden></p>
@@ -112,6 +112,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
       import { photoFor } from '../photos.mjs';
       import { mountCommunity, communityStrings } from '../community';
       import { resolveIds } from '../aliases.mjs';
+      import areaList from '../../data/areas.json';
 
       const positive = {
         parking: ['free', 'paid', 'available'],
@@ -127,18 +128,18 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
       const matches = (id: string, key: Amenity) => positive[key].includes(amenities[id]?.[key]?.value ?? '');
 
       type Place = { source: string; thumb?: string; id: string; name: string; address: string | null; municipality: string; kind: string; setting: string; ages: string[]; ageNote?: { source: string; zones: string[] }; lat: number; lon: number; equipment?: string[]; website?: string | null; note?: string | null; credit: string; licences?: string[] };
-      type Ev = { id: string; title: string; url: string; venue: string | null; dates: string[]; start: string; end: string; price: string | null; ages: string[]; setting: string; municipality: string; credit: string };
+      type Ev = { id: string; title: string; url: string; venue: string | null; dates: string[]; start: string; end: string; price: string | null; ages: string[]; setting: string; municipality: string; credit: string; ageNote?: { text: string } };
 
       const T: Record<string, Record<string, string>> = {
         pt: { filters: 'Filtros', places: 'Sítios', events: 'Eventos', indoor: 'Interior', outdoor: 'Exterior', setting: 'Ambiente', area: 'Zona', reset: 'Limpar',
           sayFor: 'Para', sayAllAges: 'todas as idades', sayBaby: 'bebés (0–1)', sayToddler: '1–3 anos', sayPreschool: '3–6 anos', saySchool: '6–12 anos', sayAnywhere: 'qualquer zona', sayBoth: 'interior ou exterior', sayIndoor: 'só interior', sayOutdoor: 'só exterior', sayPlayground: 'só parques infantis', sayPark: 'só jardins e parques', sayLibrary: 'só bibliotecas', sayMuseum: 'só museus', sayLudoteca: 'só ludotecas', sayAnimals: 'só animais e aquários', sayNear: 'perto de mim', sayWith: 'com', sayParking: 'estacionamento', sayShade: 'sombra no recinto', sayStroller: 'entrada com carrinho', sayCafe: 'café ou quiosque',
           showPlaces1: 'Ver 1 sítio', showPlaces: 'Ver {n} sítios', weekTitle: 'Esta semana', nextTitle: 'Próximos eventos', seeAll: 'Ver todos', event1: '1 evento', eventsN: '{n} eventos', thisWeek: ' esta semana', unAge: 'sem idade confirmada', unSetting: 'sem ambiente confirmado', unBoth: 'sem idade ou ambiente confirmado', tagAge: 'Idade por confirmar', tagSetting: 'Ambiente por confirmar', show: 'Ver', hide: 'Esconder', noDate: 'Sem eventos nesta data.',
           hiddenAge1: 'oculto por falta de idade confirmada', hiddenPlace1: '1 sítio oculto por falta de idade confirmada', hiddenPlaces: '{n} sítios ocultos por falta de idade confirmada', anyAge: 'Ver todas as idades', baby: 'Bebé (0–1)', toddler: '1–3 anos', preschool: '3–6 anos', school: '6–12 anos', near: '📍 Perto de mim', showMap: 'Mostrar mapa', hideMap: 'Esconder mapa', saved: 'Guardados', more: 'Mostrar mais', coverage: 'Estado dos dados',
-          openData: 'Dados abertos', credits: 'Créditos e licenças', privacy: 'Política de privacidade', choices: 'Privacidade e cookies', choicesUnavailable: 'As opções de privacidade estão indisponíveis.', weatherSource: 'Fonte: Deutscher Wetterdienst',
+          openData: 'Fontes', credits: 'Créditos e licenças', privacy: 'Política de privacidade', choices: 'Privacidade e cookies', choicesUnavailable: 'As opções de privacidade estão indisponíveis.', weatherSource: 'Fonte: Deutscher Wetterdienst',
           foot2: 'Informação não confirmada aparece como “desconhecido”. Confirme sempre junto do local antes de sair.',
-          all: 'Categorias', allMuni: 'Municípios', anyDate: 'Qualquer data', today: 'Hoje', tomorrow: 'Amanhã', weekend: 'Fim de semana',
+          all: 'Categorias', allMuni: 'Todo o país', moreEvents: 'Ver mais', ageWording: 'Idades indicadas', noPlacesArea: 'Ainda não temos sítios {in}. Por agora, os sítios são só de Lisboa, Cascais, Oeiras e Amadora.', anyDate: 'Qualquer data', today: 'Hoje', tomorrow: 'Amanhã', weekend: 'Fim de semana',
           ...communityStrings.pt,
-          theme: 'Tema', langName: 'English (EN)', save: 'Guardar', result: 'resultado', clear: 'Limpar filtros', retry: 'Tentar novamente', noSaved: 'Ainda não guardou nenhum local. Toque no ♡ de um cartão para guardar.', noEventsMuni: 'Ainda não temos eventos para {m}.', noEventsPartial: 'Sem eventos para {m} nesta versão.', partialNote: 'Cobertura parcial: locais de dados abertos e do OpenStreetMap, sem visita ao local. Sem eventos nem previsão local.', osmAll: 'Todos os espaços em {m}', osmSome: 'Alguns espaços em {m}', osmName: 'contribuidores do OpenStreetMap', licenceLink: 'Dados e licença', muniAgenda: 'Ver a agenda infantil oficial', tilesFail: 'Mapa indisponível; a lista continua a funcionar.',
+          theme: 'Tema', langName: 'English (EN)', save: 'Guardar', result: 'resultado', clear: 'Limpar filtros', retry: 'Tentar novamente', noSaved: 'Ainda não guardou nenhum local. Toque no ♡ de um cartão para guardar.', noEventsMuni: 'Ainda não temos eventos para {m}.', noEventsPartial: 'Sem eventos para {m} nesta versão.', partialNote: 'Cobertura parcial: locais de dados abertos e do OpenStreetMap, sem visita ao local. Sem previsão local.', osmAll: 'Todos os espaços em {m}', osmSome: 'Alguns espaços em {m}', osmName: 'contribuidores do OpenStreetMap', licenceLink: 'Dados e licença', muniAgenda: 'Ver a agenda infantil oficial', tilesFail: 'Mapa indisponível; a lista continua a funcionar.',
           type: 'Tipo', ages: 'Idades', amenities: 'Estacionamento, sombra e mais', confirmedOnly: 'Só aparecem locais com confirmação de todas as opções escolhidas. A cobertura ainda é limitada.',
           parking: 'Estacionamento', shade: 'Sombra no recinto', stroller: 'Entrada com carrinho', cafe: 'Café ou quiosque',
           familyArea: 'Espaço Família', limits: 'A entrada com carrinho ou a sombra no recinto não garantem essas condições na zona de brincar.',
@@ -153,11 +154,11 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
           sayFor: 'For', sayAllAges: 'all ages', sayBaby: 'babies (0–1)', sayToddler: '1–3 yrs', sayPreschool: '3–6 yrs', saySchool: '6–12 yrs', sayAnywhere: 'anywhere', sayBoth: 'indoor or outdoor', sayIndoor: 'indoor only', sayOutdoor: 'outdoor only', sayPlayground: 'playgrounds only', sayPark: 'gardens and parks only', sayLibrary: 'libraries only', sayMuseum: 'museums only', sayLudoteca: 'toy libraries only', sayAnimals: 'animals and aquariums only', sayNear: 'near me', sayWith: 'with', sayParking: 'parking', sayShade: 'shade on site', sayStroller: 'a pushchair entrance', sayCafe: 'a café or kiosk',
           showPlaces1: 'Show 1 place', showPlaces: 'Show {n} places', weekTitle: 'This week', nextTitle: 'Upcoming events', seeAll: 'See all', event1: '1 event', eventsN: '{n} events', thisWeek: ' this week', unAge: 'without confirmed age', unSetting: 'without confirmed setting', unBoth: 'without confirmed age or setting', tagAge: 'Age not confirmed', tagSetting: 'Setting not confirmed', show: 'Show', hide: 'Hide', noDate: 'No events on this date.',
           hiddenAge1: 'hidden: age not confirmed', hiddenPlace1: '1 place hidden: age not confirmed', hiddenPlaces: '{n} places hidden: age not confirmed', anyAge: 'Show all ages', baby: 'Baby (0–1)', toddler: '1–3 yrs', preschool: '3–6 yrs', school: '6–12 yrs', near: '📍 Near me', showMap: 'Show map', hideMap: 'Hide map', saved: 'Saved', more: 'Show more', coverage: 'Data status',
-          openData: 'Open data', credits: 'Credits and licences', privacy: 'Privacy policy', choices: 'Privacy and cookies', choicesUnavailable: 'Privacy choices are unavailable.', weatherSource: 'Source: Deutscher Wetterdienst',
+          openData: 'Sources', credits: 'Credits and licences', privacy: 'Privacy policy', choices: 'Privacy and cookies', choicesUnavailable: 'Privacy choices are unavailable.', weatherSource: 'Source: Deutscher Wetterdienst',
           foot2: 'Unconfirmed information is shown as “unknown”. Always check with the venue before you go.',
-          all: 'Categories', allMuni: 'Municipalities', anyDate: 'Any date', today: 'Today', tomorrow: 'Tomorrow', weekend: 'Weekend',
+          all: 'Categories', allMuni: 'All Portugal', moreEvents: 'See more', ageWording: 'Ages as stated', noPlacesArea: 'We don’t have places {in} yet. For now, places cover only Lisboa, Cascais, Oeiras and Amadora.', anyDate: 'Any date', today: 'Today', tomorrow: 'Tomorrow', weekend: 'Weekend',
           ...communityStrings.en,
-          theme: 'Theme', langName: 'Português (PT)', save: 'Save', result: 'result', clear: 'Clear filters', retry: 'Retry', noSaved: 'Nothing saved yet. Tap the ♡ on a card to save it.', noEventsMuni: 'We don’t have events for {m} yet.', noEventsPartial: 'No events for {m} in this version.', partialNote: 'Partial coverage: places from open data and OpenStreetMap, not visited. No events or local forecast.', osmAll: 'All places in {m}', osmSome: 'Some places in {m}', osmName: 'OpenStreetMap contributors', licenceLink: 'Data and licence', muniAgenda: 'See the official children’s agenda', tilesFail: 'Map unavailable; the list still works.',
+          theme: 'Theme', langName: 'Português (PT)', save: 'Save', result: 'result', clear: 'Clear filters', retry: 'Retry', noSaved: 'Nothing saved yet. Tap the ♡ on a card to save it.', noEventsMuni: 'We don’t have events for {m} yet.', noEventsPartial: 'No events for {m} in this version.', partialNote: 'Partial coverage: places from open data and OpenStreetMap, not visited. No local forecast.', osmAll: 'All places in {m}', osmSome: 'Some places in {m}', osmName: 'OpenStreetMap contributors', licenceLink: 'Data and licence', muniAgenda: 'See the official children’s agenda', tilesFail: 'Map unavailable; the list still works.',
           type: 'Type', ages: 'Ages', amenities: 'Parking, shade and more', confirmedOnly: 'Only places with all selected features confirmed are shown. Coverage is still limited.',
           parking: 'Parking', shade: 'Shade on site', stroller: 'Pushchair entrance', cafe: 'Café or kiosk',
           familyArea: 'Family area', limits: 'Pushchair access at the entrance or shade on site may not extend to the play area.',
@@ -185,7 +186,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         amenities: new Set<Amenity>(),
         lang: store.get('lang', navigator.language.startsWith('pt') ? 'pt' : 'en'),
         setting: '', eventsOpen: false, showUnconfirmed: false, ages: new Set<string>(savedAges()),
-        kind: '', muni: '', when: '', q: '', favsOnly: false, favs: new Set<string>(),
+        kind: '', muni: '', when: '', q: '', eventsShown: 40, favsOnly: false, favs: new Set<string>(),
         pos: null as null | { lat: number; lon: number }, shown: 40, mapOn: false, locMsg: false,
       };
       const failed = { places: false, events: false };
@@ -197,6 +198,32 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         if (Array.isArray(saved) && (saved.length !== resolved.length || saved.some((id, i) => id !== resolved[i]))) store.set('favs', resolved);
       }
       let places: Place[] = [], events: Ev[] = [];
+
+      // Area: '' is the whole country, 'd:X' a district or island region, anything else a municipality.
+      const areaByName = new Map(areaList.map((a) => [a.name, a]));
+      const districtNames = new Set(areaList.map((a) => a.district));
+      const districtOf = (m: string) => areaByName.get(m)?.district;
+      const isDistrict = (v: string) => v.startsWith('d:');
+      const inArea = (m: string) => !state.muni || (isDistrict(state.muni) ? districtOf(m) === state.muni.slice(2) : m === state.muni);
+      const validArea = (v: unknown) => typeof v === 'string' && (areaByName.has(v) || (isDistrict(v) && districtNames.has(v.slice(2)))) ? v : '';
+      state.muni = validArea(store.get<unknown>('area', ''));
+      // How a district reads: on its own, after "in", after "for" and as "the whole of".
+      function districtWords(d: string) {
+        const island = d === 'Açores' || d === 'Madeira';
+        if (state.lang !== 'pt') {
+          const name = d === 'Açores' ? 'the Azores' : island ? d : `${d} district`;
+          return { name, in: 'in', to: name, all: `All of ${name}` };
+        }
+        if (d === 'Açores') return { name: 'Açores', in: 'nos', to: 'os Açores', all: 'Todos os Açores' };
+        if (d === 'Madeira') return { name: 'Madeira', in: 'na', to: 'a Madeira', all: 'Toda a Madeira' };
+        const name = `distrito ${{ em: 'de', no: 'do', na: 'da' }[areaByName.get(d)?.prep ?? 'em']} ${d}`;
+        return { name, in: 'no', to: `o ${name}`, all: `Todo o ${name}` };
+      }
+      // The chosen area as [preposition, name].
+      function areaPhrase(): [string, string] {
+        if (isDistrict(state.muni)) { const w = districtWords(state.muni.slice(2)); return [w.in, w.name]; }
+        return [state.lang === 'pt' ? areaByName.get(state.muni)?.prep ?? 'em' : 'in', state.muni];
+      }
       const t = (k: string) => T[state.lang][k] ?? k;
 
       const fmtDate = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon' }).format(d); // YYYY-MM-DD
@@ -230,7 +257,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         const rows: Array<Place & { d?: number }> = [];
         for (const p of places) {
           if (state.kind && p.kind !== state.kind) continue;
-          if (state.muni && p.municipality !== state.muni) continue;
+          if (!inArea(p.municipality)) continue;
           if (state.setting && p.setting !== state.setting) continue;
           if ([...state.amenities].some((key) => !matches(p.id, key))) continue;
           if (state.favsOnly && !state.favs.has(p.id)) continue;
@@ -254,9 +281,9 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         const q = norm(state.q), today = dayOffset(0);
         const confirmed: EvRow[] = [], unconfirmed: EvRow[] = [];
         for (const e of events) {
-          if (state.muni && e.municipality !== state.muni) continue;
+          if (!inArea(e.municipality)) continue;
           if (state.favsOnly && !state.favs.has(e.id)) continue;
-          if (q && !norm(`${e.title} ${e.venue ?? ''}`).includes(q)) continue;
+          if (q && !norm(`${e.title} ${e.venue ?? ''} ${e.municipality}`).includes(q)) continue;
           const future = (e.dates.length ? e.dates : [e.start]).filter((d) => d >= today).sort();
           if (!future.length) continue;
           const missing: string[] = [];
@@ -295,6 +322,9 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         if (failed.places) return `<li class="empty">${t('loadError')} <button id="retry" class="chip">${t('retry')}</button></li>`;
         const clear = `<button id="clear" class="chip">${t('clear')}</button>`;
         if (state.favsOnly && !state.favs.size) return `<li class="empty">${t('noSaved')}<br>${clear}</li>`;
+        if (state.muni && places.length && !places.some((p) => inArea(p.municipality))) {
+          return `<li class="empty">${esc(t('noPlacesArea').replace('{in}', areaPhrase().join(' ')))}<br>${clear}</li>`;
+        }
         const ages = state.ages.size
           ? `<br>${hiddenAges ? t(hiddenAges === 1 ? 'hiddenPlace1' : 'hiddenPlaces').replace('{n}', String(hiddenAges)) + '<br>' : ''}<button id="any-age" class="chip">${t('anyAge')}</button> `
           : '<br>';
@@ -308,12 +338,12 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
 
       function eventHtml(e: EvRow, date: string) {
         const title = /^https?:\/\//i.test(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title);
-        const detail = [e.venue, e.price].filter(Boolean).map((v) => esc(v!)).join(' · ');
+        const detail = [e.venue, e.venue === e.municipality ? null : e.municipality, e.price].filter(Boolean).map((v) => esc(v!)).join(' · ');
         const ages = e.ages.length ? `<span class="badge ok">${t('agesConfirmed')}: ${e.ages.map((a) => esc(t(a))).join(', ')}</span>` : `<span class="badge">${t('agesUnknown')}</span>`;
         const tags = e.missing.map((m) => `<span class="badge warn">${t(m === 'age' ? 'tagAge' : 'tagSetting')}</span>`).join(' ');
         return `<li class="event" data-event="${esc(e.id)}"${e.missing.length ? ` data-unconfirmed="${e.missing.join(' ')}"` : ''}>${heartHtml(e.id, e.title)}
           <p class="date">${esc(showDate(date))}</p><h3>${title}</h3>${detail ? `<p class="meta">${detail}</p>` : ''}
-          <p>${settingBadge(e.setting)} ${ages} ${tags}</p></li>`;
+          <p>${settingBadge(e.setting)} ${ages} ${tags}</p>${e.ageNote?.text ? `<p class="meta">${t('ageWording')}: “${esc(e.ageNote.text)}”</p>` : ''}<p class="src">${esc(e.credit)}</p></li>`;
       }
 
       // Only touch the DOM when the markup changes, so a late re-render (forecast, location) keeps focus.
@@ -329,7 +359,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         const inWeek = (e: EvRow) => e.future.some((d) => week.has(d));
         const hasWeek = confirmed.some(inWeek) || unconfirmed.some(inWeek);
         const any = confirmed.length + unconfirmed.length > 0;
-        const noArea = !failed.events && !q && state.muni && !events.some((e) => e.municipality === state.muni);
+        const noArea = !failed.events && !q && state.muni && !events.some((e) => inArea(e.municipality));
         $('#events').hidden = !(failed.events || noArea || any);
         $('#events-title').textContent = t(any && (!hasWeek || state.eventsOpen) ? 'nextTitle' : 'weekTitle');
 
@@ -338,14 +368,15 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         const note = $('#events-note');
         note.hidden = !(failed.events || noArea);
         setHtml(note, failed.events ? t('loadError') + (failed.places ? '' : ` <button id="retry" class="chip">${t('retry')}</button>`)
-          : noArea ? esc(t(isPartial(state.muni) ? 'noEventsPartial' : 'noEventsMuni').replace('{m}', state.muni)) + agenda : '');
+          : noArea ? esc(t(isPartial(state.muni) ? 'noEventsPartial' : 'noEventsMuni').replace('{m}', isDistrict(state.muni) ? districtWords(state.muni.slice(2)).to : state.muni)) + agenda : '');
 
         const open = state.eventsOpen;
         const wanted = state.when === 'today' ? [dayOffset(0)] : state.when === 'tomorrow' ? [dayOffset(1)] : state.when === 'weekend' ? upcomingWeekend() : null;
         const inView = (e: EvRow) => open ? !wanted || e.future.some((d) => wanted.includes(d)) : !hasWeek || inWeek(e);
         const known = confirmed.filter(inView), unknown = unconfirmed.filter(inView);
         const shown = state.showUnconfirmed ? [...known, ...unknown] : known;
-        const html = failed.events ? '' : shown.map((e) => eventHtml(e, (open && wanted && e.future.find((d) => wanted.includes(d))) || e.future[0])).join('');
+        const page = shown.slice(0, open ? state.eventsShown : 20); // the strip stays short
+        const html = failed.events ? '' : page.map((e) => eventHtml(e, (open && wanted && e.future.find((d) => wanted.includes(d))) || e.future[0])).join('');
 
         const all = $('#events-all');
         all.hidden = failed.events || !any;
@@ -369,6 +400,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         list.hidden = !open || failed.events;
         setHtml(list.querySelector('ul')!, open ? html : '');
         list.querySelector<HTMLElement>('p')!.hidden = !open || known.length + unknown.length > 0;
+        $('#events-more').hidden = !open || shown.length <= page.length;
       }
 
       // The filter sentence. Age, area and setting open the panel at their group.
@@ -377,13 +409,14 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
         const part = (group: string, text: string, on: unknown) => `<button data-open-filter="${group}" class="${on ? 'on' : ''}">${esc(text)}</button>`;
         const ages = allAges.filter((a) => state.ages.has(a));
-        const prep = state.lang === 'pt' ? (state.muni === 'Amadora' ? 'na ' : 'em ') : state.muni ? 'in ' : '';
+        const [word, areaName] = state.muni ? areaPhrase() : [state.lang === 'pt' ? 'em' : '', t('sayAnywhere')];
+        const prep = word ? `${word} ` : '';
         const extras = [
           state.kind && t('say' + cap(state.kind)),
           state.pos && t('sayNear'),
           state.amenities.size && `${t('sayWith')} ${join(keys.filter((k) => state.amenities.has(k)).map((k) => t('say' + cap(k))))}`,
         ].filter(Boolean).map((x) => ', ' + esc(x as string)).join('');
-        setHtml($('#summary'), `${t('sayFor')} ${part('age', ages.length ? join(ages.map((a) => t('say' + cap(a)))) : t('sayAllAges'), ages.length)}${state.lang === 'pt' ? '' : ','} ${prep}${part('muni', state.muni || t('sayAnywhere'), state.muni)}, ${part('setting', t(state.setting ? 'say' + cap(state.setting) : 'sayBoth'), state.setting)}${extras}`);
+        setHtml($('#summary'), `${t('sayFor')} ${part('age', ages.length ? join(ages.map((a) => t('say' + cap(a)))) : t('sayAllAges'), ages.length)}${state.lang === 'pt' ? '' : ','} ${prep}${part('muni', areaName, state.muni)}, ${part('setting', t(state.setting ? 'say' + cap(state.setting) : 'sayBoth'), state.setting)}${extras}`);
         const count = state.ages.size + state.amenities.size + [state.setting, state.muni, state.kind, state.pos].filter(Boolean).length;
         $('#active-count').textContent = count ? `(${count})` : '';
         $('#filters-toggle').setAttribute('aria-label', t('filters') + (count ? ` (${count})` : ''));
@@ -530,8 +563,14 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         const kinds = ['playground', 'park', 'library', 'museum', 'ludoteca', 'animals'];
         $<HTMLSelectElement>('#kind').innerHTML = `<option value="">${t('all')}</option>` + kinds.map((k) => `<option value="${k}">${t(k)}</option>`).join('');
         $<HTMLSelectElement>('#kind').value = state.kind;
-        const munis = [...new Set([...places, ...events].map((p) => p.municipality))].sort();
-        $<HTMLSelectElement>('#muni').innerHTML = `<option value="">${t('allMuni')}</option>` + munis.map((m) => `<option>${m}</option>`).join('');
+        // Only areas with places or events, plus the chosen one, grouped by district.
+        const used = new Set([...places, ...events].map((p) => p.municipality));
+        if (state.muni && !isDistrict(state.muni)) used.add(state.muni);
+        const groups = new Map<string, string[]>(isDistrict(state.muni) ? [[state.muni.slice(2), []]] : []);
+        for (const m of used) { const d = districtOf(m) ?? m; groups.set(d, [...(groups.get(d) ?? []), m]); }
+        const byName = (a: string, b: string) => a.localeCompare(b, 'pt');
+        $<HTMLSelectElement>('#muni').innerHTML = `<option value="">${t('allMuni')}</option>` + [...groups.keys()].sort(byName).map((d) =>
+          `<optgroup label="${esc(d)}">${districtNames.has(d) ? `<option value="${esc(`d:${d}`)}">${esc(districtWords(d).all)}</option>` : ''}${groups.get(d)!.sort(byName).map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('')}</optgroup>`).join('');
         $<HTMLSelectElement>('#muni').value = state.muni;
         $<HTMLSelectElement>('#when').innerHTML = [['', 'anyDate'], ['today', 'today'], ['tomorrow', 'tomorrow'], ['weekend', 'weekend']].map(([v, k]) => `<option value="${v}">${t(k)}</option>`).join('');
         $<HTMLSelectElement>('#when').value = state.when;
@@ -576,7 +615,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         document.querySelectorAll<HTMLElement>('[data-amenity]').forEach((b) => pressed(b, state.amenities.has(b.dataset.amenity as Amenity)));
       }
 
-      function update() { state.shown = 40; syncPressed(); render(); }
+      function update() { state.shown = state.eventsShown = 40; syncPressed(); render(); }
 
       function setPanel(open: boolean) {
         $('#filters-panel').hidden = !open;
@@ -596,7 +635,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
       function clearFilters() {
         locating++;
         Object.assign(state, { setting: '', kind: '', muni: '', when: '', q: '', pos: null, locMsg: false, favsOnly: false, showUnconfirmed: false });
-        state.ages.clear(); state.amenities.clear(); store.set('ages', []);
+        state.ages.clear(); state.amenities.clear(); store.set('ages', []); store.set('area', '');
         $<HTMLInputElement>('#q').value = '';
         fillSelects(); update();
       }
@@ -634,7 +673,8 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         else if (el.id === 'filters-done') { setPanel(false); focusOn($('#status')); }
         else if (el.id === 'filters-reset') clearFilters();
         else if (el.id === 'search-toggle') setSearch($('#search-row').hidden);
-        else if (el.id === 'events-all') { state.eventsOpen = !state.eventsOpen; renderEvents(); el.hidden ? focusOn($('#events-title')) : el.focus(); }
+        else if (el.id === 'events-more') { state.eventsShown += 40; renderEvents(); }
+        else if (el.id === 'events-all') { state.eventsShown = 40; state.eventsOpen = !state.eventsOpen; renderEvents(); el.hidden ? focusOn($('#events-title')) : el.focus(); }
         else if (el.id === 'show-unconfirmed') { state.showUnconfirmed = !state.showUnconfirmed; renderEvents(); el.focus(); }
         else if (el.id === 'any-age') { state.ages.clear(); store.set('ages', []); update(); focusOn($('#status')); }
         else if (el.id === 'theme') { const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; const n = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('pp:theme', JSON.stringify(n)); } catch {} }
@@ -686,9 +726,9 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         }
       });
       $<HTMLSelectElement>('#kind').addEventListener('change', (e) => { state.kind = (e.target as HTMLSelectElement).value; state.shown = 40; render(); });
-      $<HTMLSelectElement>('#muni').addEventListener('change', (e) => { state.muni = (e.target as HTMLSelectElement).value; state.shown = 40; render(); });
-      $<HTMLSelectElement>('#when').addEventListener('change', (e) => { state.when = (e.target as HTMLSelectElement).value; renderEvents(); });
-      $<HTMLInputElement>('#q').addEventListener('input', (e) => { state.q = (e.target as HTMLInputElement).value; state.shown = 40; render(); });
+      $<HTMLSelectElement>('#muni').addEventListener('change', (e) => { state.muni = (e.target as HTMLSelectElement).value; store.set('area', state.muni); state.shown = state.eventsShown = 40; render(); });
+      $<HTMLSelectElement>('#when').addEventListener('change', (e) => { state.when = (e.target as HTMLSelectElement).value; state.eventsShown = 40; renderEvents(); });
+      $<HTMLInputElement>('#q').addEventListener('input', (e) => { state.q = (e.target as HTMLInputElement).value; state.shown = state.eventsShown = 40; render(); });
 
       $<HTMLInputElement>('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); setSearch(false); } });
 
@@ -696,8 +736,10 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
       let rainP = 0, high = 0;
       function showWeather() {
         const b = $('#rain');
+        // The forecast is Lisbon's: it says nothing about an area elsewhere.
+        const local = !state.muni || ['d:Lisboa', 'Lisboa', 'Cascais', 'Oeiras', 'Amadora'].includes(state.muni);
         // A banner goes once its filter is active.
-        const html = rainP >= 50 && state.setting !== 'indoor' ? `${esc(t('rain').replace('{p}', String(rainP)))} <button id="rain-btn" class="chip">${t('rainBtn')}</button>`
+        const html = !local ? '' : rainP >= 50 && state.setting !== 'indoor' ? `${esc(t('rain').replace('{p}', String(rainP)))} <button id="rain-btn" class="chip">${t('rainBtn')}</button>`
           : high >= 28 && !state.amenities.has('shade') && places.some((p) => matches(p.id, 'shade')) ? `${esc(t('heat').replace('{t}', String(high)))} <button id="heat-btn" class="chip">${t('heatBtn')}</button>`
           : '';
         b.hidden = !html;

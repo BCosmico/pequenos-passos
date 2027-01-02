@@ -166,7 +166,7 @@ test('lx reads to the last page and keeps only family audiences', async () => {
   const urls = [];
   const out = await lx({ fetchText: async (url) => { urls.push(url); return JSON.stringify(pages[urls.length - 1]); }, source: { urls: ['https://l.test/e?per_page=50'] } });
   expect(urls).toEqual([1, 2, 3].map((n) => `https://l.test/e?per_page=50&page=${n}`));
-  expect(out.map((e) => [e.sourceId, e.title, e.ageText])).toEqual([['1', 'T–1', null], ['3', 'T–3', 'Para bebés']]);
+  expect(out.map((e) => [e.sourceId, e.title, e.ageText])).toEqual([['1', 'T–1', null], ['3', 'T–3', 'bebés']]);
   await expect(lx({ fetchText: async () => '[]', source: { urls: ['https://l.test/e?a=1'] } })).rejects.toThrow('no family events');
   await expect(lx({ fetchText: async () => '{"code":"x"}', source: { urls: ['https://l.test/e?a=1'] } })).rejects.toThrow('unexpected');
 });
