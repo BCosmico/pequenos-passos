@@ -6,7 +6,7 @@ P2 · Built, not published · 2 January 2027 · v0.11.0
 
 Built on branch `dev-team/event-venues-018`. **Next: the coordinator publishes** (push and tag `v0.11.0`), then checks the four new sources on GitHub Actions (reachability from Actions is untested).
 
-Local import, 2 January 2027: 309 events in 63 municipalities. Casa da Música 4, CCB 8, Museu do Oriente 2, Serralves 2. Viral Agenda still refused this PC (`fetch failed`), so 224 events came from the last good run; it read from Actions on v0.10.0. Not retried.
+Local import, 2 January 2027: 309 events in 63 municipalities. Casa da Música 4, CCB 8, Museu do Oriente 2, Serralves 2. Viral Agenda still refused this PC (`fetch failed`), so 224 events came from the last good run; it read from Actions on v0.10.0. Not retried. Full suite: 507 passed, 2 skipped (one earlier run had a Playwright worker crash in `forecast.spec.mjs` that did not repeat).
 
 | Candidate | Outcome |
 | --- | --- |

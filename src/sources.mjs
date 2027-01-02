@@ -71,7 +71,7 @@ export const sources = Object.freeze([
     { licence: 'Termos do editor · publisher’s terms', licenceUrl: 'https://www.ccb.pt/' },
     'Guardamos apenas o título, as datas, o local e a ligação dos eventos da categoria Famílias. Sem textos nem imagens.',
     'We keep only the title, dates, venue and link of events in the family category. No texts or images.'),
-  entry('serralves', 'Fundação de Serralves', 'Agenda de Serralves', 'https://www.serralves.pt/agenda-serralves/',
+  entry('serralves', 'Fundação de Serralves', 'Fundação de Serralves', 'https://www.serralves.pt/agenda-serralves/',
     { licence: 'Termos do editor · publisher’s terms', licenceUrl: 'https://www.serralves.pt/' },
     'Guardamos apenas o título, a data, o local e a ligação das atividades para famílias ou crianças. Sem textos nem imagens.',
     'We keep only the title, date, venue and link of activities for families or children. No texts or images.'),
