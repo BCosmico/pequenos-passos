@@ -37,11 +37,10 @@ test('failed pages and losses below 50% preserve prior data including when dupli
   const previous = [1, 2, 3, 4].map(id => ({ id }));
   expect(() => checkVolume(49, 100)).toThrow('record count fell');
   expect(() => checkVolume(50, 100)).not.toThrow();
-  expect(selectEvents([], previous, 0, 12).events).toEqual(previous);
-  expect(selectEvents([{ id: 5 }, { id: 5 }], previous, 12, 0).events).toEqual(previous);
+  expect(selectEvents([], previous).events).toEqual(previous);
+  expect(selectEvents([{ id: 5 }, { id: 5 }], previous).events).toEqual(previous);
   const valid = [{ id: 5 }, { id: 6 }];
-  expect(selectEvents(valid, previous, 11, 1).events).toEqual(previous);
-  expect(selectEvents(valid, previous, 12, 0).events).toEqual(valid);
+  expect(selectEvents(valid, previous).events).toEqual(valid);
 });
 
 test('published files are internally consistent and all places pass current rules', async () => {
@@ -103,14 +102,6 @@ test('a feed row cannot self-declare as reviewed', () => {
 test('duplicate IDs fail closed, within a source and across sources', () => {
   expect(() => auditPlaces([reviewedRow(), reviewedRow()], { reviewed: new Set(['am-pi-1']) })).toThrow('duplicate place ID');
   expect(() => assertUniqueIds([{ id: 'lx-pi-1' }, { id: 'lx-pi-1' }])).toThrow('across sources');
-});
-
-test('selectEvents can use a stored baseline instead of the previous list length', () => {
-  const previous = Array.from({ length: 10 }, (_, i) => ({ id: i }));
-  const five = Array.from({ length: 5 }, (_, i) => ({ id: 100 + i }));
-  expect(selectEvents(five, previous, 12, 0).ok).toBe(true);
-  expect(selectEvents(five, previous, 12, 0, 20).ok).toBe(false);
-  expect(selectEvents(five, previous, 12, 0, 10).ok).toBe(true);
 });
 
 test('aliases: legacy aliases survive the catalogue merge and stay consistent', () => {

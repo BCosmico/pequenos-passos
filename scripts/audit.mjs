@@ -93,9 +93,9 @@ export function checkVolume(count, previousCount) {
   if (count < previousCount * 0.5) throw new Error(`record count fell ${previousCount} -> ${count}`);
 }
 
-// baseline: last good family-event count (defaults to the previous list length).
-export function selectEvents(events, previous, pagesOk, pagesFailed, baseline = previous.length) {
+// A last safety net over the per-source fallback. `previous` holds only events still to come, and it is the baseline.
+export function selectEvents(events, previous) {
   const unique = [...new Map(events.map(event => [event.id, event])).values()];
-  const ok = pagesOk > 0 && !pagesFailed && unique.length >= baseline * 0.5;
-  return { ok, events: ok || !previous.length ? unique : previous };
+  const ok = unique.length >= previous.length * 0.5;
+  return { ok, events: ok ? unique : previous };
 }

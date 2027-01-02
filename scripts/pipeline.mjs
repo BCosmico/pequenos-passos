@@ -7,6 +7,7 @@ import {
   partitionByLicence, sourceGate,
 } from './catalogue.mjs';
 import { buildRelease, decideSource, nextSourceState } from './recovery.mjs';
+import { sourceOf } from './events/index.mjs';
 
 const toIso = (now) => {
   const v = typeof now === 'function' ? now() : now ?? new Date();
@@ -223,22 +224,28 @@ export async function runPipeline({ previous, adapters, catalogues = [], registe
   places = places.map(place => ({ ...place, thumb: thumbnail(place) }));
   assertPublicSafe(places, reg);
 
-  // 3. Events (Agenda Cultural de Lisboa): page logic stays in selectEvents.
-  const priorEv = priorFor('events', () => null);
-  const baseline = priorEv?.lastGood?.eligible ?? prev.events.length;
-  let loadedEvents;
-  try { loadedEvents = await adapters.events(); } catch { loadedEvents = { events: [], pagesOk: 0, pagesFailed: 1 }; }
-  const { ok, events: finalEvents } = selectEvents(loadedEvents.events, prev.events, loadedEvents.pagesOk, loadedEvents.pagesFailed, baseline);
-  const unique = new Set(loadedEvents.events.map((e) => e.id)).size;
-  const evPrior = priorEv ?? (prev.events.length ? { lastGood: null, consecutiveFailures: 0, lastFailure: null } : null);
+  // 3. Events: each source already fell back on its own (events/index.mjs). This checks the whole list.
+  let loadedEvents = null;
+  let eventsError;
+  try { loadedEvents = await adapters.events({ previous: prev }); } catch (e) { eventsError = e.message; }
+  const today = lisbonDate(nowIso);
+  // Only events still to come, from sources still switched on, count as the baseline or may be kept.
+  const enabled = loadedEvents?.enabled && new Set(loadedEvents.enabled);
+  const upcoming = prev.events.filter((e) => (e.dates?.length ? e.dates : [e.start]).some((d) => d >= today)
+    && (!enabled || enabled.has(sourceOf(e))));
+  const selected = loadedEvents ? selectEvents(loadedEvents.events, upcoming) : { ok: false, events: upcoming };
+  const { ok, events: finalEvents } = selected;
+  const unique = new Set((loadedEvents?.events ?? []).map((e) => e.id)).size;
+  const priorEv = priorFor('events', () => null) ?? (prev.events.length ? { lastGood: null, consecutiveFailures: 0, lastFailure: null } : null);
   const evAction = ok ? 'advance' : 'fallback';
-  const evReason = ok ? null : loadedEvents.pagesOk === 0 || loadedEvents.pagesFailed ? 'fetch-failed' : 'eligible-drop';
+  const evReason = ok ? null : loadedEvents ? 'eligible-drop' : 'fetch-failed';
   finish('events', {
     action: evAction, reason: evReason,
-    state: nextSourceState({ prior: evPrior, action: evAction, reason: evReason, candidates: unique, eligible: finalEvents.length, now: nowIso, run }),
+    state: nextSourceState({ prior: priorEv, action: evAction, reason: evReason, candidates: unique, eligible: finalEvents.length, now: nowIso, run }),
   }, {
-    ok, pagesOk: loadedEvents.pagesOk, pagesFailed: loadedEvents.pagesFailed, familyEvents: finalEvents.length,
-    keptPrevious: ok ? undefined : prev.events.length,
+    ok, familyEvents: finalEvents.length, horizonDays: loadedEvents?.horizonDays,
+    ...(eventsError && { error: eventsError }), keptPrevious: ok ? undefined : finalEvents.length,
+    bySource: loadedEvents?.bySource ?? prev.coverage?.sources?.events?.bySource,
   });
 
   // 4. Files and release manifest, from the exact bytes that will be written.

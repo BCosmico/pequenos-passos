@@ -8,10 +8,13 @@ import { cascaisAges } from '../src/ages.mjs';
 import { RecoveryError, resolvePrevious } from './recovery.mjs';
 import { runPipeline, seedNewFeeds } from './pipeline.mjs';
 import { guessCatalogueSource } from './catalogue.mjs';
+import { runEvents } from './events/index.mjs';
 import { fromTm06 } from './tm06.mjs';
 
 const OUT = new URL('../public/data/', import.meta.url);
 const CATALOGUE = new URL('../data/catalogue/', import.meta.url);
+const EVENT_SOURCES = new URL('../data/event-sources.json', import.meta.url);
+const AREAS = new URL('../data/areas.json', import.meta.url);
 const CKAN = 'https://dados.gov.pt/api/1/datasets/';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -202,41 +205,6 @@ const feedAdapter = (key) => async () => {
   return { rows, records: data.features.length - otherTypes, license };
 };
 
-// Events (Agenda Cultural de Lisboa): tolerate failing pages.
-async function loadEvents() {
-  const events = [];
-  let pagesOk = 0, pagesFailed = 0;
-  for (let page = 1; page <= 12; page++) {
-    try {
-      const a = await getJson(`https://www.agendalx.pt/wp-json/agendalx/v1/events?page=${page}`, 2);
-      if (!a.length) break;
-      pagesOk++;
-      for (const x of a) {
-        const aud = Object.keys(x.target_audience ?? {});
-        const ages = aud.includes('bebes') ? ['baby'] : [];
-        if (!aud.some((t) => ['criancas', 'familias', 'bebes'].includes(t))) continue;
-        const venue = Object.values(x.venue ?? {})[0];
-        events.push({
-          id: `lx-ev-${x.id}`,
-          title: x.title?.rendered?.replace(/&#8211;|&#8217;|&amp;/g, (m) => ({ '&#8211;': '–', '&#8217;': '’', '&amp;': '&' })[m]),
-          url: x.link,
-          venue: venue?.name ?? null,
-          dates: (x.occurences ?? []).slice(0, 400),
-          start: x.StartDate, end: x.LastDate,
-          price: x.price_cat ? Object.values(x.price_cat)[0]?.name ?? null : null,
-          audience: aud,
-          ages,
-          setting: 'unknown',
-          municipality: 'Lisboa',
-          credit: 'Agenda Cultural de Lisboa (CC BY)',
-        });
-      }
-    } catch { pagesFailed++; }
-    await sleep(400);
-  }
-  return { events, pagesOk, pagesFailed };
-}
-
 // Reviewed catalogue inputs (data/catalogue). No catalogue files is fine; the pipeline falls back for known sources.
 async function readCatalogue() {
   let registerBytes = null;
@@ -262,11 +230,15 @@ async function readCatalogue() {
 try {
   const env = process.env;
   const resolved = await resolvePrevious({ env, fetch, readCommitted, now: () => new Date(), sleep });
-  const previous = seedNewFeeds(resolved, await readCommitted(), Object.keys(SOURCES));
+  const committed = await readCommitted();
+  const previous = seedNewFeeds(resolved, committed, Object.keys(SOURCES));
+  // A missing or broken list is a broken checkout: fail before writing anything.
+  const register = JSON.parse(await readFile(EVENT_SOURCES, 'utf8'));
+  const areas = JSON.parse(await readFile(AREAS, 'utf8'));
   const cat = await readCatalogue();
   const result = await runPipeline({
     previous,
-    adapters: { sources: Object.fromEntries(Object.keys(SOURCES).map((k) => [k, feedAdapter(k)])), events: loadEvents },
+    adapters: { sources: Object.fromEntries(Object.keys(SOURCES).map((k) => [k, feedAdapter(k)])), events: ({ previous }) => runEvents({ register, areas, previous, committed, sleep }) },
     ...cat,
     run: { runId: env.GITHUB_RUN_ID ?? 'local', runAttempt: Number(env.GITHUB_RUN_ATTEMPT ?? 1), sha: env.GITHUB_SHA ?? null, ref: env.GITHUB_REF ?? null },
     now: () => new Date(),

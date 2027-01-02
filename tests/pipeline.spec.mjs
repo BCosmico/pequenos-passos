@@ -89,8 +89,8 @@ test('legacy previous data (no manifest) keeps the old thresholds', async () => 
   expect((await run(legacy, { amadoraOsm: feed(prevRows.slice(0, 5)) })).places).toHaveLength(5);
 });
 
-test('events use the stored baseline and keep page rules', async () => {
-  const evs = (n) => Array.from({ length: n }, (_, i) => ({ id: `lx-ev-${i}`, setting: 'unknown' }));
+test('the event list keeps its previous rows on a large drop or a failed read', async () => {
+  const evs = (n) => Array.from({ length: n }, (_, i) => ({ id: `lx-ev-${i}`, setting: 'unknown', dates: ['2099-01-01'] }));
   const A = await runPipeline({ previous: { kind: 'committed', places: [], events: [], coverage: null, release: null }, adapters: { sources: {}, events: async () => ({ events: evs(10), pagesOk: 3, pagesFailed: 0 }) }, run: RUN, now: NOW, register: REG });
   expect(state(A, 'events').lastGood.eligible).toBe(10);
   const drop = await runPipeline({ previous: next(A), adapters: { sources: {}, events: async () => ({ events: evs(4), pagesOk: 3, pagesFailed: 0 }) }, run: RUN, now: NOW, register: REG });

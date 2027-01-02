@@ -1,0 +1,6 @@
+[
+  {"key": "lx", "name": "Agenda Cultural de Lisboa", "enabled": true, "priority": 2, "urls": ["https://www.agendalx.pt/wp-json/agendalx/v1/events?per_page=50"], "termsUrl": "https://www.agendalx.pt/", "checked": "2027-01-02", "commercialUse": "ok", "credit": "Agenda Cultural de Lisboa (CC BY)"},
+  {"key": "porto", "name": "Agenda Porto", "enabled": true, "priority": 2, "urls": ["https://www.agenda-porto.pt/seccao/familias/"], "termsUrl": "https://www.agenda-porto.pt/", "checked": "2027-01-02", "commercialUse": "unknown", "credit": "Agenda Porto"},
+  {"key": "aml", "name": "Área Metropolitana de Lisboa", "enabled": true, "priority": 4, "urls": ["https://www.aml.pt/agenda/"], "termsUrl": "https://www.aml.pt/", "checked": "2027-01-02", "commercialUse": "unknown", "credit": "Área Metropolitana de Lisboa"},
+  {"key": "viral", "name": "Viral Agenda", "enabled": true, "priority": 5, "urls": ["https://www.viralagenda.com/pt"], "termsUrl": "https://www.viralagenda.com/pt/info/terms", "checked": "2027-01-02", "commercialUse": "unknown", "credit": "Viral Agenda"}
+]
