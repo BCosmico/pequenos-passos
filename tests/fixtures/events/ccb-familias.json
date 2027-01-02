@@ -1,0 +1,5 @@
+{"total": 3, "total_pages": 1, "events": [
+ {"url": "https://www.ccb.pt/evento/oficina-inventada/2027-01-09/", "title": "Oficina Inventada &#038; Som", "start_date": "2027-01-09 10:00:00", "end_date": "2027-01-09 11:00:00", "cost": "", "venue": {"venue": "Sala Teste"}, "categories": [{"name": "Famílias"}]},
+ {"url": "https://www.ccb.pt/evento/oficina-inventada/2027-01-10/", "title": "Oficina Inventada &#038; Som", "start_date": "2027-01-10 10:00:00", "end_date": "2027-01-10 11:00:00", "cost": "5 €", "venue": {"venue": "Sala Teste"}, "categories": [{"name": "Famílias"}]},
+ {"url": "https://www.ccb.pt/evento/ciclo-inventado/", "title": "Ciclo Inventado", "start_date": "2027-02-01 11:00:00", "end_date": "2027-02-03 17:00:00", "venue": [], "categories": [{"name": "Famílias"}]}
+]}

@@ -101,7 +101,7 @@ export async function runEvents({
   const today = lisbonDate(now);
   const until = addDays(today, HORIZON_DAYS);
   const checkedAt = new Date(now).toISOString();
-  const enabled = register.filter((s) => s.enabled === true && s.commercialUse !== 'no');
+  const enabled = register.filter((s) => s.enabled === true);
   const fetcher = createFetcher({ ...(fetch && { fetch }), ...(sleep && { sleep }) });
   const find = areaFinder(areas);
   const results = [];

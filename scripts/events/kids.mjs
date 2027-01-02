@@ -8,7 +8,7 @@ const ADULT_TITLE = /\bm\s*\/?\s*(16|18)\b|\badultos?\b|\bseniores?\b|\bsenior\b
 // Category words that name children, families or babies (matched on normalised text).
 const CATEGORY = /\b(criancas?|infantil|infantis|familias?|bebes?|kids)\b/;
 // Title phrases that name the audience (matched on normalised text).
-const TITLE_EVIDENCE = /\b(bebes?|criancas?|infantil|em familia|para familias|pais e filhos)\b/;
+const TITLE_EVIDENCE = /\b(bebes?|criancas?|infantil|em familia|de familias|para familias|pais e filhos)\b/;
 
 // Explicit age wording, in the order it is tried. `text` is the wording as written in the source.
 const AGE_PATTERNS = [
@@ -24,7 +24,9 @@ const AGE_PATTERNS = [
   { re: /\bM\/(\d{1,2})\b/, band: (m) => ({ min: +m[1], unit: 'years' }) },
   { re: /maiores de\s+(\d{1,2})/i, band: (m) => ({ min: +m[1], unit: 'years' }) },
   // "até aos 3 anos"
-  { re: /at[ée]\s+aos?\s+(\d{1,2})\s+anos/i, band: (m) => ({ min: 0, max: +m[1], unit: 'years' }), range: true },
+  { re: /at[ée]\s+(?:aos?\s+)?(\d{1,2})\s+anos/i, band: (m) => ({ min: 0, max: +m[1], unit: 'years' }), range: true },
+  // "+6 anos"
+  { re: /\+\s?(\d{1,2})\s+anos/i, band: (m) => ({ min: +m[1], unit: 'years' }) },
   // "para bebés" = 0 to 12 months
   { re: /\bpara\s+beb[eé]s\b/i, band: () => ({ min: 0, max: 12, unit: 'months' }) },
 ];

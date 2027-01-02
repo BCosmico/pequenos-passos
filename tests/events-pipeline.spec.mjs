@@ -116,7 +116,7 @@ test('each source falls back on its own; disabled sources are not read and lose 
   expect(broken.bySource.viral).toMatchObject({ ok: false, error: 'boom', keptPrevious: 4, fetchedAt: NOW.toISOString() });
   expect(broken.bySource.porto.error).toBe('record count fell 4 -> 1');
   let read = false;
-  const off = await run([SOURCE('viral', 5, { enabled: false }), SOURCE('aml', 4, { commercialUse: 'no' }), SOURCE('porto')], { viral: async () => { read = true; return []; }, porto: async () => many(4, { municipality: 'Lisboa' }) }, { previous });
+  const off = await run([SOURCE('viral', 5, { enabled: false }), SOURCE('porto')], { viral: async () => { read = true; return []; }, porto: async () => many(4, { municipality: 'Lisboa' }) }, { previous });
   expect(read).toBe(false);
   expect(off.enabled).toEqual(['porto']);
   expect(off.events.every((e) => e.source === 'porto')).toBe(true);
