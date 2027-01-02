@@ -1,10 +1,9 @@
 # Work plans
 
-**6 open · 13 closed** · 2 January 2027
+**5 open · 14 closed** · 2 January 2027
 
 - **[008 · Cloud moderation](008-cloud-moderation.md#resume-here)** — P0, planned and unassigned. Start at “Resume here”. No live activation authorised.
-- **[018 · Venues and more event sources](018-more-event-sources.md#resume-here)** — P2, built as v0.11.0, not pushed. Next: the coordinator publishes, then checks the four new sources on GitHub Actions.
-- **[019 · Places across all of Portugal](019-places-nationwide.md#resume-here)** — P2, deferred: the owner chose events first.
+- **[019 · Places across all of Portugal](019-places-nationwide.md#resume-here)** — P2, in progress: the owner reopened it on 2 January 2027.
 - **[011 · Place thumbnails and photo links](011-place-images.md#resume-here)** — P1, Codex. v0.4.0 passed 216 tests. Verify live Maps search results and Android handoff.
 - **[015 · Ready for ads](015-ads-readiness.md#resume-here)** — P1, unassigned. v0.8.0 released with ads off. Next: owner steps before ads (identity and contact, new address, AdSense and consent).
 - **[010 · Cloudflare hosting and D1](010-cloudflare.md#resume-here)** — P2, deferred and unassigned. Keep GitHub Pages. Reassess only when the owner reopens the hosting or database decision.
@@ -35,6 +34,7 @@ This index is the source of truth for pending plans. Before finishing or pausing
 | [012 · Filter summary and events strip](012-filter-summary.md) | Completed · v0.5.0 | [Result](012-filter-summary.md#result) · One page with a filter sentence, events strip and places. Real-phone and screen reader checks remain open. |
 | [013 · Real photos](013-real-photos.md) | Completed · v0.6.0 | [28 photos](../workstreams/place-photos/contact-sheet.html) on 37 Lisbon cards. [Review log](../workstreams/place-photos/review.md) records exclusions. |
 | [017 · Events across all of Portugal](017-events-nationwide.md#resume-here) | Completed · v0.10.0 | Live on 2 January 2027 (run 53327796027): 295 events. Council place feeds still need local imports. |
+| [018 · Venues and more event sources](018-more-event-sources.md#resume-here) | Completed · v0.11.0 | Live on 2 January 2027 (run 53330079035): 308 events. Review small sources in April 2027. |
 | [014 · OpenStreetMap beside council data](014-osm-places.md#resume-here) | Completed · v0.7.0 | 40 new playgrounds in Oeiras, Lisbon and Amadora. See the [council pin check](../workstreams/osm-source/council-pins.md) for visits still needed. |
 
 ## How to start

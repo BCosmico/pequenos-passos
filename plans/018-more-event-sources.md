@@ -1,10 +1,10 @@
 # 018 · Venues and more event sources
 
-P2 · Built, not published · 2 January 2027 · v0.11.0
+P2 · Completed · 2 January 2027 · v0.11.0
 
 ## Resume here
 
-Built on branch `dev-team/event-venues-018`. **Next: the coordinator publishes** (push and tag `v0.11.0`), then checks the four new sources on GitHub Actions (reachability from Actions is untested).
+Completed. **v0.11.0 went live on 2 January 2027** (GitHub Actions run 53330079035). On Actions every event source read: CCB 39 records, Serralves 22, Museu do Oriente 2, Casa da Música 19, Viral Agenda 243, Agenda LX 29, Agenda Porto 20, Lisbon Metropolitan Area 44 and all 28 council feeds; 308 events. Follow-up: check Serralves and Museu do Oriente in April 2027.
 
 Local import, 2 January 2027: 309 events in 63 municipalities. Casa da Música 4, CCB 8, Museu do Oriente 2, Serralves 2. Viral Agenda still refused this PC (`fetch failed`), so 224 events came from the last good run; it read from Actions on v0.10.0. Not retried. Full suite: 507 passed, 2 skipped (one earlier run had a Playwright worker crash in `forecast.spec.mjs` that did not repeat).
 
