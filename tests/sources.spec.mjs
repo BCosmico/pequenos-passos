@@ -7,7 +7,7 @@ const places = json('../public/data/places.json');
 const events = json('../public/data/events.json');
 const register = json('../data/catalogue/sources.json');
 
-const IDS = ['lisbonPlay', 'lisbonParks', 'lisbonLibs', 'cascaisPlay', 'lisbonMuseums', 'cascaisCulture', 'oeirasCulture', 'amadoraOsm', 'oeirasOsm', 'lisboaOsm', 'cascaisOsm', 'agendaLx', 'agendaPorto', 'aml', 'councils', 'viral', 'ccb', 'serralves', 'museuOriente', 'casaMusica', 'caop', 'dwd', 'map'];
+const IDS = ['lisbonPlay', 'lisbonParks', 'lisbonLibs', 'cascaisPlay', 'lisbonMuseums', 'cascaisCulture', 'oeirasCulture', 'amadoraOsm', 'oeirasOsm', 'lisboaOsm', 'cascaisOsm', 'osm', 'agendaLx', 'agendaPorto', 'aml', 'councils', 'viral', 'ccb', 'serralves', 'museuOriente', 'casaMusica', 'caop', 'dwd', 'map'];
 // The wording used in row credits, mapped to the short licence name in the source list.
 const CREDIT_LICENCE = { CC0: 'CC0 1.0', 'CC BY': 'CC BY 4.0', ODbL: 'ODbL 1.0' };
 const licenceInCredit = (credit) => CREDIT_LICENCE[credit.match(/\((CC0|CC BY|ODbL)\)/)?.[1]];

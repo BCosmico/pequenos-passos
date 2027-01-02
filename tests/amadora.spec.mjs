@@ -31,6 +31,7 @@ const S = {
 async function open(page, { lang, places = fixture, events = [event], rain = true, favs } = {}) {
   await page.route('**/data/places.json', (r) => r.fulfill({ json: places }));
   await page.route('**/data/events.json', (r) => r.fulfill({ json: events }));
+  await page.route('**/data/osm/index.json', (r) => r.fulfill({ json: { districts: {} } })); // no places elsewhere in this fixture
   await page.route('**/forecast.json', (r) => r.fulfill({ json: { data: [{ forecastDate: day(0), precipitaProb: rain ? '80' : '0', tMax: '20' }] } }));
   await page.route('**/tiles.openfreemap.org/**', (r) => r.abort());
   await page.addInitScript(({ lang, favs }) => {

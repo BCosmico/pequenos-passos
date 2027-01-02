@@ -34,6 +34,10 @@ GitHub Pages and the combined static JSON files remain the delivery path for [Am
 - A source that fails, or returns under half of its previous events still to come, keeps the newer of the last release's rows and the committed rows (`coverage.sources.events.bySource.<key>.fetchedAt`). A local import therefore repairs a source that GitHub Actions cannot reach.
 - A range given by a source (Viral, Agenda Porto) is listed as every day in it. Check the linked page for session days.
 
+## Places elsewhere (`scripts/osm-places.mjs`, `scripts/import-osm.mjs`)
+
+Places outside the four municipalities are static files, not part of the importer or `release.json`: `public/data/osm/index.json` (counts, bounding box and municipalities per district) and one file per district. The page loads the index at start and a district file only when needed: the chosen district or municipality, districts within 30 km of "near me", and districts of saved places. The whole-country view lists the four municipalities and says how to see the rest. IDs are `osm-<district>-<n|w|r><id>`.
+
 ## Reviewed catalogue (`data/catalogue/`)
 Hand and agent-reviewed inputs, kept in git and never edited in generated JSON. `sources.json` is the source register (licence, credit, `redistribution`, `commercial`, `status`, snapshot, `rebaseline`). `amadora.json`, `oeiras.json` and `lisboa-osm.json` each belong to one source and hold one record per place with per-field evidence (OSM URL, original ID, licence, credit, changes, dates), `rejected` claims, `mappings` to feed rows, `withdrawn` IDs and `aliases`. `scripts/catalogue.mjs` validates both, builds public rows field by field from an allow-list and withholds a record with a reason from a closed list when its evidence is missing, restricted or mismatched. The importer overlays the rows on the feeds. A catalogue addition survives every refresh because it is input, not output.
 

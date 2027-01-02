@@ -26,6 +26,7 @@ async function open(page, { lang = 'pt', events = EVENTS, places = PLACES, store
   await page.route('**/data/places.json', (r) => r.fulfill({ json: places }));
   await page.route('**/data/events.json', (r) => r.fulfill({ json: events }));
   await page.route('**/forecast.json', (r) => r.fulfill({ json: { data: [{ forecastDate: day(0), precipitaProb: 90 }] } }));
+  await page.route('**/data/osm/index.json', (r) => r.fulfill({ json: { districts: {} } })); // no places elsewhere in this fixture
   await page.route('**/tiles.openfreemap.org/**', (r) => r.abort());
   await page.addInitScript(([l, area]) => {
     try {

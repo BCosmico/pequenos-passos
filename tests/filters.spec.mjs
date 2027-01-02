@@ -43,6 +43,7 @@ async function open(page, opts = {}) {
   const { lang = 'pt', places = PLACES, events = EVENTS, forecast = {}, amenities = {}, fail = {} } = opts;
   await page.route('**/data/places.json', (r) => fail.places ? r.fulfill({ status: 500, body: 'x' }) : r.fulfill({ json: places }));
   await page.route('**/data/events.json', (r) => fail.events ? r.fulfill({ status: 500, body: 'x' }) : r.fulfill({ json: events }));
+  await page.route('**/data/osm/index.json', (r) => r.fulfill({ json: { districts: {} } })); // no places elsewhere in this fixture
   await page.route('**/forecast.json', (r) => r.fulfill({ json: { data: [{ forecastDate: day(0), ...forecast }] } }));
   await page.route('**/tiles.openfreemap.org/**', (r) => r.abort());
   await page.route('**/pequenos-passos/', async (route) => {

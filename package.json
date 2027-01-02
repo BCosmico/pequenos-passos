@@ -1,6 +1,6 @@
 {
   "name": "pequenos-passos",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Family outings in Portugal",
   "main": "index.js",
   "directories": {
@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "import": "node scripts/import.mjs",
     "verify-dist": "node scripts/verify-dist.mjs dist",
-    "test": "playwright test"
+    "test": "playwright test",
+    "import:osm": "node scripts/import-osm.mjs"
   },
   "keywords": [],
   "author": "",

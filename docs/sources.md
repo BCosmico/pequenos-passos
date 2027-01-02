@@ -79,6 +79,16 @@ Reviewed 1 January 2027. OpenStreetMap (OSM) adds playgrounds that the councils 
 - **Council websites** were not used. Nobody has checked the places on the ground.
 - **Council pins:** four doubtful Lisbon pins were [rechecked](../workstreams/osm-source/council-pins.md). None is proposed for hiding. Three need a visit.
 
+## Places in the other municipalities (plan 019) · 2 January 2027
+
+OpenStreetMap (ODbL), screened automatically by name and tags, with no review and no visit: 4580 places in 304 municipalities, split into one file per district (`public/data/osm/`).
+
+- Kept: playgrounds, parks and gardens called jardim, parque, tapada, mata, bosque or pinhal, libraries, museums, toy libraries, zoos and aquariums.
+- Left out: no name; `access` private, customers, no, permit, members or residents; school grounds and school names; closed or disused; industrial, car and camping parks; a second object of the same name within 150 m; Lisboa, Cascais, Oeiras and Amadora.
+- Playgrounds and parks are outdoor, libraries and toy libraries indoor, museums indoor only when mapped as a building. Ages and everything else are unknown.
+- Boundaries come from OpenStreetMap, municipality and district names from CAOP2025.
+- Checked on 2 January: 30 random places against the OpenStreetMap API (name and position matched) and Nominatim (municipality matched; two answers gave the parish instead).
+
 ## Advertising review
 
 16 December 2026. Rechecked the five imported datasets through the national catalogue API using the slugs above. This review covers feed licences only. Recheck terms at launch.

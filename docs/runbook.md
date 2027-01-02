@@ -11,6 +11,10 @@
 3. Compare candidates, kept counts and withheld reasons with [the audit](audit.md). Check that old data still passes the eligibility rules.
 4. GitHub Actions cannot reach dados.gov.pt. To refresh the council places, run `npm run import` locally, check that the feeds have today's `lastGood.at` in `public/data/coverage.json`, and release `public/data/`. The deploy keeps those newer committed rows (`keptFrom: "committed"`).
 
+## Refresh places in the other municipalities
+
+Run `npm run import:osm` by hand on the development PC, never in GitHub Actions, and release `public/data/osm/`. It makes three Overpass requests. A refusal, timeout or partial answer stops it with nothing written: try again another day, do not work around it. A district with fewer than half its previous rows keeps its previous file and is listed at the end. `--cache <folder>` reuses the answers.
+
 ## An event source broke or must be switched off
 1. `coverage.sources.events.bySource` shows each source's count, date and error. A failed source keeps its previous events.
 2. Fix its reader in `scripts/events/sources/`, or switch it off with `"enabled": false` in `data/event-sources.json` and release. Its events leave on that deploy.

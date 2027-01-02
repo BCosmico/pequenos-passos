@@ -1,13 +1,13 @@
 # AGENTS.md — Pequenos Passos
 
-**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned; [018](plans/018-more-event-sources.md#resume-here) shipped v0.11.0. [019 · Places nationwide](plans/019-places-nationwide.md#resume-here) (P2) is in progress. [011 · Place thumbnails](plans/011-place-images.md#resume-here) (P1) has live Maps checks pending for v0.4.0. [015 · Ready for ads](plans/015-ads-readiness.md#resume-here) (P1) shipped v0.8.0 with ads off; the owner steps before ads remain. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
+**Open plans** · [008 · Cloud moderation](plans/008-cloud-moderation.md#resume-here) (P0) is planned; [018](plans/018-more-event-sources.md#resume-here) shipped v0.11.0. [019 · Places nationwide](plans/019-places-nationwide.md#resume-here) (P2) is built as v0.12.0 and awaits publishing. [011 · Place thumbnails](plans/011-place-images.md#resume-here) (P1) has live Maps checks pending for v0.4.0. [015 · Ready for ads](plans/015-ads-readiness.md#resume-here) (P1) shipped v0.8.0 with ads off; the owner steps before ads remain. [010 · Cloudflare](plans/010-cloudflare.md#resume-here) is deferred (P2). See the [plan index](plans/README.md). Skip closed plans unless you need historical context.
 
 **Required handoff.** Before finishing or pausing work, check the [plan index](plans/README.md#handoff-checklist). If pending work, decisions or project state changed, update this file’s summary and known gaps, the index and the affected plan in the same change. Keep this summary short. Link to the next action and put details in the plan. Parallel contributors report changes to the integration owner, who updates shared files.
 
 Read this guide, the status in [README.md](README.md) and the relevant docs for your task.
 
 ## What this is
-A free, installable mobile website helping parents in Portugal find events across the country and places (Lisbon and Cascais council data, with reviewed OpenStreetMap places in Lisbon, Oeiras and Amadora) for babies, toddlers and kids up to 12, with an indoor filter, map and weather-aware suggestions. Built and operated by AI agents with **zero spend**.
+A free, installable mobile website helping parents in Portugal find events across the country and places (council data and reviewed OpenStreetMap places in Lisbon, Cascais, Oeiras and Amadora; automatically screened OpenStreetMap places elsewhere) for babies, toddlers and kids up to 12, with an indoor filter, map and weather-aware suggestions. Built and operated by AI agents with **zero spend**.
 
 - Live: https://bcosmico.github.io/pequenos-passos/
 - Repo: https://github.com/BCosmico/pequenos-passos (public; owner GitHub login `BCosmico`)
@@ -18,6 +18,7 @@ A free, installable mobile website helping parents in Portugal find events acros
 |---|---|
 | Install | `npm ci` |
 | Refresh data | `npm run import` (writes `public/data/*.json`) |
+| Refresh places elsewhere | `npm run import:osm` (by hand, never in Actions) |
 | Dev server | `npm run dev` |
 | Build / preview | `npm run build` / `npm run preview -- --port 4321` |
 | Tests | `npx playwright test` (builds and serves itself; first run needs `npx playwright install chromium`) |
@@ -61,4 +62,4 @@ Read [docs/agents.md](docs/agents.md) for file ownership, handoffs and upcoming 
 5. Only 37 cards have approved photos. Check [held candidates](workstreams/place-photos/review.md) at full resolution before extending coverage. Verify Maps search matches and Android handoff for 011. Brand name and domain are unchecked (trademark and availability).
 6. GitHub Pages remains the host. Review hosting, consent and local favourites before any future migration or monetisation (010).
 7. The Amadora portal restricts commercial reuse. Do not reuse facts from Cascais council websites without permission. Ad-enabled builds exclude 17 uncleared amenity facts. See [ads review](docs/sources.md#advertising-review).
-8. Outside Lisbon, parks come from OSM, screened by name only, with no visits. No place ages or local forecast in Amadora or Oeiras. No toy library source for Lisbon or Amadora (see [plan 016](plans/016-coverage.md#open-gaps)).
+8. Places outside the four municipalities are OSM rows screened automatically, unvisited, refreshed only by hand ([019](plans/019-places-nationwide.md#resume-here)). In the four, outside Lisbon, parks come from OSM, screened by name only, with no visits. No place ages or local forecast in Amadora or Oeiras. No toy library source for Lisbon or Amadora (see [plan 016](plans/016-coverage.md#open-gaps)).

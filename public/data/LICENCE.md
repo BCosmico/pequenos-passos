@@ -11,6 +11,11 @@ The files in this folder are a combined dataset. Each place row says where it co
 | `source: "cascaisPlay"` | Câmara Municipal de Cascais: [playgrounds](https://dados.gov.pt/datasets/parques-infantis-3) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Events | [Agenda Cultural de Lisboa](https://dados.gov.pt/datasets/agenda-cultural-de-lisboa) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Rows with `licences` containing `ODbL-1.0` (`source: "amadoraOsm"`, `"oeirasOsm"`, `"lisboaOsm"` and `"cascaisOsm"`: all places in Amadora, and some in Oeiras, Cascais and Lisbon) | © OpenStreetMap contributors | Open Database Licence (ODbL) 1.0 |
+| `osm/*.json` (places outside Lisboa, Cascais, Oeiras and Amadora) | © OpenStreetMap contributors | Open Database Licence (ODbL) 1.0 |
+
+## Places in the other municipalities (`osm/`)
+
+`osm/<district>.json` and `osm/index.json` are a derivative database of OpenStreetMap under the [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with the same rights and conditions as below. Data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The rows are screened automatically by name and tags, with no review and no visit (`scripts/osm-places.mjs`, run by `scripts/import-osm.mjs`). Municipality and district come from the OpenStreetMap boundaries and the names in CAOP2025 (CC BY 4.0).
 
 ## OpenStreetMap rows (ODbL)
 

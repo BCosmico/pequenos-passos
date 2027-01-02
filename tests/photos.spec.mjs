@@ -340,6 +340,7 @@ test('photo priority applies only to the default list and keeps order within eac
     shade: { value: 'partial', checked: '2026-12-15', url: 'https://example.org/a' },
   }]));
 
+  await page.route('**/data/osm/index.json', (r) => r.fulfill({ json: { districts: {} } })); // no places elsewhere in this fixture
   // Deliberately reverse input order and give each card the same kind and amenities.
   await page.route('**/data/places.json', route => route.fulfill({ json: [...normal].reverse() }));
   await page.route('**/data/events.json', route => route.fulfill({ json: [] }));
