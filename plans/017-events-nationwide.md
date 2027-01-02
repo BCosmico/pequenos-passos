@@ -1,14 +1,12 @@
 # 017 · Events across all of Portugal
 
-P1 · Built, not published · 2 January 2027 · v0.10.0
+P1 · Completed · 2 January 2027 · v0.10.0
 
 ## Resume here
 
-All slices, including S10 (added by the owner on 2 January: council places were stuck at the previous release's rows), are done on branch `dev-team/events-nationwide-a6f3` (worktree `C:/Users/bcosm/.t3/worktrees/baby-app/dev-team-events-nationwide-a6f3`). **Next: publish.** The owner authorised publishing after verification; the coordinator thread does the push and tag. Every push to `main` deploys. The project root still holds the same planning files uncommitted (they are the branch's first commit): check they match and restore them before merging. Do not drop the stashes.
+Completed. **v0.10.0 went live on 2 January 2027** (GitHub Actions run 53327796027). On Actions every event source read: Agenda LX 29, Agenda Porto 20, Lisbon Metropolitan Area 44, Viral Agenda 244 records, and all 28 council feeds; 295 events. The seven council place feeds failed on Actions and kept `keptFrom: "committed"`, as expected. No further action.
 
-After the push: tag `v0.10.0`, check the live site and record each source's result from GitHub Actions here (reachability from Actions is untested). The seven council feeds should show `keptFrom: "committed"` with the local import's date.
-
-**Open: Viral Agenda.** After several full imports that day, the last two (about 16:49 and 16:50 Lisbon time) and one single `robots.txt` request could not open a connection to `www.viralagenda.com` (connect timeout). It may be an outage or a block of this PC. The committed data keeps the 226 Viral events from the last good run, marked `ok: false`. Do not retry in a loop or work around it. Check its line in `coverage.json` after publishing; if it is a lasting block, set `enabled: false`.
+Viral Agenda refused connections from the development PC after several full imports in one day (about 16:49 and 16:50 Lisbon time). It reads from Actions. Import it sparingly from this PC and do not work around a refusal.
 
 S10 verified on 2 January: 500 tests passed and 2 skipped; a real local import dated all seven council feeds that day; a simulation starting from the live v0.9.1 files with those seven unreachable kept the committed rows (734 places).
 
