@@ -297,7 +297,8 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
           }
           (missing.length ? unconfirmed : confirmed).push({ ...e, future, missing });
         }
-        const byDate = (a: EvRow, b: EvRow) => a.future[0].localeCompare(b.future[0]);
+        // On the same day, one-off events come before long-running ones.
+        const byDate = (a: EvRow, b: EvRow) => a.future[0].localeCompare(b.future[0]) || a.future.length - b.future.length;
         return { confirmed: confirmed.sort(byDate), unconfirmed: unconfirmed.sort(byDate) };
       }
 
@@ -309,6 +310,13 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         if (Number.isNaN(d.getTime())) return iso;
         const year = iso.slice(0, 4) === dayOffset(0).slice(0, 4) ? '' : ' ' + iso.slice(0, 4);
         return `${dayNames[state.lang][d.getUTCDay()]}${state.lang === 'pt' ? ',' : ''} ${d.getUTCDate()} ${monthNames[state.lang][d.getUTCMonth()]}${year}`;
+      }
+
+      // A run of consecutive days reads "first – last", so a long-running event does not look like a single day.
+      function showDays(days: string[], date: string) {
+        const first = days[0], last = days[days.length - 1];
+        const run = days.length > 1 && (Date.parse(last) - Date.parse(first)) / 864e5 === days.length - 1;
+        return run && date === first ? `${showDate(first)} – ${showDate(last)}` : showDate(date);
       }
 
       const kindName = (k: string) => t(k);
@@ -342,7 +350,7 @@ const footerSources = sources.filter(({ id }) => !['amadoraOsm', 'oeirasOsm', 'l
         const ages = e.ages.length ? `<span class="badge ok">${t('agesConfirmed')}: ${e.ages.map((a) => esc(t(a))).join(', ')}</span>` : `<span class="badge">${t('agesUnknown')}</span>`;
         const tags = e.missing.map((m) => `<span class="badge warn">${t(m === 'age' ? 'tagAge' : 'tagSetting')}</span>`).join(' ');
         return `<li class="event" data-event="${esc(e.id)}"${e.missing.length ? ` data-unconfirmed="${e.missing.join(' ')}"` : ''}>${heartHtml(e.id, e.title)}
-          <p class="date">${esc(showDate(date))}</p><h3>${title}</h3>${detail ? `<p class="meta">${detail}</p>` : ''}
+          <p class="date">${esc(showDays(e.future, date))}</p><h3>${title}</h3>${detail ? `<p class="meta">${detail}</p>` : ''}
           <p>${settingBadge(e.setting)} ${ages} ${tags}</p>${e.ageNote?.text ? `<p class="meta">${t('ageWording')}: “${esc(e.ageNote.text)}”</p>` : ''}<p class="src">${esc(e.credit)}</p></li>`;
       }
 

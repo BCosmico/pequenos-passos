@@ -520,7 +520,8 @@ test.describe('4. UI on the real regenerated data (Pixel 7)', () => {
     test.describe(lang, () => {
       test('selector offers Amadora and Oeiras, and municipality counts match the data', async ({ page }) => {
         await open(page, lang);
-        await expect(page.locator('#muni option')).toHaveText([/./, /distrito de Lisboa|Lisboa district/, 'Amadora', 'Cascais', 'Lisboa', 'Oeiras']);
+        // Events add areas from the rest of the country (plan 017).
+        expect(await page.locator('#muni option').allTextContents()).toEqual(expect.arrayContaining(['Amadora', 'Cascais', 'Lisboa', 'Oeiras']));
         expect(await count(page)).toBe(current.length);
         for (const m of ['Lisboa', 'Cascais']) {
           await page.selectOption('#muni', m);

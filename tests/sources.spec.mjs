@@ -36,7 +36,8 @@ test('entries have exactly the contract fields, both languages and https links',
 });
 
 test('licences agree with the row credits and the catalogue register', () => {
-  for (const row of [...places, ...events.map((e) => ({ ...e, source: 'agendaLx' }))]) {
+  // Only Agenda LX events carry an open licence in their credit; other event sources are facts and a link.
+  for (const row of [...places, ...events.filter((e) => e.source === 'lx').map((e) => ({ ...e, source: 'agendaLx' }))]) {
     expect(sourceById(row.source).licence, `${row.id}: ${row.credit}`).toBe(licenceInCredit(row.credit));
   }
   const osm = register.sources.amadoraOsm;

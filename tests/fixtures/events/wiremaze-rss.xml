@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>Agenda de teste</title>
+<link>https://www.cm-teste.pt/</link>
+<item>
+<title>Atelier de Teste</title>
+<link>https://www.cm-teste.pt/agenda/atelier-de-teste</link>
+<guid isPermaLink="false">evt-1001</guid>
+<pubDate>Sat, 09 Jan 2027 10:00:00 +0000</pubDate>
+<category>Atividades para Crianças</category>
+<description>Texto inventado para o teste.</description>
+</item>
+<item>
+<title><![CDATA[Sessão Noturna de Teste]]></title>
+<link>https://www.cm-teste.pt/agenda/sessao-noturna</link>
+<guid isPermaLink="false">evt-1002</guid>
+<pubDate>Sat, 10 Jul 2027 23:30:00 +0000</pubDate>
+<category>Cinema</category>
+<category>Famílias</category>
+<description>Texto inventado para o teste.</description>
+</item>
+</channel>
+</rss>

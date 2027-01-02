@@ -115,6 +115,12 @@ test('the strip shows 20 cards, the full list 40 and then more', async ({ page }
   await expect(more).toBeHidden();
 });
 
+test('a run of consecutive days shows its first and last day', async ({ page }) => {
+  await open(page, { events: [event('run', 'Lisboa', 'Lisboa', { dates: [day(1), day(2), day(3)] }), event('gap', 'Lisboa', 'Lisboa', { dates: [day(1), day(8)] })] });
+  await expect(page.locator('#events li[data-event=run] .date')).toContainText('–');
+  await expect(page.locator('#events li[data-event=gap] .date')).not.toContainText('–');
+});
+
 test('fits a 360 px phone with the longest area names', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await open(page, { events: [...EVENTS, event('long', 'Vila Nova de Foz Côa', 'Guarda', { venue: 'Centro Cultural de Nome Muito Comprido' })] });
